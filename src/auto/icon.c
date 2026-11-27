@@ -415,12 +415,47 @@ s32 fn_800C29D0(s32 arg0, s32 arg1) {
 }
 
 s32 fn_800C29E8(u8 *arg0, s32 arg1, u8 *arg2) {
-s32 off; u8 *p; u8 *q; u8 b3,b2,b1,b0; u8 flag;
-off=arg1*0x18; b0=arg2[0]; b1=arg2[1]; flag=0; b2=arg2[2]; b3=arg2[3];
-p=arg0+off; p[-4]=b0;p[-3]=b1;p[-2]=b2;p[-1]=b3;
-if ((s8)p[-0x17]==0 && (s8)p[-8]==0 && (s8)p[-7]==0 && (s8)p[-6]==0 && (s8)p[-5]==0 && p[-4]==0x80 && p[-3]==0x80 && p[-2]==0x80 && p[-1]==0xFF) flag=1;
-if(flag) {q=arg0+off; arg1=0; q[-0x18]=arg1;p[-0x17]=arg1;q[-5]=arg1;q[-6]=arg1;q[-7]=arg1;q[-8]=arg1;p[-2]=0x80;p[-3]=0x80;p[-4]=0x80;p[-1]=0xFF;}
-return arg1;
+    s32 off;
+    u8 b3, b2, b1, b0;
+    u8 flag;
+
+    off = arg1 * 0x18;
+    b0 = arg2[0];
+    b1 = arg2[1];
+    flag = 0;
+    b2 = arg2[2];
+    b3 = arg2[3];
+    arg2 = arg0 + off;
+
+    arg2[-4] = b0;
+    arg2[-3] = b1;
+    arg2[-2] = b2;
+    arg2[-1] = b3;
+
+    if ((s8)arg2[-23] == 0 && (s8)arg2[-8] == 0 &&
+        (s8)arg2[-7] == 0 && (s8)arg2[-6] == 0 &&
+        (s8)arg2[-5] == 0 && arg2[-4] == 0x80 &&
+        arg2[-3] == 0x80 && arg2[-2] == 0x80 &&
+        arg2[-1] == 0xff) {
+        flag = 1;
+    }
+
+    if (flag != 0) {
+        u8 *q = (u8 *)&((IconSlot *)arg0)[arg1];
+        arg1 = 0;
+        q[-24] = arg1;
+        arg2[-23] = arg1;
+        q[-5] = arg1;
+        q[-6] = arg1;
+        q[-7] = arg1;
+        q[-8] = arg1;
+        arg2[-2] = 0x80;
+        arg2[-3] = 0x80;
+        arg2[-4] = 0x80;
+        arg2[-1] = 0xFF;
+    }
+
+    return arg1;
 }
 
 s8 fn_800C2ACC(Unk800C2ACC *arg0, s32 arg1) {
@@ -461,52 +496,40 @@ s8 fn_800C2BA8(s32 arg0, s32 arg1) {
 }
 
 s32 fn_800C2BBC(Unk800C2ACC *arr, s32 idx, u8 val) {
-    s32 off;
-    u8 flag;
-    s32 ret;
+    struct { u8 flag; s32 off; s32 result; } state;
     Unk800C2ACC *p;
     u8 *q;
-
-    off = idx * 0x18;
-    flag = 0;
-    ret = idx;
+    state.off = idx * 0x18;
+    state.flag = 0;
+    state.result = idx;
     p = &arr[idx];
     ((u8 *)p)[-6] = val;
-    if ((s8)((u8 *)p)[-0x17] != 0)
-        goto done;
-    if ((s8)((u8 *)p)[-8] != 0)
-        goto done;
-    if ((s8)((u8 *)p)[-7] != 0)
-        goto done;
-    if ((s8)((u8 *)p)[-6] != 0)
-        goto done;
-    if ((s8)((u8 *)p)[-5] != 0)
-        goto done;
-    if (((u8 *)p)[-4] != 0x80)
-        goto done;
-    if (((u8 *)p)[-3] != 0x80)
-        goto done;
-    if (((u8 *)p)[-2] != 0x80)
-        goto done;
-    if (((u8 *)p)[-1] != 0xFF)
-        goto done;
-    flag = 1;
-done:
-    if (flag) {
-        q = (u8 *)arr + off;
-        ret = 0;
-        q[-0x18] = (u8)ret;
-        ((u8 *)p)[-0x17] = (u8)ret;
-        q[-5] = (u8)ret;
-        ((u8 *)p)[-6] = (u8)ret;
-        q[-7] = (u8)ret;
-        q[-8] = (u8)ret;
+    if ((s8)((u8 *)p)[-23] == 0 &&
+        (s8)((u8 *)p)[-8] == 0 &&
+        (s8)((u8 *)p)[-7] == 0 &&
+        (s8)((u8 *)p)[-6] == 0 &&
+        (s8)((u8 *)p)[-5] == 0 &&
+        ((u8 *)p)[-4] == 0x80 &&
+        ((u8 *)p)[-3] == 0x80 &&
+        ((u8 *)p)[-2] == 0x80 &&
+        ((u8 *)p)[-1] == 0xFF) {
+        state.flag = 1;
+    }
+    if (state.flag) {
+        q = (u8 *)arr + state.off;
+        state.result = 0;
+        q[-24] = state.result;
+        ((u8 *)p)[-23] = state.result;
+        q[-5] = state.result;
+        ((u8 *)p)[-6] = state.result;
+        q[-7] = state.result;
+        q[-8] = state.result;
         q[-2] = 0x80;
         q[-3] = 0x80;
         q[-4] = 0x80;
         q[-1] = 0xFF;
     }
-    return ret;
+    return state.result;
 }
 
 s8 fn_800C2C84(s32 arg0, s32 arg1) {
