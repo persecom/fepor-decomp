@@ -607,41 +607,10 @@ s32 Convoy_FindEmpty(void *convoy) {
 s32 fn_800C3E54(u32 *arg0) {
     s32 count = 0;
     s32 i;
-    s32 j = 0;
-
-    for (i = 0; i < 0x14; i++) {
-        if (arg0[0] != 0) {
+    for (i = 0; i < 200; i++) {
+        if (arg0[i * 2] != 0) {
             count++;
         }
-        if (arg0[2] != 0) {
-            count++;
-        }
-        if (arg0[4] != 0) {
-            count++;
-        }
-        if (arg0[6] != 0) {
-            count++;
-        }
-        if (arg0[8] != 0) {
-            count++;
-        }
-        if (arg0[10] != 0) {
-            count++;
-        }
-        if (arg0[12] != 0) {
-            count++;
-        }
-        if (arg0[14] != 0) {
-            count++;
-        }
-        if (arg0[16] != 0) {
-            count++;
-        }
-        if (arg0[18] != 0) {
-            count++;
-        }
-        arg0 += 0x14;
-        j += 9;
     }
-    return j ? count : count;
+    return count;
 }
