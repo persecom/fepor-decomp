@@ -3571,16 +3571,18 @@ void fn_801EA248(s32 *arg0, struct Key { u8 value; } arg1) {
     }
     }
 }
-#pragma pop
+#pragma push
+#pragma optimization_level 1
 void fn_801EA430(void *arg0) {
     void Heap_Free(void *);
     void *head;
     void *cur;
-    void *end;
     void *self = arg0;
+    void *end;
     void *node;
     void *a;
-    head = (u8 *)self + 4;
+
+    head = ((u8 *)self + 4);
     cur = *(void **)((u8 *)self + 8);
     while (cur != head) {
         if ((s8)*(u8 *)*(void **)((u8 *)cur + 8) < 0) {
@@ -3589,26 +3591,26 @@ void fn_801EA430(void *arg0) {
                 if ((s8)*(u8 *)*(void **)((u8 *)end + 8) >= 0) break;
                 end = *(void **)((u8 *)end + 4);
             }
-            if (cur != end) goto erase;
-            goto done;
-erase:
-            a = *(void **)end;
-            *(void **)((u8 *)*(void **)cur + 4) = *(void **)((u8 *)a + 4);
-            **(void ***)((u8 *)a + 4) = *(void **)cur;
-            while (cur != end) {
-                node = cur;
-                cur = *(void **)((u8 *)cur + 4);
-                Heap_Free(node);
-                --*(s32 *)self;
+            if (cur == end) {
+                cur = end;
+            } else {
+                a = *(void **)end;
+                *(void **)((u8 *)*(void **)cur + 4) = *(void **)((u8 *)a + 4);
+                **(void ***)((u8 *)a + 4) = *(void **)cur;
+                while (cur != end) {
+                    node = cur;
+                    cur = *(void **)((u8 *)cur + 4);
+                    Heap_Free(node);
+                    --*(s32 *)self;
+                }
             }
-done:
             cur = end;
             if (end == head) break;
         }
         cur = *(void **)((u8 *)cur + 4);
     }
 }
-#pragma optimization_level reset
+#pragma pop
 void fn_801EA514(s32 *arg0, s32 *arg1) {
     void fn_80182514(s32 *, void **, s32 *);
 
