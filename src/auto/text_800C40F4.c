@@ -24727,7 +24727,8 @@ u8 fn_800F4E3C(u8 (*filter)(void *), u8 action) {
     }
     return gAiState[0x21c];
 }
-#pragma pop
+#pragma push
+#pragma optimization_level 3
 u8 fn_800F51A0(u8 (*filter)(void *), u8 action) {
     extern u8 gAiState[], gUiContext[], gBattleMap[], gUnits[];
     void Map_FillLayer(void *,s32,s32);
@@ -24744,20 +24745,27 @@ u8 fn_800F51A0(u8 (*filter)(void *), u8 action) {
     void fn_800FB96C(u8,s8,s8,void *,u8,u8,s8,s32,s32);
     u8 flags[8];
     struct { u8 x,y; u16 item; u8 *unit; s32 score; } result;
-    s32 dy;
-    u8 sx, range, outside, maxRange, minRange;
     u8 *self;
     u8 *unit;
     s32 dist;
-    u8 cx, cy;
+    s32 dy;
+    u8 cx;
+    u8 sx;
+    u8 outside;
+    u8 range;
+    u8 cy;
+    u8 maxRange;
+    u8 minRange;
     u8 *ctx;
     u8 *map;
     void **slot;
     s32 score;
     u8 *best;
-    u8 bx,by;
+    u8 bx;
+    u8 by;
     u16 item;
-    s32 i,j;
+    s32 i;
+    s32 j;
     ctx=gUiContext; map=gBattleMap; score=(s32)0x80000000; best=0;
     ctx[8]=action; self=*(u8 **)ctx;
     if ((gAiState[1]&2) || (*(u32 *)(self+0x254)&0x03000000)) {
@@ -24772,15 +24780,17 @@ u8 fn_800F51A0(u8 (*filter)(void *), u8 action) {
         result.item=i;
         Allegiance_FillMask(1,flags);
         for(j=1;j<=159;j++) {
-            unit=(u8)j ? gUnits+((u8)j-1)*0x280 : 0;
+            if ((u8)j != 0) unit=gUnits+((u8)j-1)*0x280; else unit=0;
             if(!*(u32 *)(unit+0x188))continue;
             if(!flags[(*(u8 **)(unit+0x190))[8]])continue;
             if(!filter(unit))continue;
-            cx=unit[0x19e]; sx=self[0x19e];
+            dist=unit[0x19e]; sx=self[0x19e];
             dy=Abs((s8)self[0x19f]-(s8)unit[0x19f]);
-            dist=Abs((s8)sx-(s8)cx)+dy;
+            dist=Abs((s8)sx-(s8)dist);
+            dist+=dy;
             range=*slot ? Item_GetRangeForUnit(*slot,self) : 0;
-            if(dist>(s8)Unit_GetMov(self)+(u8)range)continue;
+            dy=(s8)Unit_GetMov(self);
+            if(dist>dy+(u8)range)continue;
             if(*(u32 *)(unit+0x1a0)&0x010000dc)continue;
             cx=unit[0x19e]; cy=unit[0x19f]; outside=0;
             if((s8)cx<(s8)map[8] || (s8)map[10]-1<(s8)cx ||
@@ -24788,7 +24798,8 @@ u8 fn_800F51A0(u8 (*filter)(void *), u8 action) {
             if(outside)continue;
             maxRange=*slot ? Item_GetRangeForUnit(*slot,unit) : 0;
             minRange=*slot ? ((u8 *)*slot)[0x1d] : 0;
-            fn_800FDDBC((s8)unit[0x19e],(s8)unit[0x19f],minRange,maxRange,6);
+            cx=unit[0x19e]; cy=unit[0x19f];
+            fn_800FDDBC((s8)cx,(s8)cy,minRange,maxRange,6);
             result.unit=unit;
             if(fn_800F805C(self,&result) && result.score>score) {
                 bx=result.x; score=result.score; by=result.y; item=result.item; best=result.unit;
@@ -24799,13 +24810,10 @@ u8 fn_800F51A0(u8 (*filter)(void *), u8 action) {
         if(item<4)fn_800951D0(self,item);
         fn_800FB96C(ctx[8],(s8)bx,(s8)by,best,best[0x19e],best[0x19f],(s8)item,0,0);
     }
-    return gAiState[0x21c];
+    action=gAiState[0x21c];
+    return action;
 }
-
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs on
-#pragma opt_loop_invariants reset
-#pragma opt_strength_reduction reset
+#pragma pop
 
 #pragma use_lmw_stmw on
 u8 Ai_TryAttackAction(u8 (*arg0)(void *), u8 arg1) {
