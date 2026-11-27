@@ -4081,32 +4081,33 @@ void fn_801F99C4(void *arg0) {
     *(u16 *)((u8 *)temp_r29 + 0x28) = 0xF0;
 }
 
+#pragma push
+#pragma optimization_level 2
 void fn_801F9BD8(void *arg0) {
-    void Sound_FadeToVol(void *, s32);
+    void Sound_FadeToVol(void *, u8);
     void Sound_TweenParam(void *, s32, s32, f32, f32, f32);
     extern f32 lbl_8036BA18;
     extern f32 lbl_8036BA90;
     extern f32 lbl_8036BA8C;
     u8 *self;
-    s32 idx;
+    u32 idx;
     void *a;
-    void *b;
     s8 v;
 
     self = (u8 *)arg0;
     v = *(s8 *)(self + 0x54);
     if (v > 1) {
         idx = (v & 1) << 3;
-        a = *(void **)(self + idx + 0x58);
+        a = ((void **)(self + 0x58))[idx >> 2];
         Sound_FadeToVol(a, 0x18);
         Sound_TweenParam(a, 1, 2, lbl_8036BA18, lbl_8036BA90, lbl_8036BA8C);
-        b = *(void **)(self + idx + 0x5C);
-        Sound_FadeToVol(b, 0x18);
-        Sound_TweenParam(b, 1, 2, lbl_8036BA18, lbl_8036BA90, lbl_8036BA8C);
+        idx = (u32)((void **)(self + 0x5C))[idx >> 2];
+        Sound_FadeToVol((void *)idx, 0x18);
+        Sound_TweenParam((void *)idx, 1, 2, lbl_8036BA18, lbl_8036BA90, lbl_8036BA8C);
     }
     *(u16 *)(self + 0x28) = 0x18;
 }
-
+#pragma pop
 void fn_801F9C8C(void *arg0) {
     void Process_Goto(void *, s32);
     void Process_Unlink(void *);
