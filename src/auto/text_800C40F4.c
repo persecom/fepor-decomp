@@ -26888,23 +26888,26 @@ void fn_800F9950(void *arg0) {
     extern u8 gAiState[];
     extern void *gAiCmd;
     extern s32 gAiCmdIsAlt;
-    void Ai_UnitIsHostileToActive(void *);
-    void Ai_UnitNameInCmdList(void *);
-    void Ai_UnitHostileNotInCmdList(void *);
-    u8 fn_80101D8C(void (*)(void *), void *, s16 *, s16 *);
-    void Ai_SetUnitMoveTo(void *, s16, s16, s32, u16, s32, s32, s32);
-    void *cmd;
-    void (*filter)(void *);
+    s32 Ai_UnitIsHostileToActive(void *);
+    s32 Ai_UnitNameInCmdList(void *);
+    s32 Ai_UnitHostileNotInCmdList(void *);
+    s32 fn_80101D8C(u8 (*)(void *), void *, s16 *, s16 *);
+    void fn_80101448(s32, s32, s32, s32, s32, s32, s32, s32);
+    u8 *cmd;
+    s32 (*filter)(void *);
     s16 x;
     s16 y;
 
-    cmd = gAiCmd;
+    cmd = (u8 *)gAiCmd;
     if (!(gAiState[1] & 2) && !(*(u32 *)((u8 *)arg0 + 0x254) & 0x03000000)) {
-        filter = *(u32 *)((u8 *)cmd + 0x14) == 0 ? Ai_UnitIsHostileToActive
-            : (*(s32 *)((u8 *)cmd + 0x10) != 0 ? Ai_UnitHostileNotInCmdList : Ai_UnitNameInCmdList);
-        if (fn_80101D8C(filter, arg0, &x, &y) == 1) {
-            Ai_SetUnitMoveTo(arg0, x, y, 1, *(u16 *)(gAiState + 4), 1,
-                             *(s32 *)((u8 *)cmd + 0xC) != 0, -1);
+        if ((u8)fn_80101D8C((u8 (*)(void *))(*(u32 *)(cmd + 0x14) == 0 ? Ai_UnitIsHostileToActive : (*(s32 *)(cmd + 0x10) != 0 ? Ai_UnitHostileNotInCmdList : Ai_UnitNameInCmdList)), arg0, &x, &y) == 1) {
+            u8 *state;
+            s32 flag;
+            u16 mode;
+            state = gAiState;
+            mode = *(u16 *)(state + 4);
+            flag = *(s32 *)(cmd + 0xC) != 0;
+            fn_80101448((s32)arg0, x, y, 1, mode, 1, flag, -1);
         }
     }
     if (gAiCmdIsAlt == 0) {
