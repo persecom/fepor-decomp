@@ -285,52 +285,46 @@ s64 fn_80266D70(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return result;
 }
 
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 4
 void fn_80266D94(void *arg0)
 {
     extern u8 lbl_803669A0[];
     extern char lbl_802A5198[];
     extern char lbl_802A51A4[];
-    void OSPanic(char *, s32, char *, ...);
-    void fn_80215F78(s32);
-    u32 fn_80215F40(void);
+    void OSPanic(const char *, s32, const char *, ...);
+    void fn_80215F78(u32);
+    s32 fn_80215F40(void);
 
-    u8 *p;
-    s32 index;
-    u8 *entry;
+    typedef struct {
+        u8 before[0xA8];
+        u8 task[0x50];
+        u32 mail;
+        u8 after[4];
+    } ChannelView;
+    ChannelView *table;
+    ChannelView *entry;
+    ChannelView *cursor;
+    s32 id;
+    s32 i;
 
-    p = lbl_803669A0;
-    if (p + 0xA8 == (u8 *)arg0) {
-        index = 0;
-        goto found;
-    }
-    p = p + 0x100;
-    if (p + 0xA8 == (u8 *)arg0) {
-        index = 1;
-        goto found;
-    }
-    if (p + 0x1A8 == (u8 *)arg0) {
-        index = 2;
-        goto found;
-    }
-    p = p + 0x100;
-    if (p + 0x1A8 == (u8 *)arg0) {
-        index = 3;
-        goto found;
+    table = (ChannelView *)lbl_803669A0;
+    cursor = table;
+    for (i = 0; i < 4; i++) {
+        if ((void *)table[i].task == arg0) { id = i; goto selected; }
     }
     OSPanic(lbl_802A5198, 0xA9, lbl_802A51A4);
-    index = -1;
-found:
-    entry = lbl_803669A0 + (index << 8);
-    fn_80215F78(0xABBA << 16);
-    if (fn_80215F40() == 0) {
-        fn_80215F78(*(s32 *)(entry + 0xF8));
-        if (fn_80215F40() == 0) {
-            return;
-        }
+    id = -1;
+selected:
+    entry = (ChannelView *)(lbl_803669A0 + ((u32)id << 8));
+    fn_80215F78(0xABBA0000U);
+    while ((u32)fn_80215F40() != 0U) {
+    }
+    fn_80215F78(entry->mail);
+    while ((u32)fn_80215F40() != 0U) {
     }
 }
-#pragma optimization_level reset
+#pragma pop
 void fn_80266E70(void *arg0)
 {
     extern u8 lbl_803669A0[];
