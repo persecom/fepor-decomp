@@ -1922,9 +1922,9 @@ void TabMenu_DrawHud(void *arg0) {
     Prim2D_SetColorByte(0xFF);
     Prim2D_PrepareTex();
 }
-#pragma pop
-#pragma optimization_level reset
-#pragma peephole on
+#pragma push
+#pragma warn_illpragma on
+#pragma opt_lifetimes off
 void fn_801E7FC0(void *arg0) {
     s32 Text_MeasureHeight(s32, s32, f32);
     void Ui_DrawRouteIconEx(s16, s16, s32);
@@ -1936,7 +1936,7 @@ void fn_801E7FC0(void *arg0) {
     s16 x;
     s16 y;
     s32 flag;
-    s32 y1;
+    s16 drawX, drawY;
     self = arg0;
     v = (s8)fn_801E4A60(self, (s8)*(u8 *)((u8 *)self + 0x32));
     row = (s8)(v - (*(s16 *)((u8 *)self + 0x38) / 32));
@@ -1947,22 +1947,16 @@ void fn_801E7FC0(void *arg0) {
         *(s16 *)((u8 *)self + 0x3C) = 0x28;
         *(s16 *)((u8 *)self + 0x3E) = y;
     } else {
-        y1 = (s16)(y + 1);
         *(s16 *)((u8 *)self + 0x3C) = (s16)((x + 0x29) >> 1);
-        *(s16 *)((u8 *)self + 0x3E) = (s16)((*(s16 *)((u8 *)self + 0x3E) + y1) >> 1);
+        *(s16 *)((u8 *)self + 0x3E) = (s16)((*(s16 *)((u8 *)self + 0x3E) + y + 1) >> 1);
     }
     flag = 0;
-    x = *(s16 *)((u8 *)self + 0x3C);
-    y = *(s16 *)((u8 *)self + 0x3E);
+    drawX = *(s16 *)((u8 *)self + 0x3C);
+    drawY = *(s16 *)((u8 *)self + 0x3E);
     if (*(u8 *)((u8 *)self + 0x2D) == 0 && *(u8 *)((u8 *)self + 0x2E) == 0) flag = 1;
-    Ui_DrawRouteIconEx(x, y, flag);
+    Ui_DrawRouteIconEx(drawX, drawY, flag);
 }
-
-#pragma push
-#pragma optimization_level 2
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_loop_unroll off
+#pragma pop
 void fn_801E80B4(void *arg0) {
     u8 fn_801E8B38(void *, void *, s8);
     s32 Abs(s32);
