@@ -24661,31 +24661,38 @@ u8 fn_800F4E3C(u8 (*filter)(void *), u8 action) {
     s32 Abs(s32);
     u8 Item_GetRangeForUnit(void *,void *);
     s8 Unit_GetMov(void *);
-    void fn_800FDDBC(s32,s32,s32,s32,s32);
+    void fn_800FDDBC(s8,s8,u8,u8,s32);
     u8 fn_800F7F00(void *,void *);
     void fn_800951D0(void *,u16);
     void fn_800FB96C(u8,s8,s8,void *,u8,u8,s8,s32,s32);
     u8 flags[8];
     struct { u8 x,y; u16 item; u8 *unit; s32 score; } result;
-    s32 score;
-    u8 *best;
-    u8 *ctx=gUiContext;
-    u8 *map;
     u8 *self;
     u8 *unit;
+    s32 dist;
+    s32 dy;
+    u8 cx;
+    u8 sx;
+    u8 outside;
+    u8 range;
+    u8 cy;
+    u8 maxRange;
+    u8 minRange;
+    u8 *ctx;
+    u8 *map;
     void **slot;
-    u8 bx,by;
+    s32 score;
+    u8 *best;
+    u8 bx;
+    u8 by;
     u16 item;
-    s32 i,j;
-    s32 a=(s32)gBattleMap;
-    u8 b, outside, cx, cy, maxRange, minRange;
-    s32 range;
-    s32 dy, dist;
-    score=(s32)0x80000000; best=0;
+    s32 i;
+    s32 j;
+    ctx=gUiContext; map=gBattleMap; score=(s32)0x80000000; best=0;
     ctx[8]=action; self=*(u8 **)ctx;
     if ((gAiState[1]&2) || (*(u32 *)(self+0x254)&0x03000000)) {
-        Map_FillLayer((void *)a,5,-1); Map_SelectRangeBuffer((void *)a,5);
-        (*(u16 **)(a+0x14190))[(s8)self[0x19e]+((s8)self[0x19f]<<6)]=0;
+        Map_FillLayer(map,5,-1); Map_SelectRangeBuffer(map,5);
+        (*(u16 **)(map+0x14190))[(s8)self[0x19e]+((s8)self[0x19f]<<6)]=0;
     } else Map_BuildUnitMoveRange(self,5,-1);
     map=gBattleMap;
     for(i=0;i<4;i++) {
@@ -24695,19 +24702,19 @@ u8 fn_800F4E3C(u8 (*filter)(void *), u8 action) {
         result.item=i;
         Allegiance_FillMask(1,flags);
         for(j=1;j<=159;j++) {
-            unit=(u8)j ? gUnits+((u8)j-1)*0x280 : 0;
+            if ((u8)j != 0) unit=gUnits+((u8)j-1)*0x280; else unit=0;
             if(!*(u32 *)(unit+0x188))continue;
             if(!flags[(*(u8 **)(unit+0x190))[8]])continue;
             if(!filter(unit))continue;
-            a=unit[0x19e]; b=self[0x19e];
+            dist=unit[0x19e]; sx=self[0x19e];
             dy=Abs((s8)self[0x19f]-(s8)unit[0x19f]);
-            dist=Abs((s8)b-(s8)a);
-            a=dist+dy;
+            dist=Abs((s8)sx-(s8)dist);
+            dist+=dy;
             range=*slot ? Item_GetRangeForUnit(*slot,self) : 0;
-            dist=(s8)Unit_GetMov(self);
-            if(a>dist+(u8)range)continue;
+            dy=(s8)Unit_GetMov(self);
+            if(dist>dy+(u8)range)continue;
             if(*(u32 *)(unit+0x1a0)&0x010000dc)continue;
-            outside=0; cx=unit[0x19e]; cy=unit[0x19f];
+            cx=unit[0x19e]; cy=unit[0x19f]; outside=0;
             if((s8)cx<(s8)map[8] || (s8)map[10]-1<(s8)cx ||
                (s8)cy<(s8)map[9] || (s8)map[11]-1<(s8)cy)outside=1;
             if(outside)continue;
@@ -24725,7 +24732,8 @@ u8 fn_800F4E3C(u8 (*filter)(void *), u8 action) {
         if(item<4)fn_800951D0(self,item);
         fn_800FB96C(ctx[8],(s8)bx,(s8)by,best,best[0x19e],best[0x19f],(s8)item,0,0);
     }
-    return gAiState[0x21c];
+    action=gAiState[0x21c];
+    return action;
 }
 #pragma push
 #pragma optimization_level 3
