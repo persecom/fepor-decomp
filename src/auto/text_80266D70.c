@@ -303,18 +303,17 @@ extern s32 lbl_8033E578[];
 
 #pragma peephole reset
 
-s64 fn_80266D70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s64 fn_80266D70(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
     extern u8 lbl_803669A0[];
     u8 *p;
-    s32 old30;
-    s32 old34;
+    s64 result;
 
     p = lbl_803669A0 + (arg0 << 8);
-    old30 = *(s32 *)(p + 0x30);
-    old34 = *(s32 *)(p + 0x34);
+    result = *(s64 *)(p + 0x30);
     *(s32 *)(p + 0x34) = arg3;
     *(s32 *)(p + 0x30) = arg2;
-    return ((s64)old30 << 32) | (u32)old34;
+    return result;
 }
 
 #pragma optimization_level 3
@@ -368,32 +367,22 @@ void fn_80266E70(void *arg0)
     extern u8 lbl_803669A0[];
     extern char lbl_802A5198[];
     extern char lbl_802A51A4[];
-    void OSPanic(char *, s32, char *, ...);
+    void OSPanic(const char *, s32, const char *, ...);
     void fn_80265CB4(s32, s32);
 
+    s32 id;
+    s32 channel;
+    s32 i;
     u8 *base;
-    register s32 id;
 
     base = lbl_803669A0;
-    if (base + 0xA8 == arg0) {
-        id = 0;
-    } else {
-        base += 0x100;
-        if (base + 0xA8 == arg0) {
-            id = 1;
-        } else if (base + 0x1A8 == arg0) {
-            base += 0x100;
-            id = 2;
-        } else {
-            base += 0x100;
-            if (base + 0x1A8 == arg0) {
-                id = 3;
-            } else {
-                OSPanic(lbl_802A5198, 0xA9, lbl_802A51A4);
-                id = -1;
-            }
-        }
+    for (i = 0; i < 4; i++, base += 0x100) {
+        if (base + 0xA8 == arg0) { id = i; goto found; }
     }
-    fn_80265CB4(id, 0);
+    OSPanic(lbl_802A5198, 0xA9, lbl_802A51A4);
+    id = -1;
+found:
+    channel = id;
+    fn_80265CB4(channel, 0);
 }
 #pragma opt_strength_reduction reset
