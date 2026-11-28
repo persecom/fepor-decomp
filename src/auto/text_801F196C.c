@@ -4141,19 +4141,6 @@ void fn_801F9D1C(s32 arg0, s32 arg1) {
 }
 
 #pragma optimization_level 2
-static inline void StaffRoll_InitEntry(u8 *p) {
-    u8 *q = p;
-    u32 *vec = (u32 *)(q + 0x30);
-    extern f32 lbl_8036BA00;
-    void StaffRoll_VecReserve(void *, u32);
-    vec[0] = 0;
-    vec[1] = 0;
-    vec[2] = 0;
-    *(f32 *)(q + 0x3C) = lbl_8036BA00;
-    *(u32 *)(q + 0x4C) = 0;
-    StaffRoll_VecReserve(vec, 0x28);
-}
-
 void *fn_801F9D50(void *arg0)
 {
     extern u8 lbl_8029B32C[];
