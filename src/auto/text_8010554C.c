@@ -1,6 +1,10 @@
 /* Functions from 0x8010554C to 0x80110128, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void Cycler_SetKind(u8 *p, u8 kind, u8 size) {
+    p[0] = kind;
+    p[1] = size;
+}
 
 typedef struct SoundTweenProc {
     u8 pad0[0x18];
@@ -3279,8 +3283,8 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
         u8 pad[4];
         virtual void v0();
     };
-    f32 one;
     f32 zerof;
+    f32 one;
     s32 var_r31;
     void *temp_r30;
     void *var_r29;
@@ -3291,10 +3295,9 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
     f32 *p;
     u8 temp_r0_3;
     u8 temp_r4;
-    void *temp_r3_3;
 
-    one = lbl_8036A130;
     zerof = lbl_8036A118;
+    one = lbl_8036A130;
     *(f32 *)((u8 *)arg0 + 0x48) = one;
     *(f32 *)((u8 *)arg0 + 0x44) = one;
     *(f32 *)((u8 *)arg0 + 0x40) = one;
@@ -3318,7 +3321,8 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028F5E4;
                 temp_r3[0] = temp_r0;
-                temp_r3[1] = 0x24;
+                temp_r0 = 0x24;
+                temp_r3[1] = temp_r0;
             }
             break;
         case 2:
@@ -3326,7 +3330,8 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028FEEC;
                 temp_r3[0] = temp_r0;
-                temp_r3[1] = 0x28;
+                temp_r0 = 0x28;
+                temp_r3[1] = temp_r0;
             }
             break;
         case 3:
@@ -3334,7 +3339,8 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028F5BC;
                 temp_r3[0] = temp_r0;
-                temp_r3[1] = 0x18;
+                temp_r0 = 0x18;
+                temp_r3[1] = temp_r0;
             }
             break;
         case 4:
@@ -3342,7 +3348,8 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028F5A8;
                 temp_r3[0] = temp_r0;
-                temp_r3[1] = 0x14;
+                temp_r0 = 0x14;
+                temp_r3[1] = temp_r0;
             }
             break;
         case 5:
@@ -3350,7 +3357,8 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028F3F8;
                 temp_r3[0] = temp_r0;
-                temp_r3[1] = 0x20;
+                temp_r0 = 0x20;
+                temp_r3[1] = temp_r0;
             }
             break;
         case 6:
@@ -3359,7 +3367,8 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F5E4;
                 *(void **)(temp_r3 + 4) = lbl_8028F5D0;
                 temp_r3[0] = temp_r0;
-                temp_r3[1] = 0x34;
+                temp_r0 = 0x34;
+                temp_r3[1] = temp_r0;
             }
             break;
         }
@@ -3381,20 +3390,21 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
         fn_801FC634(arg0, lbl_8036A150);
         break;
     }
-    temp_r3_3 = *(void **)((u8 *)arg0 + 0x30);
     *(f32 *)((u8 *)arg0 + 0x50) = lbl_8036A130;
     *(f32 *)((u8 *)arg0 + 0x4C) = lbl_8036A130;
-    temp_r6 = *(u8 **)((u8 *)temp_r3_3 + 0x14);
-    if ((s32)temp_r6[0] == 1) {
+    temp_r6 = *(u8 **)((u8 *)*(void **)((u8 *)arg0 + 0x30) + 0x14);
+    switch ((s32)temp_r6[0]) {
+    case 1:
         *(f32 *)((u8 *)arg0 + 0x4C) = (f32)(s32)(*(u16 *)(temp_r6 + 0x20) - *(u16 *)(temp_r6 + 0x1C));
         *(f32 *)((u8 *)arg0 + 0x50) = (f32)(s32)(*(u16 *)(temp_r6 + 0x22) - *(u16 *)(temp_r6 + 0x1E));
+        break;
     }
     scale = lbl_8036A14C;
     p = (f32 *)((u8 *)arg0 + 0x4C);
     *p = *p * scale;
     p = (f32 *)((u8 *)arg0 + 0x50);
     *p = *p * scale;
-    temp_r0_3 = *((u8 *)temp_r3_3 + 0xC);
+    temp_r0_3 = *((u8 *)*(void **)((u8 *)arg0 + 0x30) + 0xC);
     if (temp_r0_3 != 0 && temp_r0_3 != 0xFF) {
         *((u8 *)arg0 + 0x61) = (u8)((temp_r0_3 >> 1) + 1);
     }
