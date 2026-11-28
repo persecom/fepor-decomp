@@ -711,7 +711,7 @@ void fn_80034130(void *arg0, void *arg1) {
     }
 
     {
-        s32 gain = 0;
+        u8 gain = 0;
         s16 v;
         for (i = 7; i >= 0; i--) {
             ((u8 *)arg0)[0x2D7 + i] = gain;
