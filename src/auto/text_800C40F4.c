@@ -135,7 +135,7 @@ typedef struct { s32 a; s32 b; } PairAB;
 typedef struct { s32 *a; s32 b; } SortIteratorFields;
 typedef struct HeapC55 HeapC55;
 struct HeapC55 { u32 unk0, unk4; HeapC55 *prev, *next; u32 size; HeapC55 *owner, *free; u32 extent; };
-static inline void HeapC55_PrintList(HeapC55 **table) { void DebugPrint(void *,...); extern u8 lbl_802700D8[]; s32 i; u32 ext; HeapC55 *h;
+static inline void HeapC55_PrintList(HeapC55 **table) { void DebugPrint(void *,...); extern u8 lbl_802700D8[]; HeapC55 *h; u32 ext; s32 i;
 for(i=0;i<16;i++,table++){h=*table;if(h){ext=h->extent;
 DebugPrint(lbl_802700D8+0x18);DebugPrint(lbl_802700D8+0xa2);
 DebugPrint(lbl_802700D8+0xd4,i,h,(u8*)h+ext,ext,(u8*)*table+4);
@@ -1147,7 +1147,7 @@ int fn_800C53B0(HeapC55 *heap, HeapC55 *block) {
 void *fn_800C55B0(HeapC55 *self,s32 bytes){
 void DebugPrint(void *,...);void fn_8005BC8C(s8);
 extern u8 lbl_802700D8[];extern u8 lbl_80320B88[];
-u32 size; HeapC55 **base; HeapC55 *block; s32 mb; HeapC55 **table; HeapC55 *p,*head; u32 n; u8 *lo,*hi;
+u32 size; HeapC55 **table; HeapC55 **base; HeapC55 *block; s32 mb; HeapC55 *p,*head; u32 n; u8 *lo,*hi;
 size=(bytes+0x3f)&~31;
 block=HeapC55_Best(self->free,size);
 if(block==0){mb=24; if((u32)lbl_80367860>0x81800000U)mb=48;
@@ -4261,11 +4261,8 @@ extern "C" void fn_800CBAF8(s32 self, void *path, u32 arg2) {
     String_Destroy(&sp70, -1);
     String_Destroy(&sp7C, -1);
 
-    flag = 0;
-    if (sp94.size == *(u32 *)(self + 0x198) &&
-        String_Compare(&sp94, 0, sp94.size, *(void **)(self + 0x1A0), *(s32 *)(self + 0x198)) == 0) {
-        flag = 1;
-    }
+    flag = (sp94.size == *(u32 *)(self + 0x198) &&
+            String_Compare(&sp94, 0, sp94.size, *(void **)(self + 0x1A0), *(s32 *)(self + 0x198)) == 0);
     if (flag != 0) {
         String_Destroy(&sp88, -1);
         String_Destroy(&sp94, -1);
@@ -7692,12 +7689,15 @@ void fn_800D67EC(void *, void *, s16);
 void *fn_800D6810(s32);
 void fn_800D6818(void *, void *);
 void *fn_800D6874(s32);
-s32 self = arg0;
+register s32 self;
+register void *node;
 void *v27;
 void *v28;
 void *v29;
+self = arg0;
+node = arg1;
 
-v29=*(void**)arg1;
+v29=*(void**)node;
 if(v29!=NULL){
 v28=*(void**)v29;
 if(v28!=NULL){
@@ -7749,7 +7749,7 @@ String_Destroy((u8*)v29+0xC,-1);
 fn_800D67E4(self+4);
 Heap_Free(v29);
 }
-v27=*(void**)((u8*)arg1+4);
+v27=*(void**)((u8*)node+4);
 if(v27!=NULL){
 v28=*(void**)v27;
 if(v28!=NULL){
@@ -7801,11 +7801,11 @@ String_Destroy((u8*)v27+0xC,-1);
 fn_800D67E4(self+4);
 Heap_Free(v27);
 }
-if(((s32)arg1+0xC)!=0){
-if(((s32)arg1+0x18)!=0&&*(void**)((u8*)arg1+0x20)!=NULL){Heap_Free(*(void**)((u8*)arg1+0x20));}
-if(((u8*)arg1+0xC)!=NULL&&*(void**)((u8*)arg1+0x14)!=NULL){Heap_Free(*(void**)((u8*)arg1+0x14));}
+if(((s32)node+0xC)!=0){
+if(((s32)node+0x18)!=0&&*(void**)((u8*)node+0x20)!=NULL){Heap_Free(*(void**)((u8*)node+0x20));}
+if(((u8*)node+0xC)!=NULL&&*(void**)((u8*)node+0x14)!=NULL){Heap_Free(*(void**)((u8*)node+0x14));}
 }
-Heap_Free(arg1);
+Heap_Free(node);
 }
 #pragma pop
 void fn_800D67E4(void) {
@@ -11357,7 +11357,7 @@ struct Host {u8 pad[0x40];virtual void v0();virtual void v1();virtual void v2();
 void *String_CStr(s32);void String_Init(String *,void *,void *);
 s32 fn_800E7FB4(s32,void *);
 void fn_800E3040(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
-extern u8 lbl_80271730[];extern const f32 lbl_80369E98;
+extern u8 lbl_80271730[];extern f32 lbl_80369E98;
     String sp74;
     s32 sp64[4];
     s32 sp54[4];
@@ -14267,6 +14267,7 @@ extern "C" void fn_800E14E4(s32 *begin, s32 *mid, s32 *end, SortCompare comp, s3
     s32 *fn_800E069C(s32 *, s32 *, s32 *, SortCompare);
     s32 *fn_800E0728(s32 *, s32 *, s32 *, s32, s32, SortIterator, SortIterator);
     void fn_800E0A94(SortIterator &, SortIterator, s32 *, s32 *, s32 *, SortCompare);
+    s32 *fn_800E0C44(s32 *, s32 *, SortIterator &, SortIterator, s32 *, SortCompare);
     s32 n;
     s32 left, right;
     s32 *cut1, *cut2;
@@ -14286,6 +14287,7 @@ extern "C" void fn_800E14E4(s32 *begin, s32 *mid, s32 *end, SortCompare comp, s3
     n = ((s32)b.ptr - (s32)a.ptr) / 4;
     if (len1 <= len2 && len1 <= n) {
         SortIterator start(a);
+        SortIterator startCopy(start);
         SortIterator it(a);
         SortIterator *pit = &it;
         s32 *p = begin;
@@ -14294,11 +14296,13 @@ extern "C" void fn_800E14E4(s32 *begin, s32 *mid, s32 *end, SortCompare comp, s3
             ++p;
             ++(*pit);
         }
-        fn_800E0A94(start, SortIterator(it), mid, end, begin, comp);
+        SortIterator itCopy(it);
+        fn_800E0A94(startCopy, itCopy, mid, end, begin, comp);
         return;
     }
     if (len2 <= n) {
         SortIterator start(a);
+        SortIterator startCopy(start);
         SortIterator it(a);
         SortIterator *pit = &it;
         s32 *p = mid;
@@ -14307,7 +14311,8 @@ extern "C" void fn_800E14E4(s32 *begin, s32 *mid, s32 *end, SortCompare comp, s3
             ++p;
             ++(*pit);
         }
-        fn_800E0C44(begin, mid, start, SortIterator(it), end, comp);
+        SortIterator itCopy(it);
+        fn_800E0C44(begin, mid, startCopy, itCopy, end, comp);
         return;
     }
     if (len1 <= len2) {
@@ -24522,7 +24527,8 @@ u8 fn_800F4954(s32 arg0, u8 arg1) {
     struct { void *vtable; s32 callback; } pred;
     s32 callback;
     s32 index, x, xmax;
-    s8 cx, cy, r;
+    s32 cx, cy;
+    s8 r;
     s32 y, ymin;
     u16 bestItem;
     u8 ix, iy, kind, id, bestY, bestX;
@@ -24547,8 +24553,8 @@ u8 fn_800F4954(s32 arg0, u8 arg1) {
         (*(u16 **)(map + 0x14190))[(s8)self[0x19E] + ((s8)self[0x19F] << 6)] = 0;
     } else
         Map_BuildUnitMoveRange(self, 5, -1);
-    cx = (s8)self[0x19E];
-    cy = (s8)self[0x19F];
+    cx = *(s8 *)&self[0x19E];
+    cy = *(s8 *)&self[0x19F];
     score = (s32)0x80000000;
     best = 0;
     r = (s8)Unit_GetMov(self);
@@ -25338,7 +25344,7 @@ extern f64 lbl_8036A088;
     u8 flag_u8;
     u8 ux, uy;
     void *temp_r3;
-    register s32 var_r31;
+    s32 var_r31;
     u8 bx, by;
 
     base = (u8 *)gBattle;
@@ -31317,13 +31323,13 @@ s32 fn_80100FD0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 #pragma push
 #pragma optimization_level 4
 void fn_80101014(int arg0, int arg1, void *arg2, int arg3, int arg4, u8 arg5, int arg6, u8 arg7, u8 arg_sp8, int arg_spC) {
-s8 fn_8003A398(void *);
+s8 Unit_GetMov(void *);
 void fn_800FB96C(u8,s8,s8,s32,s8,s8,s8,s8,u8);
 u16 fn_800FCF48(s8,s8);
 void fn_800FE490(s16,s16,void *,s32,s32);
 void fn_800FE590(s16,s16,void *,s32,s32);
-u8 fn_800FE84C(s8,s8);
-extern u8 lbl_802CA518[];
+u8 Map_IsAiTerrainBlocked(s8,s8);
+extern u8 gBattleMap[];
 
     s16 sp1C;
     s32 sp18;
@@ -31355,21 +31361,25 @@ extern u8 lbl_802CA518[];
     u8 *base;
 
     sp10 = arg5;
+    var_r26 = (s16)arg0;
+    var_r24 = (u16)arg3;
     var_r19 = arg_spC;
+    var_r25 = (s16)arg1;
+    var_r22 = (s16)arg4;
     if ((((s16)arg0) == ((s16)arg3)) && (((s16)arg1) == ((s16)arg4))) {
         sp8 = 0;
         fn_800FB96C(arg5, (s8)arg3, (s8)arg4, 0, (s8)arg3, (s8)arg4, -1, 0, 0);
         return;
     }
     if (arg7 != 0) {
-        fn_800FE590(((s16)arg3), ((s16)arg4), arg2, 6, *(s32 *)(lbl_802CA518) * *(s32 *)(lbl_802CA518+4));
+        fn_800FE590(((s16)arg3), ((s16)arg4), arg2, 6, *(s32 *)(gBattleMap) * *(s32 *)(gBattleMap+4));
     } else {
-        fn_800FE490(((s16)arg3), ((s16)arg4), arg2, 6, *(s32 *)(lbl_802CA518) * *(s32 *)(lbl_802CA518+4));
+        fn_800FE490(((s16)arg3), ((s16)arg4), arg2, 6, *(s32 *)(gBattleMap) * *(s32 *)(gBattleMap+4));
     }
     var_r18 = (s16)arg1;
     var_r17 = (s16)arg0;
     fn_800FE490((s16)var_r17, (s16)var_r18, arg2, 5, var_r19);
-    base = lbl_802CA518;
+    base = gBattleMap;
     if (*(s16 *)(base + (((s8)arg3 + ((s8)arg4 << 6)) * 2) + 0x610e) < 0) {
         var_r0 = 0x7FFF;
     } else {
@@ -31382,29 +31392,29 @@ extern u8 lbl_802CA518[];
     var_r24 = 0xFFFF;
     var_r22 = 0x7FFF;
     if (var_r19 < 0) {
-        var_r5 = fn_8003A398(arg2);
+        var_r5 = Unit_GetMov(arg2);
     } else {
         var_r5 = var_r19;
     }
     sp18 = var_r17 - var_r5;
-    if (sp18 < (s8)*(s8 *)(lbl_802CA518+0x8)) {
-        sp18 = (s32)(s8)*(s8 *)(lbl_802CA518+0x8);
+    if (sp18 < (s8)*(s8 *)(gBattleMap+0x8)) {
+        sp18 = (s32)(s8)*(s8 *)(gBattleMap+0x8);
     }
     var_r0_2 = var_r18 - var_r5;
-    if (var_r0_2 < (s8)*(s8 *)(lbl_802CA518+0x9)) {
-        var_r0_2 = (s8)*(s8 *)(lbl_802CA518+0x9);
+    if (var_r0_2 < (s8)*(s8 *)(gBattleMap+0x9)) {
+        var_r0_2 = (s8)*(s8 *)(gBattleMap+0x9);
     }
     var_r19 = var_r17 + var_r5;
-    temp_r3 = (s8)*(s8 *)(lbl_802CA518+0xA) - 1;
+    temp_r3 = (s8)*(s8 *)(gBattleMap+0xA) - 1;
     if (var_r19 > temp_r3) {
         var_r19 = temp_r3;
     }
     sp14 = var_r18 + var_r5;
-    temp_r4 = (s8)*(s8 *)(lbl_802CA518+0xB) - 1;
+    temp_r4 = (s8)*(s8 *)(gBattleMap+0xB) - 1;
     if (sp14 > temp_r4) {
         sp14 = temp_r4;
     }
-    map = lbl_802CA518;
+    map = gBattleMap;
     var_r18 = var_r0_2;
     for (; var_r18 <= sp14; var_r18++) {
         var_r17 = sp18;
@@ -31413,7 +31423,7 @@ extern u8 lbl_802CA518[];
             temp_r27 = map + (((s8)var_r17 + temp_r30) * 2);
             if (*(s16 *)((u8 *)temp_r27 + 0x610e) >= 0) {
                 temp_r28 = map + temp_r30 + (s8)var_r17;
-                if ((*(s8 *)((u8 *)temp_r28 + 0xe18e) == 0) && (fn_800FE84C((s8)var_r17, (s8)var_r18) == 0) && ((temp_r3_3 = *(u8 *)((u8 *)temp_r28 + 13), ((temp_r3_3 == 0) != 0)) || (temp_r3_3 == (u8)*(u8 *)((u8 *)arg2 + 0x198))) && ((temp_r27 = (u8 *)temp_r27 + 0x818e), *(s16 *)temp_r27 >= 0)) {
+                if ((*(s8 *)((u8 *)temp_r28 + 0xe18e) == 0) && (Map_IsAiTerrainBlocked((s8)var_r17, (s8)var_r18) == 0) && ((temp_r3_3 = *(u8 *)((u8 *)temp_r28 + 13), ((temp_r3_3 == 0) != 0)) || (temp_r3_3 == (u8)*(u8 *)((u8 *)arg2 + 0x198))) && ((temp_r27 = (u8 *)temp_r27 + 0x818e), *(s16 *)temp_r27 >= 0)) {
                     if (((u16)arg6) < fn_800FCF48((s8)var_r17, (s8)var_r18)) {
                         if (var_r24 > fn_800FCF48((s8)var_r17, (s8)var_r18)) {
                             var_r24 = fn_800FCF48((s8)var_r17, (s8)var_r18);
@@ -31464,8 +31474,7 @@ void Ai_SetUnitMoveTo(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     fn_80101960(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-#pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 int fn_80101530(int arg0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
 #pragma opt_common_subs off
 s8 Unit_GetMov(void *);
@@ -31479,38 +31488,38 @@ extern u8 gBattleMap[];
     s16 sp1C;
     s32 sp18;
     s32 sp14;
-    u8 sp11;
     u8 sp10;
+    u32 sp11;
     s32 sp8;
-    s16 temp_r3_4;
-    s32 var_r0;
-    s16 var_r14;
-    s16 var_r20;
-    s16 var_r21;
-    s16 var_r22;
-    s16 var_r23;
-    s16 var_r25;
     s16 var_r26;
-    s32 temp_r30;
-    s32 temp_r3;
+    s16 var_r25;
     s32 temp_r4;
-    s32 var_r17;
-    s32 var_r19;
+    s32 temp_r3;
     s32 var_r0_2;
-    s32 var_r18;
+    s32 var_r0;
     s32 var_r5;
+    s16 var_r14;
     u16 var_r24;
+    s32 var_r18;
+    s32 var_r19;
+    s16 var_r22;
+    s16 var_r21;
+    s16 var_r23;
+    s32 var_r17;
+    s16 temp_r3_4;
     u8 temp_r3_3;
-    void *temp_r27;
+    s16 var_r20;
+    s32 temp_r30;
     void *temp_r28;
+    void *temp_r27;
     u8 *base;
 
-    *(u8 *)&sp10 = a3;
+    sp10 = (u8)a3;
     *(u8 *)&sp11 = a6;
+    var_r19 = a7;
     if ((((s16)a1) == (s8)*(s8 *)((u8 *)arg0+0x19e)) && (((s16)a2) == (s8)*(s8 *)((u8 *)arg0+0x19f))) {
-        u8 t = a3;
         sp8 = 0;
-        fn_800FB96C(t, (s8)a1, (s8)a2, 0, (s8)a1, (s8)a2, -1, 0, 0);
+        fn_800FB96C((u8)a3, (s8)a1, (s8)a2, 0, (s8)a1, (s8)a2, -1, 0, 0);
         return;
     }
     if (((u8)a5) != 0) {
@@ -31532,10 +31541,10 @@ extern u8 gBattleMap[];
     a2 = (s8)*(s8 *)((u8 *)arg0+0x19f);
     var_r25 = -1;
     var_r22 = 0x7FFF;
-    if (a7 < 0) {
+    if (var_r19 < 0) {
         var_r5 = Unit_GetMov((void *)arg0);
     } else {
-        var_r5 = a7;
+        var_r5 = var_r19;
     }
     sp18 = a1 - var_r5;
     if (sp18 < (s8)*(s8 *)(gBattleMap+0x8)) {
@@ -31566,8 +31575,8 @@ extern u8 gBattleMap[];
                 if ((*(s8 *)((u8 *)temp_r28+0xe18e) == 0) && (Map_IsAiTerrainBlocked((s8)var_r17,(s8)var_r18) == 0) && ((temp_r3_3 = *(u8 *)((u8 *)temp_r28+13), ((temp_r3_3 == 0) != 0)) || (temp_r3_3 == (u8)*(u8 *)((u8 *)arg0+0x198))) && ((temp_r27=(u8 *)temp_r27+0x818e), *(s16 *)temp_r27 >= 0)) {
                     if (((u16)a4) < fn_800FCF48((s8)var_r17, (s8)var_r18)) {
                         if (var_r24 > fn_800FCF48((s8)var_r17, (s8)var_r18)) {
-                            var_r14 = (s16)var_r17;
                             var_r24 = fn_800FCF48((s8)var_r17, (s8)var_r18);
+                            var_r14 = (s16)var_r17;
                             var_r23 = (s16)var_r18;
                         }
                     } else {
@@ -31593,18 +31602,16 @@ extern u8 gBattleMap[];
         fn_800FB96C(sp10, (s8)var_r25, (s8)sp1C, 0, (s8)var_r25, (s8)sp1C, -1, 0, 0);
         return;
     }
-    if (((u32)sp11 != 0) && (var_r22 != 0x7FFF)) {
+    if (((u8)sp11 != 0) && (var_r22 != 0x7FFF)) {
         sp8 = 0;
         fn_800FB96C(sp10, (s8)var_r21, (s8)var_r20, 0, (s8)var_r21, (s8)var_r20, -1, 0, 0);
         return;
     }
-    if (((u32)sp11 != 0) && (var_r24 != 0xFFFF)) {
+    if (((u8)sp11 != 0) && (var_r24 != 0xFFFF)) {
         sp8 = 0;
         fn_800FB96C(sp10, (s8)var_r14, (s8)var_r23, 0, (s8)var_r14, (s8)var_r23, -1, 0, 0);
     }
 }
-#pragma pop
-#pragma opt_common_subs off
 int fn_80101960(int arg0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
 #pragma opt_common_subs off
 s8 Unit_GetMov(void *);
