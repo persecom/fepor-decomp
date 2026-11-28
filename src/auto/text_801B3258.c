@@ -575,6 +575,10 @@ void fn_801B3D68(void *arg0) {
     fn_800C4588(temp_r31);
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_801B3DC8(void *proc) {
 extern u32 *gPadInput;
 extern u8 lbl_80297928[], gUnitStatusStr[];
@@ -596,21 +600,17 @@ void *Face_Create(void *,s32); void fn_8007B4D8(s32,s32,s32,void *); void fn_800
 u32 *Ui_GetColor(s32); void *fn_8006EDD8(void *,s32); void Prim2D_BindTexture(void *,s32,s32);
 extern f32 lbl_8036B11C,lbl_8036B120,lbl_8036B124;
 void *Msg_ResolveName(void *); s16 Text_MeasureWidth(void *,s32,f32); void fn_8001003C(s32,s32,s32,s32,s32,void *,f32,f32,...); void fn_801B484C(void *,f32,f32,f32,f32);
-typedef struct { u8 pad[0x64]; s32 state; u8 rest[8]; } Anim;
-u32 color; void *name; s16 width; s32 timer; s32 tick;
-f32 y,x,w,h,faceX;
-u8 *p;
-s32 alpha,backAlpha,skipped,stat;
+u32 color; void *name; s16 width; s32 timer;
+f32 y,x,w,h,faceX; u8 *p; s32 alpha,backAlpha,skipped,stat;
 u8 *table=lbl_80297928;
 u32 pressed=gPadInput[1] & (gPadInput[2]^gPadInput[1]);
 void *effect,*face; u16 *tex;
-p=*(u8 **)((u8 *)proc+0x30);alpha=255;backAlpha=255;skipped=0;
-faceX=445.0f;
+p=*(u8 **)((u8 *)proc+0x30);alpha=255;backAlpha=255;skipped=0;faceX=445.0f;
 if(*(s32 *)(p+4)>=9 && (pressed&0x1000)) *(u32 *)p|=1;
 switch(*(s32 *)(p+4)) {
 case 0: *(s32 *)(p+4)=1; *(s32 *)(p+12)=0;
 case 1:
-++*(s32 *)(p+12); alpha=0; tick=*(s32 *)(p+12); timer=15; if(tick<=15)timer=tick;
+++*(s32 *)(p+12); alpha=0; timer=15; if(*(s32 *)(p+12)<=15)timer=*(s32 *)(p+12);
 backAlpha=(s32)Math_Ease(0,lbl_8036B0C4,lbl_8036B0C8,(f32)timer,lbl_8036B0CC);
 if(*(s32 *)(p+12)==15) fn_8014876C(gFxChannels+p[0x10C]*0x30,100,1000);
 if(*(s32 *)(p+12)>=20) {*(s32 *)(p+4)=2;*(s32 *)(p+12)=0;} break;
@@ -634,24 +634,22 @@ if(*(s32 *)(p+12)>=35) {*(s32 *)(p+4)=10;*(s32 *)(p+12)=0;} break;
 case 10:
 scan:
 for(;;) {
-stat=(table+0x50)[*(s32 *)(p+8)];
+stat=table[0x50 + *(s32 *)(p+8)];
 if(*(s32 *)(p+8)>=10) {*(s32 *)(p+4)=19; goto draw;}
 if(stat<8 && *(s8 *)(p+0x27+stat)) {
 *(s32 *)(p+4)=15;*(s32 *)(p+12)=0;
 if(*(u32 *)p&1) goto animate;
-goto draw;
-}
-++*(s32 *)(p+8);
-}
+goto draw; }
+++*(s32 *)(p+8); }
 case 15:
 animate:
-stat=(table+0x50)[*(s32 *)(p+8)];
+stat=table[0x50 + *(s32 *)(p+8)];
 if(!skipped) Ui_PlaySeCue(gUnitStatusStr+0x7F,100);
 if(*(u32 *)p&1) skipped=1;
 effect=fn_8005397C(gUnitStatusStr+0x95,proc);
-Effect_SetPos(effect,lbl_8036B0E4+(lbl_8036B0E8+(f32)((s16 *)(table+0x28))[stat]),lbl_8036B0EC+(lbl_8036B0F0+(f32)((s16 *)(table+0x3C))[stat]),lbl_8036B0C4);
-((Anim *)(p+stat*16))->state=5;
-*(s32 *)(p+4)=16; *(s32 *)(p+12)=0; ((f32 *)(p+stat*4))[14]=2.0f;
+Effect_SetPos(effect,lbl_8036B0E4+(lbl_8036B0E8+(f32)((s16 *)table)[0x14+stat]),lbl_8036B0EC+(lbl_8036B0F0+(f32)((s16 *)table)[0x1E+stat]),lbl_8036B0C4);
+*(s32 *)(p+stat*16+0x64)=5;
+*(s32 *)(p+4)=16; *(s32 *)(p+12)=0; *(f32 *)(p+stat*4+0x38)=2.0f;
 if(*(u32 *)p&1) {*(s32 *)(p+4)=10;++*(s32 *)(p+8);*(s32 *)(p+12)=0;goto scan;} break;
 case 16:
 ++*(s32 *)(p+12);
@@ -666,11 +664,10 @@ Math_Ease(4,lbl_8036B13C,lbl_8036B138,(f32)*(s32 *)(p+12),10.0f);
 alpha=(s32)Math_Ease(0,lbl_8036B0C8,lbl_8036B0C4,(f32)*(s32 *)(p+12),10.0f);
 if(*(s32 *)(p+12)>=10) {*(s32 *)(p+4)=25;*(s32 *)(p+12)=0;} break;
 case 25:
-++*(s32 *)(p+12); alpha=0; tick=*(s32 *)(p+12); timer=15; if(tick<=15)timer=tick;
+++*(s32 *)(p+12); alpha=0; timer=15; if(*(s32 *)(p+12)<=15)timer=*(s32 *)(p+12);
 backAlpha=(s32)Math_Ease(0,lbl_8036B0C8,lbl_8036B0C4,(f32)timer,lbl_8036B0CC);
 if(*(s32 *)(p+12)>=20) Process_ClearFunc(proc);
-break;
-}
+break; }
 draw:
 Prim2D_Begin(); Prim2D_SetTransform(lbl_8036B0C4,lbl_8036B0C4,lbl_8036B0F8,lbl_8036B0E0);
 Prim2D_SetColorByte(backAlpha);Prim2D_PrepareTex();Prim2D_Begin();Prim2D_SetTex(0,18);Prim2D_PrepareTex();Prim2D_AddPrim(1);
@@ -687,7 +684,6 @@ Prim2D_Begin();Prim2D_BindTexture(*(void **)(p+0x18),7,17);Prim2D_PrepareTex();
 x=lbl_8036B0C4*(lbl_8036B114*h)+(faceX-lbl_8036B110);
 y=lbl_8036B0C4*(lbl_8036B114*w)+lbl_8036B118;
 Prim2D_AddPrim(1);Prim2D_SetQuadMin(x,y,lbl_8036B0C4,lbl_8036B0C4);
-
 Prim2D_SetQuadMax(h*lbl_8036B0E0+x,w*lbl_8036B0E0+y,h,w);
 Prim2D_SetColor(((u8 *)&color)[0],((u8 *)&color)[1],((u8 *)&color)[2],255);Prim2D_EmitQuad();Prim2D_EndPrim();
 Prim2D_Begin();Prim2D_AddZ(lbl_8036B104);Prim2D_PrepareTex();Prim2D_Begin();Prim2D_SetTex(0,19);Prim2D_PrepareTex();
@@ -697,7 +693,7 @@ fn_8001003C((s32)((faceX-2.0f)-(width/2)),(s32)lbl_8036B108,1,1,0,name,lbl_8036B
 Prim2D_Begin();Prim2D_AddZ(lbl_8036B11C);Prim2D_PrepareTex();Prim2D_Begin();Prim2D_SetColorByte(backAlpha);Prim2D_PrepareTex();
 fn_801B484C(p,lbl_8036B120,lbl_8036B124,35.0f,160.0f);
 }
-
+#pragma pop
 void fn_801B46FC(void *arg0) {
     void UnitStatus_Init(void *);
     u8 fn_80028640(void);
@@ -4358,7 +4354,7 @@ extern "C" void fn_801BB7E0(void *arg0) {
     };
 
     void *self = arg0;
-    void *p;
+    register void *p;
     void *q;
 
     Ui_RemoveChild(self, Ui_FindChild(self, 0x80, 0));
@@ -4411,7 +4407,7 @@ extern "C" void fn_801BB7E0(void *arg0) {
         *(s16 *)((u8 *)p + 0x10) = 0xE8;
         *(s16 *)((u8 *)p + 0x12) = 0;
         *(s16 *)((u8 *)p + 0x14) = 0;
-        *(s16 *)((u8 *)p + 0x16) = 0x118;
+        *(s16 *)((u8 *)p + (unsigned)0x16) = 0x118;
         *(s16 *)((u8 *)p + 0x18) = 0x40;
         *(s16 *)((u8 *)p + 0x1A) = 0;
         *(s16 *)((u8 *)p + 0x1C) = 0;
@@ -4506,8 +4502,8 @@ extern "C" void fn_801BB7E0(void *arg0) {
     p = Heap_Alloc(0x64);
     if (p != NULL) {
         *(void **)p = lbl_8028FDB0;
-        *(s32 *)((u8 *)p + 4) = 0;
         *(void **)p = lbl_80292230;
+        *(s32 *)((u8 *)p + 4) = 0;
         *(s16 *)((u8 *)p + 8) = -1;
         *(s16 *)((u8 *)p + 0xA) = 0x10;
         *(s16 *)((u8 *)p + 0xC) = 0x94;
@@ -4552,7 +4548,7 @@ extern "C" void fn_801BB7E0(void *arg0) {
     *(u32 *)((u8 *)*(void **)((u8 *)self + 0x60) + 0x34) |= 0x10;
     {
         void *obj60;
-        s32 ac = (s32)Ui_ListGetSelected(*(void **)((u8 *)self + 0x48));
+        long ac = (s32)Ui_ListGetSelected(*(void **)((u8 *)self + 0x48));
         obj60 = *(void **)((u8 *)self + 0x60);
         *(s32 *)((u8 *)obj60 + 0x4C) = ac;
         fn_8017BB94(obj60);
@@ -5683,16 +5679,16 @@ extern "C" void Ui_LayoutUnitPanel(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_801BDAF8(void *arg0) {
 #pragma opt_common_subs off
-    void *fn_800C42D8(s32);
-    void *fn_8013AC54(void *);
+    void *Heap_Alloc(s32);
+    void *Ui_ListGetSelected(void *);
     void fn_8013B064(void *, void *);
-    void *fn_8013FF94(void *, s32, s32);
-    void fn_8014004C(void *, void *);
-    void fn_801400F4(void *, void *);
-    void fn_8013FF00(void *, void *);
+    void *Ui_FindChild(void *, s32, s32);
+    void Ui_RemoveChild(void *, void *);
+    void Ui_AddChild(void *, void *);
+    void Ui_BringChildToFront(void *, void *);
     void *fn_80179F8C(void *, s16, s16, s16, s16, s32);
-    u8 *fn_8018D900(s32);
-    void fn_80138808(void *, void *);
+    u8 *Ui_GetColor(s32);
+    void Ui_SetPortraitUnit(void *, void *);
     void fn_80137EA0(void *, void *);
     void fn_801BC71C(void);
     extern u8 lbl_8027C698[];
@@ -5702,7 +5698,8 @@ extern "C" void fn_801BDAF8(void *arg0) {
     extern u8 lbl_80291A3C[];
     extern u8 lbl_80292178[];
     extern u8 lbl_80292230[];
-    extern u8 lbl_802CA264[];
+    extern u8 gUnitLists[];
+    extern const f32 lbl_8036B2D8;
     extern const f32 lbl_8036B2E0;
 
     struct Obj {
@@ -5722,10 +5719,10 @@ extern "C" void fn_801BDAF8(void *arg0) {
     void *hold2;
     void *p4;
 
-    fn_8014004C(self, fn_8013FF94(self, 0x80, 0));
-    fn_8014004C(self, fn_8013FF94(self, 0x81, 0));
+    Ui_RemoveChild(self, Ui_FindChild(self, 0x80, 0));
+    Ui_RemoveChild(self, Ui_FindChild(self, 0x81, 0));
 
-    p = fn_800C42D8(0xD8);
+    p = Heap_Alloc(0xD8);
     if (p != NULL) {
         p = fn_80179F8C(p, 0x38, 0x10, 0x1F0, 0x90, 0x226);
     }
@@ -5742,13 +5739,13 @@ extern "C" void fn_801BDAF8(void *arg0) {
     *(s16 *)((u8 *)*(void **)((u8 *)self + 0x48) + 0x58) = 3;
 
     hold = *(void **)((u8 *)self + 0x48);
-    entry = *(void **)lbl_802CA264;
+    entry = *(void **)gUnitLists;
     while (entry != NULL) {
         fn_8013B064(hold, entry);
         entry = *(void **)((u8 *)entry + 0x184);
     }
     hold2 = *(void **)((u8 *)self + 0x48);
-    entry2 = *(void **)(lbl_802CA264 + 0x3C);
+    entry2 = *(void **)(gUnitLists + 0x3C);
     while (entry2 != NULL) {
         fn_8013B064(hold2, entry2);
         entry2 = *(void **)((u8 *)entry2 + 0x184);
@@ -5756,9 +5753,9 @@ extern "C" void fn_801BDAF8(void *arg0) {
     q = *(void **)((u8 *)self + 0x48);
     *(void **)((u8 *)q + 0x7C) = (void *)fn_801BC71C;
     *(s32 *)((u8 *)q + 0x80) = 0;
-    fn_801400F4(self, *(void **)((u8 *)self + 0x48));
+    Ui_AddChild(self, *(void **)((u8 *)self + 0x48));
 
-    p = fn_800C42D8(0x50);
+    p = Heap_Alloc(0x50);
     if (p != NULL) {
         *(void **)p = lbl_8028FDB0;
         *(s32 *)((u8 *)p + 4) = 0;
@@ -5780,9 +5777,9 @@ extern "C" void fn_801BDAF8(void *arg0) {
         *(u8 *)((u8 *)p + 0x21) = 0xFF;
         *(s16 *)((u8 *)p + 0x22) = 0x1FE;
         *(s16 *)((u8 *)p + 0x24) = 0;
-        *(f32 *)((u8 *)p + 0x28) = 1.0f;
-        *(f32 *)((u8 *)p + 0x2C) = 1.0f;
-        *(f32 *)((u8 *)p + 0x30) = 1.0f;
+        *(f32 *)((u8 *)p + 0x28) = lbl_8036B2D8;
+        *(f32 *)((u8 *)p + 0x2C) = lbl_8036B2D8;
+        *(f32 *)((u8 *)p + 0x30) = lbl_8036B2D8;
         *(s32 *)((u8 *)p + 0x34) = 0;
         *(s32 *)((u8 *)p + 0x38) = 0;
         *(void **)p = lbl_80292178;
@@ -5806,7 +5803,7 @@ extern "C" void fn_801BDAF8(void *arg0) {
     *(u32 *)((u8 *)q + 0x34) |= 0x10;
     {
         u8 col[4];
-        u8 *color = fn_8018D900(2);
+        u8 *color = Ui_GetColor(2);
         u8 first = color[0];
         col[0] = first;
         col[1] = color[1];
@@ -5822,9 +5819,9 @@ extern "C" void fn_801BDAF8(void *arg0) {
     }
     *(f32 *)((u8 *)*(void **)((u8 *)self + 0x50) + 0x2C) = lbl_8036B2E0;
     *(void **)((u8 *)*(void **)((u8 *)self + 0x50) + 0x40) = lbl_8027C698 + 0x1B7;
-    fn_801400F4(self, *(void **)((u8 *)self + 0x50));
+    Ui_AddChild(self, *(void **)((u8 *)self + 0x50));
 
-    p = fn_800C42D8(0x54);
+    p = Heap_Alloc(0x54);
     if (p != NULL) {
         *(void **)p = lbl_8028FDB0;
         *(s32 *)((u8 *)p + 4) = 0;
@@ -5846,9 +5843,9 @@ extern "C" void fn_801BDAF8(void *arg0) {
         *(u8 *)((u8 *)p + 0x21) = 0xFF;
         *(s16 *)((u8 *)p + 0x22) = 0x1F4;
         *(s16 *)((u8 *)p + 0x24) = 0;
-        *(f32 *)((u8 *)p + 0x28) = 1.0f;
-        *(f32 *)((u8 *)p + 0x2C) = 1.0f;
-        *(f32 *)((u8 *)p + 0x30) = 1.0f;
+        *(f32 *)((u8 *)p + 0x28) = lbl_8036B2D8;
+        *(f32 *)((u8 *)p + 0x2C) = lbl_8036B2D8;
+        *(f32 *)((u8 *)p + 0x30) = lbl_8036B2D8;
         *(s32 *)((u8 *)p + 0x34) = 0;
         *(s32 *)((u8 *)p + 0x38) = 0;
         *(void **)p = lbl_80291A3C;
@@ -5868,10 +5865,10 @@ extern "C" void fn_801BDAF8(void *arg0) {
     *(s32 *)((u8 *)*(void **)((u8 *)self + 0x4C) + 0x4C) = 1;
     q = *(void **)((u8 *)self + 0x4C);
     *(u32 *)((u8 *)q + 0x34) |= 0x10;
-    fn_80138808(*(void **)((u8 *)self + 0x4C), fn_8013AC54(*(void **)((u8 *)self + 0x48)));
-    fn_801400F4(self, *(void **)((u8 *)self + 0x4C));
+    Ui_SetPortraitUnit(*(void **)((u8 *)self + 0x4C), Ui_ListGetSelected(*(void **)((u8 *)self + 0x48)));
+    Ui_AddChild(self, *(void **)((u8 *)self + 0x4C));
 
-    p = fn_800C42D8(0x4C);
+    p = Heap_Alloc(0x4C);
     if (p != NULL) {
         *(void **)p = lbl_8028FDB0;
         *(s32 *)((u8 *)p + 4) = 0;
@@ -5893,9 +5890,9 @@ extern "C" void fn_801BDAF8(void *arg0) {
         *(u8 *)((u8 *)p + 0x21) = 0xFF;
         *(s16 *)((u8 *)p + 0x22) = 0x1F4;
         *(s16 *)((u8 *)p + 0x24) = 0;
-        *(f32 *)((u8 *)p + 0x28) = 1.0f;
-        *(f32 *)((u8 *)p + 0x2C) = 1.0f;
-        *(f32 *)((u8 *)p + 0x30) = 1.0f;
+        *(f32 *)((u8 *)p + 0x28) = lbl_8036B2D8;
+        *(f32 *)((u8 *)p + 0x2C) = lbl_8036B2D8;
+        *(f32 *)((u8 *)p + 0x30) = lbl_8036B2D8;
         *(s32 *)((u8 *)p + 0x34) = 0;
         *(s32 *)((u8 *)p + 0x38) = 0;
         *(void **)p = lbl_80291A0C;
@@ -5912,10 +5909,10 @@ extern "C" void fn_801BDAF8(void *arg0) {
     *(s16 *)((u8 *)*(void **)((u8 *)self + 0x54) + 0x24) = 8;
     q = *(void **)((u8 *)self + 0x54);
     *(u32 *)((u8 *)q + 0x34) |= 0x10;
-    fn_80137EA0(*(void **)((u8 *)self + 0x54), fn_8013AC54(*(void **)((u8 *)self + 0x48)));
-    fn_801400F4(self, *(void **)((u8 *)self + 0x54));
+    fn_80137EA0(*(void **)((u8 *)self + 0x54), Ui_ListGetSelected(*(void **)((u8 *)self + 0x48)));
+    Ui_AddChild(self, *(void **)((u8 *)self + 0x54));
 
-    p4 = fn_800C42D8(0x40);
+    p4 = Heap_Alloc(0x40);
     if (p4 != NULL) {
         *(void **)p4 = lbl_8028FDB0;
         *(s32 *)((u8 *)p4 + 4) = 0;
@@ -5937,9 +5934,9 @@ extern "C" void fn_801BDAF8(void *arg0) {
         *(u8 *)((u8 *)p4 + 0x21) = 0xFF;
         *(s16 *)((u8 *)p4 + 0x22) = 0x1F4;
         *(s16 *)((u8 *)p4 + 0x24) = 0;
-        *(f32 *)((u8 *)p4 + 0x28) = 1.0f;
-        *(f32 *)((u8 *)p4 + 0x2C) = 1.0f;
-        *(f32 *)((u8 *)p4 + 0x30) = 1.0f;
+        *(f32 *)((u8 *)p4 + 0x28) = lbl_8036B2D8;
+        *(f32 *)((u8 *)p4 + 0x2C) = lbl_8036B2D8;
+        *(f32 *)((u8 *)p4 + 0x30) = lbl_8036B2D8;
         *(s32 *)((u8 *)p4 + 0x34) = 0;
         *(s32 *)((u8 *)p4 + 0x38) = 0;
         *(void **)p4 = lbl_802919B0;
@@ -5955,9 +5952,9 @@ extern "C" void fn_801BDAF8(void *arg0) {
     *(s16 *)((u8 *)*(void **)((u8 *)self + 0x58) + 0x24) = 8;
     q = *(void **)((u8 *)self + 0x58);
     *(u32 *)((u8 *)q + 0x34) |= 0x10;
-    *(void **)((u8 *)*(void **)((u8 *)self + 0x58) + 0x3C) = fn_8013AC54(*(void **)((u8 *)self + 0x48));
-    fn_801400F4(self, *(void **)((u8 *)self + 0x58));
-    fn_8013FF00(self, *(void **)((u8 *)self + 0x48));
+    *(void **)((u8 *)*(void **)((u8 *)self + 0x58) + 0x3C) = Ui_ListGetSelected(*(void **)((u8 *)self + 0x48));
+    Ui_AddChild(self, *(void **)((u8 *)self + 0x58));
+    Ui_BringChildToFront(self, *(void **)((u8 *)self + 0x48));
 }
 #pragma cplusplus reset
 
@@ -8474,13 +8471,11 @@ extern "C" void fn_801C2AD0(void *arg0) {
                 }
             }
             if (old24 != *(s32 *)((u8 *)st + 0x24)) {
-                s32 yy;
                 *(s16 *)((u8 *)st + 0x148) = 4;
                 *(s16 *)((u8 *)st + 0x14A) = *(s16 *)((u8 *)st + 0x144);
                 *(s16 *)((u8 *)st + 0x14C) = *(s16 *)((u8 *)st + 0x146);
                 *(s16 *)((u8 *)st + 0x14E) = (s16)(*(s16 *)((u8 *)st + 0x152) + 0x16);
-                yy = *(s16 *)((u8 *)st + 0x154) + (*(s32 *)((u8 *)st + 0x24) - *(s32 *)((u8 *)st + 0x13C)) * 0x1C;
-                *(s16 *)((u8 *)st + 0x150) = (s16)(yy + 0x16);
+                *(s16 *)((u8 *)st + 0x150) = (s16)((*(s16 *)((u8 *)st + 0x154) + (*(s32 *)((u8 *)st + 0x24) - *(s32 *)((u8 *)st + 0x13C)) * 0x1C) + 0x16);
             }
         }
     } else if ((trig & 0x100) || (trig & 0x02000002)) {
