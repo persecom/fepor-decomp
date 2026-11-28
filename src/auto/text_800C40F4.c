@@ -22765,6 +22765,7 @@ s32 fn_800EFEE0(void *arg0, s32 arg1) {
     fn_8022100C(2);
     return 1;
 }
+#pragma opt_propagation on
 
 void fn_800F047C(void) {
     void *Map_Get(void);
