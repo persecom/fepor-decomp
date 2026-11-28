@@ -16207,9 +16207,9 @@ static inline s16 GoldCost_CalculateInline(s32 unit, s16 qty) {
     s16 cost;
     s32 unitTmp = unit;
     if (qty == 0) return 0;
-    cost = (s16)(lbl_8036ABD8 + fn_80037818(unitTmp, (u8)qty));
-    if (fn_80105BC0(unitTmp + 0x1BC, 0x4B)) cost = (s16)((cost * 10) / 7);
-    if (fn_80105BC0(unitTmp + 0x1BC, 0xB)) cost /= 2;
+    cost = (s16)(lbl_8036ABD8 + Unit_CalcBaseGoldCost(unitTmp, (u8)qty));
+    if (Status_Test(unitTmp + 0x1BC, 0x4B)) cost = (s16)((cost * 10) / 7);
+    if (Status_Test(unitTmp + 0x1BC, 0xB)) cost /= 2;
     if (cost < 1) cost = 1;
     return cost;
 }
