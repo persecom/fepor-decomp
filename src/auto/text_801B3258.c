@@ -10948,7 +10948,7 @@ void fn_801C7C18(u8 arg0,u8 arg1,u8 arg2) {
     void *memcpy(void *, void *, u32);
     extern s16 lbl_80366E98;
     extern s16 lbl_80366E9A;
-    extern u8 lbl_803682B0_swap_tmp;
+    extern u8 lbl_80366E9C;
     extern s32 gGameFlags;
     extern s8 lbl_803682B0;
     extern s8 lbl_803682B1;
@@ -10985,7 +10985,7 @@ void fn_801C7C18(u8 arg0,u8 arg1,u8 arg2) {
     lbl_80366E98=*(u16 *)((u8 *)initial+0xA);
     lbl_80366E9A=*(u16 *)((u8 *)initial+0xC);
     }
-    lbl_803682B0=arg0; lbl_803682B1=arg1; lbl_803682B0_swap_tmp=arg2;
+    lbl_803682B0=arg0; lbl_803682B1=arg1; lbl_80366E9C=arg2;
     fn_8009E574();
     temp_r3 = fn_8006E658();
     *(s16 *)((u8 *)temp_r3 + 0xA) = (s16)(lbl_80366E98 + lbl_803682B0);
@@ -10997,8 +10997,8 @@ void fn_801C7C18(u8 arg0,u8 arg1,u8 arg2) {
         var_f2 = lbl_8036B47C;
     }
     var_r6 = (u8 *)&spC;
-    temp_r0 = (s32)((f32)(s8)lbl_803682B0_swap_tmp * var_f2);
-    temp_r8 = (s8)lbl_803682B0_swap_tmp - (u16)temp_r0;
+    temp_r0 = (s32)((f32)(s8)lbl_80366E9C * var_f2);
+    temp_r8 = (s8)lbl_80366E9C - (u16)temp_r0;
     count = temp_r8 % 4;
     for (var_r9 = 0, var_ctr = 2; var_ctr != 0; var_ctr--) {
         if (var_r9 < count) {
@@ -11327,7 +11327,7 @@ void fn_801C8504(void *arg0) {
     void *fn_8006E658(void);
     void fn_8006EEFC(void *, void *);
     extern s16 lbl_80366E98, lbl_80366E9A;
-    extern u8 lbl_803682B0_swap_tmp, lbl_802983A4[];
+    extern u8 lbl_80366E9C, lbl_802983A4[];
     u8 *p = fn_8006E658();
     u8 z;
     int i;
@@ -11335,8 +11335,8 @@ void fn_801C8504(void *arg0) {
         z = 0;
         lbl_80366E98 = *(u16 *)(p + 0xA);
         lbl_80366E9A = *(u16 *)(p + 0xC);
-        lbl_803682B0_swap_tmp = z;
-        for (i=0; i<7; i++) lbl_803682B0_swap_tmp += p[0x32+i];
+        lbl_80366E9C = z;
+        for (i=0; i<7; i++) lbl_80366E9C += p[0x32+i];
         *((u8 *)arg0+0x34) = z;
     }
     fn_8006EEFC((u8 *)arg0+0x30, *(void **)(lbl_802983A4+4));
@@ -11367,7 +11367,7 @@ void fn_801C85E0(void *arg0) {
     s32 strlen(char *);
     extern void fn_801C8E84;
     extern u8 lbl_8027D740[];
-    extern s8 lbl_803682B0_swap_tmp;
+    extern s8 lbl_80366E9C;
     extern s8 lbl_803682B0;
     extern s8 lbl_803682B1;
     extern f32 lbl_8036B478;
@@ -11500,7 +11500,7 @@ void fn_801C85E0(void *arg0) {
 
     rect2.x0 = 1;
     rect2.y0 = 1;
-    v2 = (s8)lbl_803682B0_swap_tmp - 0x40;
+    v2 = (s8)lbl_80366E9C - 0x40;
     rect2.x1 = 0x13;
     rect2.y1 = 0x1F;
     fn_80238ABC(fn_80230BBC(v2), buf2, 0xA);
@@ -11565,7 +11565,7 @@ void fn_801C8E84(void) {
     void *memcpy(void *, void *, u32);
     extern s16 lbl_80366E98;
     extern s16 lbl_80366E9A;
-    extern u8 lbl_803682B0_swap_tmp;
+    extern u8 lbl_80366E9C;
     extern s32 lbl_803682A4;
     extern s8 lbl_803682B0;
     extern s8 lbl_803682B1;
@@ -11608,9 +11608,9 @@ void fn_801C8E84(void) {
     }
     var_r6 = (u8 *)&sp8;
     var_r9 = 0;
-    temp_r0 = (s32)((f32)(s8)lbl_803682B0_swap_tmp * var_f2);
+    temp_r0 = (s32)((f32)(s8)lbl_80366E9C * var_f2);
     mask = (u16)temp_r0;
-    remainder = (s8)lbl_803682B0_swap_tmp - mask;
+    remainder = (s8)lbl_80366E9C - mask;
     count = remainder % 4;
     for (var_ctr = 2; var_ctr != 0; var_ctr--) {
         if (var_r9 < count) {
