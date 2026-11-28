@@ -17778,3 +17778,10 @@ s32 fn_80199028(void *arg0) {
 extern f32 lbl_8036ADF0;
 extern f32 lbl_8036ADF4;
 extern u8 lbl_80279C40[];
+static inline void MapSelect_StoreEffectOffsets(void *msg, f32 lo, f32 hi) {
+    void *obj;
+    obj = *(void **)((u8 *)msg + 0x30);
+    *(f32 *)((u8 *)obj + 0x18) = lo;
+    obj = *(void **)((u8 *)msg + 0x30);
+    *(f32 *)((u8 *)obj + 0x24) = hi;
+}
