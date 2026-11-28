@@ -3,9 +3,12 @@
 
 static inline s32 Script_ReadSignedShort(void) {
     extern void *lbl_80367180;
+    u8 b;
     s32 value;
-    value = *(*(s8 **)((u8 *)lbl_80367180 + 0xC))++;
-    return (value << 8) + *(*(u8 **)((u8 *)lbl_80367180 + 0xC))++;
+    b = *(*(u8 **)((u8 *)lbl_80367180 + 0xC))++;
+    value = (s8)b << 8;
+    value += *(*(u8 **)((u8 *)lbl_80367180 + 0xC))++;
+    return value;
 }
 static inline void Script_PushWord(s32 value) {
     extern void *lbl_80367180;
@@ -129,6 +132,7 @@ void fn_80011D20(void)
   void *Res_GetByName(void *);
   void fn_80011A5C(void *);
   void fn_800142B0(s32);
+  s32 tidx;
   s32 index;
   void *ctx;
   void *script;
@@ -145,7 +149,6 @@ void fn_80011D20(void)
   s32 count;
   s32 size;
   s32 sp;
-  s32 tidx;
   index = Script_ReadSignedShort();
   inner = *((void **) (((u8 *) lbl_80367180) + 8));
   resource = *((void **) (((u8 *) inner) + 8));
@@ -183,7 +186,7 @@ void fn_80011D20(void)
   size = base + (size << 2);
   table = lbl_80367198;
   *((s32 *) (((u8 *) ctx) + 0x18)) = size;
-  table = ((u8 *) table) + ((tidx << 1) << 1);
+  table = ((u8 *) table) + (tidx << 2);
   i = (s8) (*((u8 *) (((u8 *) script) + 0xD)));
   p = (s32 *) (base + (i << 2));
   while (i < (*((s16 *) (((u8 *) script) + 0x12))))
@@ -1500,8 +1503,7 @@ s32 fn_800138BC(void *arg0) {
     return (s32)*stack;
 }
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 u32 ScriptCtx_Call(void) {
 #pragma dont_inline on
     void fn_800142B0(s32);
@@ -1514,6 +1516,7 @@ u32 ScriptCtx_Call(void) {
     extern void *lbl_80367198;
     void *command;
     void *context;
+    void *inner;
     s32 *base;
     s32 i;
     void *table;
@@ -1525,7 +1528,8 @@ u32 ScriptCtx_Call(void) {
         fn_800142B0(5);
         return 0;
     }
-    if (*(void **)((u8 *)command + 8) == NULL) {
+    inner = *(void **)((u8 *)command + 8);
+    if (inner == NULL) {
         fn_80011A5C(command);
         return *--(*(u32 **)((u8 *)lbl_80367180 + 0x18));
     }
@@ -1533,7 +1537,7 @@ u32 ScriptCtx_Call(void) {
         context = lbl_803671A4;
     }
     base = *(s32 **)((u8 *)context + 0x18) - *(s8 *)((u8 *)command + 0xD);
-    table = (u32 *)lbl_80367198 + *(u16 *)(*(u8 **)((u8 *)command + 8) + 0x20);
+    table = (u32 *)lbl_80367198 + *(u16 *)((u8 *)inner + 0x20);
     *(s32 **)((u8 *)context + 0x18) = base + *(s16 *)((u8 *)command + 0x12);
     for (i = *(s8 *)((u8 *)command + 0xD); i < *(s16 *)((u8 *)command + 0x12); i++) {
         base[i] = 0;
@@ -1550,8 +1554,7 @@ u32 ScriptCtx_Call(void) {
     fn_80011EDC(lbl_80367180);
     return *--(*(u32 **)((u8 *)lbl_80367180 + 0x18));
 }
-#pragma pop
-#pragma dont_inline on
+#pragma opt_lifetimes reset
 void ScriptCtx_Push(s32 arg0) {
     extern u8 *lbl_80367180;
     extern s32 lbl_80367188;
