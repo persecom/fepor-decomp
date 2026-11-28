@@ -1147,7 +1147,7 @@ int fn_800C53B0(HeapC55 *heap, HeapC55 *block) {
 void *fn_800C55B0(HeapC55 *self,s32 bytes){
 void DebugPrint(void *,...);void fn_8005BC8C(s8);
 extern u8 lbl_802700D8[];extern u8 lbl_80320B88[];
-u32 size; HeapC55 **table; HeapC55 **base; HeapC55 *block; s32 mb; HeapC55 *p,*head; u32 n; u8 *lo,*hi;
+u32 size; HeapC55 **base; HeapC55 *block; s32 mb; HeapC55 **table; HeapC55 *p,*head; u32 n; u8 *lo,*hi; s32 mb2; u32 n2; u8 *lo2,*hi2;
 size=(bytes+0x3f)&~31;
 block=HeapC55_Best(self->free,size);
 if(block==0){mb=24; if((u32)lbl_80367860>0x81800000U)mb=48;
@@ -1160,13 +1160,13 @@ DebugPrint(lbl_802700D8+0x7a,lo,hi,hi-lo);
 base=(HeapC55**)lbl_80320B88;table=base;HeapC55_PrintList(table);
 fn_8005BC8C((s8)HeapC55_FindIndex(base,self));table=base;
 block=HeapC55_Best(self->free,size);
-mb=24; if((u32)lbl_80367860>0x81800000U)mb=48;
+mb2=24; if((u32)lbl_80367860>0x81800000U)mb2=48;
 DebugPrint(lbl_802700D8+0x18);
-n=mb<<20; DebugPrint(lbl_802700D8+0x1a,0x80000000U,n+0x80000000U,n);
-hi=(u8*)lbl_80367864;lo=(u8*)lbl_80367860;DebugPrint(lbl_802700D8+0x46,lo,hi,hi-lo);
-if(lbl_80367868)lo=(u8*)lbl_80367868+((HeapC55*)lbl_80367868)->extent;else lo=(u8*)lbl_80367860;
-hi=HeapC55_End((void*)lbl_8036786C,(void**)&lbl_80367864);
-DebugPrint(lbl_802700D8+0x7a,lo,hi,hi-lo);
+n2=mb2<<20; DebugPrint(lbl_802700D8+0x1a,0x80000000U,n2+0x80000000U,n2);
+hi2=(u8*)lbl_80367864;lo2=(u8*)lbl_80367860;DebugPrint(lbl_802700D8+0x46,lo2,hi2,hi2-lo2);
+if(lbl_80367868)lo2=(u8*)lbl_80367868+((HeapC55*)lbl_80367868)->extent;else lo2=(u8*)lbl_80367860;
+hi2=HeapC55_End((void*)lbl_8036786C,(void**)&lbl_80367864);
+DebugPrint(lbl_802700D8+0x7a,lo2,hi2,hi2-lo2);
 HeapC55_PrintList(table);
 }
 n=block->size-size;
@@ -1179,7 +1179,7 @@ self->owner=HeapC55_Append(self->owner,block);return block;
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-s32 fn_800C5A48(s32 arg0, s32 bytes) {
+s32 fn_800C5A48(HeapC55 *arg0, s32 bytes) {
     void DebugPrint(void *, ...);
     void fn_8005BC8C(s8);
     extern u8 lbl_802700D8[], lbl_80320B88[];
@@ -1193,9 +1193,9 @@ s32 fn_800C5A48(s32 arg0, s32 bytes) {
     HeapC55 **base;
 
     if (bytes < 0)
-        return (s32)fn_800C55B0((HeapC55 *)arg0, -bytes);
+        return (s32)fn_800C55B0(arg0, -bytes);
     bytes = (bytes + 0x3f) & ~31;
-    block = HeapC55_Best(((HeapC55 *)arg0)->free, (u32)bytes);
+    block = HeapC55_Best(arg0->free, (u32)bytes);
     if (!block) {
         mb = 24;
         if ((u32)lbl_80367860 > 0x81800000U)
@@ -1214,8 +1214,8 @@ s32 fn_800C5A48(s32 arg0, s32 bytes) {
         DebugPrint(lbl_802700D8 + 0x7a, lo, hi, hi - lo);
         base = (HeapC55 **)lbl_80320B88;
         HeapC55_PrintList(base);
-        fn_8005BC8C((s8)HeapC55_FindIndex(base, (HeapC55 *)arg0));
-        block = HeapC55_Best(((HeapC55 *)arg0)->free, (u32)bytes);
+        fn_8005BC8C((s8)HeapC55_FindIndex(base, arg0));
+        block = HeapC55_Best(arg0->free, (u32)bytes);
         mb = 24;
         if ((u32)lbl_80367860 > 0x81800000U)
             mb = 48;
@@ -1236,7 +1236,7 @@ s32 fn_800C5A48(s32 arg0, s32 bytes) {
     n = block->size - bytes;
     if (n < 64) {
         p = block->next;
-        head = ((HeapC55 *)arg0)->free;
+        head = arg0->free;
         if (p)
             p->prev = block->prev;
         p = block->prev;
@@ -1244,12 +1244,12 @@ s32 fn_800C5A48(s32 arg0, s32 bytes) {
             p->next = block->next;
         else
             head = block->next;
-        ((HeapC55 *)arg0)->free = head;
-        block->owner = (HeapC55 *)arg0;
+        arg0->free = head;
+        block->owner = arg0;
     } else {
         block->size = bytes;
         p = (HeapC55 *)((u8 *)block + bytes);
-        block->owner = (HeapC55 *)arg0;
+        block->owner = arg0;
         p->size = n;
         p->prev = block->prev;
         p->next = block->next;
@@ -1258,14 +1258,14 @@ s32 fn_800C5A48(s32 arg0, s32 bytes) {
         if (p->prev)
             p->prev->next = p;
         else
-            ((HeapC55 *)arg0)->free = p;
+            arg0->free = p;
     }
-    head = ((HeapC55 *)arg0)->owner;
+    head = arg0->owner;
     block->next = head;
     block->prev = 0;
     if (head)
         head->prev = block;
-    ((HeapC55 *)arg0)->owner = block;
+    arg0->owner = block;
     return (s32)block;
 }
 #pragma opt_lifetimes on
@@ -1347,6 +1347,10 @@ GXSetViewport(lbl_80369D8C,lbl_80369D8C,lbl_80369D90,lbl_80369D94,lbl_80369D98,l
 }
 }
 #pragma pop
+static inline f32 GXScaleFromDim(f32 base, u16 dim) {
+    return base / (f32)dim;
+}
+
 void fn_800C6E44(void *arg0) {
     void GXSetViewport(f32, f32, f32, f32, f32, f32);
     void GXSetCopyClear(void *, s32);
@@ -1399,6 +1403,7 @@ void fn_800C6E44(void *arg0) {
     u32 sp1C, sp18, sp14, sp10, spC, sp8;
     u32 alpha;
     u16 w, h;
+    u32 wi, hi;
     u32 rem;
     volatile s16 *fifo;
     f32 sx, sy;
@@ -1439,8 +1444,10 @@ void fn_800C6E44(void *arg0) {
     w = GXGetTexObjWidth(sp20);
     h = GXGetTexObjHeight(sp20);
     GXSetNumChans(1);
-    sx = lbl_80369D9C / (f32)(u16)w;
-    sy = lbl_80369D9C / (f32)(u16)h;
+    wi = (u16)w;
+    hi = (u16)h;
+    sx = lbl_80369D9C / (f32)wi;
+    sy = lbl_80369D9C / (f32)hi;
     PSMTXScale(sp70, sx, sy);
     fn_80224E50(sp70, 0x1E, 1);
     fn_802201A8(0, 1, 4, 0x1E, 0, 0x7D);
@@ -1488,8 +1495,10 @@ void fn_800C6E44(void *arg0) {
         w = GXGetTexObjWidth(sp20);
         h = GXGetTexObjHeight(sp20);
         GXSetNumChans(1);
-        sx = lbl_80369D9C / (f32)(u16)w;
-        sy = lbl_80369D9C / (f32)(u16)h;
+        wi = (u16)w;
+        hi = (u16)h;
+        sx = lbl_80369D9C / (f32)wi;
+        sy = lbl_80369D9C / (f32)hi;
         PSMTXScale(sp40, sx, sy);
         fn_80224E50(sp40, 0x1E, 1);
         fn_802201A8(0, 1, 4, 0x1E, 0, 0x7D);
@@ -23125,29 +23134,29 @@ z=Map_GetTileCornerHeight(gBattleMap,x,y,3);
 void fn_800F0F90(u16 *arg0, s32 arg1, s32 arg2)
 {
     extern u8 gBattleMap[];
-    void fn_800F1494(void *, s32, s32);
     s32 fn_8002134C(void *, s32, s32);
+    void fn_800F1494(void *, s32, s32);
     s32 fn_8001F85C(void *, s32, s32);
+    void Map_FloodMoveRange(void *, s32, s32, s32, s32, s32);
     u8 *fn_8001FC40(void *, s32, s32);
     void Map_SelectRangeBuffer(void *, s32);
-    void Map_FloodMoveRange(void *, s32, s32, s32, s32, s32);
 
     u8 *path;
     u8 *route;
-    s32 length;
-    s32 index;
-    s32 i;
-    s32 j;
-    s32 x;
-    s32 y;
     s32 oldX;
-    s32 oldY;
-    s32 dx;
-    s32 dy;
-    s32 distance;
-    s32 cmd;
+    s32 index;
     s32 repeated;
+    s32 j;
+    register s32 y;
+    s32 x;
+    s32 length;
+    unsigned int dy;
+    register s32 dx;
+    s32 oldY;
     s32 tileOffset;
+    int cmd;
+    long i;
+    s32 distance;
 
     path = (u8 *)arg0;
     length = (s8)path[0x100];
@@ -23167,7 +23176,7 @@ void fn_800F0F90(u16 *arg0, s32 arg1, s32 arg2)
 
     for (index = 0; index < length; index++) {
         if (x == (s8)path[index] &&
-            y == (s8)path[index + 0x40]) {
+            (s32)y == (s8)path[index + 0x40]) {
             index = (s8)index;
             goto index_found;
         }
@@ -23178,8 +23187,8 @@ index_found:
         path[0x100] = (u8)(index - 1);
 
         if ((s8)path[0x100] < 0) {
-            path[0] = (u8)arg1;
             path[0x40] = (u8)arg2;
+            path[0] = (u8)arg1;
             path[0xC0] = 0x14;
             path[0x100] = 0;
         } else {
@@ -23193,10 +23202,10 @@ index_found:
     oldX = (s8)path[length];
     oldY = (s8)path[length + 0x40];
 
-    if ((s8)path[length + 0x80] >= distance) {
+    if ((s8)path[length + 0x80] >= (unsigned short)distance) {
         dy = y - oldY;
-        if (dy < 0) {
-            dy = -dy;
+        if (0 > dy) {
+            register dy = -dy;
         }
         dx = x - oldX;
         if (dx < 0) {
@@ -23257,10 +23266,10 @@ index_found:
                 oldY--;
                 break;
             case 2:
-                oldY++;
+                oldY += 1;
                 break;
             case 4:
-                oldX--;
+                oldX -= 1;
                 break;
             case 8:
                 oldX++;
@@ -23339,7 +23348,7 @@ index_found:
 second_finished:
     repeated = 0;
 
-    for (i = (s8)path[0x100]; i >= 0 && !repeated; i--) {
+    for (i = (s8)path[0x100]; (u32)i >= 0 && !repeated; i--) {
         for (j = i - 1; j >= 0; j--) {
             if ((s8)path[i] == (s8)path[j] &&
                 (s8)path[i + 0x40] == (s8)path[j + 0x40]) {
@@ -23349,7 +23358,7 @@ second_finished:
         }
     }
 
-    if (!repeated) {
+    if (repeated == 0) {
         goto done;
     }
 
@@ -23384,10 +23393,10 @@ second_finished:
             oldY--;
             break;
         case 2:
-            oldY++;
+            oldY += 1;
             break;
         case 4:
-            oldX--;
+            oldX -= 1;
             break;
         case 8:
             oldX++;
@@ -24402,7 +24411,7 @@ void *MapObjEvent_Find(void *,s8,s8,s32);void *Item_GetByIid(void *);void *Item_
 void fn_8002F728(void *);u8 Item_GetMaxRange(void *);void fn_800FDDBC(s8,s8,u8,u8,s32);
 void Map_ClipRangeByFacing(void *,u8,u8,u8);void fn_8002C47C(void *,s8);void *TargetList_GetAt(void *,s32);
 void fn_8002C6F4(void *,s8,s8);void fn_800FB96C(u8,s8,s8,void *,s8,s8,s8,s32,s32);
-u8 *map,*ctx; s32 rowOffset;u8 *row; s32 xmin,xmax,ymax;
+u8 *ctx,*map; s32 rowOffset;u8 *row; s32 xmin,xmax,ymax;
 s32 callback; F43Eval eval; F43Range pred; struct {F43Pos pos;s32 pad;s32 score;} result;
 s16 bestY,bestX;u16 bestItem;u8 bestToY,bestToX;
 s32 index,score,x,y,ymin; s32 cx,cy,r;u8 ix,iy,kind,id;u8 *self,*entry,*candidate,*item,*list,*tile,*point;
