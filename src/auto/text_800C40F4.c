@@ -1,11 +1,6 @@
 /* Functions from 0x800C40F4 to 0x801035C8, found by decomp-toolkit. */
 #include "common.h"
 #include "structs.h"
-static inline void *Card_AsyncBuffer(void *work) {
-    u8 *p = (u8 *)work;
-    p -= 0x5FE4;
-    return p;
-}
 static inline s32 Heap_FindUnusedIndex(void **table) {
     s32 i;
     for (i = 0; i < 16; i++) {
@@ -19877,16 +19872,19 @@ void fn_800EA8F4(s32 arg0) {
         }
         fn_80006298(buf + 0x1C00, (s32)(crc ^ ~0U), 8);
         fn_800C4588(table);
+#pragma push
+#pragma peephole off
         work = gCardWork + 0x10000;
+        dst = work;
         *(work - 0x5FE6) = 1;
         status = (volatile s32 *)(base - 0x5FFC);
-        dst = work;
         dst -= 0x5FE4;
         *status = fn_8021CAB4(dst, *(s32 *)(base2 - 0x5FCC), 0x2000, 0, &Card_AsyncDone);
         if (*status < 0) {
             Process_Goto(self, 0x63);
             *(work - 0x5FE6) = 0;
         }
+#pragma pop
     }
 }
 #pragma pop
@@ -24131,7 +24129,7 @@ u8 fn_800F3BA4(s16 *arg0, u8 arg1) {
     map = gBattleMap;
     unit = *(u8 **)ctx;
 
-    if (!(gAiState[1] & 2) && (*(u32 *)(unit + 0x254) & 0x03000000)) {
+    if ((gAiState[1] & 2) || (*(u32 *)(unit + 0x254) & 0x03000000)) {
         Map_FillLayer(map, 5, -1);
         Map_SelectRangeBuffer(map, 5);
         {
