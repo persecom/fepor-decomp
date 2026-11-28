@@ -1,6 +1,9 @@
 /* Functions from 0x800330F8 to 0x80055C70, found by decomp-toolkit. */
 #include "common.h"
 extern u8 gBattleMap[];
+static inline u8 Fn80050C90_BlendCheck(u8 enabled, u32 mode) {
+    return (u8)(((enabled | ~mode) - ((u32)(enabled - mode) >> 1)) >> 31);
+}
 
 static inline void CopyFourBytes(u8 *dst, u8 *src) {
     u8 a, b;
