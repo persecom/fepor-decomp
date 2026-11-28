@@ -9027,25 +9027,18 @@ void fn_801C4468(s32 arg0) {
 }
 
 #pragma optimization_level 3
-void fn_801C44A4(void *arg0) {
+static inline void fn_801C44A4_initAll(void *arg0) {
     void fn_800616A0();
+    s32 i;
+    for (i = 0; i < 0x10; i++) {
+        fn_800616A0(*(u8 **)*(void **)((u8 *)arg0 + 0x44) + i * 0xA8 + 8);
+    }
+}
+
+static inline void fn_801C44A4_free(void *work) {
     void fn_800C426C(void *);
     void fn_800C428C(void *);
-    s32 i;
-    s32 offset;
-    void *work;
     void *ptr;
-
-    i = 0;
-    offset = i;
-    do {
-        work = *(void **)((u8 *)arg0 + 0x44);
-        fn_800616A0((u8 *)*(void **)work + offset + 8, work);
-        i += 1;
-        offset += 0xA8;
-    } while (i < 0x10);
-    fn_800616A0(*(void **)((u8 *)arg0 + 0x40));
-    work = *(void **)((u8 *)arg0 + 0x44);
     if (work != NULL) {
         ptr = *(void **)work;
         if (ptr != NULL) {
@@ -9060,8 +9053,15 @@ void fn_801C44A4(void *arg0) {
             *(void **)((u8 *)work + 4) = NULL;
         }
         fn_800C428C(work);
-        *(void **)((u8 *)arg0 + 0x44) = NULL;
     }
+}
+
+void fn_801C44A4(void *arg0) {
+    void fn_800616A0();
+    fn_801C44A4_initAll(arg0);
+    fn_800616A0(*(void **)((u8 *)arg0 + 0x40));
+    fn_801C44A4_free(*(void **)((u8 *)arg0 + 0x44));
+    *(void **)((u8 *)arg0 + 0x44) = NULL;
 }
 #pragma optimization_level reset
 void fn_801C4564(void) { M2C_UNK fn_801C45A4(); fn_801C45A4(); }
@@ -10340,14 +10340,13 @@ void fn_801C6CBC(u32 *arg0, s32 arg1, s32 arg2, s32 arg3)
 
 #pragma push
 #pragma opt_common_subs off
-void fn_801C6DB8(u32 arg0)
+static inline void fn_801C6DB8_clear(u32 arg0, u32 clear)
 {
     extern u8 lbl_802981D0[];
     void *fn_8000C0C0(void *);
     void fn_8005F788(u32, s32, s32);
-    s32 i;
     u8 *list;
-    u32 clear;
+    s32 i;
     void *p;
 
     p = fn_8000C0C0(lbl_802981D0);
@@ -10357,9 +10356,7 @@ void fn_801C6DB8(u32 arg0)
         list = *(u8 **)((u8 *)p + 0x30);
     }
     if (list != NULL && arg0 != 0) {
-        i = 0;
-        clear = i;
-        for (; i < 0x40; i++) {
+        for (i = 0; i < 0x40; i++) {
             if (*(u32 *)(list + 0x290) == arg0) {
                 *(u32 *)(list + 0x290) = clear;
                 fn_8005F788(arg0, 0, 1);
@@ -10367,6 +10364,11 @@ void fn_801C6DB8(u32 arg0)
             list += 4;
         }
     }
+}
+
+void fn_801C6DB8(u32 arg0)
+{
+    fn_801C6DB8_clear(arg0, 0);
 }
 #pragma pop
 void fn_801C6E60(u32 arg0)
