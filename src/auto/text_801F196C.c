@@ -4140,8 +4140,20 @@ void fn_801F9D1C(s32 arg0, s32 arg1) {
     M2C_FIELD(fn_801F9D50(arg1), s32 *, 0x48) = arg0;
 }
 
-#pragma push
-#pragma opt_lifetimes on
+#pragma optimization_level 2
+static inline void StaffRoll_InitEntry(u8 *p) {
+    u8 *q = p;
+    u32 *vec = (u32 *)(q + 0x30);
+    extern f32 lbl_8036BA00;
+    void StaffRoll_VecReserve(void *, u32);
+    vec[0] = 0;
+    vec[1] = 0;
+    vec[2] = 0;
+    *(f32 *)(q + 0x3C) = lbl_8036BA00;
+    *(u32 *)(q + 0x4C) = 0;
+    StaffRoll_VecReserve(vec, 0x28);
+}
+
 void *fn_801F9D50(void *arg0)
 {
     extern u8 lbl_8029B32C[];
@@ -4167,7 +4179,7 @@ void *fn_801F9D50(void *arg0)
     }
     return entry;
 }
-#pragma pop
+#pragma optimization_level reset
 void fn_801F9DC0(u32 arg0) {
     M2C_UNK fn_801FB1C0(s32, M2C_UNK);
     if ((arg0 != 0U) && ((arg0 + 0x30) != 0) && ((arg0 + 0x30) != 0)) {
@@ -5115,7 +5127,7 @@ void fn_801FB580(u32 *arg0, void **arg1, void *arg2)
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 void fn_801FB5D8(s32 *arg0, u8 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
@@ -5171,6 +5183,7 @@ void fn_801FB5D8(s32 *arg0, u8 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     volatile u8 *wg;
     s16 temp_r6;
     f32 fadv;
+    s8 code_byte;
 
     var_r21 = arg0;
     var_r20 = arg1;
@@ -5213,8 +5226,9 @@ loop_body:
         goto loop_check;
     }
     if (fn_802072A0() != 1) {
-        var_r4 = *(s8 *)var_r22;
+        code_byte = *(s8 *)var_r22;
         var_r22 += 1;
+        var_r4 = code_byte;
     } else {
         temp_r0 = var_r22[0];
         if (((temp_r0 >= 0x81U && temp_r0 <= 0x9FU) || (temp_r0 >= 0xE0U && temp_r0 <= 0xFCU))
@@ -5225,8 +5239,9 @@ loop_body:
             var_r0 = 0;
         }
         if (var_r0 == 0) {
-            var_r4 = *(s8 *)var_r22;
+            code_byte = *(s8 *)var_r22;
             var_r22 += 1;
+            var_r4 = code_byte;
         } else {
             var_r4 = *(u16 *)var_r22;
             var_r22 += 2;
