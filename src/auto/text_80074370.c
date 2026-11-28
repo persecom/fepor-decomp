@@ -636,7 +636,6 @@ s32 fn_80075108(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
 s32 fn_80075178(void *arg0, void *arg1, void *arg2) {
     s32 Msg_Expand(void *);
