@@ -4751,8 +4751,7 @@ void fn_8025DBF4(void) {
                     } else {
                         *(f32 *)(voice + 0x48) = lbl_8036C2E4;
                     }
-                    Sound_ApplyVoiceParams_8025DBF4(voice, *(f32 *)(node + 4), *(f32 *)(node + 0x18), *(f32 *)(node + 0x14),
-                                                    *(f32 *)(node + 0x10), *(f32 *)(node + 8));
+                    Sound_ApplyVoiceParams_8025DBF4(voice, *(f32 *)(node + 4), *(f32 *)(node + 8), *(f32 *)(node + 0x10), *(f32 *)(node + 0x14), *(f32 *)(node + 0x18));
                     *(u32 *)(voice + 0xC) = *(u32 *)(voice + 0xC) & ~0x20000;
                     cur = ((struct SoundEntry *)lbl_8035BF18)[i].list;
                     while (cur != NULL) {
