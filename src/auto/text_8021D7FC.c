@@ -115,6 +115,7 @@ extern void fn_8020C1A4(u8, u32, void *);
 
 extern u8 lbl_80289EB8[16];
 
+#pragma peephole off
 void *fn_8021D7FC(s32 arg0, s32 arg1)
 {
     extern u8 *__GXData;
@@ -155,8 +156,6 @@ def:
     }
     return __GXData + (index << 4) + 0x208;
 }
-
-#pragma peephole off
 void *fn_8021D8F8(u32 arg0)
 {
     extern u8 *__GXData;
@@ -1677,10 +1676,6 @@ void GXSetVtxAttrFmtv(s32 vtxfmt, void *list)
 void fn_802200CC(void)
 {
     extern u8 *__GXData;
-    u8 *gx;
-    u32 index;
-    u32 offset;
-    u32 flags;
     u32 a;
     u32 b;
     u32 c;
@@ -1688,6 +1683,11 @@ void fn_802200CC(void)
     u32 v;
     u32 w;
     u32 z;
+    u32 pad;
+    u8 *gx;
+    u32 index;
+    u32 offset;
+    u32 flags;
 
     gx = __GXData;
     index = 0;
@@ -1696,24 +1696,24 @@ void fn_802200CC(void)
 
     do {
       if ((flags & 1) != 0) {
-        *(u8 *)0xCC008000 = 8;
+        *(volatile u8 *)0xCC008000 = 8;
         t = index | 0x70;
         a = offset + 0x1C;
-        *(u8 *)0xCC008000 = t;
+        *(volatile u8 *)0xCC008000 = t;
         t = index | 0x80;
         b = offset + 0x3C;
         v = *(u32 *)((u32)gx + a);
         c = index | 0x90;
         a = offset + 0x5C;
-        *(u32 *)0xCC008000 = v;
-        *(u8 *)0xCC008000 = 8;
-        *(u8 *)0xCC008000 = t;
+        *(volatile u32 *)0xCC008000 = v;
+        *(volatile u8 *)0xCC008000 = 8;
+        *(volatile u8 *)0xCC008000 = t;
         w = *(u32 *)((u32)gx + b);
-        *(u32 *)0xCC008000 = w;
-        *(u8 *)0xCC008000 = 8;
-        *(u8 *)0xCC008000 = c;
+        *(volatile u32 *)0xCC008000 = w;
+        *(volatile u8 *)0xCC008000 = 8;
+        *(volatile u8 *)0xCC008000 = c;
         z = *(u32 *)((u32)gx + a);
-        *(u32 *)0xCC008000 = z;
+        *(volatile u32 *)0xCC008000 = z;
       }
         flags >>= 1;
         offset += 4;
@@ -2191,20 +2191,22 @@ void fn_802208BC(u32 token) {
     void OSRestoreInterrupts(s32);
     void fn_80220D6C(void);
     void PPCSync(void);
-    extern u16 *__GXData;
+    extern u8 *__GXData;
 
     s32 interrupts;
     u32 zero;
+    u32 low;
 
     interrupts = OSDisableInterrupts();
+    low = token & 0xFFFF;
 
     *(u8 *)0xCC008000 = 0x61;
-    *(u32 *)0xCC008000 = (token & 0xFFFF) | 0x48000000;
+    *(u32 *)0xCC008000 = low | 0x48000000;
 
     *(u8 *)0xCC008000 = 0x61;
-    *(u32 *)0xCC008000 = __rlwimi(__rlwimi((token & 0xFFFF) | 0x48000000, token, 0, 16, 31), 0x47, 24, 0, 7);
+    *(u32 *)0xCC008000 = __rlwimi(__rlwimi(low | 0x48000000, token, 0, 16, 31), 0x47, 24, 0, 7);
 
-    if (*(u32 *)((u8 *)__GXData + 0x5AC) != 0) {
+    if (*(u32 *)(__GXData + 0x5AC) != 0) {
         fn_80220D6C();
     }
 
@@ -2220,7 +2222,7 @@ void fn_802208BC(u32 token) {
 
     PPCSync();
     OSRestoreInterrupts(interrupts);
-    *(u16 *)((u8 *)__GXData + 2) = zero;
+    *(u16 *)(__GXData + 2) = zero;
 }
 
 u16 fn_80220970(void) {
