@@ -386,13 +386,13 @@ s32 fn_8005B4D8(s32 arg0) {
 }
 
 static inline u32 HashString(u8 *s) {
-    u8 b;
     u32 hash;
+    u8 b;
     hash = 0;
-    b = *s;
-    while ((s8)b != 0) {
-        hash = (hash + b) << 4;
-        b = *(++s);
+    while ((b = *s, (s8)b != 0)) {
+        hash += b;
+        s++;
+        hash <<= 4;
     }
     return hash;
 }
