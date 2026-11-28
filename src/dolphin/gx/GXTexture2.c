@@ -1,16 +1,5 @@
 /* Functions from 0x801FC634 to 0x8022C1E8, found by decomp-toolkit. */
 #include "common.h"
-static inline void GXGetTexGensPtrs(s32 arg0, u32 arg1, u32 **p, u32 **q) {
-    extern u8 lbl_8029E2E0[];
-    u8 *table = lbl_8029E2E0;
-    if (arg0 == 0) {
-        *p = (u32 *)(table + (arg1 << 2));
-        *q = (u32 *)((u8 *)*p + 0x28);
-    } else {
-        *q = (u32 *)(table + (arg1 << 2) + 0x3C);
-        *p = (u32 *)(table + (arg1 << 2) + 0x14);
-    }
-}
 #include <dolphin/os.h>
 #include "global.h"
 #include "structs.h"
@@ -1019,8 +1008,6 @@ void __GXFlushTextureState(void)
 
 void GXSetNumTexGens(s32 arg0, u32 arg1)
 {
-    extern u8 lbl_8029E2E0[];
-    u32 *table;
     u32 *p;
     u32 *q;
     u8 *gx;
@@ -1028,15 +1015,7 @@ void GXSetNumTexGens(s32 arg0, u32 arg1)
     u32 value;
     u32 other;
 
-    table = (u32 *)lbl_8029E2E0;
-
-    if (arg0 == 0) {
-        p = table + arg1;
-        q = p + 0xA;
-    } else {
-        q = table + arg1 + 0xF;
-        p = table + arg1 + 5;
-    }
+    GXGetTexGensPtrs(arg0, arg1, &p, &q);
 
     gx = (u8 *)__GXData;
     base = gx + (arg0 << 2);
