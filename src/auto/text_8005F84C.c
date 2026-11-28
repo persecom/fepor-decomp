@@ -8359,15 +8359,15 @@ s32 fn_8006EDD8(void *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off
-int fn_8006EDE8(void *arg0, void *arg1, int arg2) {
+void fn_8006EDE8(void *arg0, s32 arg1, s32 arg2) {
+    u16 i;
     u8 *file;
     u8 *table;
     u32 offset;
     u8 *record;
     u32 value;
-    u16 i;
 
-    *(u8 **)arg0 = (u8 *)fn_8005C82C(arg1, arg2);
+    *(u8 **)arg0 = (u8 *)fn_8005C82C((char *)arg1, arg2);
     file = *(u8 **)arg0;
 
     if (*(u32 *)file == 0x0020AF31U) {
@@ -8395,8 +8395,7 @@ int fn_8006EDE8(void *arg0, void *arg1, int arg2) {
                 *(u32 *)(record + 8) = (u32)file + *(u32 *)(record + 8);
 
                 table = *(u8 **)(file + 8);
-                record = *(u8 **)(table + offset);
-                record[0x23] = 1;
+                *(u8 *)(*(u8 **)(table + offset) + 0x23) = 1;
             }
         }
 
@@ -8414,8 +8413,7 @@ int fn_8006EDE8(void *arg0, void *arg1, int arg2) {
                 *(u32 *)(record + 8) = (u32)file + *(u32 *)(record + 8);
 
                 table = *(u8 **)(file + 8);
-                record = *(u8 **)(table + offset);
-                record[2] = 1;
+                *(u8 *)(*(u8 **)(table + offset) + 2) = 1;
             }
         }
 
