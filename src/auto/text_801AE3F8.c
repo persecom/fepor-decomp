@@ -1,6 +1,7 @@
 /* Functions from 0x801AE3F8 to 0x801B3220, found by decomp-toolkit. */
 #include "common.h"
 #include "global.h"
+static inline u8 Fn_801AECF8_GetFlag(u32 flags) { return (flags & 0x10) && !(flags & 0x20); }
 #pragma cplusplus on
 struct SetupMenuObj {
  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -441,7 +442,7 @@ void FShop_OnItemMaxHelp(void *proc) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 void fn_801AECF8(void *arg0) {
     void Process_ClearFunc(void *);
     void Ui_BringChildToFront(void *, s32);
@@ -449,19 +450,21 @@ void fn_801AECF8(void *arg0) {
     void Ui_PlaySeCue(void *, s32);
     extern u8 gFShopStrings[];
     extern u32 gUiInputFlags;
-    extern void *gPadInput;
+    extern u8 *gPadInput;
     u8 var;
     s32 a;
     s32 b;
     unsigned int mask;
     int flags;
+    u8 *ptr;
 
     Ui_BringChildToFront(arg0, Ui_FindChild(arg0, -0x1000, 0));
-    var = 0;
+    ptr = gPadInput;
     flags = gUiInputFlags;
-    a = *(s32 *)((char *)gPadInput + 4);
-    b = *(s32 *)((char *)gPadInput + 8);
+    a = *(s32 *)(ptr + 4);
+    b = *(s32 *)(ptr + 8);
     mask = a & (b ^ a);
+    var = 0;
     if ((flags & 0x10) && !(flags & 0x20)) {
         var = 1;
     }
