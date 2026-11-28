@@ -1,5 +1,6 @@
 #include "common.h"
 static inline s16 Ui_CursorRowY(s32 height, s32 row, s32 top) { return row * height + top; }
+static inline s32 Ui_CopyCount(s32 value) { return value; }
 static inline s16 Ui_AverageCursorCoord(s16 target, s16 current) { return (current + (target + 1)) >> 1; }
 
 static inline s16 Ui_GetCursorSlot_80163C98(void *self) { return *(s16 *)((u8 *)self + 0x4C); }
@@ -210,121 +211,138 @@ void fn_80163214(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
-extern "C" void fn_80163228(UnitItemListPanel *arg0, s32 arg1) {
-    extern f32 lbl_8036A890, lbl_8036A894, lbl_8036A898;
-    void fn_8008BBF8(s32, s32, s16, s16, s32, s32);
-    void fn_8008B464(s32, s32, s32);
-    void fn_8008BA80(s32, s32, s32, s32);
-    void fn_8013F748(void *, void *, void *);
-    void Prim2D_Begin(void);
-    void Prim2D_AddZ(f32);
-    void Prim2D_ScissorFromRect(void *);
-    void Prim2D_SetCallback(void (*)(void *), void *);
-    void Prim2D_PrepareTex(void);
-    void Prim2D_ClearCallbacks(void);
-    u32 *Unit_GetItemSlot(s32, s32);
-    s32 fn_8003A064(s32);
-    void *Face_Create(s32, s32);
-    void fn_8007B4D8(s16, s16, s32, void *);
-    void Face_ClearSlot(void *);
-    void Ui_DrawRect(s16, s16, s32, s16 *, u8 *, s32);
-    s16 rect[4];
-    u8 color[4];
-    s32 offset;
-    s16 i;
-    s16 step;
-    s16 x;
-    u32 *item;
-    s16 mid;
-    s32 y;
-    void *face;
-
-    arg0->prepDraw(arg1);
-    fn_8008BBF8(0, 0, (s16)(arg0->right - arg0->left), (s16)(arg0->bottom - arg0->top), 0, 255);
-    switch (arg0->headerMode) {
+extern "C" void fn_80163228(UnitItemListPanel *a0, s32 a1)
+{
+  extern f32 lbl_8036A890;
+  extern f32 lbl_8036A894;
+  extern f32 lbl_8036A898;
+  void fn_8008BBF8(s32, s32, s16, s16, s32, s32);
+  void fn_8008B464(s32, s32, s32);
+  void fn_8008BA80(s32, s32, s32, s32);
+  void fn_8013F748(void *, void *, void *);
+  void Prim2D_Begin(void);
+  void Prim2D_AddZ(f32);
+  void Prim2D_ScissorFromRect(void *);
+  void Prim2D_SetCallback(void (*)(void *), void *);
+  void Prim2D_PrepareTex(void);
+  void Prim2D_ClearCallbacks(void);
+  u32 *Unit_GetItemSlot(s32, s32);
+  s32 fn_8003A064(s32);
+  void *Face_Create(s32, s32);
+  void fn_8007B4D8(s16, s16, s32, void *);
+  void Face_ClearSlot(void *);
+  void Ui_DrawRect(s16, s16, s32, s16 *, u8 *, s32);
+  s16 rect[4];
+  u8 color[4];
+  s32 offset;
+  s16 i;
+  UnitItemListPanel *self;
+  s32 arg;
+  s16 step;
+  s16 x;
+  u32 *item;
+  s16 mid;
+  s32 y;
+  void *face;
+  self = a0;
+  arg = a1;
+  self->prepDraw(arg);
+  fn_8008BBF8(0, 0, (s16) (self->right - self->left), (s16) (self->bottom - self->top), 0, 255);
+  switch (self->headerMode)
+  {
     case 1:
-        fn_8008B464(arg0->unit, 0, -98);
-        break;
+      fn_8008B464(self->unit, 0, -98);
+      break;
+
     case 2:
-        fn_8008BA80(arg0->unit, 0, -38, 1);
-        break;
-    }
-    arg0->drawChild(arg1);
+      fn_8008BA80(self->unit, 0, -38, 1);
+      break;
+
+  }
+  self->drawChild(arg);
+  {
+    s16 height = self->innerB - self->innerT;
+    s16 width = self->innerR - self->innerL;
+    self->scissorRect[0] = 0;
+    self->scissorRect[1] = 0;
+    self->scissorRect[2] = width;
+    self->scissorRect[3] = height;
+  }
+  fn_8013F748(self, &self->scissorRect[0], &self->scissorRect[0]);
+  fn_8013F748(self, &self->scissorRect[2], &self->scissorRect[2]);
+  Prim2D_Begin();
+  Prim2D_AddZ(lbl_8036A890);
+  Prim2D_SetCallback(Prim2D_ScissorFromRect, &self->scissorRect[0]);
+  Prim2D_PrepareTex();
+  step = self->rowHeight;
+  i = 0;
+  x = self->itemX;
+  offset = 0;
+  mid = (step - 24) >> 1;
+  for (; i < 8; i++, offset += step)
+  {
+    y = (s16) (mid + (offset + self->itemY));
+    if ((i >= 4) && (i <= 7))
     {
-        s16 height = arg0->innerB - arg0->innerT;
-        s16 width = arg0->innerR - arg0->innerL;
-        arg0->scissorRect[0] = 0;
-        arg0->scissorRect[1] = 0;
-        arg0->scissorRect[2] = width;
-        arg0->scissorRect[3] = height;
+      y += self->getRowOffset();
     }
-    fn_8013F748(arg0, &arg0->scissorRect[0], &arg0->scissorRect[0]);
-    fn_8013F748(arg0, &arg0->scissorRect[2], &arg0->scissorRect[2]);
+    item = Unit_GetItemSlot(self->unit, i);
+    if ((*item) != 0)
+    {
+      s32 value = self->getItemValue(item);
+      self->drawItem(x, y, 0, item, value);
+    }
+  }
+
+  if (self->showFace)
+  {
     Prim2D_Begin();
-    Prim2D_AddZ(lbl_8036A890);
-    Prim2D_SetCallback(Prim2D_ScissorFromRect, &arg0->scissorRect[0]);
+    Prim2D_AddZ(lbl_8036A894);
     Prim2D_PrepareTex();
-    step = arg0->rowHeight;
-    i = 0;
-    x = arg0->itemX;
-    offset = 0;
-    mid = (step - 24) >> 1;
-    for (; i < 8; i++, offset += step) {
-        y = (s16)(mid + (offset + arg0->itemY));
-        if (i >= 4 && i <= 7) {
-            y += arg0->getRowOffset();
-        }
-        item = Unit_GetItemSlot(arg0->unit, i);
-        if (*item != 0) {
-            s32 value = arg0->getItemValue(item);
-            arg0->drawItem(x, y, 0, item, value);
-        }
+    face = Face_Create(fn_8003A064(self->unit), 256);
+    {
+      s16 left = self->left;
+      s16 width = self->right - left;
+      *((u16 *) (((u8 *) face) + 0x46)) &= 0xFFFE;
+      *((u16 *) (((u8 *) face) + 0x46)) |= ((s16) (left + (width >> 1))) < 304;
     }
-    if (arg0->showFace) {
-        Prim2D_Begin();
-        Prim2D_AddZ(lbl_8036A894);
-        Prim2D_PrepareTex();
-        face = Face_Create(fn_8003A064(arg0->unit), 256);
-        {
-            s16 left = arg0->left;
-            s16 width = arg0->right - left;
-            *(u16 *)((u8 *)face + 0x46) &= 0xFFFE;
-            *(u16 *)((u8 *)face + 0x46) |= (s16)(left + (width >> 1)) < 304;
-        }
-        {
-            s16 w = arg0->innerR - arg0->innerL;
-            s16 h = arg0->innerB - arg0->innerT;
-            fn_8007B4D8((s16)(w >> 1), (s16)(h + *(s16 *)(*(u8 **)((u8 *)face + 0x34) + 0x1E)), 127, face);
-        }
-        Face_ClearSlot(face);
+    {
+      s16 w = self->innerR - self->innerL;
+      s16 h = self->innerB - self->innerT;
+      fn_8007B4D8((s16) (w >> 1), (s16) (h + (*((s16 *) ((*((u8 **) (((u8 *) face) + 0x34))) + 0x1E)))), 127, face);
     }
+    Face_ClearSlot(face);
+  }
+  Prim2D_Begin();
+  Prim2D_ClearCallbacks();
+  Prim2D_PrepareTex();
+  if (self->showDim && (self->dimMode != 3))
+  {
+    s16 h;
+    self->prepDraw(arg);
     Prim2D_Begin();
-    Prim2D_ClearCallbacks();
+    Prim2D_AddZ(lbl_8036A898);
     Prim2D_PrepareTex();
-    if (arg0->showDim && arg0->dimMode != 3) {
-        s16 h;
-        arg0->prepDraw(arg1);
-        Prim2D_Begin();
-        Prim2D_AddZ(lbl_8036A898);
-        Prim2D_PrepareTex();
-        h = arg0->bottom - arg0->top;
-        {
-            s16 w = arg0->right - arg0->left;
-            rect[0] = 0;
-            rect[1] = 0;
-            rect[2] = w;
-            rect[3] = h >> 1;
-        }
-        if (arg0->dimMode == 1) {
-            rect[1] = h >> 1;
-            rect[3] += rect[1];
-        }
-        color[0] = 0;
-        color[1] = 0;
-        color[2] = 0;
-        color[3] = 128;
-        Ui_DrawRect(rect[0], rect[1], 16, rect, color, 0);
+    h = self->bottom - self->top;
+    {
+      s16 w = self->right - self->left;
+      rect[0] = 0;
+      rect[1] = 0;
+      rect[2] = w;
+      rect[3] = h;
+      rect[3] = rect[3] >> 1;
     }
+    if (self->dimMode == 1)
+    {
+      rect[1] = h >> 1;
+      rect[3] += rect[1];
+    }
+    color[0] = 0;
+    color[1] = 0;
+    color[2] = 0;
+    color[3] = 128;
+    Ui_DrawRect(rect[0], rect[1], 16, rect, color, 0);
+  }
 }
 #pragma pop
 #pragma cplusplus off
@@ -680,16 +698,18 @@ loop_test:
 #pragma opt_common_subs off
 void fn_80163C98(s32 *arg0, void *arg1) {
     s32 *fn_8013F748(void *, s32 *, s16 *);
+    struct CursorR { u8 pad0[0x4C]; s16 slot; u8 pad1[6]; s16 stride; u8 pad2[0xE]; s16 a; s16 b; } *r;
     s32 spC;
     struct { s16 x; s16 y; } sp8;
     s16 var5;
     s16 var0;
     s16 temp;
-    temp = Ui_GetCursorSlot_80163C98(arg1);
+    r = (struct CursorR *)arg1;
+    temp = r->slot;
     if (temp < 0) { var0 = 0; var5 = 0; }
     else {
-        var5 = *(s16 *)((u8 *)arg1 + 0x64);
-        var0 = (s16)((temp & 3) * *(s16 *)((u8 *)arg1 + 0x54) + *(s16 *)((u8 *)arg1 + 0x66));
+        var5 = r->a;
+        var0 = (s16)((temp & 3) * r->stride + r->b);
     }
     sp8.x = var5; sp8.y = var0;
     *arg0 = *fn_8013F748(arg1, &spC, &sp8.x);
@@ -17325,11 +17345,11 @@ void fn_8017E8C0(void *arg0) {
                 M2C_FIELD(arg0, u8 *, 0x45) = 0U;
             } else {
                 temp_r3 = M2C_FIELD(arg0, u8 *, 0x40);
+                alphaScale = lbl_8036AC2C;
                 temp_f3 = (f32) temp_r3;
                 temp_r30 = M2C_FIELD(arg0, u32 *, 0x3C);
                 temp_f31_2 = lbl_8036AC5C;
                 temp_f31_2 -= lbl_8036AC48;
-                alphaScale = lbl_8036AC2C;
                 temp_r31 = (s32) ((temp_f3 * temp_f1) / alphaScale);
                 Prim2D_Begin();
                 Prim2D_SetTransform((f32) temp_r25, (f32) temp_r24, temp_f31_2, lbl_8036AC48);
