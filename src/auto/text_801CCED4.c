@@ -1276,7 +1276,7 @@ static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[1] = c1;
 }
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void *NameEntry_InsertChar(void *a, u8 *b)
 {
   u8 *self;
@@ -1284,6 +1284,8 @@ void *NameEntry_InsertChar(void *a, u8 *b)
   u8 *p;
   u8 is_double;
   u8 d;
+  u8 t1;
+  u8 t0;
   s32 n;
   self = a;
   c = b[0];
@@ -1309,7 +1311,10 @@ void *NameEntry_InsertChar(void *a, u8 *b)
   }
   if (is_double != 0)
   {
-    NameEntry_CopyPair(p, b);
+    t0 = b[0];
+    t1 = b[1] & 0xFFFFFFFF;
+    p[0] = t0;
+    p[1] = t1;
   }
   else
   {
@@ -1814,14 +1819,14 @@ void fn_801CEC28(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_801CEC68(void *arg0) {
-    void *fn_800C42D8(s32);
+    void *Heap_Alloc(s32);
     void *fn_801CF62C(void *,s16,s16,s16);
     void *fn_801CD0D0(void *,s16,s16,s16,s32);
-    void fn_801400F4(void *,void *);
-    void fn_8013FF00(void *,void *);
-    void fn_80140234(void *,void *,s32);
+    void Ui_AddChild(void *,void *);
+    void Ui_BringChildToFront(void *,void *);
+    void Ui_OpenChildAnim(void *,void *,s32);
     void fn_801CDE2C(void *,s32);
-    extern u8 lbl_802EF4C8[];
+    extern u8 gUiContext[];
     extern void *lbl_8028FDB0[],*lbl_80292230[],*lbl_80298498[],*lbl_80298678[];
     extern const f32 lbl_8036B508;
     struct Obj {
@@ -1839,8 +1844,9 @@ extern "C" void fn_801CEC68(void *arg0) {
     u8 *self=(u8 *)arg0;
     u8 *child;
     void *created;
-    *(u8 *)(lbl_802EF4C8+8)=0xF;
-    p=(u8 *)fn_800C42D8(0x3C);
+    u8 *ctx = gUiContext;
+    ctx[8]=0xF;
+    p=(u8 *)Heap_Alloc(0x3C);
     if(p) {
         *(void **)p=lbl_8028FDB0;
         *(s32 *)(p+4)=0;
@@ -1872,8 +1878,8 @@ extern "C" void fn_801CEC68(void *arg0) {
     *(s16 *)(p+8)=3;
     *(u32 *)(p+0x34)|=0x10;
     *(s16 *)(p+0x24)=4;
-    fn_801400F4(self,p);
-    created=fn_800C42D8(0x44);
+    Ui_AddChild(self,p);
+    created=Heap_Alloc(0x44);
     if(created) created=fn_801CF62C(created,0x1D4,0xAC,0x28);
     *(void **)(self+0x40)=created;
     child=*(u8 **)(self+0x40);
@@ -1881,8 +1887,8 @@ extern "C" void fn_801CEC68(void *arg0) {
     *(s16 *)(*(u8 **)(self+0x40)+8)=0;
     *(u32 *)(*(u8 **)(self+0x40)+0x34)|=0x10;
     *(s16 *)(*(u8 **)(self+0x40)+0x24)=4;
-    fn_801400F4(self,*(void **)(self+0x40));
-    child=(u8 *)fn_800C42D8(0x7C);
+    Ui_AddChild(self,*(void **)(self+0x40));
+    child=(u8 *)Heap_Alloc(0x7C);
     if(child) {
         *(void **)child=lbl_8028FDB0;
         *(void **)child=lbl_80292230;
@@ -1925,8 +1931,8 @@ extern "C" void fn_801CEC68(void *arg0) {
     *(u32 *)(*(u8 **)(self+0x44)+0x78)=*(u32 *)(self+0x4C);
     ((Obj *)*(void **)(self+0x44))->v8();
     fn_801CDE2C(*(void **)(self+0x44),*(s32 *)(self+0x50));
-    fn_801400F4(self,*(void **)(self+0x44));
-    created=fn_800C42D8(0xAC);
+    Ui_AddChild(self,*(void **)(self+0x44));
+    created=Heap_Alloc(0xAC);
     if(created) created=fn_801CD0D0(created,0x24,0x90,0x28,0);
     *(void **)(self+0x48)=created;
     child=*(u8 **)(self+0x48);
@@ -1934,14 +1940,15 @@ extern "C" void fn_801CEC68(void *arg0) {
     *(s16 *)(*(u8 **)(self+0x48)+8)=2;
     *(u32 *)(*(u8 **)(self+0x48)+0x34)|=0x10;
     *(s16 *)(*(u8 **)(self+0x48)+0x24)=4;
-    fn_801400F4(self,*(void **)(self+0x48));
-    fn_8013FF00(self,*(void **)(self+0x40));
-    fn_80140234(self,p,0);
-    fn_80140234(self,*(void **)(self+0x40),0);
-    fn_80140234(self,*(void **)(self+0x44),0);
-    fn_80140234(self,*(void **)(self+0x48),1);
+    Ui_AddChild(self,*(void **)(self+0x48));
+    Ui_BringChildToFront(self,*(void **)(self+0x40));
+    Ui_OpenChildAnim(self,p,0);
+    Ui_OpenChildAnim(self,*(void **)(self+0x40),0);
+    Ui_OpenChildAnim(self,*(void **)(self+0x44),0);
+    Ui_OpenChildAnim(self,*(void **)(self+0x48),1);
 }
 #pragma cplusplus reset
+#pragma scheduling reset
 
 void Prim2D_Begin(void);
 void Prim2D_AddZ(f32);
