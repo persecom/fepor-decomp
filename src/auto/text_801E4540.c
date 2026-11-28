@@ -8,8 +8,6 @@ static inline u8 TabMenu_MatchesEntry(s8 key, const u8 *data, s32 offset) {
  return match;
 }
 
-static inline s32 TabMenu_SignExtend8(u8 value) { return (s8)value; }
-
 typedef struct TabListIterator { void **node; } TabListIterator;
 typedef struct Key_801E9E30 { u8 value; } Key_801E9E30;
 
