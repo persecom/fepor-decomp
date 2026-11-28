@@ -234,10 +234,10 @@ static inline void *Unit_ResolveDisplayResource(s32 value,void *arg0) {
  extern void *lbl_80366DC8;
 
  char buf[0x20];
- void *base;
- s32 idx;
- void *name;
  void *resolved;
+ s32 idx;
+ void *base;
+ void *name;
  
  base=M2C_FIELD(arg0,void * *,0x18C);
  if(M2C_FIELD(arg0,u8 *,3)&4) base=M2C_FIELD(base,void * *,0xC)?Res_GetByName(M2C_FIELD(base,void * *,0xC)):0;
@@ -3984,7 +3984,7 @@ extern u8 lbl_8026AB18[];
 extern s16 lbl_803672C4,lbl_803672C6,lbl_803672C8,lbl_803672CA;
 f32 out[12], rz[12], ry[12], rx[12], trans[12], scale[12];
 f32 left,right,top,bottom,margin;
-f32 depth, px;
+f32 px, depth;
 void *cam;
 s32 x,y;
 u8 *p=arg0;
