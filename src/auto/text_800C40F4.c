@@ -1347,10 +1347,6 @@ GXSetViewport(lbl_80369D8C,lbl_80369D8C,lbl_80369D90,lbl_80369D94,lbl_80369D98,l
 }
 }
 #pragma pop
-static inline f32 GXScaleFromDim(f32 base, u16 dim) {
-    return base / (f32)dim;
-}
-
 void fn_800C6E44(void *arg0) {
     void GXSetViewport(f32, f32, f32, f32, f32, f32);
     void GXSetCopyClear(void *, s32);
@@ -1403,7 +1399,6 @@ void fn_800C6E44(void *arg0) {
     u32 sp1C, sp18, sp14, sp10, spC, sp8;
     u32 alpha;
     u16 w, h;
-    u32 wi, hi;
     u32 rem;
     volatile s16 *fifo;
     f32 sx, sy;
@@ -1444,10 +1439,8 @@ void fn_800C6E44(void *arg0) {
     w = GXGetTexObjWidth(sp20);
     h = GXGetTexObjHeight(sp20);
     GXSetNumChans(1);
-    wi = (u16)w;
-    hi = (u16)h;
-    sx = lbl_80369D9C / (f32)wi;
-    sy = lbl_80369D9C / (f32)hi;
+    sx = GXScaleFromDim(lbl_80369D9C, w);
+    sy = GXScaleFromDim(lbl_80369D9C, h);
     PSMTXScale(sp70, sx, sy);
     fn_80224E50(sp70, 0x1E, 1);
     fn_802201A8(0, 1, 4, 0x1E, 0, 0x7D);
@@ -1495,10 +1488,8 @@ void fn_800C6E44(void *arg0) {
         w = GXGetTexObjWidth(sp20);
         h = GXGetTexObjHeight(sp20);
         GXSetNumChans(1);
-        wi = (u16)w;
-        hi = (u16)h;
-        sx = lbl_80369D9C / (f32)wi;
-        sy = lbl_80369D9C / (f32)hi;
+        sx = GXScaleFromDim(lbl_80369D9C, w);
+        sy = GXScaleFromDim(lbl_80369D9C, h);
         PSMTXScale(sp40, sx, sy);
         fn_80224E50(sp40, 0x1E, 1);
         fn_802201A8(0, 1, 4, 0x1E, 0, 0x7D);
