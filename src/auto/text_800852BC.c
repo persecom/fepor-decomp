@@ -913,6 +913,7 @@ void fn_80086C14(s32 arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
 #pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_propagation off
+#pragma opt_register_coloring off
 void fn_800875B4(s32 arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
     void Prim2D_EmitQuad(void);
     void Prim2D_SetColor(s32, s32, s32, s32);
@@ -1174,7 +1175,6 @@ void fn_80087F50(s32 arg0, f32 farg0, f32 farg1) {
 
     char buf[8];
     s32 widths[10];
-    s32 abs_val;
     s32 saved;
     s32 sign;
     s32 x;
@@ -1183,8 +1183,13 @@ void fn_80087F50(s32 arg0, f32 farg0, f32 farg1) {
     s16 u_off;
     s32 len;
     s32 i;
+    s32 abs_val;
     char *p;
     s8 ch;
+    f64 magic_s;
+
+    magic_s = lbl_80369470;
+    (void)magic_s;
 
     widths[0] = lbl_8026C7DC[0];
     widths[1] = lbl_8026C7DC[1];
@@ -1205,7 +1210,7 @@ void fn_80087F50(s32 arg0, f32 farg0, f32 farg1) {
         Prim2D_PrepareTex();
         {
         s32 x0, y0;
-        s16 u0, v0;
+        s16 v0, u0;
         x0 = (s32)farg0;
         y0 = (s32)farg1;
         if (arg0 > 0) {
