@@ -12145,6 +12145,11 @@ void fn_80199CEC(void *arg0) {
     fn_800498A4(M2C_FIELD(arg0, s32 *, 0x34), 0, 2);
 }
 
+static inline void SetFinalRev(void *msg, f32 y, f32 x) {
+    *(f32 *)((u8 *)*(u32 *)((u8 *)msg + 0x30) + 0x18) = x;
+    *(f32 *)((u8 *)*(u32 *)((u8 *)msg + 0x30) + 0x24) = y;
+}
+
 #pragma push
 #pragma optimization_level 3
 void fn_80199D18(void *arg0) {
@@ -12166,8 +12171,8 @@ void fn_80199D18(void *arg0) {
         a = *(s8 *)((u8 *)arg0 + 0x3C);
         b = *(s8 *)((u8 *)arg0 + 0x3D);
         Effect_SetPos(msg, lbl_8036AF00 + (f32)a, lbl_8036AF00 + (f32)b, *(f32 *)((u8 *)arg0 + 0x44));
-        f24 = lbl_8036AF04;
         f18 = lbl_8036AF00;
+        f24 = lbl_8036AF04;
         obj = *(void **)((u8 *)msg + 0x30);
         *(f32 *)((u8 *)obj + 0x18) = f18;
         obj = *(void **)((u8 *)msg + 0x30);
