@@ -4775,7 +4775,6 @@ Xml_Destroy(f, 1); String_Destroy(&sp60, -1); String_Destroy(&sp6C, -1);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-#pragma peephole off
 extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
     void DebugPrint(const char *, ...);
     u16 FileCache_Probe(void);
@@ -22675,6 +22674,7 @@ s32 fn_800EFEE0(void *arg0, s32 arg1) {
     u32 sp10;
     u32 spC;
     u32 sp8;
+    const u8 *tbl = lbl_80272C00;
     void *cam;
     void *col;
     s32 col_arg;
@@ -22693,15 +22693,15 @@ s32 fn_800EFEE0(void *arg0, s32 arg1) {
     fn_8006A384(spD4);
     fy = (f32)(s32)(0x40 - *(u8 *)((u8 *)cam + 0x5D));
     fx = (f32)(s32)(0x40 - *(u8 *)((u8 *)cam + 0x5C));
-    a_vec = *(const Vec *)(lbl_80272C00 + 0x1C);
+    a_vec = *(const Vec *)(tbl + 0x1C);
     a_vec.x = fx;
     a_vec.z = fy;
     eye = a_vec;
-    b_vec = *(const Vec *)(lbl_80272C00 + 0x28);
+    b_vec = *(const Vec *)(tbl + 0x28);
     b_vec.x = fx;
     b_vec.z = fy;
     target = b_vec;
-    up = *(const Vec *)(lbl_80272C00 + 0x34);
+    up = *(const Vec *)(tbl + 0x34);
     mtx_obj = Map_Get();
     fn_802029C4((u8 *)mtx_obj + 0x70, &eye, &eye);
     fn_802029C4((u8 *)mtx_obj + 0x70, &target, &target);
