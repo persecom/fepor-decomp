@@ -863,7 +863,7 @@ void fn_801C9170(void *arg0) {
     b0 = lbl_803682B0;
     held = *(s32 *)((u8 *)gPadInput + 4);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
-    trig = Cursor_ComputeTrig(held, *(s32 *)((u8 *)gPadInput + 8));
+    trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
 
     if ((s8)b0 > -0x14 && (buttons & 0x01000001)) {
         lbl_803682B0 = b0 - 1;
