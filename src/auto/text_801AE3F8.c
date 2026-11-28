@@ -1,7 +1,7 @@
 /* Functions from 0x801AE3F8 to 0x801B3220, found by decomp-toolkit. */
 #include "common.h"
 #include "global.h"
-static inline u8 Fn_801AECF8_GetFlag(u32 flags) { return (flags & 0x10) && !(flags & 0x20); }
+static inline u32 Fn_801AECF8_Trig(u8 *p) { u32 a = *(u32 *)(p + 4); u32 b = *(u32 *)(p + 8); return a & (b ^ a); }
 #pragma cplusplus on
 struct SetupMenuObj {
  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
