@@ -20,6 +20,10 @@ extern void strcat(void *, s32);
 extern void strcpy(void *, void *, void *);
 extern u8 lbl_80312A80[0x30];
 
+static inline u32 Name_Key(u8 *s) {
+    return ((s8)s[2] << 8) + ((s8)s[1] << 16) + (s8)s[3] + (s[0] << 24);
+}
+
 
 extern s32 lbl_803677A4;
 void *fn_800A39F8(void) {
@@ -286,9 +290,9 @@ void fn_800A3DBC(s16 *arg0, s16 *arg1, u32 arg2) {
                         }
                     }
                     left -= n;
-                    p->slots[p->slotIdx].remain -= n;
-                    p->slots[p->slotIdx].ptr = ring;
-                    if (p->slots[p->slotIdx].remain == 0) {
+                    *(u32 *)((u8 *)p + p->slotIdx * 12 + 0x164) -= n;
+                    *(s16 **)((u8 *)p + p->slotIdx * 12 + 0x160) = ring;
+                    if (*(u32 *)((u8 *)p + p->slotIdx * 12 + 0x164) == 0) {
                         i = p->slotIdx + 1;
                         p->slotIdx = i;
                         if (i >= 3) {
@@ -347,9 +351,9 @@ void fn_800A3DBC(s16 *arg0, s16 *arg1, u32 arg2) {
                         ring += 2;
                     }
                     left -= n;
-                    p->slots[p->slotIdx].remain -= n;
-                    p->slots[p->slotIdx].ptr = ring;
-                    if (p->slots[p->slotIdx].remain == 0) {
+                    *(u32 *)((u8 *)p + p->slotIdx * 12 + 0x164) -= n;
+                    *(s16 **)((u8 *)p + p->slotIdx * 12 + 0x160) = ring;
+                    if (*(u32 *)((u8 *)p + p->slotIdx * 12 + 0x164) == 0) {
                         i = p->slotIdx + 1;
                         p->slotIdx = i;
                         if (i >= 3) {
