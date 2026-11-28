@@ -6680,6 +6680,7 @@ extern "C" void fn_800CFDDC(void *arg0) {
 #pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
+#pragma opt_reorder off
 void fn_800D06BC(u8 *self) {
     void String_Init(void *, char *, void *);
     void String_Destroy(void *, s32);
@@ -6723,7 +6724,7 @@ void fn_800D06BC(u8 *self) {
     f32 yOff, z1, y1, x1;
     f32 x2, y2, z2;
     f32 half;
-    f32 minFov, maxFov;
+    f32 maxFov, minFov;
     u8 *game;
     s32 handle;
     s32 state;
