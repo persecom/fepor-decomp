@@ -51,10 +51,8 @@ extern f32 lbl_80369844;
         Prim2D_SetColorByte((u8) alpha);
         Prim2D_PrepareTex();
                  for (i = 0; i < count - 1; ++i) {
-             s32 off;
-             off = i * 8;
              Prim2D_AddPrim(1);
-             Prim2D_SetRectUv((f32) off, lbl_803697E4, lbl_803697E4, lbl_803697E4, lbl_80369810, lbl_80369810);
+             Prim2D_SetRectUv((f32) (i * 8), lbl_803697E4, lbl_803697E4, lbl_803697E4, lbl_80369810, lbl_80369810);
              Prim2D_EmitQuad();
              Prim2D_EndPrim();
          }
