@@ -19376,7 +19376,6 @@ DebugPrint(msg,gCardWork.tick/conv);
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-#pragma scheduling off
 void fn_800E9CE4(s32 arg0) {
     void Process_Goto(s32, s32);
     void fn_8006EEFC(void *, void *);
