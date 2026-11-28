@@ -1265,11 +1265,12 @@ extern "C" void fn_801CD940(void *arg0, void *arg1)
     }
 }
 #pragma cplusplus off
+typedef struct { u8 b0, b1; } NameEntryPair;
 static inline void NameEntry_CopyPair(u8 *dst, u8 *src) {
-    u8 c0 = src[0];
-    u8 c1 = src[1];
-    dst[0] = c0;
-    dst[1] = c1;
+    NameEntryPair *d = (NameEntryPair *)dst;
+    NameEntryPair *s = (NameEntryPair *)src;
+    d->b0 = s->b0;
+    d->b1 = s->b1;
 }
 static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[0] = c0;
