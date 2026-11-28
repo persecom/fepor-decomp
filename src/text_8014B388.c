@@ -373,25 +373,3 @@ check:
     }
 }
 #pragma pop
-void fn_8014BB58(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
-    M2C_UNK Prim2D_SetText(s32);
-    M2C_UNK Prim2D_SetColorPacked(s32 *);
-    M2C_UNK Prim2D_SetPos(f32, f32);
-    M2C_UNK Prim2D_EndPrim();
-    M2C_UNK Prim2D_AddPrim(M2C_UNK);
-    M2C_UNK Prim2D_SetTex(M2C_UNK, M2C_UNK);
-    M2C_UNK Prim2D_PrepareTex();
-    M2C_UNK Prim2D_Begin();
-    s32 sp8;
-
-    Prim2D_Begin();
-    Prim2D_SetTex(0, 0x23);
-    Prim2D_PrepareTex();
-    Prim2D_AddPrim(0xA);
-    Prim2D_SetPos((f32) arg0, (f32) arg1);
-    sp8 = *arg2;
-    Prim2D_SetColorPacked(&sp8);
-    Prim2D_SetText(arg3);
-    Prim2D_EndPrim();
-}
-

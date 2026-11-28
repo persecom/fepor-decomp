@@ -610,7 +610,10 @@ text_8014ACE8.c:
 	.text       start:0x8014ACE8 end:0x8014B388
 
 text_8014B388.c:
-	.text       start:0x8014B388 end:0x8014BC10
+	.text       start:0x8014B388 end:0x8014BB58
+
+text_8014BB58.c:
+	.text       start:0x8014BB58 end:0x8014BC10
 
 text_8014BC10.c:
 	.text       start:0x8014BC10 end:0x8014C39C
