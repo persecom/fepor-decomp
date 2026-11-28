@@ -4206,7 +4206,7 @@ void fn_8025D328(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *ar
     f32 position[3];
     f32 sp18;
     f32 sp14;
-    f32 sp10;
+    volatile f32 sp10;
     f32 spC;
     f32 sp8;
     f32 temp_f31;
@@ -7539,8 +7539,7 @@ void fn_80262B1C(s32 arg0, s32 arg1) {
     lbl_80368AE8 = arg0;
 }
 
-#pragma push
-#pragma optimization_level 4
+#pragma opt_lifetimes on
 u32 fn_80262B74(void *arg0, u32 size, void *arg2)
 {
     u32 fn_802142B0(void);
@@ -7558,7 +7557,7 @@ u32 fn_80262B74(void *arg0, u32 size, void *arg2)
     BOOL enabled;
     s32 next;
     u32 chunkSize;
-    void *result;
+    u32 result;
     u32 offset;
     void *cb;
     SoundAramDmaQueue *q2;
@@ -7634,7 +7633,7 @@ chunks:
             chunkSize = lbl_80368AE4;
         }
 
-        result = (void *)lbl_80368AE8(data, chunkSize);
+        result = lbl_80368AE8(data, chunkSize);
         DCFlushRange((void *)result, chunkSize);
         offset = *(u32 *)((u8 *)state + 8);
 
@@ -7646,8 +7645,8 @@ start2:
             q2->slots[q2->next].type = 0;
             q2->slots[q2->next].priority = 0;
             q2->slots[q2->next].mramAddr = (s32)result;
-            q2->slots[q2->next].aramAddr = (s32)offset;
             q2->slots[q2->next].length = (s32)chunkSize;
+            q2->slots[q2->next].aramAddr = (s32)offset;
             q2->slots[q2->next].callback = cb;
             q2->slots[q2->next].userCb = 0;
             q2->slots[q2->next].userArg = 0;
@@ -7680,7 +7679,6 @@ init_queue:
     q2 = (SoundAramDmaQueue *)gSoundAramQueue;
     goto chunks;
 }
-#pragma pop
 void fn_80262F98(s32 unused, s32 arg1, void *arg2) {
     *(s32 *)((u8 *)arg2 + 8) = *(s32 *)((u8 *)arg2 + 8) - ((arg1 + 0x1F) & ~0x1F);
 }
@@ -8284,13 +8282,13 @@ s32 fn_8026386C(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
             u32 sub_u;
 
             sub4_2 = (u32)(sub2 << 2);
-            sub_u = (u32)sub2;
+            sub_u = sub2;
             p = (u8 *)lbl_802A4560 + sub4_2;
             index2 = sub_u + ch2;
             tp = p + 8;
+            length = (s32)*(u32 *)tp + 2;
             record2 = data + index2 * 0x14;
 
-            length = (s32)*(u32 *)tp + 2;
             size = length << 2;
 
             *(s32 *)(record2 + 0x08) = size;
@@ -8380,129 +8378,162 @@ void fn_80263CF0(void *arg0) {
 
 #pragma push
 #pragma optimization_level 4
-s32 fn_80263D30(
-    void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6
-)
+s32 fn_80263D30(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6)
 {
-    extern const f32 lbl_8036C3A8;
-    extern const f32 lbl_8036C3AC;
-    extern const f32 lbl_8036C3B0;
-    extern const f32 lbl_8036C3B4;
-    extern const f32 lbl_8036C3B8;
-    extern const f32 lbl_8036C3BC;
-    extern const f32 lbl_8036C3C8;
-    extern const f32 lbl_8036C3CC;
-    extern const f64 lbl_8036C3C0;
-    extern const f64 lbl_8036C3D0;
-    extern u32 lbl_802A4570[];
-    extern void *fn_802637A4(s32);
-    extern f64 fmod(f64, f64);
-    extern void *memset(void *, s32, u32);
+  extern const f32 lbl_8036C3A8;
+  extern const f32 lbl_8036C3AC;
+  extern const f32 lbl_8036C3B0;
+  extern const f32 lbl_8036C3B4;
+  extern const f32 lbl_8036C3B8;
+  extern const f32 lbl_8036C3BC;
+  extern const f32 lbl_8036C3C8;
+  u8 *new_var3;
+  extern const f32 lbl_8036C3CC;
+  extern const f64 lbl_8036C3C0;
+  extern const f64 lbl_8036C3D0;
+  u8 **new_var2;
+  extern u32 lbl_802A4570[];
+  extern void *fn_802637A4(s32);
+  extern f64 fmod(f64, f64);
+  extern void *memset(void *, s32, u32);
+  u8 *data;
+  u8 *record;
+  u8 channel;
+  u8 sub;
+  u32 index;
+  u8 *new_var;
+  u32 length;
+  u32 size;
+  f32 frequency;
+  f32 value;
+  data = (u8 *) arg0;
+  if ((((((((((((arg1 < lbl_8036C3A8) || (arg1 > lbl_8036C3AC)) || (arg2 < lbl_8036C3B0)) || (arg2 > lbl_8036C3B4)) || (arg3 < lbl_8036C3A8)) || (arg3 > lbl_8036C3AC)) || (arg6 < lbl_8036C3A8)) || (arg6 > lbl_8036C3AC)) || (arg4 < lbl_8036C3A8)) || (arg4 > lbl_8036C3AC)) || (arg5 < lbl_8036C3A8)) || (arg5 > lbl_8036C3B8))
+  {
+    return 0;
+  }
+  memset(data, 0, 0x1C4);
+  frequency = lbl_8036C3BC * arg2;
+  for (channel = 0; channel < 3; channel++)
+  {
+    for (sub = 0; sub < 3; sub++)
+    {
+      size = 0x14;
+      index = (channel * 3) + sub;
+      record = data + (index * size);
+      length = lbl_802A4570[sub] + 2;
+      size = length * 4;
+      *((u32 *) (record + 0xBC)) = size;
+      *((void **) (record + 0xC0)) = fn_802637A4(size);
+      memset(*((void **) (record + 0xC0)), 0, size);
+      *((f32 *) (record + 0xC4)) = lbl_8036C3A8;
+      *((s32 *) (record + 0xB8)) = (*((s32 *) (record + 0xB4))) - ((((s32) length) >> 1) * 4);
+      while ((*((s32 *) (record + 0xB8))) < 0)
+      {
+        *((s32 *) (record + 0xB8)) += *((s32 *) (record + 0xBC));
+      }
 
-    u8 *data;
-    u8 *record;
-    u8 channel;
-    u8 sub;
-    u32 index;
-    u32 length;
-    u32 size;
-    f32 frequency;
-    f32 value;
+      *((s32 *) (record + 0xB4)) = 0;
+      *((s32 *) (record + 0xB8)) = 0;
+      *((s32 *) (record + 0xB8)) = (*((s32 *) (record + 0xB4))) - ((s32) (lbl_802A4570[sub] * 4));
+      while ((*((s32 *) (record + 0xB8))) < 0)
+      {
+        *((s32 *) (record + 0xB8)) += *((s32 *) (record + 0xBC));
+      }
 
-    data = (u8 *)arg0;
+      value = (f32) fmod(lbl_8036C3C0, ((f32) (((s32) lbl_802A4570[sub]) * (-3))) / frequency);
+      *((f32 *) ((data + (index * 4)) + 0x16C)) = value;
+    }
 
-    if (arg1 < lbl_8036C3A8 || arg1 > lbl_8036C3AC ||
-        arg2 < lbl_8036C3B0 || arg2 > lbl_8036C3B4 ||
-        arg3 < lbl_8036C3A8 || arg3 > lbl_8036C3AC ||
-        arg6 < lbl_8036C3A8 || arg6 > lbl_8036C3AC ||
-        arg4 < lbl_8036C3A8 || arg4 > lbl_8036C3AC ||
-        arg5 < lbl_8036C3A8 || arg5 > lbl_8036C3B8) {
-        return 0;
-    }
-    memset(data, 0, 0x1C4);
-    frequency = lbl_8036C3BC * arg2;
+    {
+      u8 sub2;
+      for (sub2 = 0; sub2 < 2; sub2++)
+      {
+        index = (channel * 3) + sub2;
+        record = data + (index * 0x14);
+        length = lbl_802A4570[sub2 + 3] + 2;
+        size = (*((u32 *) (record + 0x08)) = length * 4);
+        *((void **) (record + 0x0C)) = fn_802637A4(size);
+        memset(*((void **) (record + 0x0C)), 0, size);
+        *((f32 *) (record + 0x10)) = lbl_8036C3A8;
+        *((s32 *) (record + 0x04)) = (*((s32 *) (record + 0x00))) - ((((s32) length) >> 1) * 4);
+        while ((*((s32 *) (record + 0x04))) < 0)
+        {
+          *((s32 *) (record + 0x04)) += *((s32 *) (record + 0x08));
+        }
 
-    for (channel = 0; channel < 3; channel++) {
-        for (sub = 0; sub < 3; sub++) {
-            index = channel * 3 + sub;
-            record = data + index * 0x14;
-            length = lbl_802A4570[sub] + 2;
-            size = length * 4;
-            *(u32 *)(record + 0xBC) = size;
-            *(void **)(record + 0xC0) = fn_802637A4(size);
-            memset(*(void **)(record + 0xC0), 0, size);
-            *(f32 *)(record + 0xC4) = lbl_8036C3A8;
-            *(s32 *)(record + 0xB8) = *(s32 *)(record + 0xB4) - ((s32)length >> 1) * 4;
-            while (*(s32 *)(record + 0xB8) < 0) *(s32 *)(record + 0xB8) += *(s32 *)(record + 0xBC);
-            *(s32 *)(record + 0xB4) = 0;
-            *(s32 *)(record + 0xB8) = 0;
-            *(s32 *)(record + 0xB8) = *(s32 *)(record + 0xB4) - (s32)(lbl_802A4570[sub] * 4);
-            while (*(s32 *)(record + 0xB8) < 0) *(s32 *)(record + 0xB8) += *(s32 *)(record + 0xBC);
-            value = (f32)fmod(lbl_8036C3C0, (f32)((s32)lbl_802A4570[sub] * -3) / frequency);
-            *(f32 *)(data + index * 4 + 0x16C) = value;
+        *((s32 *) (record + 0x00)) = 0;
+        *((s32 *) (record + 0x04)) = 0;
+        *((s32 *) (record + 0x04)) = (*((s32 *) (record + 0x00))) - ((s32) (lbl_802A4570[sub2 + 3] * 4));
+        while ((*((s32 *) (record + 0x04))) < 0)
+        {
+          *((s32 *) (record + 0x04)) += *((s32 *) (record + 0x08));
         }
-        { u8 sub2;
-        for (sub2 = 0; sub2 < 2; sub2++) {
-            index = channel * 3 + sub2;
-            length = lbl_802A4570[sub2 + 3] + 2;
-            record = data + index * 0x14;
-            size = length * 4;
-            *(u32 *)(record + 0x08) = size;
-            *(void **)(record + 0x0C) = fn_802637A4(size);
-            memset(*(void **)(record + 0x0C), 0, size);
-            *(f32 *)(record + 0x10) = lbl_8036C3A8;
-            *(s32 *)(record + 0x04) = *(s32 *)(record + 0x00) - ((s32)length >> 1) * 4;
-            while (*(s32 *)(record + 0x04) < 0) *(s32 *)(record + 0x04) += *(s32 *)(record + 0x08);
-            *(s32 *)(record + 0x00) = 0;
-            *(s32 *)(record + 0x04) = 0;
-            *(s32 *)(record + 0x04) = *(s32 *)(record + 0x00) - (s32)(lbl_802A4570[sub2 + 3] * 4);
-            while (*(s32 *)(record + 0x04) < 0) *(s32 *)(record + 0x04) += *(s32 *)(record + 0x08);
-        }
-        }
-        length = lbl_802A4570[channel + 5] + 2;
-        record = data + channel * 0x3C;
-        size = length * 4;
-        *(u32 *)(record + 0x30) = size;
-        *(void **)(record + 0x34) = fn_802637A4(size);
-        memset(*(void **)(record + 0x34), 0, size);
-        *(f32 *)(record + 0x38) = lbl_8036C3A8;
-        *(s32 *)(record + 0x2C) = *(s32 *)(record + 0x28) - ((s32)length >> 1) * 4;
-        while (*(s32 *)(record + 0x2C) < 0) *(s32 *)(record + 0x2C) += *(s32 *)(record + 0x30);
-        *(s32 *)(record + 0x28) = 0;
-            *(s32 *)(record + 0x2C) = 0;
-        *(s32 *)(record + 0x2C) = *(s32 *)(record + 0x28) - (s32)(lbl_802A4570[channel + 5] * 4);
-        while (*(s32 *)(record + 0x2C) < 0) *(s32 *)(record + 0x2C) += *(s32 *)(record + 0x30);
-        *(f32 *)(data + channel * 4 + 0x190) = lbl_8036C3A8;
+
+      }
+
     }
-    *(f32 *)(data + 0x168) = arg1;
-    *(f32 *)(data + 0x19C) = arg3;
-    *(f32 *)(data + 0x1A8) = arg6;
-    *(f32 *)(data + 0x1A0) = arg4;
-    if (*(f32 *)(data + 0x1A0) < lbl_8036C3C8) {
-        *(f32 *)(data + 0x1A0) = lbl_8036C3C8;
+    record = data + (channel * 0x3C);
+    new_var = record;
+    length = lbl_802A4570[channel + 5] + 2;
+    new_var2 = &new_var;
+    size = length * 4;
+    *((u32 *) (record + 0x30)) = size;
+    *((void **) (new_var + 0x34)) = fn_802637A4(size);
+    memset(*((void **) (new_var + 0x34)), 0, size);
+    *((f32 *) (new_var + 0x38)) = lbl_8036C3A8;
+    *((s32 *) (record + 0x2C)) = (*((s32 *) ((*new_var2) + 0x28))) - ((((s32) length) >> 1) * 4);
+    while ((*((s32 *) (record + 0x2C))) < 0)
+    {
+      *((s32 *) (new_var + 0x2C)) += *((s32 *) (new_var + 0x30));
     }
-    value = lbl_8036C3C8 + lbl_8036C3CC * *(f32 *)(data + 0x1A0);
-    *(f32 *)(data + 0x1A0) = lbl_8036C3AC - value;
-    if (lbl_8036C3A8 != arg5) {
-        value = lbl_8036C3BC * arg5;
-        *(u32 *)(data + 0x1A4) = (u32)(s32)value;
-        for (channel = 0; channel < 3; channel++) {
-            void *buffer = fn_802637A4(*(u32 *)(data + 0x1A4) * 4);
-            record = data + channel * 4;
-            *(void **)(record + 0x1AC) = buffer;
-            memset(*(void **)(record + 0x1AC), 0, *(u32 *)(data + 0x1A4) * 4);
-            *(void **)(record + 0x1B8) = *(void **)(record + 0x1AC);
-        }
-    } else {
-        *(u32 *)(data + 0x1A4) = 0;
-        *(u32 *)(data + 0x1B8) = 0;
-        *(u32 *)(data + 0x1AC) = 0;
-        *(u32 *)(data + 0x1BC) = 0;
-        *(u32 *)(data + 0x1B0) = 0;
-        *(u32 *)(data + 0x1C0) = 0;
-        *(u32 *)(data + 0x1B4) = 0;
+
+    *((s32 *) (new_var + 0x28)) = 0;
+    *((s32 *) (record + 0x2C)) = 0;
+    *((s32 *) (record + 0x2C)) = (*((s32 *) (new_var + 0x28))) - ((s32) (lbl_802A4570[channel + 5] * 4));
+    while ((*((s32 *) (new_var + 0x2C))) < 0)
+    {
+      *((s32 *) (new_var + 0x2C)) += *((s32 *) (record + 0x30));
     }
-    return 1;
+
+    *((f32 *) ((data + (channel * 4)) + 0x190)) = lbl_8036C3A8;
+  }
+
+  *((f32 *) (data + 0x168)) = arg1;
+  new_var3 = data;
+  *((f32 *) (data + 0x19C)) = arg3;
+  *((f32 *) (data + 0x1A8)) = arg6;
+  *((f32 *) (data + 0x1A0)) = arg4;
+  value = *((f32 *) (data + 0x1A0));
+  if (lbl_8036C3C8 > value)
+  {
+    *((f32 *) (data + 0x1A0)) = lbl_8036C3C8;
+  }
+  value = lbl_8036C3C8 + (lbl_8036C3CC * (*((f32 *) (data + 0x1A0))));
+  *((f32 *) (data + 0x1A0)) = lbl_8036C3AC - value;
+  if (lbl_8036C3A8 != arg5)
+  {
+    value = lbl_8036C3BC * arg5;
+    *((u32 *) (data + 0x1A4)) = (u32) ((s32) value);
+    for (channel = 0; channel < 3; channel++)
+    {
+      void *buffer = fn_802637A4((*((u32 *) (data + 0x1A4))) * 4);
+      record = data + (channel * 4);
+      *((void **) (record + 0x1AC)) = buffer;
+      memset(*((void **) (record + 0x1AC)), 0, (*((u32 *) (data + 0x1A4))) * 4);
+      *((void **) (record + 0x1B8)) = *((void **) (record + 0x1AC));
+    }
+
+  }
+  else
+  {
+    *((u32 *) (data + 0x1A4)) = 0;
+    *((u32 *) (data + 0x1B8)) = 0;
+    *((u32 *) (data + 0x1AC)) = 0;
+    *((u32 *) (data + 0x1BC)) = (*((u32 *) (data + 0x1C0)) = 0);
+    *((u32 *) (data + 0x1B0)) = 0;
+    *((u32 *) (new_var3 + 0x1B4)) = 0;
+  }
+  return 1;
 }
 #pragma pop
 
