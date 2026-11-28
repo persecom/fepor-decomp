@@ -232,7 +232,7 @@ void fn_8005B010(void *file, s32 line, s32 kind, char *format, ...) {
     s32 fn_8005B42C(u32 *, u32);
     s32 fn_8005B448(s32, s32, s32 *, u8 (*)(s32,s32));
     void DebugPrint(const char *, ...);
-    void *fn_80205B50(void);
+    u32 fn_80205B50(void);
     s32 vsprintf(char *, const char *, void *);
     void fn_800056AC(void);
     void fn_80005720(u16, s32);
@@ -274,7 +274,7 @@ void fn_8005B010(void *file, s32 line, s32 kind, char *format, ...) {
     DebugPrint(lbl_8026AEA8 + 0x212);
     DebugPrint(lbl_8026AEA8 + 0x231);
     count = 0;
-    frame = fn_80205B50();
+    frame = (void *)fn_80205B50();
     table = lbl_802F0398;
     while (frame && frame != (void *)-1 && count++ < 16) {
         address = M2C_FIELD(frame, s32 *, 4);

@@ -1622,20 +1622,20 @@ typedef struct { s32 x0; u8 pad0[0x1c]; void *x20; u8 pad1[0x1c]; s32 x40; u8 pa
 static inline void *LoadFile_800B34B0(const char *name) {
     extern s32 lbl_8036780C;
     extern u8 Sound_str[];
-    void *fn_800B4A84(const char *, s32, s32);
-    u32 fn_800B49C8(void *);
+    void *fn_800B4A84(void *, s32, s32);
+    s32 fn_800B49C8(void *);
     void *fn_800C4638(u32, const char *, s32);
     u32 OSGetResetCode(void);
     void fn_800062EC(void *, u32, u32);
     void DCFlushRange(void *, u32);
-    s32 fn_800B4A14(void *, void *, u32, s32);
+    s32 fn_800B4A14(void *, s32, s32, s32);
     void fn_800C4588(void *);
     void fn_800B49D0(void *);
-    void *f = fn_800B4A84(name, 2, 0);
+    void *f = fn_800B4A84((void *)name, 2, 0);
     u32 size;
     void *buf;
     if (f == 0) return 0;
-    size = fn_800B49C8(f);
+    size = (u32)fn_800B49C8(f);
     if (size == 0) return 0;
     size = (size + 0x1f) & ~0x1f;
     buf = fn_800C4638(size, (const char *)Sound_str + 0x2E, 0);
@@ -1644,7 +1644,7 @@ static inline void *LoadFile_800B34B0(const char *name) {
     if ((OSGetResetCode() >> 31) && (OSGetResetCode() & 0x100)) {
         fn_800062EC(buf, 0x81200000 - size, size);
         DCFlushRange(buf, size);
-    } else if (fn_800B4A14(f, buf, size, 0) <= 0) {
+    } else if (fn_800B4A14(f, (s32)buf, (s32)size, 0) <= 0) {
         fn_800C4588(buf);
         return 0;
     }

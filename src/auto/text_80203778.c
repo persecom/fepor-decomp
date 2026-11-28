@@ -2218,7 +2218,7 @@ notexc:
     rfi
 }
 
-asm u32 fn_80205B50() {
+asm u32 fn_80205B50(void) {
     nofralloc
     mr r3, r1
     blr
