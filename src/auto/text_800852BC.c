@@ -186,7 +186,6 @@ void Ui_DrawUnitInfo(void *proc) {
 #pragma push
 #pragma optimization_level 3
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 void fn_8008563C(u8 *arg0, f32 x, f32 y, f32 w, f32 h) {
     typedef struct { u8 r, g, b, a; } Color;
     void fn_8000A258(void);
