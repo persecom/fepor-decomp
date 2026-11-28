@@ -4961,7 +4961,7 @@ void fn_801D37CC(void *arg0) {
     fn_801620AC();
     M2C_FIELD(arg0, s32 *, 0x44) = Archive_Load();
     fn_80162054();
-    gUiInputFlags &= 0xFFFFFFFC;
+    gUiInputFlags &= ~3;
 }
 
 void fn_801D3810(s32 arg0) {
