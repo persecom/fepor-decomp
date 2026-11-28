@@ -1,6 +1,5 @@
 /* Functions from 0x801B3258 to 0x801E4380, found by decomp-toolkit. */
 #include "common.h"
-static inline s32 Pad_Held(u8 *pad) { return *(s32 *)(pad + 4); }
 static inline u8 *Battle_FindEligibleUnit(void) {
     extern u8 gBattle[];
     u8 *unit;
@@ -841,8 +840,6 @@ static inline void fn_801C77D0_free(void *arg0, s32 zero) {
 #pragma push
 #pragma peephole on
 void fn_801C9170(void *arg0) {
-    register s32 held asm("r5");
-    register u8 b0 asm("r6");
     void Process_ClearFunc(void *);
     void Ui_PlaySeCue(void *, s32);
     void fn_801E3560(void *, u8, u8, u8);
@@ -853,16 +850,18 @@ void fn_801C9170(void *arg0) {
     extern void *gPadInput;
     extern s8 lbl_803682B0;
     extern s8 lbl_803682B1;
+    void *self;
     u8 b2;
     u8 b1;
+    u8 b0;
+    s32 held;
     s32 trig;
     s32 buttons;
     void *obj;
-    void *self;
 
     self = arg0;
     b0 = lbl_803682B0;
-    held = *(s32 *)((u8 *)gPadInput + 4);
+    held = Pad_Held((u8 *)gPadInput);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
     trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
 
