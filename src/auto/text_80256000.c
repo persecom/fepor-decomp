@@ -4549,7 +4549,7 @@ static inline u32 Sound_ClampU8_8025DBF4(s32 x) {
     return (u8)x <= 0x7F ? (u32)x : 0x7FU;
 }
 
-static inline void Sound_ApplyVoiceParams_8025DBF4(u8 *voice, f32 fvol, f32 fpan, f32 fspan, f32 fvar, f32 ftime) {
+static inline void Sound_ApplyVoiceParams_8025DBF4(u8 *voice, f32 fvol, f32 ftime, f32 fvar, f32 fspan, f32 fpan) {
     void Sound_SetParamU8(s32, u8, u32);
     void Sound_SetParamU16(s32, u8, u32);
     extern const f32 lbl_8036C2E0;
