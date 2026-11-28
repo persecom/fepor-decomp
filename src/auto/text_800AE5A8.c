@@ -710,6 +710,7 @@ void fn_800AF0B4(void) {
         off2 += 0x13C;
     } while (i < 3);
 }
+#pragma use_lmw_stmw reset
 void fn_800B16EC(void *arg0) {
     M2C_UNK fn_800B1720(M2C_UNK, s32);
     fn_800B1720(0, *M2C_FIELD(arg0, s32 **, 4) + 0x40);
