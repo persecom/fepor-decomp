@@ -260,7 +260,7 @@ extern const f32 lbl_80369844;
         temp_f31 = *(f32 *)(arg0 + 0x30);
         temp_f29 = lbl_80369804 + *(f32 *)(arg0 + 0x34);
         temp_r26 = *(u32 *)(arg0 + 0x38);
-        Ui_DrawTiledBattleRow(temp_r26,temp_r25,var_r31,temp_f31,temp_f29);
+        Ui_DrawTiledBattleRow(temp_r25,temp_r26,var_r31,temp_f31,temp_f29);
         battle = gBattleState;
         if (*(s16 *)(battle + 0x12) != 0) {
             temp_f29 = *(f32 *)(arg0 + 0x30);
