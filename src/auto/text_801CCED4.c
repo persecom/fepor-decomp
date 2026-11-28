@@ -1266,16 +1266,17 @@ extern "C" void fn_801CD940(void *arg0, void *arg1)
 }
 #pragma cplusplus off
 static inline void NameEntry_CopyPair(u8 *dst, u8 *src) {
-    u8 c0 = src[0];
-    u8 c1 = src[1];
-    dst[1] = c1;
-    dst[0] = c0;
+    u8 tmp[2];
+    tmp[0] = src[0];
+    tmp[1] = src[1];
+    dst[0] = tmp[0];
+    dst[1] = tmp[1];
 }
 static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[0] = c0;
     dst[1] = c1;
 }
-#pragma opt_strength_reduction off
+#pragma peephole on
 void *NameEntry_InsertChar(void *a, u8 *b)
 {
   u8 *self;
