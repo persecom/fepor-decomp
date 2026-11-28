@@ -927,7 +927,7 @@ void fn_80248D28(s32 arg0)
     u16 sp8;
     u8 *p;
     s32 i;
-    s32 delta;
+    s32 finalPitch;
     s32 pitch;
     u8 *voice;
     s32 t;
@@ -935,7 +935,7 @@ s32 bend;
     s32 t2;
     u16 w;
     u32 modulation;
-    s32 finalPitch;
+    s32 delta;
     u64 flags;
     u64 now;
 
@@ -1189,7 +1189,7 @@ void fn_8024946C(s32 arg0)
         goto finish;
     }
 
-    timestamp = ((u64)(u32)lbl_803689B8 << 32) | (u32)lbl_803689BC;
+    timestamp = ((u64)(u32)lbl_803689B8 << 32) + (u32)lbl_803689BC;
     previousTimestamp = *(u64 *)(voice + 0x2C);
     delta = (u32)(timestamp - previousTimestamp);
     *(u64 *)(voice + 0x2C) = timestamp;
