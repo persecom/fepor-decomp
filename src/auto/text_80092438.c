@@ -1314,6 +1314,7 @@ s32 Unit_TryEquipItem(s32 unit, void *item) {
 #pragma optimization_level 4
 #pragma opt_propagation off
 #pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void *fn_80094CDC(void *arg0, s32 arg1) {
     Unk80037BD0 *Unit_GetHeldItemSlot(void *, s32);
     u8 fn_800940B0(void *, void *);
