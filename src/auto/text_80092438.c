@@ -1313,154 +1313,94 @@ s32 Unit_TryEquipItem(s32 unit, void *item) {
 #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void *fn_80094CDC(void *arg0, s32 arg1) {
-    void **Unit_GetHeldItemSlot(void *, s32);
+    Unk80037BD0 *Unit_GetHeldItemSlot(void *, s32);
     u8 fn_800940B0(void *, void *);
     void *fn_8009542C(void *, s32);
     u8 Status_Test(void *, s32);
-    void **slot;
     void *obj;
-    u8 ok;
-    u8 result;
-    u64 flags;
-    s32 var_r29;
-    s32 var_r30;
-    void *entry;
+    Unk80037BD0 *slot;
+    s32 i;
 
     if (arg1 < 4) {
         if (Status_Test((u8 *)arg0 + 0x1BC, 8) != 0) {
             return Unit_GetHeldItemSlot(arg0, 0);
         }
-        var_r30 = 0;
-        var_r29 = 0;
+        i = 0;
         do {
-            slot = Unit_GetHeldItemSlot(arg0, var_r30);
-            {
-                u8 t = *((u8 *)slot + 5);
-                var_r30 += 1;
-                *((u8 *)slot + 5) = (u8)__rlwimi(t, var_r29, 7, 24, 24);
-            }
-        } while (var_r30 < 4);
+            slot = Unit_GetHeldItemSlot(arg0, i);
+            slot->unk5_bit7 = 0;
+            i++;
+        } while (i < 4);
         if (arg1 >= 0) {
             slot = Unit_GetHeldItemSlot(arg0, arg1);
-            obj = *slot;
-            result = 0;
-            flags = *(u64 *)((u8 *)obj + 0x38);
-            if ((flags & 1) == 0) {
-            } else if (fn_800940B0(arg0, obj) == 0) {
-                result = 0;
-            } else {
-                result = 1;
-            }
-            if (result == 0) {
+            if (!Unit_CanEquipWeapon(arg0, (void *)slot->unk0)) {
                 return NULL;
             }
         } else {
-            var_r30 = 0;
-            for (;;) {
-                slot = Unit_GetHeldItemSlot(arg0, var_r30);
-                obj = *slot;
+            i = 0;
+            do {
+                u64 flags;
+                slot = Unit_GetHeldItemSlot(arg0, i);
+                obj = (void *)slot->unk0;
                 if (((u32)(-(s32)obj | (s32)obj) >> 31) == 0) {
-                    return NULL;
-                }
-                result = 0;
-                ok = 1;
-                flags = *(u64 *)((u8 *)obj + 0x38);
-                if ((flags & 1) == 0) {
-                } else {
-                    if (flags & 0x200) {
-                        if (Status_Test((u8 *)arg0 + 0x1BC, 9) != 0) {
-                            ok = 1;
-                        } else {
-                            ok = 0;
-                        }
-                    } else if (((*(u8 *)((u8 *)arg0 + 0x1A5) >> 4) & 7) == 0) {
-                    } else if (flags & 2) {
-                        ok = 0;
-                    } else if (flags & 4) {
-                        ok = 0;
-                    } else if (flags & 0x40) {
-                    }
-                    if (ok == 0) {
-                        result = 0;
-                    } else if (fn_800940B0(arg0, obj) == 0) {
-                        result = 0;
-                    } else {
-                        result = 1;
-                    }
-                }
-                if (result != 0) {
                     break;
                 }
-                var_r30 += 1;
-                if (var_r30 >= 4) {
-                    return NULL;
+                flags = *(u64 *)((u8 *)obj + 0x38);
+                if (Unit_CheckItemMask(arg0, obj, flags, 1)) {
+                    goto equip;
                 }
-            }
+                i++;
+            } while (i < 4);
+            return NULL;
         }
-        {
-            u8 t = *((u8 *)slot + 5);
-            s32 one = 1;
-            *((u8 *)slot + 5) = (u8)__rlwimi(t, one, 7, 24, 24);
-        }
+equip:
+        slot->unk5_bit7 = 1;
         return fn_8009542C(arg0, -1);
     }
 
-    var_r29 = 0;
-    {
-        u8 t;
-        t = *((u8 *)arg0 + 0x1F1);
-        *((u8 *)arg0 + 0x1F1) = (u8)__rlwimi(t, var_r29, 7, 24, 24);
-        t = *((u8 *)arg0 + 0x1F9);
-        *((u8 *)arg0 + 0x1F9) = (u8)__rlwimi(t, var_r29, 7, 24, 24);
-        t = *((u8 *)arg0 + 0x201);
-        *((u8 *)arg0 + 0x201) = (u8)__rlwimi(t, var_r29, 7, 24, 24);
-        t = *((u8 *)arg0 + 0x209);
-        *((u8 *)arg0 + 0x209) = (u8)__rlwimi(t, var_r29, 7, 24, 24);
-    }
+    ((Unk80037BD0 *)((u8 *)arg0 + 0x1EC))->unk5_bit7 = 0;
+    ((Unk80037BD0 *)((u8 *)arg0 + 0x1F4))->unk5_bit7 = 0;
+    ((Unk80037BD0 *)((u8 *)arg0 + 0x1FC))->unk5_bit7 = 0;
+    ((Unk80037BD0 *)((u8 *)arg0 + 0x204))->unk5_bit7 = 0;
     if (arg1 - 4 >= 0) {
-        entry = (u8 *)arg0 + (((arg1 - 4) << 3) + 0x1EC);
-        obj = *(void **)entry;
-        flags = *(u64 *)((u8 *)obj + 0x38);
-        if ((flags & 0x10) == 0) {
-            result = 0;
-        } else {
+        u8 result;
+        slot = (Unk80037BD0 *)((u8 *)arg0 + (((arg1 - 4) << 3) + 0x1EC));
+        obj = (void *)slot->unk0;
+        if (*(u64 *)((u8 *)obj + 0x38) & 0x10ULL) {
             result = fn_800940B0(arg0, obj);
-        }
-        if (result != 0) {
-            u8 t = *((u8 *)entry + 5);
-            s32 one = 1;
-            *((u8 *)entry + 5) = (u8)__rlwimi(t, one, 7, 24, 24);
         } else {
-            entry = NULL;
+            result = 0;
         }
-        return entry;
-    }
-    {
-        u8 *base = arg0;
-        var_r29 = 0;
-        for (;;) {
-            obj = *(void **)(base + 0x1EC);
-            entry = base + 0x1EC;
+        if (result) {
+            slot->unk5_bit7 = 1;
+            return slot;
+        }
+        return NULL;
+    } else {
+        u8 *p;
+        i = 0;
+        p = arg0;
+        do {
+            u8 result;
+            slot = (Unk80037BD0 *)(p + 0x1EC);
+            obj = (void *)slot->unk0;
             if (((u32)(-(s32)obj | (s32)obj) >> 31) != 0) {
-                result = 0;
-                flags = *(u64 *)((u8 *)obj + 0x38);
-                if ((flags & 0x10) != 0) {
+                if (*(u64 *)((u8 *)obj + 0x38) & 0x10ULL) {
                     result = fn_800940B0(arg0, obj);
+                } else {
+                    result = 0;
                 }
-                if (result != 0) {
-                    u8 t = *((u8 *)entry + 5);
-                    s32 one = 1;
-                    *((u8 *)entry + 5) = (u8)__rlwimi(t, one, 7, 24, 24);
-                    return entry;
+                if (result) {
+                    slot->unk5_bit7 = 1;
+                    return slot;
                 }
             }
-            var_r29 += 1;
-            base += 8;
-            if (var_r29 >= 4) {
-                return NULL;
-            }
-        }
+            i++;
+            p += 8;
+        } while (i < 4);
+        return NULL;
     }
 }
 #pragma pop
