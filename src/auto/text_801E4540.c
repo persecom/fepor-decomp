@@ -8,6 +8,8 @@ static inline u8 TabMenu_MatchesEntry(s8 key, const u8 *data, s32 offset) {
  return match;
 }
 
+static inline s32 TabMenu_SignExtend8(u8 value) { return (s8)value; }
+
 typedef struct TabListIterator { void **node; } TabListIterator;
 typedef struct Key_801E9E30 { u8 value; } Key_801E9E30;
 
@@ -1956,214 +1958,275 @@ void fn_801E7FC0(void *arg0) {
     if (*(u8 *)((u8 *)self + 0x2D) == 0 && *(u8 *)((u8 *)self + 0x2E) == 0) flag = 1;
     Ui_DrawRouteIconEx(drawX, drawY, flag);
 }
-#pragma pop
-void fn_801E80B4(void *arg0) {
-    u8 fn_801E8B38(void *, void *, s8);
-    s32 Abs(s32);
-    void Process_ClearFunc(void *);
-    void Process_Goto(void *, s32);
-    void fn_80057860(void *, s16);
-    u8 Ui_IsUnitInfoPopupOpen(void *);
-    void fn_801E4900(s16 *, void *);
-    void Ui_ShowUnitInfoText(void *, void *, f32, f32);
-    void Ui_PlaySeCue(void *, s32);
-    u8 fn_801E85A4(void *, s8);
-    void *Msg_Expand(void *);
-    void TextBanner_SetString(void *, void *);
-    extern u32 *gPadInput;
-    extern u8 gUnitInfoPopup[];
-    extern u8 gTabMenuStrings[];
-    extern f64 lbl_8036B6E0;
-    s16 sp1C[2];
-    s16 sp18[2];
-    s16 sp14[2];
-    s16 sp10[2];
-    TabListIterator begin;
-    TabListIterator it;
-    s32 old33;
-    u8 *p33;
-    s32 max;
-    u8 t;
-    u32 *pad;
-    u32 cur;
-    u32 buttons;
-    u32 held;
-    s32 pos;
-    s32 tgt;
-    s32 pos32;
-    s32 tgt32;
-    void *str;
-    void **node;
-    s8 idx;
-    s8 mode;
-    u8 b;
-    s32 zero;
-    s16 scroll;
-
-    pad = gPadInput;
-    t = *(u8 *)((u8 *)arg0 + 0x33);
-    p33 = (u8 *)((u8 *)arg0 + 0x33);
-    held = *(u32 *)((u8 *)pad + 0x10);
-    old33 = (s8)t;
-    cur = *(u32 *)((u8 *)pad + 4);
-    buttons = cur & (*(u32 *)((u8 *)pad + 8) ^ cur);
-    max = *(s32 *)((u8 *)arg0 + 0x50);
-
-    if (held & 0x08000008U) {
-        t = *p33;
-        if ((s8)t == 0) {
-            if (buttons == held) {
-                *p33 = (u8)(max - 1);
-            }
-        } else {
-            *p33 = (u8)(t - 1);
-        }
-    } else if (held & 0x04000004U) {
-        t = *p33;
-        max = max - 1;
-        if ((u32)max == (u32)(s8)t) {
-            if (buttons == held) {
-                *p33 = 0;
-            }
-        } else {
-            *p33 = (u8)(t + 1);
-        }
-    }
-
-    t = *p33;
-    if (old33 != (s8)t) {
-        if (fn_801E8B38(arg0, p33, old33) != 0) {
-            if (Abs((s32)(old33 - (s8)*p33)) <= 2) {
-                pos = *(s16 *)((u8 *)arg0 + 0x36);
-                tgt = *(s16 *)((u8 *)arg0 + 0x38);
-                if (pos == tgt) {
-                    Process_ClearFunc(arg0);
-                } else {
-                    pos32 = pos;
-                    tgt32 = tgt;
-                    if ((s16)pos32 < (s16)tgt32) {
-                        *(s16 *)((u8 *)arg0 + 0x36) = (s16)(*(s16 *)((u8 *)arg0 + 0x3A) + pos);
-                    } else {
-                        *(s16 *)((u8 *)arg0 + 0x36) = (s16)(pos - *(s16 *)((u8 *)arg0 + 0x3A));
-                    }
-                    scroll = *(s16 *)((u8 *)arg0 + 0x36);
-                fn_80057860(*(void **)((u8 *)arg0 + 0x5C), scroll);
-                    if (*(s16 *)((u8 *)arg0 + 0x36) == *(s16 *)((u8 *)arg0 + 0x38)) {
-                        Process_ClearFunc(arg0);
-                    }
-                }
-                Process_Goto(arg0, 4);
-            } else if ((s8)*p33 < old33) {
-                *(s16 *)((u8 *)arg0 + 0x36) = 0;
-                *(s16 *)((u8 *)arg0 + 0x38) = 0;
-                scroll = *(s16 *)((u8 *)arg0 + 0x36);
-                fn_80057860(*(void **)((u8 *)arg0 + 0x5C), scroll);
-            } else {
-                *(s16 *)((u8 *)arg0 + 0x36) = *(s16 *)((u8 *)arg0 + 0x38);
-                scroll = *(s16 *)((u8 *)arg0 + 0x36);
-                fn_80057860(*(void **)((u8 *)arg0 + 0x5C), scroll);
-            }
-        }
-        if (Ui_IsUnitInfoPopupOpen(gUnitInfoPopup) != 0) {
-            fn_801E4900(sp14, arg0);
-            str = NULL;
-            *(s32 *)sp1C = *(s32 *)sp14;
-            switch ((s8)*(u8 *)((u8 *)arg0 + 0x31)) {
-            case 0:
-                str = gTabMenuStrings + 0x15B;
-                break;
-            case 1:
-                str = gTabMenuStrings + 0x166;
-                break;
-            }
-            Ui_ShowUnitInfoText(gUnitInfoPopup, str, (f32)sp1C[0], (f32)sp1C[1]);
-        }
-        Ui_PlaySeCue(gTabMenuStrings + 0x199, 0x64);
-        return;
-    }
-
-    if (buttons & 0x01000001U) {
-        begin.node = *(void ***)((u8 *)arg0 + 0x58);
-        it = begin;
-        node = it.node;
-        idx = (s8)t;
-        if (idx >= 0) {
-            while (idx > 0) {
-                node = (void **)node[1];
-                idx--;
-            }
-        } else {
-            while (idx < 0) {
-                node = (void **)*node;
-                idx++;
-            }
-        }
-        mode = (s8)*(u8 *)((u8 *)arg0 + 0x30);
-        switch (mode) {
-        case 0:
-            b = ((u8 *)node[2])[2];
-            break;
-        case 1:
-            b = ((u8 *)node[2])[1];
-            break;
-        case 2:
-            b = ((u8 *)node[2])[4];
-            break;
-        }
-        *(u8 *)((u8 *)arg0 + 0x32) = b;
-        zero = 0;
-        *(u8 *)((u8 *)arg0 + 0x31) = (u8)zero;
-        switch (zero) {
-        case 0:
-            TextBanner_SetString(*(void **)((u8 *)arg0 + 0x60), Msg_Expand(gTabMenuStrings + 0x182));
-            break;
-        case 1:
-            TextBanner_SetString(*(void **)((u8 *)arg0 + 0x60), Msg_Expand(gTabMenuStrings + 0x18D));
-            break;
-        }
-        if (fn_801E85A4(arg0, (s8)*(u8 *)((u8 *)arg0 + 0x32)) != 0) {
-            *(s16 *)((u8 *)arg0 + 0x3A) = 0x10;
-            pos = *(s16 *)((u8 *)arg0 + 0x36);
-            tgt = *(s16 *)((u8 *)arg0 + 0x38);
-            if (pos == tgt) {
-                Process_ClearFunc(arg0);
-            } else {
-                pos32 = pos;
-                tgt32 = tgt;
-                if ((s16)pos32 < (s16)tgt32) {
-                    *(s16 *)((u8 *)arg0 + 0x36) = (s16)(*(s16 *)((u8 *)arg0 + 0x3A) + pos);
-                } else {
-                    *(s16 *)((u8 *)arg0 + 0x36) = (s16)(pos - *(s16 *)((u8 *)arg0 + 0x3A));
-                }
-                scroll = *(s16 *)((u8 *)arg0 + 0x36);
-                fn_80057860(*(void **)((u8 *)arg0 + 0x5C), scroll);
-                if (*(s16 *)((u8 *)arg0 + 0x36) == *(s16 *)((u8 *)arg0 + 0x38)) {
-                    Process_ClearFunc(arg0);
-                }
-            }
-            Process_Goto(arg0, 4);
-        }
-        if (Ui_IsUnitInfoPopupOpen(gUnitInfoPopup) != 0) {
-            fn_801E4900(sp10, arg0);
-            str = NULL;
-            *(s32 *)sp18 = *(s32 *)sp10;
-            switch ((s8)*(u8 *)((u8 *)arg0 + 0x31)) {
-            case 0:
-                str = gTabMenuStrings + 0x15B;
-                break;
-            case 1:
-                str = gTabMenuStrings + 0x166;
-                break;
-            }
-            Ui_ShowUnitInfoText(gUnitInfoPopup, str, (f32)sp18[0], (f32)sp18[1]);
-        }
-        Ui_PlaySeCue(gTabMenuStrings + 0x13F, 0x64);
-    }
-}
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 2
 #pragma opt_common_subs off
 #pragma opt_propagation off
+void fn_801E80B4(void *arg0)
+{
+  u8 fn_801E8B38(void *, void *, s32);
+  s32 Abs(s32);
+  void Process_ClearFunc(void *);
+  void Process_Goto(void *, s32);
+  void fn_80057860(void *, s16);
+  u8 *new_var;
+  u8 Ui_IsUnitInfoPopupOpen(void *);
+  void fn_801E4900(s16 *, void *);
+  void Ui_ShowUnitInfoText(void *, void *, f32, f32);
+  void Ui_PlaySeCue(void *, s32);
+  u8 fn_801E85A4(void *, s8);
+  u8 *new_var2;
+  void *Msg_Expand(void *);
+  void TextBanner_SetString(void *, void *);
+  extern u32 *gPadInput;
+  extern u8 gUnitInfoPopup[];
+  extern u8 gTabMenuStrings[];
+  extern f64 lbl_8036B6E0;
+  s16 sp1C[2];
+  s16 sp18[2];
+  s16 sp14[2];
+  s16 sp10[2];
+  TabListIterator begin;
+  TabListIterator it;
+  s32 old33;
+  u8 *p33;
+  s32 max;
+  u8 t;
+  u32 *pad;
+  u32 held;
+  u32 cur;
+  u32 buttons;
+  s32 pos;
+  s32 tgt;
+  s32 pos32;
+  s32 tgt32;
+  void *str;
+  void **node;
+  s8 idx;
+  s8 mode;
+  u8 b;
+  s32 zero;
+  s16 scroll;
+  pad = gPadInput;
+  t = *((u8 *) (((u8 *) arg0) + 0x33));
+  p33 = (u8 *) (((u8 *) arg0) + 0x33);
+  held = *((u32 *) (((u8 *) pad) + 0x10));
+  old33 = (s8) t;
+  cur = *((u32 *) (((u8 *) pad) + 4));
+  buttons = cur & ((*((u32 *) (((u8 *) pad) + 8))) ^ cur);
+  max = *((s32 *) (((u8 *) arg0) + 0x50));
+  if (held & 0x08000008U)
+  {
+    t = *p33;
+    if (((s8) t) == 0)
+    {
+      if (buttons == held)
+      {
+        *p33 = (u8) (max - 1);
+      }
+    }
+    else
+    {
+      *p33 = (u8) (t - 1);
+    }
+  }
+  else
+    if (held & 0x04000004U)
+  {
+    t = *p33;
+    max = max - 1;
+    if (((u32) max) == ((u32) ((s8) t)))
+    {
+      if (buttons == held)
+      {
+        *p33 = 0;
+      }
+    }
+    else
+    {
+      *p33 = (u8) (t + 1);
+    }
+  }
+  t = *p33;
+  if (old33 != ((s8) t))
+  {
+    if (fn_801E8B38(arg0, p33, old33))
+    {
+      if (Abs((s32) (old33 - ((s8) (*p33)))) <= 2)
+      {
+        pos = *((s16 *) (((u8 *) arg0) + 0x36));
+        tgt = *((s16 *) (((u8 *) arg0) + 0x38));
+        if (pos == tgt)
+        {
+          Process_ClearFunc(arg0);
+        }
+        else
+        {
+          pos32 = pos;
+          tgt32 = tgt;
+          if (((s16) pos32) < ((s16) tgt32))
+          {
+            *((s16 *) (((u8 *) arg0) + 0x36)) = (s16) ((*((s16 *) (((u8 *) arg0) + 0x3A))) + pos);
+          }
+          else
+          {
+            *((s16 *) (((u8 *) arg0) + 0x36)) = (s16) (pos - (*((s16 *) (((u8 *) arg0) + 0x3A))));
+          }
+          scroll = *((s16 *) (((u8 *) arg0) + 0x36));
+          fn_80057860(*((void **) (((u8 *) arg0) + 0x5C)), scroll);
+          if ((*((s16 *) (((u8 *) arg0) + 0x36))) == (*((s16 *) (((u8 *) arg0) + 0x38))))
+          {
+            Process_ClearFunc(arg0);
+          }
+        }
+        Process_Goto(arg0, 4);
+      }
+      else
+        if (((s8) (*p33)) < old33)
+      {
+        *((s16 *) (((u8 *) arg0) + 0x36)) = 0;
+        *((s16 *) (((u8 *) arg0) + 0x38)) = 0;
+        scroll = *((s16 *) (((u8 *) arg0) + 0x36));
+        fn_80057860(*((void **) (((u8 *) arg0) + 0x5C)), scroll);
+      }
+      else
+      {
+        *((s16 *) ((new_var2 = (u8 *) arg0) + 0x36)) = *((s16 *) (((u8 *) arg0) + 0x38));
+        scroll = *((s16 *) (((u8 *) arg0) + 0x36));
+        fn_80057860(*((void **) (((u8 *) arg0) + 0x5C)), scroll);
+      }
+    }
+    if (Ui_IsUnitInfoPopupOpen(gUnitInfoPopup) != 0)
+    {
+      fn_801E4900(sp14, arg0);
+      str = NULL;
+      *((s32 *) sp1C) = *((s32 *) sp14);
+      switch ((s8) (*((u8 *) (((u8 *) arg0) + 0x31))))
+      {
+        case 0:
+          str = gTabMenuStrings + 0x15B;
+          break;
+
+        case 1:
+          str = gTabMenuStrings + 0x166;
+          break;
+
+      }
+
+      Ui_ShowUnitInfoText(gUnitInfoPopup, str, (f32) sp1C[0], (f32) sp1C[1]);
+    }
+    Ui_PlaySeCue(gTabMenuStrings + 0x199, 0x64);
+    return;
+  }
+  if (buttons & 0x01000001U)
+  {
+    begin.node = *((void ***) (((u8 *) arg0) + 0x58));
+    it = begin;
+    node = it.node;
+    idx = (s8) t;
+    if (idx >= 0)
+    {
+      while (idx > 0)
+      {
+        node = (void **) node[1];
+        idx--;
+      }
+
+    }
+    else
+    {
+      while (idx < 0)
+      {
+        node = (void **) (*node);
+        idx++;
+      }
+
+    }
+    mode = (s8) (*((u8 *) (((u8 *) arg0) + 0x30)));
+    switch (mode)
+    {
+      case 0:
+        b = ((u8 *) node[2])[2];
+        break;
+
+      case 1:
+        b = ((u8 *) node[2])[1];
+        break;
+
+      case 2:
+        b = ((u8 *) node[2])[4];
+        break;
+
+    }
+
+    *((u8 *) (((u8 *) arg0) + 0x32)) = b;
+    zero = 0;
+    *((u8 *) (((u8 *) arg0) + 0x31)) = (u8) zero;
+    switch (zero)
+    {
+      case 0:
+        TextBanner_SetString(*((void **) (((u8 *) arg0) + 0x60)), Msg_Expand(gTabMenuStrings + 0x182));
+        break;
+
+      case 1:
+        TextBanner_SetString(*((void **) (((u8 *) arg0) + 0x60)), Msg_Expand(new_var = gTabMenuStrings + 0x18D));
+        break;
+
+    }
+
+    if (fn_801E85A4(arg0, (s8) (*((u8 *) (((u8 *) arg0) + 0x32)))) != 0)
+    {
+      *((s16 *) (((u8 *) arg0) + 0x3A)) = 0x10;
+      pos = *((s16 *) (((u8 *) arg0) + 0x36));
+      tgt = *((s16 *) (((u8 *) arg0) + 0x38));
+      if (pos == tgt)
+      {
+        Process_ClearFunc(arg0);
+      }
+      else
+      {
+        pos32 = pos;
+        tgt32 = tgt;
+        if (((s16) pos32) < ((s16) tgt32))
+        {
+          *((s16 *) (((u8 *) arg0) + 0x36)) = (s16) ((*((s16 *) (((u8 *) arg0) + 0x3A))) + pos);
+        }
+        else
+        {
+          *((s16 *) (((u8 *) arg0) + 0x36)) = (s16) (pos - (*((s16 *) (((u8 *) arg0) + 0x3A))));
+        }
+        scroll = *((s16 *) (((u8 *) arg0) + 0x36));
+        fn_80057860(*((void **) (((u8 *) arg0) + 0x5C)), scroll);
+        if ((*((s16 *) (((u8 *) arg0) + 0x36))) == (*((s16 *) (((u8 *) arg0) + 0x38))))
+        {
+          Process_ClearFunc(arg0);
+        }
+      }
+      Process_Goto(arg0, 4);
+    }
+    if (Ui_IsUnitInfoPopupOpen(gUnitInfoPopup) != 0)
+    {
+      fn_801E4900(sp10, arg0);
+      str = NULL;
+      *((s32 *) sp18) = *((s32 *) sp10);
+      switch ((s8) (*((u8 *) (((u8 *) arg0) + 0x31))))
+      {
+        case 0:
+          str = gTabMenuStrings + 0x15B;
+          break;
+
+        case 1:
+          str = gTabMenuStrings + 0x166;
+          break;
+
+      }
+
+      Ui_ShowUnitInfoText(gUnitInfoPopup, str, (f32) sp18[0], (f32) sp18[1]);
+    }
+    Ui_PlaySeCue(gTabMenuStrings + 0x13F, 0x64);
+  }
+}
+#pragma pop
 s32 fn_801E85A4(void *arg0, s32 arg1) {
     s8 fn_801E4A60(void);
     s32 fn_801E8734(void *, s32);
