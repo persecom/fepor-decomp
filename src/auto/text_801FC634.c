@@ -297,8 +297,8 @@ void fn_801FCC68(s32 arg0) {
 #pragma optimization_level 4
 #pragma opt_strength_reduction off
 static inline void *Particle_FindFree(void **base) {
-    s32 offset;
     s32 j;
+    s32 offset;
     for (j = 0, offset = 0; j < 1024; j++, offset += 16) {
         if (*(s16 *)((u8 *)*base + offset + 12) == 0)
             return (u8 *)*base + j * 16;
