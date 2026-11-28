@@ -1151,8 +1151,8 @@ void fn_8024946C(s32 arg0)
     extern f32 lbl_8036C1F0;
 
     u8 *voice;
-    u64 timestamp;
     u64 previousTimestamp;
+    u64 timestamp;
     u64 flags64;
     u32 delta;
     u32 globalFlags;
