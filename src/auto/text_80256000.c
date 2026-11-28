@@ -4584,11 +4584,13 @@ static inline void Sound_ApplyVoiceParams_8025DBF4(u8 *voice, f32 fvol, f32 fpan
     if ((u8)ft <= 0x7F) v = (s32)ft;
     Sound_SetParamU8(handle, 0x83, v);
     ft = lbl_8036C31C * fvar;
-    Sound_SetParamU16(handle, 0x84, ft > lbl_8036C310 ? 0x3FFF : (s32)ft);
+    v = ft > lbl_8036C310 ? 0x3FFF : (s32)ft;
+    Sound_SetParamU16(handle, 0x84, v);
     if (*(u32 *)(voice + 0xC) & 0x180) {
         if (lbl_8036C2E0 != ftime) {
             ft = lbl_8036C310 * ftime;
-            Sound_SetParamU16(handle, 0x1F, ft > lbl_8036C310 ? 0x3FFF : (s32)ft);
+            v = ft > lbl_8036C310 ? 0x3FFF : (s32)ft;
+            Sound_SetParamU16(handle, 0x1F, v);
             Sound_SetParamU8(handle, 0x4F, 0x7F);
         } else {
             Sound_SetParamU8(handle, 0x4F, 0);
@@ -4774,7 +4776,7 @@ void fn_8025DBF4(void) {
         }
     }
 }
-#pragma pop
+#pragma opt_common_subs off
 void fn_8025E4E8(void) {
     void fn_8024A6F8(u32);
     void fn_8025D328(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -4881,10 +4883,10 @@ void fn_8025E4E8(void) {
                     }
                     goto next_node;
                 } else if (flags & 1) {
-                    if (fn_8025DAA0(node, volume, sp18, sp14, sp10, spC, sp8) == 0) {
-                        goto apply;
+                    if (fn_8025DAA0(node, volume, sp18, sp14, sp10, spC, sp8) != 0) {
+                        goto next_node;
                     }
-                    goto next_node;
+                    goto apply;
                 } else {
                     if (*(u8 **)(node + 8) == 0) {
                         vel = 0xFF;
@@ -5052,7 +5054,7 @@ void fn_8025E4E8(void) {
     }
     fn_8025DBF4();
 }
-#pragma pop
+#pragma opt_common_subs on
 void Sound_ApplyInitFlags(u32 arg0) {
     extern s8 lbl_80368AAF;
     extern s8 lbl_80368AB0;
