@@ -20,7 +20,6 @@ static inline u8 *Battle_FindEligibleUnit(void) {
 typedef struct StatDisplayTable { u8 pad[0x28]; s16 x[10]; s16 y[10]; u8 order[12]; } StatDisplayTable;
 static inline s16 StatDisplay_CoordAt(s16 *coords, s32 index) { return coords[index]; }
 static inline u8 StatDisplay_OrderAt(u8 *order, s32 index) { return order[index]; }
-static inline s32 Pad_HeldAt4(u8 *pad) { return *(s32 *)(pad + 4); }
 static inline s32 Ui_ScrollDirection(s16 value) {
     if (value < 0) return -1;
     return value > 0;
@@ -854,15 +853,15 @@ void fn_801C9170(void *arg0) {
     void *self;
     u8 b2;
     u8 b1;
-    s32 held;
     u8 b0;
+    s32 held;
     s32 trig;
     s32 buttons;
     void *obj;
 
     self = arg0;
     b0 = lbl_803682B0;
-    held = *(s32 *)((u8 *)gPadInput + 4);
+    held = Pad_HeldAt4((u8 *)gPadInput);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
     trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
 
