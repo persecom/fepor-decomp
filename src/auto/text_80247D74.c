@@ -1189,7 +1189,7 @@ void fn_8024946C(s32 arg0)
         goto finish;
     }
 
-    timestamp = ((u64)(u32)lbl_803689B8 << 32) + (u32)lbl_803689BC;
+    timestamp = ((u64)(u32)lbl_803689B8 << 32) | (u32)lbl_803689BC;
     previousTimestamp = *(u64 *)(voice + 0x2C);
     delta = (u32)(timestamp - previousTimestamp);
     *(u64 *)(voice + 0x2C) = timestamp;
