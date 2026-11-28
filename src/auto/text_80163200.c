@@ -6469,6 +6469,29 @@ static inline s32 SplitNewline2_8016D5A8B(const char *src, char *buf, char *line
     return hasSecond;
 }
 
+static inline s32 SplitNewline2_8016D5A8C(const char *src, char *buf, char *line1, char *line2, char **out) {
+    char *strcpy(char *, const char *);
+    void *memcpy(void *, const void *, s32);
+    char *p;
+    s32 hasSecond = 0;
+    s32 i;
+    register char *dst;
+    strcpy(buf, src);
+    dst = line1;
+    strcpy(dst, buf);
+    for (p = buf, i = 0; *p != 0; p++, i++) {
+        if (*p == '\n') {
+            memcpy(dst, buf, i);
+            dst[i] = 0;
+            strcpy(line2, p + 1);
+            hasSecond = 1;
+            break;
+        }
+    }
+    *out = dst;
+    return hasSecond;
+}
+
 void fn_8016D5A8(void *arg0, f32 farg0, f32 farg1) {
     void fn_800075D8(void);
     void fn_800076AC(u8, u8, u8, s32);
