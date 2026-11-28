@@ -1315,7 +1315,6 @@ s32 Unit_TryEquipItem(s32 unit, void *item) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-#pragma use_lmw_stmw off
 void *fn_80094CDC(void *arg0, s32 arg1) {
     Unk80037BD0 *Unit_GetHeldItemSlot(void *, s32);
     u8 fn_800940B0(void *, void *);
@@ -1368,7 +1367,10 @@ equip:
     ((Unk80037BD0 *)((u8 *)arg0 + 0x204))->unk5_bit7 = 0;
     if (arg1 - 4 >= 0) {
         u8 result;
-        slot = (Unk80037BD0 *)((u8 *)arg0 + (((arg1 - 4) << 3) + 0x1EC));
+        s32 off;
+        off = (arg1 - 4) << 3;
+        off += 0x1EC;
+        slot = (Unk80037BD0 *)((u8 *)arg0 + off);
         obj = (void *)slot->unk0;
         if (*(u64 *)((u8 *)obj + 0x38) & 0x10ULL) {
             result = fn_800940B0(arg0, obj);
