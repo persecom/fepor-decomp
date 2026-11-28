@@ -123,6 +123,16 @@ typedef struct CardCtrl {
     void *diskID;
 } CardCtrl;
 
+typedef struct {
+    u32 status;
+    u8 pad4[2];
+    u16 counter;
+    u8 pad8[8];
+    u16 blocks;
+    u8 pad12[0x76];
+    u16 *fat;
+} CardFatCtrl;
+
 void fn_80216994(void) {
 
 }
@@ -1291,8 +1301,8 @@ s32 fn_802193FC(s32 arg0, u32 arg1, void *arg2) {
 #pragma opt_lifetimes off
 s32 fn_80219514(s32 chan, u16 block, void *callback) {
     s32 fn_802195B0(s32, void *, void *);
-    u8 *card;
     u16 *fat;
+    u8 *card;
     card = (u8 *)__CARDBlock + chan * 0x110;
     if (*(s32 *)card == 0) return -3;
     fat = *(u16 **)(card + 0x88);
