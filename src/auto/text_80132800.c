@@ -1,5 +1,6 @@
 /* Functions from 0x80132800 to 0x80149F38, found by decomp-toolkit. */
 #include "common.h"
+static inline void Increment16(s16 *p) { *p = (s16)(*p + 8); }
 #pragma cplusplus on
     struct PortraitPanelObject {
         virtual void v0() = 0;
@@ -5993,8 +5994,7 @@ extern "C" void *Ui_DtorPanelB(void *self, s16 doFree) {
 }
 #pragma cplusplus reset
 
-#pragma push
-#pragma optimization_level 3
+#pragma opt_propagation on
 void fn_8013B254(void *arg0)
 {
   s16 new_var;
@@ -6015,7 +6015,7 @@ void fn_8013B254(void *arg0)
   void *q;
   void *p;
   zero = 0;
-  *((s16 *) (((s8 *) arg0) + 0x64)) = (s16) ((*((s16 *) (((s8 *) arg0) + 0x64))) + 8);
+  *((s16 *) (((s8 *) arg0) + 0x64)) = *((s16 *) (((s8 *) arg0) + 0x64)) + 8;
   new_var4 = *((s16 *) (((s8 *) arg0) + 0x12));
   x0 = new_var4;
   x1 = *((s16 *) (((s8 *) arg0) + 0x16));
@@ -6047,7 +6047,6 @@ void fn_8013B254(void *arg0)
   x1 = *((s16 *) (((s8 *) new_var3) + 0x10));
   *((s16 *) (((s8 *) new_var3) + 0x10)) = (s16) (c + ((s16) (x1 - x0)));
 }
-#pragma pop
 void fn_8013B308(void) {
 
 }
