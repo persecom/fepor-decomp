@@ -3600,7 +3600,7 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
             ((Actor *)arg0)->Unk();
             fn_8005FEE8(*(void **)((u8 *)arg0 + 0xE0), lbl_8036A1B0);
             fn_800608AC(*(void **)((u8 *)arg0 + 0xE0));
-            ((GetPosFn)((void **)*(void **)((u8 *)arg0 + 0x40))[0xE])(&sp2C, arg0, 0);
+            Actor_GetPosInline(arg0, &sp2C);
         }
     }
     *(f32 *)((u8 *)arg0 + 0x48) = f28;
