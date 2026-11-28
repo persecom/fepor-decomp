@@ -3397,8 +3397,8 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
 
     typedef void (*GetPosFn)(Vec3f *, void *, s32);
 
-    f32 f30;
     f32 f31;
+    f32 f30;
     f32 f29;
     f32 f28;
     f32 f27;
