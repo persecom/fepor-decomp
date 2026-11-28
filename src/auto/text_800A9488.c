@@ -1691,20 +1691,27 @@ void fn_800AB75C(void *arg0) {
 extern "C" void *Item_Copy(void *, void *);
 extern "C" void Item_Clear(void *);
 #pragma cplusplus off
-static inline void ABA_Repack(void *array, u8 *dst, u8 *check, s32 delta) {
+static inline void ABA_Repack(void *array, s32 dstOff) {
     typedef struct {
         u32 unk0;
         u32 unk4;
     } Item;
     void Item_Clear(void *);
     void Item_Copy(void *, void *);
+    extern u8 lbl_80312ACC[];
     Item *a = array;
-    Item *q, *qa;
+    Item *q;
+    Item *qa;
+    s32 i;
+    s32 n;
     u8 *p;
-    s32 i, n;
+    u8 *check;
+    u8 *dst;
     for (i = 0, q = a, qa = q; i < 4; i++, qa++) Item_Clear(qa);
+    check = lbl_80312ACC;
+    dst = lbl_80312ACC + dstOff;
     for (i = 0, n = 0, p = dst; i < 4; i++, p += 16, check += 16) {
-        if (*(u32 *)(check + delta + 4) != 0) {
+        if (*(u32 *)(check + dstOff + 4) != 0) {
             Item_Copy(&a[n++], p + 4);
         }
         Item_Clear(p + 4);
