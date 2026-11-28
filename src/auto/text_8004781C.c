@@ -4421,8 +4421,8 @@ static inline void *get_4F5EC_resource(void *arg0) {
   char buf[0x20];
   s32 value;
   void *resolved;
-  void *base;
   s32 idx;
+  void *base;
   void *name;
   value=get_4F5EC_id(arg0);
   base=M2C_FIELD(arg0,void **,0x18C);
