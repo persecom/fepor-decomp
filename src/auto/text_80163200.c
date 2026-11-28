@@ -5869,7 +5869,6 @@ void fn_8016C1EC(void *arg0) {
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-#pragma opt_reorder off
 void fn_8016C3C8(void *arg0) {
     void Allegiance_FillMask(s32, u8 *);
     u8 Map_IsInViewBounds(void *, u8, u8);
