@@ -19376,7 +19376,6 @@ DebugPrint(msg,gCardWork.tick/conv);
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-#pragma opt_reorder off
 void fn_800E9CE4(s32 arg0) {
     void Process_Goto(s32, s32);
     void fn_8006EEFC(void *, void *);
@@ -19513,9 +19512,8 @@ void fn_800E9CE4(s32 arg0) {
             fn_800C4588(table);
             {
                 u8 *b = gCardWork + 0x10000;
-                s32 addr = (s32)b;
                 b[-0x5FE6] = 1;
-                *(s32 *)(base - 0x5FFC) = fn_8021CAB4((void *)(addr - 0x5FE4), buf, 0x2000, 0, &Card_AsyncDone);
+                *(s32 *)(base - 0x5FFC) = fn_8021CAB4(b - 0x5FE4, buf, 0x2000, 0, &Card_AsyncDone);
                 if (*(volatile s32 *)(base - 0x5FFC) < 0) {
                     Process_Goto(self, 0x63);
                     b[-0x5FE6] = 0;
