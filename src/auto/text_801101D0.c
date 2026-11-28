@@ -3431,7 +3431,7 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
     f30 = farg0;
     {
         void *oth = *(void **)((u8 *)arg0 + 0x118);
-        ((GetPosFn)((void **)*(void **)((u8 *)oth + 0x40))[0xE])(&sp74, oth, 0);
+        Actor_GetPosInline(oth, &sp74);
     }
     f31 = *(f32 *)((u8 *)arg0 + 0x128) * f30 + sp74.x;
 
