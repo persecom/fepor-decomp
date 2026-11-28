@@ -1272,8 +1272,8 @@ static inline void NameEntry_CopyPair(u8 *dst, u8 *src) {
     dst[0] = c0;
 }
 static inline void NameEntry_CopyPairFwd(u8 *dst, u8 *src) {
-    u8 c0 = src[0];
     u8 c1 = src[1];
+    u8 c0 = src[0];
     dst[0] = c0;
     dst[1] = c1;
 }
@@ -1316,7 +1316,7 @@ void *NameEntry_InsertChar(void *a, u8 *b)
   }
   if (is_double != 0)
   {
-    NameEntry_CopyPair(p, b);
+    NameEntry_CopyPairFwd(p, b);
   }
   else
   {
