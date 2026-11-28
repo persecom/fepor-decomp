@@ -1157,8 +1157,7 @@ void fn_801FE84C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4) {
     x = arg0;
     edge = t6.w;
     right = ww - edge;
-    right += 4;
-    Prim2D_SetRect((f32)(x + right), (f32)(y + t9.h), (f32)edge, (f32)(hh - (t9.h + tA.h)));
+    Prim2D_SetRect((f32)(x + (right + 4)), (f32)(y + t9.h), (f32)edge, (f32)(hh - (t9.h + tA.h)));
     Prim2D_EndPrim();
 
     Prim2D_Begin();
