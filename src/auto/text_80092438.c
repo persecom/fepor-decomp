@@ -1311,7 +1311,7 @@ s32 Unit_TryEquipItem(s32 unit, void *item) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
