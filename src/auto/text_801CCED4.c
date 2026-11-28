@@ -1818,7 +1818,6 @@ void fn_801CEC28(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
 extern "C" void fn_801CEC68(void *arg0) {
     void *Heap_Alloc(s32);
     void *fn_801CF62C(void *,s16,s16,s16);
@@ -1845,8 +1844,7 @@ extern "C" void fn_801CEC68(void *arg0) {
     u8 *self=(u8 *)arg0;
     u8 *child;
     void *created;
-    u8 *ctx = gUiContext;
-    ctx[8]=0xF;
+    gUiContext[8]=0xF;
     p=(u8 *)Heap_Alloc(0x3C);
     if(p) {
         *(void **)p=lbl_8028FDB0;
