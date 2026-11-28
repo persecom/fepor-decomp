@@ -1562,6 +1562,7 @@ void fn_8024BC58(void *arg0) {
     fn_80261E6C(M2C_FIELD(arg0, s32 *, 0x4C), 0, M2C_FIELD(arg0, u8 *, 0x5A) << 0x10, M2C_FIELD(arg0, u8 *, 0x5B) << 0x10, lbl_8036C228 * (f32)(u32) M2C_FIELD(arg0, u8 *, 0x59), lbl_8036C228 * (f32)(u32) M2C_FIELD(arg0, u8 *, 0x5C), lbl_8036C228 * (f32)(u32) M2C_FIELD(arg0, u8 *, 0x5D), lbl_8036C228);
 }
 
+#pragma opt_lifetimes off
 void fn_8024BCE4(void)
 {
     void fn_80261730(u32, u16, void *, u32, u32, u32, u32, u32);
@@ -1581,8 +1582,8 @@ void fn_8024BCE4(void)
     extern f32 lbl_8036C228;
     extern f32 lbl_8036C238;
 
-    u32 sample[8];
     register u8 *data;
+    u32 sample[8];
     register u32 offset;
     register u32 i;
     register u8 *slot;
@@ -1590,10 +1591,12 @@ void fn_8024BCE4(void)
     u32 cursor;
     u32 readPos;
     u32 written;
-    u32 old;
+    int old;
     u32 size;
     u32 mode;
     u32 countdown;
+    s32 voice;
+    u8 byte;
 
     countdown = lbl_803689CD;
     if (countdown != 0) {
@@ -1605,12 +1608,12 @@ void fn_8024BCE4(void)
     slot = gSoundSlots;
     data = gSoundData;
     for (i = 0; i < data[0x210]; i++, slot += 0x68) {
-        switch ((s32)slot[0xC]) {
+        switch (slot[0xC]) {
         case 1:
             sample[0] = *(u32 *)(slot + 0x54) | 0x40000000U;
             sample[1] = fn_802622D0(slot[0xE]);
             sample[3] = 0;
-            sample[4] = *(u32 *)(slot + 0x18);
+            sample[4] = *(u32 *)(slot + (unsigned short)0x18);
             sample[5] = 0;
             sample[6] = *(u32 *)(slot + 0x18);
             switch ((s32)slot[0xD]) {
@@ -1704,17 +1707,17 @@ void fn_8024BCE4(void)
                     break;
                 }
             } else if (readPos == 0) {
-                switch ((s32)mode) {
+                switch (mode) {
                 case 0:
                     written = (*(u32 (**)(void *, u32, void *, u32, u32))(slot + 0x10))(
                         *(u8 **)(slot + 0x14) + cursor * 2,
                         *(u32 *)(slot + 0x18) - cursor,
                         0, 0, *(u32 *)(slot + 0x50));
                     if (written != 0 && slot[0xC] == 2) {
-                        old = *(u32 *)(slot + 0x20);
+                        register old = *(u32 *)(slot + 0x20);
                         next = (old + written) % *(u32 *)(slot + 0x18);
                         if ((*(u32 *)(slot + 8) & 0x20000U) == 0) {
-                            if (next == 0) {
+                            if (!next) {
                                 fn_80262200(*(void **)(slot + 0x14), old * 2,
                                             *(u32 *)(slot + 0x1C) - old * 2, slot[0xE], 0, 0);
                             } else {
@@ -1755,8 +1758,8 @@ void fn_8024BCE4(void)
                         *(u32 *)(slot + 0x18) - cursor,
                         *(void **)(slot + 0x14), readPos, *(u32 *)(slot + 0x50));
                     if (written != 0 && slot[0xC] == 2) {
-                        old = *(u32 *)(slot + 0x20);
-                        size = *(u32 *)(slot + 0x18);
+                        register old = *(u32 *)(slot + 0x20);
+                        register size = *(u32 *)(slot + 0x18);
                         next = (old + written) % size;
                         if ((*(u32 *)(slot + 8) & 0x20000U) == 0) {
                             if (written > size - old) {
@@ -1764,7 +1767,7 @@ void fn_8024BCE4(void)
                                             *(u32 *)(slot + 0x1C) - old * 2, slot[0xE], 0, 0);
                                 fn_80262200(*(void **)(slot + 0x14), 0,
                                             next * 2, slot[0xE], 0, 0);
-                            } else if (next == 0) {
+                            } else if (!next) {
                                 fn_80262200(*(void **)(slot + 0x14), old * 2,
                                             *(u32 *)(slot + 0x1C) - old * 2, slot[0xE], 0, 0);
                             } else {
@@ -1782,8 +1785,8 @@ void fn_8024BCE4(void)
                         *(u32 *)(slot + 0x18) - cursor,
                         *(void **)(slot + 0x14), readPos, *(u32 *)(slot + 0x50));
                     if (written != 0 && slot[0xC] == 2) {
-                        old = *(u32 *)(slot + 0x20);
-                        size = *(u32 *)(slot + 0x18);
+                        register old = *(u32 *)(slot + 0x20);
+                        register size = *(u32 *)(slot + 0x18);
                         offset = (old + written) % size;
                         if ((*(u32 *)(slot + 8) & 0x20000U) == 0) {
                             if (written > size - old) {
@@ -1806,16 +1809,16 @@ void fn_8024BCE4(void)
                 }
             }
             if (slot[0xC] == 2 && (*(u32 *)(slot + 8) & 0x20000U) == 0 && slot[0xD] == 1) {
-                slot[0xF] = (u8)(*(u32 *)(*(u8 **)(slot + 0x14) + 0x40000000U) >> 24);
-                fn_80261B50(*(s32 *)(slot + 0x4C), slot[0xF]);
+                voice = *(s32 *)(slot + 0x4C);
+                byte = (u8)(*(u32 *)(*(u8 **)(slot + 0x14) + 0x40000000U) >> 24);
+                slot[0xF] = byte;
+                fn_80261B50(voice, byte);
             }
             break;
         }
     }
 }
-
-#pragma optimization_level reset
-#pragma global_optimizer on
+#pragma opt_lifetimes reset
 void fn_8024C5C8(void) {
 
 }
@@ -2025,6 +2028,7 @@ void fn_8024CE60(u32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4)
     void fn_8024C808(void *, u8, u8, u8, u8, u8);
     void fn_8024BC58(void *);
 
+    u32 flags;
     s32 offset;
     u8 *base;
     u8 *typep;
@@ -2040,11 +2044,12 @@ void fn_8024CE60(u32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4)
 
     Audio_Lock();
     base = gSoundSlots;
-    index=Sound_FindMatchingSlot(arg0,base);
+    index=Sound_FindMatchingSlotR(arg0,base);
     if ((u32)(index + 0x10000) != 0xFFFFU) {
         offset = index * 0x68;
         {
         u8 *firstSlot;
+        flags = lbl_803689A4;
         firstSlot = gSoundSlots + offset;
         firstSlot[0x59] = arg1;
         firstSlot[0x5C] = arg4;
@@ -2053,10 +2058,10 @@ void fn_8024CE60(u32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4)
         firstSlot[0x5D] = 0;
         firstSlot[0x5E] = arg2;
         firstSlot[0x5F] = arg3;
-        if (lbl_803689A4 & 1) {
+        if (flags & 1) {
             span = 0;
             pan = 0x40;
-        } else if (!(lbl_803689A4 & 2)) {
+        } else if (!(flags & 2)) {
             span = 0;
         }
         firstSlot = gSoundSlots + offset;
@@ -2078,7 +2083,7 @@ void fn_8024CE60(u32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4)
         parent = *(u32 *)(gSoundSlots + offset);
         if ((u32)(parent + 0x10000) != 0xFFFFU) {
             Audio_Lock();
-            index=Sound_FindMatchingSlot(parent,base);
+            index=Sound_FindMatchingSlotR(parent,base);
             if ((u32)(index + 0x10000) != 0xFFFFU) {
                 offset = index * 0x68;
                 sp8 = arg3;
@@ -2244,23 +2249,24 @@ void fn_8024DA2C(u32 arg0)
     s32 Sound_FindSlotById(u32);
 
     s32 off1;
- u8 *base;
+    u8 *base;
     u8 *scan;
     u8 *voicep;
     s32 index;
-    
     s32 off2;
     s32 off3;
     s32 off4;
     s32 off5;
     u32 parent;
     s32 i;
+    u32 id;
 
+    id = arg0;
     Audio_Lock();
     base = gSoundSlots;
-    index=Sound_FindSlotIn(arg0,gSoundSlots);
+    index=Sound_FindSlotIn(id,base);
     if ((u32)(index + 0x10000) != 0xFFFFU) {
-        fn_8024E758(arg0);
+        fn_8024E758(id);
         off1 = index * 0x68;
         voicep = gSoundSlots + 0xE;
         fn_802622B0(voicep[off1]);
@@ -2468,23 +2474,23 @@ done2:
 #pragma pop
 void fn_8024E758(u32 arg0)
 {
-    extern u8 lbl_8034D4B8[];
-    void fn_8026372C(void);
-    void fn_802636F4(void);
+    extern u8 gSoundSlots[];
+    void Audio_Lock(void);
+    void Audio_Unlock(void);
     void fn_80256DD8(s32);
-    s32 fn_8024C664(u32);
+    s32 Sound_FindSlotById(u32);
 
     u8 *base;
     u8 *scan;
     u8 *typep;
+    s32 i;
     s32 index;
     s32 offset;
     u32 parent;
     u8 type;
-    s32 i;
 
-    fn_8026372C();
-    base = lbl_8034D4B8;
+    Audio_Lock();
+    base = gSoundSlots;
     scan = base;
     index = 0;
     for (i = 0; i < 64; i++, scan += 0x68) {
@@ -2497,15 +2503,15 @@ void fn_8024E758(u32 arg0)
 found1:
     if ((u32)(index + 0x10000) != 0xFFFFU) {
         offset = index * 0x68;
-        typep = lbl_8034D4B8 + 0xC;
+        typep = gSoundSlots + 0xC;
         type = typep[offset];
         if (type == 1 || type == 2) {
-            fn_80256DD8(*(s32 *)(lbl_8034D4B8 + offset + 0x4C));
+            fn_80256DD8(*(s32 *)(gSoundSlots + offset + 0x4C));
             typep[offset] = 3;
         }
-        parent = *(u32 *)(lbl_8034D4B8 + offset);
+        parent = *(u32 *)(gSoundSlots + offset);
         if ((u32)(parent + 0x10000) != 0xFFFFU) {
-            fn_8026372C();
+            Audio_Lock();
             scan = base;
             index = 0;
             for (i = 0; i < 64; i++, scan += 0x68) {
@@ -2520,12 +2526,12 @@ found2:
                 offset = index * 0x68;
                 type = typep[offset];
                 if (type == 1 || type == 2) {
-                    fn_80256DD8(*(s32 *)(lbl_8034D4B8 + offset + 0x4C));
+                    fn_80256DD8(*(s32 *)(gSoundSlots + offset + 0x4C));
                     typep[offset] = 3;
                 }
-                parent = *(u32 *)(lbl_8034D4B8 + offset);
+                parent = *(u32 *)(gSoundSlots + offset);
                 if ((u32)(parent + 0x10000) != 0xFFFFU) {
-                    fn_8026372C();
+                    Audio_Lock();
                     scan = base;
                     index = 0;
                     for (i = 0; i < 64; i++, scan += 0x68) {
@@ -2540,12 +2546,12 @@ found3:
                         offset = index * 0x68;
                         type = typep[offset];
                         if (type == 1 || type == 2) {
-                            fn_80256DD8(*(s32 *)(lbl_8034D4B8 + offset + 0x4C));
+                            fn_80256DD8(*(s32 *)(gSoundSlots + offset + 0x4C));
                             typep[offset] = 3;
                         }
-                        parent = *(u32 *)(lbl_8034D4B8 + offset);
+                        parent = *(u32 *)(gSoundSlots + offset);
                         if ((u32)(parent + 0x10000) != 0xFFFFU) {
-                            fn_8026372C();
+                            Audio_Lock();
                             index = 0;
                             for (i = 0; i < 64; i++, base += 0x68) {
                                 if (base[0xC] != 0 && parent == *(u32 *)(base + 4)) {
@@ -2559,37 +2565,37 @@ found4:
                                 offset = index * 0x68;
                                 type = typep[offset];
                                 if (type == 1 || type == 2) {
-                                    fn_80256DD8(*(s32 *)(lbl_8034D4B8 + offset + 0x4C));
+                                    fn_80256DD8(*(s32 *)(gSoundSlots + offset + 0x4C));
                                     typep[offset] = 3;
                                 }
-                                parent = *(u32 *)(lbl_8034D4B8 + offset);
+                                parent = *(u32 *)(gSoundSlots + offset);
                                 if ((u32)(parent + 0x10000) != 0xFFFFU) {
-                                    fn_8026372C();
-                                    index = fn_8024C664(parent);
+                                    Audio_Lock();
+                                    index = Sound_FindSlotById(parent);
                                     if ((u32)(index + 0x10000) != 0xFFFFU) {
                                         offset = index * 0x68;
                                         type = typep[offset];
                                         if (type == 1 || type == 2) {
-                                            fn_80256DD8(*(s32 *)(lbl_8034D4B8 + offset + 0x4C));
+                                            fn_80256DD8(*(s32 *)(gSoundSlots + offset + 0x4C));
                                             typep[offset] = 3;
                                         }
-                                        if ((u32)(*(u32 *)(lbl_8034D4B8 + offset) + 0x10000) != 0xFFFFU) {
-                                            fn_8024E758(*(u32 *)(lbl_8034D4B8 + offset));
+                                        if ((u32)(*(u32 *)(gSoundSlots + offset) + 0x10000) != 0xFFFFU) {
+                                            fn_8024E758(*(u32 *)(gSoundSlots + offset));
                                         }
                                     }
-                                    fn_802636F4();
+                                    Audio_Unlock();
                                 }
                             }
-                            fn_802636F4();
+                            Audio_Unlock();
                         }
                     }
-                    fn_802636F4();
+                    Audio_Unlock();
                 }
             }
-            fn_802636F4();
+            Audio_Unlock();
         }
     }
-    fn_802636F4();
+    Audio_Unlock();
 }
 
 #pragma global_optimizer on
