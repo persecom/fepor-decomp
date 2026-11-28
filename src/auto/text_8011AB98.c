@@ -1,6 +1,16 @@
 /* Functions from 0x801101D0 to 0x80120CC0, found by decomp-toolkit. */
 #include "common.h"
 #include "actor.h"
+typedef struct TalkUiWork {
+    u8 pad[0x48];
+    void *slots[4];
+    void *unk58;
+    u16 unk5C;
+    u8 unk5E;
+    u8 pad5F;
+    u8 pad60[5];
+    u8 unk65;
+} TalkUiWork;
 static inline s32 TalkUi_FindSlot20354(s32 want, void *object) {
     u8 *self = object;
     u8 *child;
@@ -425,158 +435,211 @@ void fn_8011AE2C(void *arg0) {
     fn_80050C90(M2C_FIELD(arg0, s32 *, 0x30));
 }
 
-void fn_8011AE6C(void *arg0) {
-    f32 Map_SampleHeightRaw(void *, f32, f32);
-    extern u8 gBattleMap[];
-    extern const f32 lbl_8036A200;
-    extern f32 lbl_8036A1F8;
-    extern const f64 lbl_8036A208;
-    extern const f64 lbl_8036A210;
-    extern const f64 lbl_8036A218;
-    extern f32 lbl_80367068[];
-    extern const f32 lbl_8036A224;
-    extern const f32 lbl_8036A228;
-    extern const f32 lbl_8036A220;
-    extern const f32 lbl_8036A22C;
-    extern const f32 lbl_8036A230;
-    f32 spC;
-    f32 sp8;
-    f32 c;
-    f32 half;
-    f32 x, y, z;
-    f32 x2, y2, z2;
-    f32 mx, my, mz;
-    f32 dx, dy, dz;
-    f32 len;
-    f32 len2;
-    f32 clamped;
-    f32 ratio;
-    f32 nx, ny;
-    f32 zoff;
-    f32 eps;
-    f64 g, g2, g3;
-    s32 cls;
-    s32 word;
-    void *p;
+void fn_8011AE6C(void *arg0)
+{
+  f32 Map_SampleHeightRaw(void *, f32, f32);
+  extern u8 gBattleMap[];
+  extern const f32 lbl_8036A200;
+  extern f32 lbl_8036A1F8;
+  extern f64 lbl_8036A208;
+  extern f64 lbl_8036A210;
+  extern f64 lbl_8036A218;
+  extern f32 lbl_80367068[];
+  extern f32 lbl_8036A224;
+  extern f32 lbl_8036A228;
+  extern f32 lbl_8036A220;
+  extern f32 lbl_8036A22C;
+  extern f32 lbl_8036A230;
+  f32 spC;
+  f32 sp8;
+  f32 c;
+  f32 half;
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 x2;
+  f32 y2;
+  f32 z2;
+  f32 mx;
+  f32 my;
+  f32 mz;
+  f32 dy;
+  f32 dx;
+  f32 dz;
+  f32 len;
+  f32 len2;
+  f32 clamped;
+  f32 ratio;
+  f32 nx;
+  f32 ny;
+  f32 zoff;
+  f32 eps;
+  f64 g;
+  f64 g2;
+  f64 g3;
+  s32 cls;
+  s32 word;
+  void *p;
+  p = *((void **) (((u8 *) arg0) + 0x30));
+  *((f32 *) (((u8 *) arg0) + 0x34)) = *((f32 *) (((u8 *) p) + 4));
+  p = *((void **) (((u8 *) arg0) + 0x30));
+  *((f32 *) (((u8 *) arg0) + 0x38)) = *((f32 *) (((u8 *) p) + 8));
+  *((f32 *) (((u8 *) arg0) + 0x3C)) = Map_SampleHeightRaw(gBattleMap, *((f32 *) (((u8 *) arg0) + 0x34)), *((f32 *) (((u8 *) arg0) + 0x38)));
+  c = lbl_8036A200;
+  *((f32 *) (((u8 *) arg0) + 0x4C)) = c + ((f32) ((s8) ((u8 *) arg0)[0x58]));
+  *((f32 *) (((u8 *) arg0) + 0x50)) = c + ((f32) ((s8) ((u8 *) arg0)[0x59]));
+  *((f32 *) (((u8 *) arg0) + 0x54)) = Map_SampleHeightRaw(gBattleMap, (f32) ((s8) ((u8 *) arg0)[0x58]), (f32) ((s8) ((u8 *) arg0)[0x59]));
+  half = lbl_8036A200;
+  y = *((f32 *) (((u8 *) arg0) + 0x38));
+  y2 = *((f32 *) (((u8 *) arg0) + 0x50));
+  x = *((f32 *) (((u8 *) arg0) + 0x34));
+  x2 = *((f32 *) (((u8 *) arg0) + 0x4C));
+  dy = y2 - y;
+  my = y + y2;
+  z = *((f32 *) (((u8 *) arg0) + 0x3C));
+  dx = x2 - x;
+  z2 = *((f32 *) (((u8 *) arg0) + 0x54));
+  mx = x + x2;
+  dz = z2 - z;
+  mz = z + z2;
+  mx = half * mx;
+  len = (dz * dz) + ((dx * dx) + (dy * dy));
+  my = half * my;
+  mz = half * mz;
+  if (len > lbl_8036A1F8)
+  {
+    g = __frsqrte(len);
+    g2 = (lbl_8036A208 * g) * (-((((f64) len) * (g * g)) - lbl_8036A210));
+    g3 = (lbl_8036A208 * g2) * (-((((f64) len) * (g2 * g2)) - lbl_8036A210));
+    len = (f32) (((f64) len) * ((lbl_8036A208 * g3) * (-((((f64) len) * (g3 * g3)) - lbl_8036A210))));
+  }
+  else
+    if (((f64) len) < lbl_8036A218)
+  {
+    len = lbl_80367068[0];
+  }
+  else
+  {
+    spC = len;
+    word = *((s32 *) (&spC));
+    switch (word & 0x7F800000)
+    {
+      case 0x7F800000:
+        if (word & 0x7FFFFF)
+      {
+        cls = 1;
+      }
+      else
+      {
+        do
+        {
+        }
+        while (0);
+        cls = 2;
+      }
+        break;
 
-    p = *(void **)((u8 *)arg0 + 0x30);
-    *(f32 *)((u8 *)arg0 + 0x34) = *(f32 *)((u8 *)p + 4);
-    p = *(void **)((u8 *)arg0 + 0x30);
-    *(f32 *)((u8 *)arg0 + 0x38) = *(f32 *)((u8 *)p + 8);
-    *(f32 *)((u8 *)arg0 + 0x3C) = Map_SampleHeightRaw(gBattleMap,
-        *(f32 *)((u8 *)arg0 + 0x34), *(f32 *)((u8 *)arg0 + 0x38));
-    c = lbl_8036A200;
-    *(f32 *)((u8 *)arg0 + 0x4C) = c + (f32)(s8)((u8 *)arg0)[0x58];
-    *(f32 *)((u8 *)arg0 + 0x50) = c + (f32)(s8)((u8 *)arg0)[0x59];
-    *(f32 *)((u8 *)arg0 + 0x54) = Map_SampleHeightRaw(gBattleMap,
-        (f32)(s8)((u8 *)arg0)[0x58], (f32)(s8)((u8 *)arg0)[0x59]);
-    half = lbl_8036A200;
-    y = *(f32 *)((u8 *)arg0 + 0x38);
-    y2 = *(f32 *)((u8 *)arg0 + 0x50);
-    x = *(f32 *)((u8 *)arg0 + 0x34);
-    x2 = *(f32 *)((u8 *)arg0 + 0x4C);
-    my = y + y2;
-    dy = y2 - y;
-    z = *(f32 *)((u8 *)arg0 + 0x3C);
-    dx = x2 - x;
-    z2 = *(f32 *)((u8 *)arg0 + 0x54);
+      case 0x0:
+        if (word & 0x7FFFFF)
+      {
+        cls = 5;
+      }
+      else
+      {
+        cls = 3;
+      }
+        break;
 
-    mx = x + x2;
-    dz = z2 - z;
+      default:
+        cls = 4;
+        break;
 
-    mz = z + z2;
-    mx = half * mx;
-    len = dz * dz + (dx * dx + dy * dy);
-    my = half * my;
-    mz = half * mz;
-    if (len > lbl_8036A1F8) {
-        g = __frsqrte(len);
-        g2 = lbl_8036A208 * g * -(((f64)len * (g * g)) - lbl_8036A210);
-        g3 = lbl_8036A208 * g2 * -(((f64)len * (g2 * g2)) - lbl_8036A210);
-        len = (f32)((f64)len * (lbl_8036A208 * g3 * -(((f64)len * (g3 * g3)) - lbl_8036A210)));
-    } else if ((f64)len < lbl_8036A218) {
-        len = lbl_80367068[0];
-    } else {
-        spC = len;
-        word = *(s32 *)&spC;
-        switch (word & 0x7F800000) {
-        case 0x7F800000:
-            if (word & 0x7FFFFF) {
-                cls = 1;
-            } else {
-                cls = 2;
-            }
-            break;
-        case 0x0:
-            if (word & 0x7FFFFF) {
-                cls = 5;
-            } else {
-                cls = 3;
-            }
-            break;
-        default:
-            cls = 4;
-            break;
-        }
-        if (cls == 1) {
-            len = lbl_80367068[0];
-        }
     }
-    eps = lbl_8036A1F8;
-    *(s16 *)((u8 *)arg0 + 0x5C) = (s16)(((lbl_8036A220 * (lbl_8036A224 - len)) + (lbl_8036A228 * len)) * lbl_8036A22C);
-    *(s16 *)((u8 *)arg0 + 0x5A) = 0;
-    dy = *(f32 *)((u8 *)arg0 + 0x50) - my;
-    ny = *(f32 *)((u8 *)arg0 + 0x4C) - mx;
-    nx = -dy;
-    len2 = (nx * nx) + (ny * ny);
-    if (len2 > eps) {
-        g = __frsqrte(len2);
-        g2 = lbl_8036A208 * g * -(((f64)len2 * (g * g)) - lbl_8036A210);
-        g3 = lbl_8036A208 * g2 * -(((f64)len2 * (g2 * g2)) - lbl_8036A210);
-        len2 = (f32)((f64)len2 * (lbl_8036A208 * g3 * -(((f64)len2 * (g3 * g3)) - lbl_8036A210)));
-    } else if ((f64)len2 < lbl_8036A218) {
-        len2 = lbl_80367068[0];
-    } else {
-        sp8 = len2;
-        word = *(s32 *)&sp8;
-        switch (word & 0x7F800000) {
-        case 0x7F800000:
-            if (word & 0x7FFFFF) {
-                cls = 1;
-            } else {
-                cls = 2;
-            }
-            break;
-        case 0x0:
-            if (word & 0x7FFFFF) {
-                cls = 5;
-            } else {
-                cls = 3;
-            }
-            break;
-        default:
-            cls = 4;
-            break;
-        }
-        if (cls == 1) {
-            len2 = lbl_80367068[0];
-        }
+
+    if (cls == 1)
+    {
+      len = lbl_80367068[0];
     }
-    clamped = len2;
-    if (len2 > lbl_8036A230) {
-        clamped = lbl_8036A230;
+  }
+  eps = lbl_8036A1F8;
+  *((s16 *) (((u8 *) arg0) + 0x5C)) = (s16) (((lbl_8036A220 * (lbl_8036A224 - len)) + (lbl_8036A228 * len)) * lbl_8036A22C);
+  *((s16 *) (((u8 *) arg0) + 0x5A)) = 0;
+  dy = (*((f32 *) (((u8 *) arg0) + 0x50))) - my;
+  ny = (*((f32 *) (((u8 *) arg0) + 0x4C))) - mx;
+  if (((!arg0) && (!arg0)) && (!arg0))
+  {
+  }
+  nx = -dy;
+  len2 = (nx * nx) + (ny * ny);
+  if (len2 > eps)
+  {
+    g = __frsqrte(len2);
+    g2 = (lbl_8036A208 * g) * (-((((f64) len2) * (g * g)) - lbl_8036A210));
+    g3 = (lbl_8036A208 * g2) * (-((((f64) len2) * (g2 * g2)) - lbl_8036A210));
+    len2 = (f32) (((f64) len2) * ((lbl_8036A208 * g3) * (-((((f64) len2) * (g3 * g3)) - lbl_8036A210))));
+  }
+  else
+    if (((f64) len2) < lbl_8036A218)
+  {
+    len2 = lbl_80367068[0];
+  }
+  else
+  {
+    sp8 = len2;
+    word = *((s32 *) (&sp8));
+    switch (word & 0x7F800000)
+    {
+      case 0x7F800000:
+        if (word & 0x7FFFFF)
+      {
+        cls = 1;
+      }
+      else
+      {
+        cls = 2;
+      }
+        break;
+
+      case 0x0:
+        if (word & 0x7FFFFF)
+      {
+        cls = 5;
+      }
+      else
+      {
+        cls = 3;
+      }
+        break;
+
+      default:
+        cls = 4;
+        break;
+
     }
-    ratio = clamped / len2;
-    nx = nx * ratio;
-    ny = ny * ratio;
-    zoff = lbl_8036A230;
-    zoff = zoff * clamped;
-    *(f32 *)((u8 *)arg0 + 0x40) = mx + nx;
-    *(f32 *)((u8 *)arg0 + 0x44) = my + ny;
-    *(f32 *)((u8 *)arg0 + 0x48) = mz - zoff;
-    if (*(s16 *)((u8 *)arg0 + 0x5C) > 0x30) {
-        *(s16 *)((u8 *)arg0 + 0x5C) = 0x30;
+
+    if (cls == 1)
+    {
+      len2 = lbl_80367068[0];
     }
+  }
+  clamped = len2;
+  if (len2 > lbl_8036A230)
+  {
+    clamped = lbl_8036A230;
+  }
+  ratio = clamped / len2;
+  nx = nx;
+  nx = nx * ratio;
+  ny = ny * ratio;
+  zoff = lbl_8036A230;
+  zoff = zoff * clamped;
+  *((f32 *) (((u8 *) arg0) + 0x40)) = mx + nx;
+  *((f32 *) (((u8 *) arg0) + 0x44)) = my + ny;
+  *((f32 *) (((u8 *) arg0) + 0x48)) = mz - zoff;
+  if ((*((s16 *) (((u8 *) arg0) + 0x5C))) > 0x30)
+  {
+    *((s16 *) (((u8 *) arg0) + 0x5C)) = 0x30;
+  }
 }
 
 #pragma global_optimizer off
@@ -2831,10 +2894,12 @@ s32 fn_8011E12C(void *arg0) {
     sda->unk2 = (u16)(old + 1);
     code = (u8)fn_8011E4B8(self, &self->text, old);
     switch (code) {
+    case 2:
+        return 2;
     case 0:
         Process_ClearFunc(self);
         return 0;
-    case 2:
+    case 1:
         return 2;
     default:
         break;
@@ -3648,6 +3713,7 @@ void fn_8011FB58(void *arg0, s32 arg1) {
     extern s32 gUiInputFlags;
     extern u8 lbl_8028FED0[];
     void *unit;
+    void *self;
     s32 i;
     u8 flag;
     void **infop;
@@ -3656,25 +3722,23 @@ void fn_8011FB58(void *arg0, s32 arg1) {
     u8 sp[0x40];
     u32 flags;
     void *tmp;
-    void *self;
-    s32 arg;
 
     self = arg0;
-    arg = arg1;
-    if (Str_Cmp(arg, (u8 *)TalkUi_str + 0x90) == 0) {
+    if (Str_Cmp(arg1, (u8 *)TalkUi_str + 0x90) == 0) {
         unit = fn_8003A114(*(void **)gUiContext);
         goto got_unit;
     }
-    if (Str_Cmp(arg, (u8 *)TalkUi_str + 0x97) == 0) {
+    if (Str_Cmp(arg1, (u8 *)TalkUi_str + 0x97) == 0) {
         unit = fn_8003A064(*(void **)gUiContext);
         goto got_unit;
     }
-    unit = TalkUi_ResolveNamedUnit(arg);
+    unit = TalkUi_ResolveNamedUnit(arg1);
 got_unit:
     flags = gUiInputFlags & 3;
     if (flags != 0) {
-        for (i = 0; i < 4; i++) {
-            if (*(void **)(((u8 *)self + i * 4) + 0x48) == NULL) {
+        u8 *cur = (u8 *)self;
+        for (i = 0; i < 4; i++, cur += 4) {
+            if (*(void **)(cur + 0x48) == NULL) {
                 if (flags != 0) {
                     *(u16 *)((u8 *)self + 0x5C) = 0x180;
                 }
@@ -3687,7 +3751,7 @@ got_unit:
                 if (flag == 0) {
                     *(u16 *)((u8 *)self + 0x5C) |= 0x4000;
                 }
-                *(void **)(((u8 *)self + i * 4) + 0x48) = fn_8007BC3C(unit, 0, 0, *(u16 *)((u8 *)self + 0x5C), self);
+                *(void **)((u8 *)self + i * 4 + 0x48) = fn_8007BC3C(unit, 0, 0, *(u16 *)((u8 *)self + 0x5C), self);
                 *(u16 *)((u8 *)self + 0x5C) = 0x82;
                 if (*(void **)((u8 *)self + 0x58) != NULL && fn_80109B24(*(void **)((u8 *)self + 0x58)) != 0
                     && fn_80109B24(*(void **)((u8 *)self + 0x58)) != 0xFF) {
@@ -3695,15 +3759,15 @@ got_unit:
                 } else {
                     v = 0xFF;
                 }
-                *(u8 *)((u8 *)*(void **)(((u8 *)self + i * 4) + 0x48) + 0x41) = (u8)(v - 0x4D);
-                fn_80079300(*(void **)(((u8 *)self + i * 4) + 0x48), *(u8 *)((u8 *)self + 0x5E));
+                *(u8 *)((u8 *)*(void **)(cur + 0x48) + 0x41) = (u8)(v - 0x4D);
+                fn_80079300(*(void **)(cur + 0x48), *(u8 *)((u8 *)self + 0x5E));
                 if ((gUiInputFlags & 3) == 0) {
-                    fn_800791F0(*(void **)(((u8 *)self + i * 4) + 0x48), self);
+                    fn_800791F0(*(void **)(cur + 0x48), self);
                 }
                 {
                     u8 t = *(u8 *)((u8 *)self + 0x5E);
                     s8 s = (s8)t;
-                    if (s != s) {
+                    if (s != (s8)*(u8 *)((u8 *)self + 0x5E)) {
                         *(u8 *)((u8 *)self + 0x65) = t;
                         *(u8 *)((u8 *)self + 0x5E) = (u8)s;
                         fn_80120F94();
@@ -3716,8 +3780,9 @@ got_unit:
         strcpy(sp, (u8 *)TalkUi_str + 0x2F);
         strcat(sp, *(void **)((u8 *)fn_8007C3BC(unit) + 8));
         if (FileCache_Probe(sp) & 0x2000) {
-            for (i = 0; i < 4; i++) {
-                if (*(void **)(((u8 *)self + i * 4) + 0x48) == NULL) {
+            u8 *cur = (u8 *)self;
+            for (i = 0; i < 4; i++, cur += 4) {
+                if (*(void **)(cur + 0x48) == NULL) {
                     if (gUiInputFlags & 3) {
                         *(u16 *)((u8 *)self + 0x5C) = 0x180;
                     }
@@ -3730,7 +3795,7 @@ got_unit:
                     if (flag == 0) {
                         *(u16 *)((u8 *)self + 0x5C) |= 0x4000;
                     }
-                    *(void **)(((u8 *)self + i * 4) + 0x48) = fn_8007BC3C(unit, 0, 0, *(u16 *)((u8 *)self + 0x5C), self);
+                    *(void **)((u8 *)self + i * 4 + 0x48) = fn_8007BC3C(unit, 0, 0, *(u16 *)((u8 *)self + 0x5C), self);
                     *(u16 *)((u8 *)self + 0x5C) = 0x82;
                     if (*(void **)((u8 *)self + 0x58) != NULL && fn_80109B24(*(void **)((u8 *)self + 0x58)) != 0
                         && fn_80109B24(*(void **)((u8 *)self + 0x58)) != 0xFF) {
@@ -3738,15 +3803,15 @@ got_unit:
                     } else {
                         v = 0xFF;
                     }
-                    *(u8 *)((u8 *)*(void **)(((u8 *)self + i * 4) + 0x48) + 0x41) = (u8)(v - 0x4D);
-                    fn_80079300(*(void **)(((u8 *)self + i * 4) + 0x48), *(u8 *)((u8 *)self + 0x5E));
+                    *(u8 *)((u8 *)*(void **)(cur + 0x48) + 0x41) = (u8)(v - 0x4D);
+                    fn_80079300(*(void **)(cur + 0x48), *(u8 *)((u8 *)self + 0x5E));
                     if ((gUiInputFlags & 3) == 0) {
-                        fn_800791F0(*(void **)(((u8 *)self + i * 4) + 0x48), self);
+                        fn_800791F0(*(void **)(cur + 0x48), self);
                     }
                     {
                         u8 t = *(u8 *)((u8 *)self + 0x5E);
                         s8 s = (s8)t;
-                        if (s != s) {
+                        if (s != (s8)*(u8 *)((u8 *)self + 0x5E)) {
                             *(u8 *)((u8 *)self + 0x65) = t;
                             *(u8 *)((u8 *)self + 0x5E) = (u8)s;
                             fn_80120F94();
