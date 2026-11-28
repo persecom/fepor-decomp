@@ -276,7 +276,6 @@ void fn_8009F0BC(void) {
 
     void *base18 = lbl_80367518;
     void *base28 = lbl_80367528;
-    void *p459C = lbl_8028459C;
     *((void **)base28 + 1) = gUiMenuDrawVtbl;
     *((void **)base18 + 1) = gUiMenuDrawVtbl;
     *((void **)base28 + 1) = lbl_8028C2DC;
