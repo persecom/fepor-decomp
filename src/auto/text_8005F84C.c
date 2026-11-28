@@ -7465,6 +7465,7 @@ s32 fn_8006D910(s32 arg0, s32 arg1) {
 }
 
 s32 fn_8006D948(s32 arg0) {
+    void fn_8006EDE8(void *, s32, s32);
     s32 sp8;
 
     sp8 = 0;
