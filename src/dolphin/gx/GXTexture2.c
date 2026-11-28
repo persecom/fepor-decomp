@@ -1,5 +1,16 @@
 /* Functions from 0x801FC634 to 0x8022C1E8, found by decomp-toolkit. */
 #include "common.h"
+static inline void GXGetTexGensPtrs(s32 arg0, u32 arg1, u32 **p, u32 **q) {
+    extern u8 lbl_8029E2E0[];
+    u8 *table = lbl_8029E2E0;
+    if (arg0 == 0) {
+        *p = (u32 *)(table + (arg1 << 2));
+        *q = (u32 *)((u8 *)*p + 0x28);
+    } else {
+        *q = (u32 *)(table + (arg1 << 2) + 0x3C);
+        *p = (u32 *)(table + (arg1 << 2) + 0x14);
+    }
+}
 #include <dolphin/os.h>
 #include "global.h"
 #include "structs.h"
