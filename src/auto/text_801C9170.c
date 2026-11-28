@@ -841,7 +841,7 @@ static inline void fn_801C77D0_free(void *arg0, s32 zero) {
 #pragma optimization_level 3
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-#pragma push
+#pragma opt_lifetimes on
 #pragma peephole on
 void fn_801C9170(void *arg0) {
     void Process_ClearFunc(void *);
@@ -855,28 +855,29 @@ void fn_801C9170(void *arg0) {
     extern s8 lbl_803682B0;
     extern s8 lbl_803682B1;
     void *self;
+    register s32 held asm("r5");
+    register s8 b0sel asm("r6");
+    s32 trig;
+    s32 buttons;
     u8 b2;
     u8 b1;
     u8 b0;
-    s32 held;
-    s32 trig;
-    s32 buttons;
     void *obj;
 
     self = arg0;
-    b0 = Ui_ReadScale(&lbl_803682B0);
+    b0sel = lbl_803682B0;
     held = *(s32 *)((u8 *)gPadInput + 4);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
     trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
 
-    if ((s8)b0 > -0x14 && (buttons & 0x01000001)) {
-        lbl_803682B0 = b0 - 1;
+    if ((s8)b0sel > -0x14 && (buttons & 0x01000001)) {
+        lbl_803682B0 = b0sel - 1;
         *(u8 *)((u8 *)self + 0x34) = 1;
         obj = *(void **)((u8 *)self + 0x40);
         *(s16 *)((u8 *)obj + 0x16) = 1;
         *(u8 *)((u8 *)obj + 0xD) = 0;
         Ui_PlaySeCue(lbl_8027D740 + 0xE0, 0x64);
-    } else if ((s8)b0 < 0x14 && (buttons & 0x02000002)) {
+    } else if ((s8)b0sel < 0x14 && (buttons & 0x02000002)) {
         lbl_803682B0 += 1;
         *(u8 *)((u8 *)self + 0x34) = 1;
         obj = *(void **)((u8 *)self + 0x44);
@@ -930,12 +931,12 @@ void fn_801C9170(void *arg0) {
         Ui_PlaySeCue(lbl_8027D740 + 0x121, 0x64);
         Process_ClearFunc(self);
     } else if (trig & 0x200) {
-        b2 = gBattleState[0xA2];
-        b1 = gBattleState[0xA3];
-        b0 = gBattleState[0xA1];
-        lbl_803682B0 = b2;
-        lbl_803682B1 = b1;
-        lbl_80366E9C = b0;
+        b0 = gBattleState[0xA2];
+        b2 = gBattleState[0xA3];
+        b1 = gBattleState[0xA1];
+        lbl_803682B0 = b0;
+        lbl_803682B1 = b2;
+        lbl_80366E9C = b1;
         *(u8 *)((u8 *)self + 0x34) = 1;
         Ui_PlaySeCue(lbl_8027D740 + 0x131, 0x64);
         Process_ClearFunc(self);
