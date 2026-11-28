@@ -3311,15 +3311,12 @@ void UiCtx_BindUnit(void *arg0, void *arg1) {
 #pragma push
 #pragma opt_common_subs off
 #pragma peephole off
-static inline void UiCtx_StoreUnit(void *ctx, void *unit) { *(void **)ctx = unit; }
-
 void UiCtx_BeginMoveSelect(void *arg0, void *arg1) {
     s8 Unit_GetMov(void *);
-    typedef struct MoveCtxHead { void *unit; } MoveCtxHead;
     u8 *map;
     u8 *self;
 
-    ((MoveCtxHead *)arg0)->unit = arg1;
+    UiCtx_StoreUnit(arg0, arg1);
     self = (u8 *)arg0;
     *(self + 0xB) = *((u8 *)arg1 + 0x19E);
     *(self + 0xC) = *((u8 *)arg1 + 0x19F);
