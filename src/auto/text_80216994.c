@@ -6,6 +6,7 @@
 #include <dolphin/os.h>
 #include "global.h"
 #include "ef.h"
+static inline u16 *Card_GetFat(u8 *card) { return *(u16 **)(card + 0x88); }
 static inline u32 Card_ReverseScramble(u32 count, u32 value) {
     u32 i;
     for (i = 0; i < count; ++i) {
@@ -1291,8 +1292,9 @@ s32 fn_802193FC(s32 arg0, u32 arg1, void *arg2) {
 #pragma opt_lifetimes off
 s32 fn_80219514(s32 chan, u16 block, void *callback) {
     s32 fn_802195B0(s32, void *, void *);
-    u8 *card;
     u16 *fat;
+    u8 *card;
+    fat = (u16 *)0;
     card = (u8 *)__CARDBlock + chan * 0x110;
     if (*(s32 *)card == 0) return -3;
     fat = *(u16 **)(card + 0x88);
