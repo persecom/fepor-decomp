@@ -1150,7 +1150,6 @@ void fn_801FE84C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4) {
     Prim2D_EndPrim();
 
     ww = arg2;
-    x = arg0;
     Prim2D_Begin();
     Prim2D_SetTex(&t6, 0x10);
     Prim2D_PrepareTex();
