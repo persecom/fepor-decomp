@@ -1898,14 +1898,12 @@ void fn_80228890(void *arg0, u32 arg1, u32 arg2)
     }
 }
 #pragma optimization_level reset
-#pragma push
 
 asm u32 fn_80228948() {
     nofralloc
     mfmsr r3
     blr
 }
-#pragma pop
 asm void fn_80228950(register u32 v)
 {
 mtmsr v
@@ -1943,7 +1941,6 @@ extern u8 gTRKSaveState[];
 void TRKExceptionHandler(u16 exceptionID);
 void TRKSaveExtended1Block(void);
 void TRKPostInterruptEvent(void);
-#pragma push
 asm void TRKInterruptHandler(void) {
     nofralloc
     mtsrr0 r2
@@ -2050,7 +2047,6 @@ L_80228A5C:
     lwz r2, 0x8(r2)
     b TRKPostInterruptEvent
 }
-#pragma pop
 
 typedef struct StopInfo_PPC {
     u32 PC;
@@ -2112,7 +2108,6 @@ extern u8 gTRKState[];
 void TRKInterruptHandlerEnableInterrupts(void);
 void TRKRestoreExtended1Block(void);
 extern u8 gTRKCPUState[1072];
-#pragma push
 asm M2C_UNK TRKSwapAndGo(void) {
     nofralloc
     lis r3, gTRKState@h
@@ -2166,10 +2161,8 @@ L_80228C40:
     lwz r2, 0x8(r2)
     rfi
 }
-#pragma pop
 
 
-#pragma push
 asm void TRKInterruptHandlerEnableInterrupts(void) {
     nofralloc
     lis r2, gTRKState@h
@@ -2194,7 +2187,6 @@ asm void TRKInterruptHandlerEnableInterrupts(void) {
     lwz r2, 0x8(r2)
     b TRKPostInterruptEvent
 }
-#pragma pop
 
 #pragma intrinsic __mffs
 asm void fn_80228CDC(register f64*)
@@ -3075,7 +3067,6 @@ asm void fn_8022A4E8(void) {
 extern u8 _db_stack_addr[];
 s32 InitMetroTRKCommTable(s32 arg0);
 void TRK_main(void);
-#pragma push
 asm void InitMetroTRK(void) {
     nofralloc
     subi r1, r1, 0x4
@@ -3117,8 +3108,6 @@ asm void InitMetroTRK(void) {
 L_8022A900:
     b TRK_main
 }
-#pragma pop
-#pragma push
 __declspec(weak) asm void InitMetroTRK_BBA(void) {
     nofralloc
     subi r1, r1, 0x4
@@ -3160,82 +3149,79 @@ L_8022A994:
     b TRK_main
     blr
 }
-#pragma pop
 
 #pragma intrinsic __dcbi
-void fn_8022A99C(s32 arg0, u32 arg1, s32 *arg2) {
-    u32 fn_80214058(void);
-    void fn_80214094(s32, void *, u32, u32);
-    void fn_80214338(void);
-    u16 fn_80214358(void);
-    void *fn_80003488(void *, void *, u32);
-
-    u8 buf[32] __attribute__((aligned(32)));
-    u8 *bufp;
-    u16 old;
-    u32 address;
-    u32 length;
-    u32 offset;
-    u32 head;
-    u32 aligned;
-    u32 endOff;
-    u32 endAlign;
-    u32 endAddr;
-    s32 dst;
-
-    if (arg1 >= 0x4000U) {
-        length = *arg2;
-        if ((u32)(arg1 + length) <= 0x08000000U) {
-            head = arg1 & 31;
-            aligned = arg1 & ~31U;
-            length += head;
-            offset = 0;
-            length = (length + 31) & ~31U;
-            for (offset = 0; offset < length; offset += 32) {
-                __dcbf((void *)offset, (int)arg0);
-            }
-            while (fn_80214058() != 0) {
-            }
-            old = fn_80214358();
-            address = 0x08000000;
-            if ((arg1 & 31) != 0) {
-                head = arg1 & 31;
-                address = aligned;
-                bufp = buf;
-                __dcbi(bufp);
-                fn_80214338();
-                fn_80214094(1, bufp, aligned, 0x20);
-                while (fn_80214358() == 0) {
-                }
-                fn_80003488((void *)arg0, bufp, head);
-                __dcbf((void *)0, (int)arg0);
-            }
-            endAddr = arg1 + *arg2;
-            endOff = endAddr & 31;
-            if (endOff != 0) {
-                endAlign = endAddr & ~31U;
-                if (endAlign != address) {
-                    bufp = buf;
-                    __dcbi(bufp);
-                    fn_80214338();
-                    fn_80214094(1, bufp, endAlign, 0x20);
-                    while (fn_80214358() == 0) {
-                    }
-                }
-                dst = arg0 + endAddr;
-                bufp = buf;
-                fn_80003488((void *)dst, bufp + endOff, 0x20 - endOff);
-                __dcbf((void *)0, (int)dst);
-            }
-            __sync();
-            fn_80214338();
-            fn_80214094(0, (void *)arg0, aligned, length);
-            if (old == 0) {
-                while (fn_80214358() == 0) {
-                }
-                fn_80214338();
+typedef u32 size_t_8022A99C;
+void fn_8022A99C(register int c, register u32 p2, void *p3) {
+    void *fn_80003488(void *dst, const void *src, size_t_8022A99C n);
+    u32 fn_80214058();
+    void fn_80214094(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
+    u16 fn_80214358();
+    u8 buff[32] __attribute__((aligned(32)));
+    u32 err;
+    register int count = c;
+    register u32 bf;
+    u32 uVar1;
+    u32 size;
+    u16 r;
+    register u32 g;
+    register int counter;
+    u32 i;
+    if ((size_t_8022A99C)p2 < 0x4000 || p2 + *(u32 *)p3 > 0x8000000) {
+        return;
+    }
+    uVar1 = p2 & ~0x1f;
+    counter = 0;
+    size = *(u32 *)p3 + (p2 & 0x1f);
+    size = (((u32)(size) + 0x1F) & ~(0x1F));
+    for (i = 0; i < size; i += 0x20) {
+        __dcbf((void *)counter, count);
+        counter += 0x20;
+    }
+    do {
+        err = fn_80214058();
+    } while (err);
+    r = fn_80214358();
+    g = 0x8000000;
+    counter = p2 & 0x1f;
+    if (counter) {
+        g = uVar1;
+        bf = (u32)buff;
+        asm {dcbi r0, bf }
+        ;
+        __ARClearInterrupt();
+        fn_80214094(1, bf, uVar1, 0x20);
+        while (!fn_80214358()) {
+        }
+        fn_80003488((void *)c, buff, counter);
+        asm {dcbf r0, c }
+        ;
+    }
+    p2 += *(u32 *)p3;
+    counter = p2 & 0x1f;
+    if (counter) {
+        u32 val = p2 & ~0x1F;
+        if (val != g) {
+            bf = (u32)buff;
+            asm {dcbi r0, bf }
+            ;
+            __ARClearInterrupt();
+            fn_80214094(1, bf, val, 0x20);
+            while (!fn_80214358()) {
             }
         }
+        g = c + p2;
+        fn_80003488((void *)g, (void *)(buff + counter), 0x20 - counter);
+        asm {dcbf r0, g }
+        ;
+    }
+    __sync();
+    __ARClearInterrupt();
+    fn_80214094(0, c, uVar1, size);
+    if (!r) {
+        while (!fn_80214358()) {
+        }
+        __ARClearInterrupt();
     }
 }
 typedef u32 size_t;
@@ -3373,7 +3359,6 @@ void TRKLoadContext(void *ctx, u32 exception);
 void TRK_main(void);
 u32 fn_8022AE34(u32 arg0);
 void TRKInterruptHandler(void);
-#pragma push
 /* Restores the OSContext in r3 (no shared OSContext type in include/) and tail-branches to TRKInterruptHandler with the
    exception id in r4; it does not return to its caller. */
 asm void TRKLoadContext(void *ctx, u32 exception) {
@@ -3415,7 +3400,6 @@ L_8022AF30:
     lwz r31, 0x7c(r31)
     b TRKInterruptHandler
 }
-#pragma pop
 
 void TRKUARTInterruptHandler(void) {
 
@@ -4181,7 +4165,6 @@ asm void fn_8022A4F8(void) {
     blr
 }
 
-#pragma push
 asm void TRKSaveExtended1Block(void) {
     nofralloc
     lis r2, gTRKCPUState@h
@@ -4296,10 +4279,8 @@ L_8022A650:
     stw r31, 0x278(r2)
     blr
 }
-#pragma pop
 
 extern u8 gTRKRestoreFlags[];
-#pragma push
 asm void TRKRestoreExtended1Block(void) {
     nofralloc
     lis r2, gTRKCPUState@h
@@ -4417,5 +4398,4 @@ L_8022A7AC:
     mtear r31
     blr
 }
-#pragma pop
 
