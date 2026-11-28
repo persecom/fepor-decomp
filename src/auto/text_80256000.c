@@ -4422,9 +4422,9 @@ void fn_8025D9A4(u16 *arg0, u32 arg1)
     void Audio_Unlock(void);
     void fn_8024A6F8(u32);
 
-    u8 *next;
     u8 *current;
     u16 *p;
+    u8 *next;
     u32 i;
 
     current = lbl_80368ABC;
