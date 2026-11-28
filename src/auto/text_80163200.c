@@ -8839,7 +8839,7 @@ void fn_80171218(void *p, s32 x, s32 y, s32 w, s32 style)
 
 #pragma push
 #pragma cplusplus on
-#pragma optimization_level 3
+#pragma optimization_level 4
 extern "C" void fn_80171374(void *arg0) {
 #pragma opt_common_subs off
     void *Heap_Alloc(s32);
