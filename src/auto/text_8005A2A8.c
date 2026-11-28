@@ -322,8 +322,9 @@ virtual void v1()=0;
 virtual void v2()=0;
 virtual void v3(s32,s32,s32)=0;
 virtual void v4()=0;
-virtual void v5(s32,s32,s32,Color)=0;
+virtual void v5(s32,s32,s32,Color*)=0;
 };
+Color copy;
 Color color;
 u32 time;
 s32 level;
@@ -338,7 +339,8 @@ color=*(Color *)&lbl_80369180;
 ((u8 *)&color)[0]=level;
 ((u8 *)&color)[1]=level;
 ((u8 *)&color)[2]=level;
-((Obj *)arg0)->v5(arg1,arg2,arg3,color);
+copy=color;
+((Obj *)arg0)->v5(arg1,arg2,arg3,&copy);
 }
 
 #pragma cplusplus reset
