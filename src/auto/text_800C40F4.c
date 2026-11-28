@@ -9494,7 +9494,6 @@ s32 fn_800D9804(void *arg0, s32 arg1, u32 arg2) {
 #pragma push
 #pragma opt_common_subs off
 #pragma cplusplus on
-#pragma optimization_level 3
 extern "C" void *fn_800D9B10(void *arg0) {
     struct Host {
         u8 pad[0x10];
