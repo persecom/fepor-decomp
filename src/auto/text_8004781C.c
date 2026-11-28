@@ -4419,11 +4419,11 @@ static inline void *get_4F5EC_resource(void *arg0) {
   extern void *lbl_80366DC8;
 
   char buf[0x20];
-  void *resolved;
   s32 value;
   s32 idx;
   void *base;
   void *name;
+  void *resolved;
   value=get_4F5EC_id(arg0);
   base=M2C_FIELD(arg0,void **,0x18C);
   if(M2C_FIELD(arg0,u8 *,3)&4) base=M2C_FIELD(base,void **,0xC)?Res_GetByName(M2C_FIELD(base,void **,0xC)):0;
@@ -4470,8 +4470,8 @@ void fn_8004F5EC(void *arg0,u32 arg1) {
  extern u8 lbl_8026AB18[];
  extern void *lbl_80366DC8;
 
- void *name;
  void *res;
+ void *name;
  u8 flags=M2C_FIELD(arg0,u8 *,3);
  if(!(flags&3)||(flags&4)) {
  res=get_4F5EC_resource(arg0);
