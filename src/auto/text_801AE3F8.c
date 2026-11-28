@@ -4,10 +4,8 @@
 struct Fn_801AECF8_Pad { u8 pad[4]; u32 held; u32 pressed; };
 static inline u32 Fn_801AECF8_Trig(void *ptr) {
     struct Fn_801AECF8_Pad *p = (struct Fn_801AECF8_Pad *)ptr;
-    u32 a = 0;
-    u32 b = 0;
-    a = p->held;
-    b = p->pressed;
+    u32 a = p->held;
+    u32 b = p->pressed;
     return a & (b ^ a);
 }
 #pragma cplusplus on
