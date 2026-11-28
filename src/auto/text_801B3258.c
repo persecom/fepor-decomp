@@ -3909,8 +3909,8 @@ extern "C" void fn_801BADB0(void *arg0) {
     void *ctx;
     void *self;
     s32 t0;
-    s32 t1;
     s32 t2;
+    s32 t1;
     s32 id;
     s32 i;
     void *obj68;
@@ -9581,7 +9581,7 @@ void fn_801C5B80(void *arg0) {
     void fn_8005F5B4(void *, void *);
     void fn_80061824(void *);
     void fn_8005F494(void *, void *);
-    void fn_8006140C(void *);
+    void GActor_Finalize(void *);
     void fn_801C7BF8(void *);
     extern u32 lbl_8036B3EC;
     extern u32 lbl_8036B3F0;
@@ -9603,9 +9603,10 @@ void fn_801C5B80(void *arg0) {
     s32 count;
     void *cam;
     u32 off;
-    s32 three;
     u32 idx;
-    s32 z;
+    u32 pos;
+    s32 three;
+    s32 j;
     u8 *tbl;
     void *ctrl;
 
@@ -9684,11 +9685,10 @@ void fn_801C5B80(void *arg0) {
     *(void **)((u8 *)ctrl + 0x4) = fn_800C42AC((*(s32 *)((u8 *)ctrl + 0x18) + 1) << 2);
     DCFlushRange(*(void **)((u8 *)ctrl + 0x0), tmp);
     DCFlushRange(*(void **)((u8 *)ctrl + 0x4), (u32)((*(s32 *)((u8 *)ctrl + 0x18) + 1) << 2));
-    z = 0;
-    *(s32 *)((u8 *)ctrl + 0x14) = z;
-    i = z;
-    off = z;
-    idx = z;
+    i = 0;
+    *(s32 *)((u8 *)ctrl + 0x14) = i;
+    off = i;
+    idx = i;
     while (i < *(s32 *)((u8 *)ctrl + 0x18)) {
         *(void **)((u8 *)*(void **)((u8 *)ctrl + 0x4) + idx) =
             (u8 *)*(void **)((u8 *)ctrl + 0x0) + off;
@@ -9719,13 +9719,13 @@ void fn_801C5B80(void *arg0) {
     tbl = (u8 *)lbl_8027D594;
     fn_80231D94(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x19F);
     fn_8005F494(*(void **)((u8 *)self + 0x40), sp28);
-    fn_8006140C(*(void **)((u8 *)self + 0x40));
+    GActor_Finalize(*(void **)((u8 *)self + 0x40));
 
-    off = 0;
-    i = 0;
+    j = 0;
+    pos = 0;
     three = 3;
-    while (i < 0x10) {
-        tmp = (s32)((u8 *)*(void **)(*(void **)((u8 *)self + 0x44)) + off + 8);
+    do {
+        tmp = (s32)((u8 *)*(void **)(*(void **)((u8 *)self + 0x44)) + pos + 8);
         fn_80061824((void *)tmp);
         *(void **)((u8 *)tmp + 4) = *(void **)((u8 *)self + 0x40);
         ((u8 *)tmp)[8] = ((u8 *)self)[0x38];
@@ -9733,10 +9733,10 @@ void fn_801C5B80(void *arg0) {
         ((u8 *)tmp)[0xA] = ((u8 *)self)[0x3A];
         ((u8 *)tmp)[0xB] = ((u8 *)self)[0x3B];
         ((u8 *)tmp)[0x87] = (u8)three;
-        fn_8006140C((void *)tmp);
-        i += 1;
-        off += 0xA8;
-    }
+        GActor_Finalize((void *)tmp);
+        ++j;
+        pos += 0xA8;
+    } while (j < 0x10);
 }
 #pragma pop
 void fn_801C6008(s32 arg0) {
