@@ -67,9 +67,6 @@ static inline u8 GActor_HasFrameEvent2(u8 *actor) {
     return 0;
 }
 
-static inline f32 GActor_IntToF(s32 v) {
-    return (f32)v;
-}
 
 
 static inline u8 *GActor_FindAnimation(u8 *p) {
