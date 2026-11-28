@@ -1,9 +1,6 @@
 /* Functions from 0x801B3258 to 0x801E4380, found by decomp-toolkit. */
 #include "common.h"
-static inline s32 Pad_Held(void) {
-    extern void *gPadInput;
-    return *(s32 *)((u8 *)gPadInput + 4);
-}
+static inline s32 Pad_Held(u8 *pad) { return *(s32 *)(pad + 4); }
 static inline u8 *Battle_FindEligibleUnit(void) {
     extern u8 gBattle[];
     u8 *unit;
