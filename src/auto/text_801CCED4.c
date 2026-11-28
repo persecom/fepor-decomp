@@ -1275,6 +1275,10 @@ static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[0] = c0;
     dst[1] = c1;
 }
+static inline void NameEntry_CopyPairFwd(u8 *src, u8 *dst) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+}
 #pragma push
 #pragma opt_common_subs off
 void *NameEntry_InsertChar(void *a, u8 *b)
