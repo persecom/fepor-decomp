@@ -15,6 +15,10 @@ static inline void Script_PushWord(s32 value) {
     s32 *stack = (*(s32 **)((u8 *)lbl_80367180 + 0x18))++;
     *stack = value;
 }
+static inline void Script_PushWordTo(void *ctx, s32 value) {
+    s32 *stack = (*(s32 **)((u8 *)ctx + 0x18))++;
+    *stack = value;
+}
 
 u16 *fn_800119C0(void) {
     extern u16 lbl_80267DC8[];
