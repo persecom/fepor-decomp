@@ -1818,7 +1818,6 @@ void fn_801CEC28(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma scheduling off
 extern "C" void fn_801CEC68(void *arg0) {
     void *Heap_Alloc(s32);
     void *fn_801CF62C(void *,s16,s16,s16);
