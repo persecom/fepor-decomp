@@ -1043,7 +1043,6 @@ void GXSetNumTexGens(s32 arg0, u32 arg1)
     *(u32 *)(base + 0x170) = other;
     *(u16 *)(gx + 2) = 0;
 }
-#pragma pop
 
 void GXSetTevColorIn(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 *ptr = (u32 *)__GXData;
