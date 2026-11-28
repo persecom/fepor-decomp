@@ -23,10 +23,9 @@ static inline u32 Event_ScanCommandFlagsInline(s16 *idx,s32 cur) {
 extern u8 gBattle[];
 void fn_800973F0(void *,s32);
 s16 saved=(s16)cur;
-s16 nxt=(s16)cur;
 s32 flagb,cursor,offset;
 u8 ok;
-*idx=nxt;flagb=0;*idx=nxt+1;
+*idx=cur;flagb=0;*idx=(s16)cur+1;
 for(;;){
 cursor=*idx;offset=cursor*4+4;
 switch((s32)((u8*)idx)[offset]){
