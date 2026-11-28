@@ -1,17 +1,6 @@
 /* Functions from 0x8022CD68 to 0x80267A7C, found by decomp-toolkit. */
 #include "common.h"
 
-static inline void Sound_SetInitFlags(s32 one, s32 zero) {
-    extern s32 lbl_80368B14;
-    extern s32 lbl_80368B18;
-    extern u8 lbl_80368B20;
-    extern s32 lbl_80368B10;
-    lbl_80368B14 = zero;
-    lbl_80368B18 = one;
-    lbl_80368B20 = one;
-    lbl_80368B10 = zero;
-}
-
 static inline void Sound_InitDelayAt(u8 *record, s32 offset, s32 samples) {
     void *fn_802637A4(s32);
     void *memset(void *, s32, u32);
@@ -8011,17 +8000,12 @@ s32 fn_8026341C(void (*callback)(void), s32 unused, s32 *outSize) {
     void fn_80213760(void *, s32);
     void fn_802632DC(void);
     extern void *lbl_80368B1C;
-    extern s32 lbl_80368B14;
-    extern s32 lbl_80368B18;
     extern u8 lbl_80368B20;
-    extern s32 lbl_80368B10;
     extern void (*lbl_80368B24)(void);
     extern u8 gSoundData[];
     void *buf;
     void (*cb)(void);
     s32 *out;
-    s32 one;
-    s32 zero;
 
     cb = callback;
     out = outSize;
@@ -8030,12 +8014,7 @@ s32 fn_8026341C(void (*callback)(void), s32 unused, s32 *outSize) {
     if (buf != NULL) {
         memset(buf, 0, 0xA00);
         DCFlushRange(lbl_80368B1C, 0xA00);
-        one = 1;
-        zero = 0;
-        lbl_80368B14 = zero;
-        lbl_80368B18 = one;
-        lbl_80368B20 = one;
-        lbl_80368B10 = zero;
+        Sound_SetInitFlags(1, 0);
         lbl_80368B24 = cb;
         fn_8021371C(fn_802632DC);
         fn_80213760((void *)((u32)lbl_80368B1C + 0x80000000 + (u8)lbl_80368B20 * 0x280), 0x280);
