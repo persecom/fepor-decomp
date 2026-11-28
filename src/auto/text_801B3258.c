@@ -9567,14 +9567,14 @@ next_node:
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 void fn_801C5B80(void *arg0) {
-    void *fn_80040844(void);
-    s32 fn_802342B8(void *, void *);
-    void *fn_800C42AC(s32);
+    void *Map_Get(void);
+    s32 Str_Cmp(void *, void *);
+    void *Heap_AllocRaw(s32);
     void fn_800056A0(s32);
-    void *fn_800C42D8(s32);
+    void *Heap_Alloc(s32);
     void *fn_8022C414(void *, void (*)(void *), void *, s32, s32);
     void DCFlushRange(void *, u32);
-    void *fn_80061870(void);
+    void *GActor_Create(void);
     void fn_8005F554(void *, void *);
     void fn_80231D94(void *, void *, ...);
     void fn_8005F4F4(void *, void *);
@@ -9617,46 +9617,46 @@ void fn_801C5B80(void *arg0) {
     ((u8 *)self)[0x3A] = ((u8 *)&sp24)[2];
     ((u8 *)self)[0x3B] = ((u8 *)&sp24)[3];
 
-    cam = fn_80040844();
+    cam = Map_Get();
     if (cam != NULL) {
         name = (u8 *)cam + 0x3C;
-        if (fn_802342B8(name, (u8 *)lbl_8027D594 + 0x12C) == 0) {
+        if (Str_Cmp(name, (u8 *)lbl_8027D594 + 0x12C) == 0) {
             sp20 = lbl_8036B3F0;
             ((u8 *)self)[0x38] = ((u8 *)&sp20)[0];
             ((u8 *)self)[0x39] = ((u8 *)&sp20)[1];
             ((u8 *)self)[0x3A] = ((u8 *)&sp20)[2];
             ((u8 *)self)[0x3B] = ((u8 *)&sp20)[3];
-        } else if (fn_802342B8(name, (u8 *)lbl_8027D594 + 0x136) == 0) {
+        } else if (Str_Cmp(name, (u8 *)lbl_8027D594 + 0x136) == 0) {
             sp1C = lbl_8036B3F4;
             ((u8 *)self)[0x38] = ((u8 *)&sp1C)[0];
             ((u8 *)self)[0x39] = ((u8 *)&sp1C)[1];
             ((u8 *)self)[0x3A] = ((u8 *)&sp1C)[2];
             ((u8 *)self)[0x3B] = ((u8 *)&sp1C)[3];
-        } else if (fn_802342B8(name, (u8 *)lbl_8027D594 + 0x140) == 0) {
+        } else if (Str_Cmp(name, (u8 *)lbl_8027D594 + 0x140) == 0) {
             sp18 = lbl_8036B3F8;
             ((u8 *)self)[0x38] = ((u8 *)&sp18)[0];
             ((u8 *)self)[0x39] = ((u8 *)&sp18)[1];
             ((u8 *)self)[0x3A] = ((u8 *)&sp18)[2];
             ((u8 *)self)[0x3B] = ((u8 *)&sp18)[3];
-        } else if (fn_802342B8(name, (u8 *)lbl_8027D594 + 0x14A) == 0) {
+        } else if (Str_Cmp(name, (u8 *)lbl_8027D594 + 0x14A) == 0) {
             sp14 = lbl_8036B3FC;
             ((u8 *)self)[0x38] = ((u8 *)&sp14)[0];
             ((u8 *)self)[0x39] = ((u8 *)&sp14)[1];
             ((u8 *)self)[0x3A] = ((u8 *)&sp14)[2];
             ((u8 *)self)[0x3B] = ((u8 *)&sp14)[3];
-        } else if (fn_802342B8(name, (u8 *)lbl_8027D594 + 0x156) == 0) {
+        } else if (Str_Cmp(name, (u8 *)lbl_8027D594 + 0x156) == 0) {
             sp10 = lbl_8036B400;
             ((u8 *)self)[0x38] = ((u8 *)&sp10)[0];
             ((u8 *)self)[0x39] = ((u8 *)&sp10)[1];
             ((u8 *)self)[0x3A] = ((u8 *)&sp10)[2];
             ((u8 *)self)[0x3B] = ((u8 *)&sp10)[3];
-        } else if (fn_802342B8(name, (u8 *)lbl_8027D594 + 0x162) == 0) {
+        } else if (Str_Cmp(name, (u8 *)lbl_8027D594 + 0x162) == 0) {
             spC = lbl_8036B404;
             ((u8 *)self)[0x38] = ((u8 *)&spC)[0];
             ((u8 *)self)[0x39] = ((u8 *)&spC)[1];
             ((u8 *)self)[0x3A] = ((u8 *)&spC)[2];
             ((u8 *)self)[0x3B] = ((u8 *)&spC)[3];
-        } else if (fn_802342B8(name, (u8 *)lbl_8027D594 + 0x16E) == 0) {
+        } else if (Str_Cmp(name, (u8 *)lbl_8027D594 + 0x16E) == 0) {
             sp8 = lbl_8036B408;
             ((u8 *)self)[0x38] = ((u8 *)&sp8)[0];
             ((u8 *)self)[0x39] = ((u8 *)&sp8)[1];
@@ -9667,7 +9667,7 @@ void fn_801C5B80(void *arg0) {
         }
     }
 
-    pool = fn_800C42D8(0x1C);
+    pool = Heap_Alloc(0x1C);
     if (pool != NULL) {
         *(s32 *)((u8 *)pool + 0x0) = 0;
         *(s32 *)((u8 *)pool + 0x4) = 0;
@@ -9681,8 +9681,8 @@ void fn_801C5B80(void *arg0) {
     *(s32 *)((u8 *)ctrl + 0x18) = 0x10;
     count = *(s32 *)((u8 *)ctrl + 0x18);
     tmp = count * 0xA8;
-    *(void **)((u8 *)ctrl + 0x0) = fn_8022C414(fn_800C42AC(tmp + 0x10), fn_801C7BF8, NULL, 0xA8, count);
-    *(void **)((u8 *)ctrl + 0x4) = fn_800C42AC((*(s32 *)((u8 *)ctrl + 0x18) + 1) << 2);
+    *(void **)((u8 *)ctrl + 0x0) = fn_8022C414(Heap_AllocRaw(tmp + 0x10), fn_801C7BF8, NULL, 0xA8, count);
+    *(void **)((u8 *)ctrl + 0x4) = Heap_AllocRaw((*(s32 *)((u8 *)ctrl + 0x18) + 1) << 2);
     DCFlushRange(*(void **)((u8 *)ctrl + 0x0), tmp);
     DCFlushRange(*(void **)((u8 *)ctrl + 0x4), (u32)((*(s32 *)((u8 *)ctrl + 0x18) + 1) << 2));
     i = 0;
@@ -9705,7 +9705,7 @@ void fn_801C5B80(void *arg0) {
     *(s32 *)((u8 *)ctrl + 0x10) = 0;
     *(s32 *)((u8 *)self + 0x30) = 0;
     *(s32 *)((u8 *)self + 0x34) = 0;
-    *(void **)((u8 *)self + 0x40) = fn_80061870();
+    *(void **)((u8 *)self + 0x40) = GActor_Create();
 
     tbl = (u8 *)lbl_8027D594;
     fn_80231D94(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x194);
