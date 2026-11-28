@@ -22677,6 +22677,8 @@ s32 fn_800EFEE0(void *arg0, s32 arg1) {
     void *mtx_obj;
     f32 fx;
     f32 fy;
+    f32 left;
+    f32 right;
     s32 b;
     s32 a;
     s32 c;
@@ -22703,7 +22705,9 @@ s32 fn_800EFEE0(void *arg0, s32 arg1) {
     fn_802029C4((u8 *)mtx_obj + 0x70, &target, &target);
     fn_802029C4((u8 *)mtx_obj + 0x70, &up, &up);
     fn_802026E4(sp74, &eye, &up, &target);
-    C_MTXLightOrtho(spA4, lbl_80369FFC, lbl_80369FA4, lbl_80369FFC, lbl_80369FA4,
+    left = lbl_80369FFC;
+    right = lbl_80369FA4;
+    C_MTXLightOrtho(spA4, left, right, left, right,
                     lbl_80369FC8, lbl_80369FC8, lbl_80369FC8, lbl_80369FC8);
     PSMTXConcat(sp74, spD4, sp74);
     PSMTXConcat(spA4, sp74, sp104);
@@ -22767,6 +22771,7 @@ s32 fn_800EFEE0(void *arg0, s32 arg1) {
     fn_8022100C(2);
     return 1;
 }
+#pragma opt_common_subs on
 #pragma opt_strength_reduction on
 #pragma opt_propagation on
 
