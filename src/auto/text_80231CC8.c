@@ -219,81 +219,43 @@ extern s32 fn_802314D8(s32, s32, s32);
 
 #pragma optimization_level 3
 
-#pragma opt_allocation off
-void fn_80231CC8(void *dst, const void *src, u32 size)
-{
-  u32 *d;
-  u32 n;
-  const u32 *s;
-  u32 b;
-  u32 a;
-  u32 t;
-  t = -(u32)dst;
-  src = (const u8 *)src - 1;
-  n = t & 3;
-  dst = (u8 *)dst - 1;
-  if (n)
-  {
-    size -= n;
-    do
-    {
-      dst = (u8 *)dst + 1;
-      src = (const u8 *)src + 1;
-      *(u8 *)dst = *(const u8 *)src;
+void fn_80231CC8(void *pDest, const void *pSrc, u32 len) {
+    u32 i = (-(u32)pDest) & 3;
+    ((u8 *)pSrc) = ((u8 *)pSrc) - 1;
+    ((u8 *)pDest) = ((u8 *)pDest) - 1;
+    if (i != 0) {
+        len -= i;
+        do {
+            *++(((u8 *)pDest)) = *++(((u8 *)pSrc));
+        } while (--i);
     }
-    while (--n);
-  }
-  n = size >> 5;
-  if (b)
-  {
-  }
-  s = (const u32 *)((const u8 *)src - 3);
-  d = (u32 *)((u8 *)dst - 3);
-  if (n)
-  {
-    do
-    {
-      a = *(++s);
-      b = *(++s);
-      *(++d) = a;
-      a = *(++s);
-      *(++d) = b;
-      b = *(++s);
-      *(++d) = a;
-      a = *(++s);
-      *(++d) = b;
-      b = *(++s);
-      *(++d) = a;
-      a = *(++s);
-      *(++d) = b;
-      b = *(++s);
-      *(++d) = a;
-      *(++d) = b;
+    ((u32 *)pSrc) = ((u32 *)(((u8 *)pSrc) + 1)) - 1;
+    ((u32 *)pDest) = ((u32 *)(((u8 *)pDest) + 1)) - 1;
+    i = len >> 5;
+    if (i != 0) {
+        do {
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+        } while (--i);
     }
-    while (--n);
-  }
-  n = size >> 2;
-  n = n & 7;
-  if (n)
-  {
-    do
-    {
-      *(++d) = *(++s);
+    i = (len & 31) >> 2;
+    if (i != 0) {
+        do {
+            *++(((u32 *)pDest)) = *++(((u32 *)pSrc));
+        } while (--i);
     }
-    while (--n);
-  }
-  size &= 3;
-  src = (const u8 *)s + 3;
-  dst = (u8 *)d + 3;
-  if (size)
-  {
-    do
-    {
-      dst = (u8 *)dst + 1;
-      src = (const u8 *)src + 1;
-      *(u8 *)dst = *(const u8 *)src;
+    ((u8 *)pSrc) = ((u8 *)(((u32 *)pSrc) + 1)) - 1;
+    ((u8 *)pDest) = ((u8 *)(((u32 *)pDest) + 1)) - 1;
+    len &= 3;
+    if (len != 0) {
+        do
+            *++(((u8 *)pDest)) = *++(((u8 *)pSrc));
+        while (--len);
     }
-    while ((--size) != 0);
-  }
 }
-#pragma opt_allocation reset
