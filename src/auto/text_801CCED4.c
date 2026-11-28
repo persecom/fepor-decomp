@@ -1275,11 +1275,7 @@ static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[0] = c0;
     dst[1] = c1;
 }
-static inline void NameEntry_StorePairRev(u8 *dst, u8 c1, u8 c0) {
-    dst[0] = c0;
-    dst[1] = c1;
-}
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void *NameEntry_InsertChar(void *a, u8 *b)
 {
   u8 *self;
@@ -1313,7 +1309,7 @@ void *NameEntry_InsertChar(void *a, u8 *b)
   }
   if (is_double != 0)
   {
-    NameEntry_StorePair(b[0], b[1], p);
+    NameEntry_CopyPair(p, b);
   }
   else
   {
