@@ -1,6 +1,5 @@
 /* Functions from 0x801B3258 to 0x801E4380, found by decomp-toolkit. */
 #include "common.h"
-static inline s8 Ui_ReadScale0(void) { extern s8 lbl_803682B0; return lbl_803682B0; }
 static inline u8 *Battle_FindEligibleUnit(void) {
     extern u8 gBattle[];
     u8 *unit;
@@ -839,6 +838,10 @@ static inline void fn_801C77D0_free(void *arg0, s32 zero) {
 #pragma opt_strength_reduction off
 
 #pragma push
+#pragma optimization_level 3
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
+#pragma push
 #pragma peephole on
 void fn_801C9170(void *arg0) {
     void Process_ClearFunc(void *);
@@ -861,7 +864,7 @@ void fn_801C9170(void *arg0) {
     void *obj;
 
     self = arg0;
-    b0 = lbl_803682B0;
+    b0 = Ui_ReadScale0();
     held = *(s32 *)((u8 *)gPadInput + 4);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
     trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
