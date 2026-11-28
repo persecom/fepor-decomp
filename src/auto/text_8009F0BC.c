@@ -344,10 +344,13 @@ void fn_8009F0BC(void) {
     lbl_803675E4[0] = lbl_80366E0C;
     *((void **)lbl_803675E4 + 1) = lbl_8028C2DC;
     fn_8022C260(lbl_80312300, (void *)&fn_800A3964, 0, 4, 0xA);
-    *((void **)lbl_803675EC + 1) = gUiMenuDrawVtbl;
-    lbl_803675F4 = p459C;
-    *((void **)lbl_803675FC + 1) = gUiMenuDrawVtbl;
-    lbl_80367604 = p459C;
+    {
+        void *p459C = lbl_8028459C;
+        *((void **)lbl_803675EC + 1) = gUiMenuDrawVtbl;
+        lbl_803675F4 = p459C;
+        *((void **)lbl_803675FC + 1) = gUiMenuDrawVtbl;
+        lbl_80367604 = p459C;
+    }
     *((void **)lbl_8036760C + 1) = gUiMenuDrawVtbl;
     *((void **)lbl_80367618 + 1) = gUiMenuDrawVtbl;
     *((void **)lbl_80367628 + 1) = gUiMenuDrawVtbl;
