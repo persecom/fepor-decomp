@@ -59,6 +59,14 @@ static inline u8 GActor_HasFrameEvent(u8 *actor) {
     return 0;
 }
 
+static inline u8 GActor_HasFrameEvent2(u8 *actor) {
+    s32 i;
+    for (i = 0; i < 4; i++, actor += 2) {
+        if (*(u16 *)(actor + 0x7C) == 4) return 1;
+    }
+    return 0;
+}
+
 
 static inline u8 *GActor_FindAnimation(u8 *p) {
     while (p) {
