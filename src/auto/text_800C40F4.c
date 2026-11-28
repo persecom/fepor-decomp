@@ -4775,7 +4775,6 @@ Xml_Destroy(f, 1); String_Destroy(&sp60, -1); String_Destroy(&sp6C, -1);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-#pragma optimization_level 3
 extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
     void DebugPrint(const char *, ...);
     u16 FileCache_Probe(void);
