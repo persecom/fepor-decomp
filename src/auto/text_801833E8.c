@@ -18,6 +18,13 @@ static inline void CopyFourBytes(u8 *dst, u8 *src) {
 
 static inline void SetFxScaleX(void *obj, f32 v) { *(f32 *)((u8 *)obj + 0x18) = v; }
 static inline void SetFxScaleY(void *obj, f32 v) { *(f32 *)((u8 *)obj + 0x24) = v; }
+static inline void SetFxScales(void *msg, f32 x, f32 y) {
+    void *obj;
+    obj = *(void **)((u8 *)msg + 0x30);
+    *(f32 *)((u8 *)obj + 0x18) = x;
+    obj = *(void **)((u8 *)msg + 0x30);
+    *(f32 *)((u8 *)obj + 0x24) = y;
+}
 
 typedef struct MoveSoundButtons { u32 words[7]; } MoveSoundButtons;
 typedef struct MoveClassKind { u8 value; } MoveClassKind;
