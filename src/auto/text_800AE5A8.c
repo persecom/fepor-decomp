@@ -1849,7 +1849,7 @@ s32 fn_8021371C(void *); u32 fn_80213800(void); u32 fn_8021381C(void);
 void OSReport(void *,...); void *fn_800C4638(s32,void *,s32);
 s32 fn_8024CE1C(s32,s32); void *memset(void *,s32,u32);
 s32 fn_8020A558(void *,void *,s32,void *,s32,s32,s32); void fn_8020A9E0(void *);
-s32 config[2]; u8 *p; u8 *p20; u8 *stream; s32 i; u8 *base=lbl_80312BD0;
+s32 config[2]; u8 *p; u8 *stream; s32 i; u8 *base=lbl_80312BD0;
 config[0]=lbl_80369CA8; config[1]=lbl_80369CAC;
 fn_802141EC(base,8); fn_80215D2C(); fn_80213B44(0); fn_80214184(0xbfc000);
 fn_802624DC(config); Sound_Init(64,64,64,1,1,0xbfc000);
