@@ -986,17 +986,13 @@ static inline void Save_CopySystemFields(u8 *arg0, u8 *tmpl) {
 }
 static inline u32 Save_FindMaxSizeIn(u8 *base) {
     u32 best = 0;
-    u32 v;
     s32 off = 0x2000;
     s32 i;
     for (i = 0; i < 6; i++, off += 0x4000) {
-        v = save_slot_size(base + off);
-        if (best < v) best = v;
+        if (best < save_slot_size(base + off)) best = save_slot_size(base + off);
     }
-    v = save_slot_size(base + 0x1A000);
-    if (best < v) best = v;
-    v = save_slot_size(base + 0x20000);
-    if (best < v) best = v;
+    if (best < save_slot_size(base + 0x1A000)) best = save_slot_size(base + 0x1A000);
+    if (best < save_slot_size(base + 0x20000)) best = save_slot_size(base + 0x20000);
     return best;
 }
 static inline u8 *Save_FindSystemSlot(void **arg0) {
