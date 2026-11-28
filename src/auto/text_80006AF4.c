@@ -2,6 +2,19 @@
 #include "common.h"
 #include "process.h"
 
+static inline void CopyColor4(u8 *dst, u8 *src) {
+    u8 a;
+    u8 b;
+    a = src[0];
+    b = src[1];
+    dst[0] = a;
+    a = src[2];
+    dst[1] = b;
+    b = src[3];
+    dst[2] = a;
+    dst[3] = b;
+}
+
 static inline u32 Process_CompareName(const s8 *a, const s8 *b)
 {
     while (*a | *b) {
@@ -395,9 +408,7 @@ void Prim2D_SetTint(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
  ptr[0x1B] = arg3;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_strength_reduction off
+#pragma opt_pointer off
 void Prim2D_SetCornerColors(u8 *a, u8 *b, u8 *c, u8 *d) {
     extern void *gPrim2D;
     u8 *ptr;
@@ -439,8 +450,7 @@ void Prim2D_SetCornerColors(u8 *a, u8 *b, u8 *c, u8 *d) {
     ptr[0x5A] = t2;
     ptr[0x5B] = t3;
 }
-#pragma opt_strength_reduction reset
-#pragma pop
+#pragma opt_pointer reset
 void fn_80007340(s32 arg0, s32 arg1) {
     extern void *gPrim2D;
 
