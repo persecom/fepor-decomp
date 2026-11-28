@@ -123,17 +123,6 @@ typedef struct CardCtrl {
     void *diskID;
 } CardCtrl;
 
-typedef struct {
-    s32 status;
-    u8 pad4[2];
-    u16 counter;
-    u8 pad8[8];
-    u16 blocks;
-    u8 pad12[0x76];
-    u16 *fat;
-    u8 pad8c[0x84];
-} CardFatCtrl;
-
 void fn_80216994(void) {
 
 }
