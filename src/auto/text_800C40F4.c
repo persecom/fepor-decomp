@@ -1,6 +1,11 @@
 /* Functions from 0x800C40F4 to 0x801035C8, found by decomp-toolkit. */
 #include "common.h"
 #include "structs.h"
+static inline void *Card_AsyncBuffer(void *work) {
+    u8 *p = (u8 *)work;
+    p -= 0x5FE4;
+    return p;
+}
 static inline s32 Heap_FindUnusedIndex(void **table) {
     s32 i;
     for (i = 0; i < 16; i++) {
@@ -840,7 +845,7 @@ void fn_802001F8(void *,u32);
 void fn_8005C7A4(s32);
 void fn_8005BA08(s8);
 u32 *table;
-s32 index,selected,diff;
+s32 selected,index,diff;
 bool same;
 u32 *heap;
 table=lbl_80320B88;
@@ -19811,6 +19816,8 @@ void fn_800EA8F4(s32 arg0) {
     u8 *base2;
     u8 *base;
     u8 *work;
+    u8 *dst;
+    volatile s32 *status;
 
     self = arg0;
     base = gCardWork + 0x10000;
@@ -19872,8 +19879,11 @@ void fn_800EA8F4(s32 arg0) {
         fn_800C4588(table);
         work = gCardWork + 0x10000;
         *(work - 0x5FE6) = 1;
-        *(s32 *)(base - 0x5FFC) = fn_8021CAB4((void *)((u32)work - 0x5FE4U), *(s32 *)(base2 - 0x5FCC), 0x2000, 0, &Card_AsyncDone);
-        if (*(s32 *)(base - 0x5FFC) < 0) {
+        status = (volatile s32 *)(base - 0x5FFC);
+        dst = work;
+        dst -= 0x5FE4;
+        *status = fn_8021CAB4(dst, *(s32 *)(base2 - 0x5FCC), 0x2000, 0, &Card_AsyncDone);
+        if (*status < 0) {
             Process_Goto(self, 0x63);
             *(work - 0x5FE6) = 0;
         }
@@ -30594,6 +30604,7 @@ void fn_800FFA78(void *arg0) {
     extern u8 gBattleMap[];
     extern u8 gUiContext[];
 
+    void *self;
     void *saved;
     s32 flag;
     u32 t;
@@ -30601,6 +30612,7 @@ void fn_800FFA78(void *arg0) {
     u8 *ctx;
     MapVisibilityCell *cell;
 
+    self = arg0;
     flag = 1;
     saved = *(void **)gUiContext;
     t = ((u8)(gMapBlendMode - 1) <= (u32)flag);
@@ -30616,9 +30628,9 @@ void fn_800FFA78(void *arg0) {
             return;
         }
     }
-    fn_801848D8(saved, (s32)*(f32 *)((u8 *)arg0 + 0x30), (s32)*(f32 *)((u8 *)arg0 + 0x34), 0x10);
+    fn_801848D8(saved, (s32)*(f32 *)((u8 *)self + 0x30), (s32)*(f32 *)((u8 *)self + 0x34), 0x10);
 }
-#pragma global_optimizer reset
+#pragma global_optimizer on
 void fn_800FFB4C(void *arg0, s16 arg1, s16 arg2) {
     void fn_8002F728(void *);
     void fn_8002C6F4(void *, s8, s8);
