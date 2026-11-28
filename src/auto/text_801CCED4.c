@@ -1948,6 +1948,7 @@ extern "C" void fn_801CEC68(void *arg0) {
     Ui_OpenChildAnim(self,*(void **)(self+0x48),1);
 }
 #pragma cplusplus reset
+#pragma opt_common_subs reset
 
 void Prim2D_Begin(void);
 void Prim2D_AddZ(f32);
