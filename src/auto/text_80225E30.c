@@ -24,6 +24,10 @@ static inline s32 TRKReportCharTerminated_80226E24(s32 ch, s32 zero) {
  return 0;
 }
 
+static inline s32 Fn_80227024_PrintAt(char *s, u32 off) {
+    s32 fn_80226E24(char *);
+    return fn_80226E24(s + off);
+}
 typedef struct TRKEventQueue {
     u8 unk0[4];
     s32 unk4; /* count */
@@ -878,27 +882,29 @@ s32 TRKInitializeDispatcher(void) {
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma opt_strength_reduction off
 s32 fn_80227024(void *arg0) {
     extern char gTRK_str_SerialIO[];
     s32 fn_80226E24(char *);
     void fn_8022B4A0(u8);
     s32 TRK_cc_write(void *, s32);
     void *memset(void *, int, u32);
+    struct TRKStrings27024 { char a[0x20]; char b[8]; char c[4]; };
+    struct TRKStrings27024 *strings;
 
     u8 reply[0x40];
     u8 enabled;
-    char *strings;
 
     enabled = *((u8 *)arg0 + 0x1C);
-    strings = gTRK_str_SerialIO;
+    strings = (struct TRKStrings27024 *)gTRK_str_SerialIO;
 
     if (*((u8 *)arg0 + 0x18) == 1) {
-        fn_80226E24(strings + 0);
+        fn_80226E24(strings->a);
         if (enabled != 0) {
-            fn_80226E24(strings + 0x20);
+            fn_80226E24(strings->b);
         } else {
-            fn_80226E24(strings + 0x28);
+            fn_80226E24(strings->c);
         }
         fn_8022B4A0(enabled);
     }
@@ -910,7 +916,7 @@ s32 fn_80227024(void *arg0) {
     TRK_cc_write(reply, 0x40);
     return 0;
 }
-#pragma global_optimizer reset
+#pragma pop
 s32 fn_802270CC(void) {
     s32 fn_80228DF8(void);
     s32 TRK_cc_write(s32, s32);
