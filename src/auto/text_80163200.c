@@ -1,4 +1,5 @@
 #include "common.h"
+typedef struct { u8 pad[0x15]; u8 rank; } Item8016CD1C;
 static inline s16 Ui_CursorRowY(s32 height, s32 row, s32 top) { return row * height + top; }
 static inline s16 Ui_AverageCursorCoord(s16 target, s16 current) { return (current + (target + 1)) >> 1; }
 
@@ -6260,167 +6261,74 @@ void fn_8016CD1C(void *arg0, f32 fx, f32 fy) {
     extern const f32 lbl_8036AACC, lbl_8036AAD0, lbl_8036AAD4, lbl_8036AAD8;
     extern const f32 lbl_8036AADC, lbl_8036AAE0, lbl_8036AAE4, lbl_8036AAE8;
     extern const f32 lbl_8036AAEC, lbl_8036AAF0;
-
-    s32 colors[16];
-    u8 buf[0x20];
-    s32 c0, c1, c2, c3;
-    u32 color;
-    s32 *src;
-    void *unit;
-    void *name;
-    s32 pal;
-    u16 th, tw;
-    u8 rank;
-    u8 *cls;
-    void **tex;
-    void *o;
-    void *node;
-    void *self;
-    f32 f30;
-    f32 f31;
-    f32 left;
-    f32 bottom, right;
-
-    self = arg0;
-    src = lbl_80277E60;
-    colors[0] = src[0];
-    colors[1] = src[1];
-    colors[2] = src[2];
-    colors[3] = src[3];
-    colors[4] = src[4];
-    colors[5] = src[5];
-    colors[6] = src[6];
-    colors[7] = src[7];
-    colors[8] = src[8];
-    colors[9] = src[9];
-    colors[10] = src[10];
-    colors[11] = src[11];
-    colors[12] = src[12];
-    colors[13] = src[13];
-    colors[14] = src[14];
-    colors[15] = src[15];
-    colors[0] = lbl_8036A9EC;
-    colors[1] = lbl_8036A9F0;
-    colors[2] = lbl_8036A9F4;
-    colors[3] = lbl_8036A9F8;
-    colors[4] = lbl_8036A9FC;
-    colors[5] = lbl_8036AA00;
-    colors[6] = lbl_8036AA04;
-    colors[7] = lbl_8036AA08;
-    colors[8] = lbl_8036AA0C;
-    colors[9] = lbl_8036AA10;
-    colors[10] = lbl_8036AA14;
-    colors[11] = lbl_8036AA18;
-    colors[12] = lbl_8036AA1C;
-    colors[13] = lbl_8036AA20;
-    colors[14] = lbl_8036AA24;
-    colors[15] = lbl_8036AA28;
-
+    s32 colors[16]; u8 buf[0x20]; s32 c0, c1, c2, c3; u32 color; s32 *src;
+    void *unit; void *name; s32 pal; u16 th, tw; u8 rank; u8 *cls; void **tex;
+    u8 *o; void *node; void *self; f32 f30; f32 f31; f32 left; f32 right, bottom;
+    self = arg0; src = lbl_80277E60;
+    colors[0]=src[0]; colors[1]=src[1]; colors[2]=src[2]; colors[3]=src[3];
+    colors[4]=src[4]; colors[5]=src[5]; colors[6]=src[6]; colors[7]=src[7];
+    colors[8]=src[8]; colors[9]=src[9]; colors[10]=src[10]; colors[11]=src[11];
+    colors[12]=src[12]; colors[13]=src[13]; colors[14]=src[14]; colors[15]=src[15];
+    colors[0]=lbl_8036A9EC; colors[1]=lbl_8036A9F0; colors[2]=lbl_8036A9F4; colors[3]=lbl_8036A9F8;
+    colors[4]=lbl_8036A9FC; colors[5]=lbl_8036AA00; colors[6]=lbl_8036AA04; colors[7]=lbl_8036AA08;
+    colors[8]=lbl_8036AA0C; colors[9]=lbl_8036AA10; colors[10]=lbl_8036AA14; colors[11]=lbl_8036AA18;
+    colors[12]=lbl_8036AA1C; colors[13]=lbl_8036AA20; colors[14]=lbl_8036AA24; colors[15]=lbl_8036AA28;
     node = *(void **)((u8 *)self + 0x40);
     if (node != NULL) {
         unit = *(void **)((u8 *)node + 0x2C);
         if (unit != NULL) {
             cls = *(u8 **)((u8 *)unit + 0x190);
-            switch ((s32)cls[8]) {
-            case 0:
-                pal = 0;
-                break;
-            case 3:
-                pal = 1;
-                break;
-            case 1:
-                pal = 2;
-                break;
-            case 2:
-                pal = 3;
-                break;
-            }
-            Prim2D_Begin();
-            Prim2D_SetTex(0, 0x12);
-            Prim2D_PrepareTex();
-            Prim2D_AddPrim(3);
-            Prim2D_SetQuadMin(lbl_8036AA9C + fx, lbl_8036AA9C + fy, lbl_8036AA34, lbl_8036AA34);
-            Prim2D_SetQuadMax((fx + lbl_8036AAA0) - lbl_8036AAA4, (fy + lbl_8036AAA8) - lbl_8036AAA4, lbl_8036AA34, lbl_8036AA34);
-            c3 = colors[pal * 4 + 3];
-            c2 = colors[pal * 4 + 2];
-            c1 = colors[pal * 4 + 1];
-            c0 = colors[pal * 4 + 0];
-            Prim2D_SetCornerColors(&c0, &c1, &c2, &c3);
-            Prim2D_EmitQuad();
-            Prim2D_EndPrim();
-            fn_8007D044(0, 0, fx, fy, lbl_8036AAA0, lbl_8036AAA8);
-            Prim2D_Begin();
-            Prim2D_AddZ(lbl_8036AAAC);
-            Prim2D_PrepareTex();
-            color = *Ui_GetColor(1);
-            tex = fn_8006EDD8(*(void **)((u8 *)self + 0x38), 3);
-            tw = *(u16 *)((u8 *)*tex + 2);
-            th = *(u16 *)*tex;
-            Prim2D_Begin();
-            Prim2D_BindTexture(*(void **)((u8 *)self + 0x38), 3, 0x11);
-            Prim2D_PrepareTex();
-            Prim2D_AddPrim(1);
-            f30 = lbl_8036AAB0 + fy;
-            Prim2D_SetQuadMin(fx, f30, lbl_8036AA34, lbl_8036AA34);
-            Prim2D_SetQuadMax(((f32)(u32)tw * lbl_8036AAB4) + fx, ((f32)(u32)th * lbl_8036AAB4) + f30, (f32)(u32)tw, (f32)(u32)th);
-            Prim2D_SetColor(((u8 *)&color)[0], ((u8 *)&color)[1], ((u8 *)&color)[2], 0xFF);
-            Prim2D_EmitQuad();
-            Prim2D_EndPrim();
-            Prim2D_Begin();
-            Prim2D_AddZ(lbl_8036AAB8);
-            Prim2D_PrepareTex();
-            unit = *(void **)((u8 *)*(void **)((u8 *)self + 0x40) + 0x2C);
-            name = *(void **)((u8 *)unit + 0x188);
-            Prim2D_Begin();
-            Prim2D_SetTex(0, 0x13);
-            Prim2D_PrepareTex();
+            switch ((s32)cls[8]) { case 0: pal=0; break; case 3: pal=1; break; case 1: pal=2; break; case 2: pal=3; break; }
+            Prim2D_Begin(); Prim2D_SetTex(0,0x12); Prim2D_PrepareTex(); Prim2D_AddPrim(3);
+            Prim2D_SetQuadMin(lbl_8036AA9C+fx, lbl_8036AA9C+fy, lbl_8036AA34, lbl_8036AA34);
+            Prim2D_SetQuadMax((fx+lbl_8036AAA0)-lbl_8036AAA4, (fy+lbl_8036AAA8)-lbl_8036AAA4, lbl_8036AA34, lbl_8036AA34);
+            c3=colors[pal*4+3]; c2=colors[pal*4+2]; c1=colors[pal*4+1]; c0=colors[pal*4+0];
+            Prim2D_SetCornerColors(&c0,&c1,&c2,&c3); Prim2D_EmitQuad(); Prim2D_EndPrim();
+            fn_8007D044(0,0,fx,fy,lbl_8036AAA0,lbl_8036AAA8);
+            Prim2D_Begin(); Prim2D_AddZ(lbl_8036AAAC); Prim2D_PrepareTex();
+            color = *Ui_GetColor(1); tex = fn_8006EDD8(*(void **)((u8*)self+0x38),3);
+            tw = *(u16 *)((u8 *)*tex+2); th = *(u16 *)*tex;
+            Prim2D_Begin(); Prim2D_BindTexture(*(void **)((u8*)self+0x38),3,0x11); Prim2D_PrepareTex(); Prim2D_AddPrim(1);
+            f30 = lbl_8036AAB0+fy;
+            Prim2D_SetQuadMin(fx,f30,lbl_8036AA34,lbl_8036AA34);
+            Prim2D_SetQuadMax(((f32)(u32)tw*lbl_8036AAB4)+fx, ((f32)(u32)th*lbl_8036AAB4)+f30, (f32)(u32)tw, (f32)(u32)th);
+            Prim2D_SetColor(((u8*)&color)[0],((u8*)&color)[1],((u8*)&color)[2],0xFF); Prim2D_EmitQuad(); Prim2D_EndPrim();
+            Prim2D_Begin(); Prim2D_AddZ(lbl_8036AAB8); Prim2D_PrepareTex();
+            unit = *(void **)((u8 *)*(void **)((u8*)self+0x40)+0x2C);
+            name = *(void **)((u8*)unit+0x188);
+            Prim2D_Begin(); Prim2D_SetTex(0,0x13); Prim2D_PrepareTex();
             if (name != NULL) {
-                f30 = (f32)Text_MeasureWidth(Msg_ResolveName(name), -1, lbl_8036AAB4);
-                fn_8001003C((s32)((lbl_8036AABC + fx) - lbl_8036AAC0 * f30), (s32)(lbl_8036AAC4 + fy), 1, 0, 0, Msg_ResolveName(name), lbl_8036AAB4, lbl_8036AA34);
+                f30 = (f32)Text_MeasureWidth(Msg_ResolveName(name),-1,lbl_8036AAB4);
+                fn_8001003C((s32)((lbl_8036AABC+fx)-lbl_8036AAC0*f30),(s32)(lbl_8036AAC4+fy),1,0,0,Msg_ResolveName(name),lbl_8036AAB4,lbl_8036AA34);
             }
-            if (*(void **)((u8 *)unit + 0x18C) != NULL) {
-                fn_8001003C((s32)(lbl_8036AAC8 + fx), (s32)(lbl_8036AACC + fy), 1, 1, 0, fn_800A8978(*(void **)((u8 *)unit + 0x18C)), lbl_8036AAB4, lbl_8036AA34);
+            if (*(void **)((u8*)unit+0x18C) != NULL) {
+                fn_8001003C((s32)(lbl_8036AAC8+fx),(s32)(lbl_8036AACC+fy),1,1,0,fn_800A8978(*(void **)((u8*)unit+0x18C)),lbl_8036AAB4,lbl_8036AA34);
             }
             if (Unit_GetActiveItemPtr(unit) != NULL) {
-                o = *Unit_GetActiveItemPtr(unit);
-                if (o != NULL) {
-                    rank = *((u8 *)o + 0x15);
-                } else {
-                    rank = 0;
-                }
-                sprintf(buf, lbl_80277EA0 + 0x125, rank + 0x60, UnitRef_GetName());
-                fn_8001003C((s32)(lbl_8036AA5C + fx), (s32)(lbl_8036AA78 + fy), 1, 1, 0, buf, lbl_8036AAB4, lbl_8036AA34);
+                o = *(u8 **)Unit_GetActiveItemPtr(unit);
+                if (o != NULL) rank = o[0x15]; else rank = 0;
+                sprintf(buf,lbl_80277EA0+0x125,rank+0x60,UnitRef_GetName());
+                fn_8001003C((s32)(lbl_8036AA5C+fx),(s32)(lbl_8036AA78+fy),1,1,0,buf,lbl_8036AAB4,lbl_8036AA34);
             }
-            name = Msg_Expand(lbl_80277EA0 + 0x12E);
-            left = lbl_8036AAC8 + fx;
-            f31 = lbl_8036AAD0 + fy;
-            fn_8001003C((s32)left, (s32)f31, 6, 1, 0, name, lbl_8036AAB4, lbl_8036AA34);
-            fn_8001003C((s32)(lbl_8036AA98 + fx), (s32)f31, 1, 1, 0, lbl_80277EA0 + 0x134, *(s8 *)((u8 *)unit + 0x19A), lbl_8036AAB4, lbl_8036AA34);
-            fn_8001003C((s32)(lbl_8036AAD4 + fx), (s32)f31, 6, 1, 0, Msg_Expand(lbl_80277EA0 + 0x138), lbl_8036AAB4, lbl_8036AA34);
-            fn_8001003C((s32)(lbl_8036AAD8 + fx), (s32)f31, 1, 1, 0, lbl_80277EA0 + 0x134, *(s8 *)((u8 *)unit + 0x1A8), lbl_8036AAB4, lbl_8036AA34);
-            { s32 maxHp = Unit_GetMaxHp(unit);
-            right = lbl_8036AADC + fx;
-            fn_8001003C((s32)right, (s32)f31, 4, 1, 0, lbl_80277EA0 + 0x13E, maxHp, lbl_8036AAB4, lbl_8036AA34); }
-            name = Msg_Expand(lbl_80277EA0 + 0x143);
-            bottom = lbl_8036AAE0 + fy;
-            fn_8001003C((s32)left, (s32)bottom, 6, 1, 0, name, lbl_8036AAB4, lbl_8036AA34);
-            fn_8001003C((s32)(lbl_8036AAE4 + fx), (s32)bottom, 1, 1, 0, lbl_80277EA0 + 0x134, (s8)Unit_GetMov(unit), lbl_8036AAB4, lbl_8036AA34);
-            fn_8001003C((s32)(lbl_8036AAE8 + fx), (s32)bottom, 6, 1, 0, Msg_Expand(lbl_80277EA0 + 0x14A), lbl_8036AAB4, lbl_8036AA34);
-            fn_8001003C((s32)right, (s32)bottom, 1, 1, 0, lbl_80277EA0 + 0x134, (s8)fn_8003A1E0(unit), lbl_8036AAB4, lbl_8036AA34);
-            Prim2D_Begin();
-            Prim2D_AddZ(lbl_8036AA9C);
-            Prim2D_PrepareTex();
-            if (*(void **)((u8 *)self + 0x54) != NULL) {
-                fn_8007B4D8((s32)(lbl_8036AAEC + fx), (s32)(lbl_8036AADC + fy), 0xFF, *(void **)((u8 *)self + 0x54));
-            }
-            Prim2D_Begin();
-            Prim2D_AddZ(lbl_8036AAAC);
-            Prim2D_PrepareTex();
+            name = Msg_Expand(lbl_80277EA0+0x12E);
+            left = lbl_8036AAC8+fx; f31 = lbl_8036AAD0+fy;
+            fn_8001003C((s32)left,(s32)f31,6,1,0,name,lbl_8036AAB4,lbl_8036AA34);
+            fn_8001003C((s32)(lbl_8036AA98+fx),(s32)f31,1,1,0,lbl_80277EA0+0x134,*(s8*)((u8*)unit+0x19A),lbl_8036AAB4,lbl_8036AA34);
+            fn_8001003C((s32)(lbl_8036AAD4+fx),(s32)f31,6,1,0,Msg_Expand(lbl_80277EA0+0x138),lbl_8036AAB4,lbl_8036AA34);
+            fn_8001003C((s32)(lbl_8036AAD8+fx),(s32)f31,1,1,0,lbl_80277EA0+0x134,*(s8*)((u8*)unit+0x1A8),lbl_8036AAB4,lbl_8036AA34);
+            { s32 maxHp = Unit_GetMaxHp(unit); right = lbl_8036AADC+fx;
+              fn_8001003C((s32)right,(s32)f31,4,1,0,lbl_80277EA0+0x13E,maxHp,lbl_8036AAB4,lbl_8036AA34); }
+            name = Msg_Expand(lbl_80277EA0+0x143); bottom = lbl_8036AAE0+fy;
+            fn_8001003C((s32)left,(s32)bottom,6,1,0,name,lbl_8036AAB4,lbl_8036AA34);
+            fn_8001003C((s32)(lbl_8036AAE4+fx),(s32)bottom,1,1,0,lbl_80277EA0+0x134,(s8)Unit_GetMov(unit),lbl_8036AAB4,lbl_8036AA34);
+            fn_8001003C((s32)(lbl_8036AAE8+fx),(s32)bottom,6,1,0,Msg_Expand(lbl_80277EA0+0x14A),lbl_8036AAB4,lbl_8036AA34);
+            fn_8001003C((s32)right,(s32)bottom,1,1,0,lbl_80277EA0+0x134,(s8)fn_8003A1E0(unit),lbl_8036AAB4,lbl_8036AA34);
+            Prim2D_Begin(); Prim2D_AddZ(lbl_8036AA9C); Prim2D_PrepareTex();
+            if (*(void **)((u8*)self+0x54) != NULL) fn_8007B4D8((s32)(lbl_8036AAEC+fx),(s32)(lbl_8036AADC+fy),0xFF,*(void **)((u8*)self+0x54));
+            Prim2D_Begin(); Prim2D_AddZ(lbl_8036AAAC); Prim2D_PrepareTex();
         }
     }
-    Prim2D_Begin();
-    Prim2D_AddZ(lbl_8036AAF0);
-    Prim2D_PrepareTex();
+    Prim2D_Begin(); Prim2D_AddZ(lbl_8036AAF0); Prim2D_PrepareTex();
 }
 #pragma pop
 #pragma cplusplus off
