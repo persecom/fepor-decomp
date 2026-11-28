@@ -1,6 +1,5 @@
 #include "common.h"
 static inline s16 Ui_CursorRowY(s32 height, s32 row, s32 top) { return row * height + top; }
-static inline s32 Ui_CopyCount(s32 value) { return value; }
 static inline s16 Ui_AverageCursorCoord(s16 target, s16 current) { return (current + (target + 1)) >> 1; }
 
 static inline s16 Ui_GetCursorSlot_80163C98(void *self) { return *(s16 *)((u8 *)self + 0x4C); }
@@ -2730,7 +2729,7 @@ void Ui_ShowUnitInfoPopup(void *arg0, void **arg1, f32 farg0, f32 farg1) {
         var_r27 = 0;
         var_r4 = var_r29;
         ((u8 *)arg0)[0x44] = var_r28;
-        var_r26 = var_r27;
+        var_r26 = Ui_CopyCount(var_r27);
         var_r25 = (u8 *)arg0 + (var_r28 << 6);
         ((u8 *)arg0)[0x84] = var_r28;
 loop_3:
