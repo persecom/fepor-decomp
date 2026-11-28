@@ -1,6 +1,7 @@
 /* Functions from 0x801F196C to 0x801FC620, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void StaffRoll_ZeroVec(u32 *v) { v[0] = 0; v[1] = 0; v[2] = 0; }
 
 typedef struct {
     u8 pad[0xB0];
@@ -4149,19 +4150,21 @@ void *fn_801F9D50(void *arg0)
     void StaffRoll_VecReserve(void *, u32);
     u8 *entry;
     u8 *tmp;
+    u8 *alias;
     u32 *vec;
     f32 zero;
 
     entry = Process_CreateChild(lbl_8029B32C, arg0);
     tmp = entry;
-    if (tmp != NULL) {
+    alias = tmp;
+    if (alias != NULL) {
         vec = (u32 *)(tmp + 0x30);
         *(u32 *)(tmp + 0x30) = 0;
         zero = lbl_8036BA00;
         *(u32 *)(tmp + 0x34) = 0;
         vec[2] = 0;
-        *(f32 *)(tmp + 0x3C) = zero;
-        *(u32 *)(tmp + 0x4C) = 0;
+        *(f32 *)(alias + 0x3C) = zero;
+        *(u32 *)(alias + 0x4C) = 0;
         StaffRoll_VecReserve(vec, 0x28);
     }
     return entry;
