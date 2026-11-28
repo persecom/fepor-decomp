@@ -534,10 +534,9 @@ void fn_8014B388(u8 *color, u8 *str, f32 x, f32 y, f32 z) {
     GXSetTevOrder(0, 0, 0, 4);
     one = lbl_8036A7DC;
     step = lbl_8036A7E0;
-    y3 = y - one;
+    y3 = step + (y - one);
     y1 = one + y;
     y2 = step + y;
-    y3 = step + y3;
     y4 = step + y1;
     goto check;
 loop:
