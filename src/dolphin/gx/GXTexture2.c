@@ -1006,8 +1006,6 @@ void __GXFlushTextureState(void)
   __GXData[1] = 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
 void GXSetNumTexGens(s32 arg0, u32 arg1)
 {
     extern u8 lbl_8029E2E0[];
