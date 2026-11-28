@@ -1,6 +1,12 @@
 /* Functions from 0x801AE3F8 to 0x801B3220, found by decomp-toolkit. */
 #include "common.h"
 #include "global.h"
+static inline unsigned int Face_ReadTrigMask(void) {
+    extern void *gPadInput;
+    unsigned int a = *(unsigned int *)((char *)gPadInput + 4);
+    unsigned int b = *(unsigned int *)((char *)gPadInput + 8);
+    return a & (b ^ a);
+}
 #pragma cplusplus on
 struct SetupMenuObj {
  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -440,38 +446,38 @@ void FShop_OnItemMaxHelp(void *proc) {
     }
 }
 
+#pragma push
+#pragma optimization_level 3
 void fn_801AECF8(void *arg0) {
-    M2C_UNK fn_8000C188(void *);
-    M2C_UNK fn_8013FF00(void *, s32);
-    s32 fn_8013FF94(void *, s32, s32);
-    M2C_UNK fn_801475FC(void *, M2C_UNK);
-    extern u8 lbl_8027BD18[];
-    extern u32 lbl_80367110;
-    extern void *lbl_80367240;
+    void Process_ClearFunc(void *);
+    void Ui_BringChildToFront(void *, s32);
+    s32 Ui_FindChild(void *, s32, s32);
+    void Ui_PlaySeCue(void *, s32);
+    extern u8 gFShopStrings[];
+    extern u32 gUiInputFlags;
+    extern void *gPadInput;
     u8 var;
     s32 a;
-    void *ptr;
     s32 b;
     unsigned int mask;
     int flags;
 
-    fn_8013FF00(arg0, fn_8013FF94(arg0, -0x1000, 0));
-    ptr = lbl_80367240;
+    Ui_BringChildToFront(arg0, Ui_FindChild(arg0, -0x1000, 0));
     var = 0;
-    flags = lbl_80367110;
-    a = *(s32 *)((char *)ptr + 4);
-    b = *(s32 *)((char *)ptr + 8);
+    flags = gUiInputFlags;
+    a = *(s32 *)((char *)gPadInput + 4);
+    b = *(s32 *)((char *)gPadInput + 8);
     mask = a & (b ^ a);
     if ((flags & 0x10) && !(flags & 0x20)) {
         var = 1;
     }
     if (var == 0 && (mask & 0x300)) {
-        fn_8013FF00(arg0, *(s32 *)((char *)arg0 + 0x48));
-        fn_801475FC(&lbl_8027BD18[0x36E], 0x64);
-        fn_8000C188(arg0);
+        Ui_BringChildToFront(arg0, *(s32 *)((char *)arg0 + 0x48));
+        Ui_PlaySeCue(gFShopStrings + 0x36E, 0x64);
+        Process_ClearFunc(arg0);
     }
 }
-
+#pragma pop
 void fn_801AEDA0(void *arg0) {
     s32 Ui_FindChild(void *, s32, s32);
     void Ui_BringChildToFront(void *, s32);
