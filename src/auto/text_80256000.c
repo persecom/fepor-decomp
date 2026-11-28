@@ -1,6 +1,17 @@
 /* Functions from 0x8022CD68 to 0x80267A7C, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void Sound_SetInitFlags(s32 one, s32 zero) {
+    extern s32 lbl_80368B14;
+    extern s32 lbl_80368B18;
+    extern u8 lbl_80368B20;
+    extern s32 lbl_80368B10;
+    lbl_80368B14 = zero;
+    lbl_80368B18 = one;
+    lbl_80368B20 = one;
+    lbl_80368B10 = zero;
+}
+
 static inline void Sound_InitDelayAt(u8 *record, s32 offset, s32 samples) {
     void *fn_802637A4(s32);
     void *memset(void *, s32, u32);
@@ -7990,6 +8001,8 @@ void fn_802633F8(void) {
     fn_8020AEC4(&lbl_80368B00);
 }
 
+#pragma push
+#pragma optimization_level 2
 s32 fn_8026341C(void (*callback)(void), s32 unused, s32 *outSize) {
     void *fn_802637D0(u32);
     void *memset(void *, s32, u32);
@@ -8032,7 +8045,7 @@ s32 fn_8026341C(void (*callback)(void), s32 unused, s32 *outSize) {
     }
     return 0;
 }
-
+#pragma pop
 int fn_802634E4(void) {
     M2C_UNK fn_802137E8();
     fn_802137E8();
