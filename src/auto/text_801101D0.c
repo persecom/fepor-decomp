@@ -5087,7 +5087,6 @@ sound:
 #pragma push
 #pragma optimization_level 4
 #pragma opt_common_subs off
-#pragma scheduling off
 void fn_80119884(void *arg0)
 {
     void *Map_GetCursorUnit(void);
