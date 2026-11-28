@@ -1,10 +1,6 @@
 /* Functions from 0x8010554C to 0x80110128, found by decomp-toolkit. */
 #include "common.h"
 
-static inline void Cycler_SetKind(u8 *p, u8 kind, u8 size) {
-    p[0] = kind;
-    p[1] = size;
-}
 
 typedef struct SoundTweenProc {
     u8 pad0[0x18];
@@ -3321,8 +3317,7 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028F5E4;
                 temp_r3[0] = temp_r0;
-                temp_r0 = 0x24;
-                temp_r3[1] = temp_r0;
+                temp_r3[1] = 0x24;
             }
             break;
         case 2:
@@ -3330,8 +3325,7 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028FEEC;
                 temp_r3[0] = temp_r0;
-                temp_r0 = 0x28;
-                temp_r3[1] = temp_r0;
+                temp_r3[1] = 0x28;
             }
             break;
         case 3:
@@ -3339,8 +3333,7 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028F5BC;
                 temp_r3[0] = temp_r0;
-                temp_r0 = 0x18;
-                temp_r3[1] = temp_r0;
+                temp_r3[1] = 0x18;
             }
             break;
         case 4:
@@ -3348,8 +3341,7 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028F5A8;
                 temp_r3[0] = temp_r0;
-                temp_r0 = 0x14;
-                temp_r3[1] = temp_r0;
+                temp_r3[1] = 0x14;
             }
             break;
         case 5:
@@ -3357,8 +3349,7 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F594;
                 *(void **)(temp_r3 + 4) = lbl_8028F3F8;
                 temp_r3[0] = temp_r0;
-                temp_r0 = 0x20;
-                temp_r3[1] = temp_r0;
+                temp_r3[1] = 0x20;
             }
             break;
         case 6:
@@ -3367,8 +3358,7 @@ extern "C" void fn_80109F88(void *arg0, void *arg1) {
                 *(void **)(temp_r3 + 4) = lbl_8028F5E4;
                 *(void **)(temp_r3 + 4) = lbl_8028F5D0;
                 temp_r3[0] = temp_r0;
-                temp_r0 = 0x34;
-                temp_r3[1] = temp_r0;
+                temp_r3[1] = 0x34;
             }
             break;
         }
