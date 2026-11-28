@@ -3309,31 +3309,34 @@ void UiCtx_BindUnit(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_common_subs off
 #pragma peephole off
+static inline void UiCtx_StoreUnit(void *ctx, void *unit) { *(void **)ctx = unit; }
+
 void UiCtx_BeginMoveSelect(void *arg0, void *arg1) {
     s8 Unit_GetMov(void *);
+    typedef struct MoveCtxHead { void *unit; } MoveCtxHead;
     u8 *map;
     u8 *self;
 
-    UiCtx_StoreArgFirst(arg1, (void **)arg0);
+    ((MoveCtxHead *)arg0)->unit = arg1;
     self = (u8 *)arg0;
-    *((u8 *)self + 0xB) = *((u8 *)arg1 + 0x19E);
-    *((u8 *)self + 0xC) = *((u8 *)arg1 + 0x19F);
+    *(self + 0xB) = *((u8 *)arg1 + 0x19E);
+    *(self + 0xC) = *((u8 *)arg1 + 0x19F);
     *((s8 *)self + 0x11) = Unit_GetMov(arg1);
     map = (u8 *)&gBattleMap;
     *(s32 *)(self + 4) = 0;
-    *(u8 *)(self + 8) = 0;
+    *(self + 8) = 0;
     *((s8 *)self + 0xA) = -1;
     *((s8 *)self + 0xD) = -1;
     *((s8 *)self + 0xE) = -1;
     *((s8 *)self + 0xF) = -1;
     *((s8 *)self + 0x10) = -1;
-    *(u8 *)(self + 0x14) = 0;
-    *(u8 *)(self + 0x15) = 0;
-    *(u8 *)(self + 0x12) = 0;
-    *(u8 *)(self + 0x16) = 0;
-    map[(s8)*((u8 *)self + 0xB) + ((s8)*((u8 *)self + 0xC) << 6) + 0xD] = 0;
+    *(self + 0x14) = 0;
+    *(self + 0x15) = 0;
+    *(self + 0x12) = 0;
+    *(self + 0x16) = 0;
+    map[(s8)*(self + 0xB) + ((s8)*(self + 0xC) << 6) + 0xD] = 0;
 }
 #pragma pop
 void UiCtx_Reset(void *arg0) {
