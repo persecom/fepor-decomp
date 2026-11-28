@@ -17,9 +17,8 @@ static inline u8 *Battle_FindEligibleUnit(void) {
     return 0;
 }
 
-static inline s32 Pad_GetHeld(void) {
-    extern void *gPadInput;
-    return *(s32 *)((u8 *)gPadInput + 4);
+static inline s32 Pad_GetHeld(void *pad) {
+    return *(s32 *)((u8 *)pad + 4);
 }
 
 typedef struct StatDisplayTable { u8 pad[0x28]; s16 x[10]; s16 y[10]; u8 order[12]; } StatDisplayTable;
