@@ -1,9 +1,5 @@
 /* Functions from 0x8010554C to 0x80110128, found by decomp-toolkit. */
 #include "common.h"
-static inline s32 Ai_CostOk(u8 *grid, s16 nx, s16 ny) {
-    s32 index = (s8)nx + ((s8)ny << 6);
-    return (s16)(*(s16 **)(grid + 0x14190))[index] >= 0;
-}
 
 
 typedef struct SoundTweenProc {
