@@ -10131,8 +10131,8 @@ void fn_801959FC(u8 *self) {
     u8 alphaByte;
     s32 i;
     s32 alpha;
-    f32 *pos;
     f32 *nrm;
+    f32 *pos;
     void *view;
     f32 f29;
     u8 *tip;
