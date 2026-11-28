@@ -17,8 +17,8 @@ static inline void CopyFourBytes(u8 *dst, u8 *src) {
 }
 
 static inline void SetFxFields(f32 x, f32 y, void *msg) {
-    *(f32 *)(*(u8 **)((u8 *)msg + 0x30) + 0x18) = x;
-    *(f32 *)(*(u8 **)((u8 *)msg + 0x30) + 0x24) = y;
+    *(f32 *)(*(u8 **)((u8 *)msg + 0x30) + 0x18) = y;
+    *(f32 *)(*(u8 **)((u8 *)msg + 0x30) + 0x24) = x;
 }
 
 typedef struct MoveSoundButtons { u32 words[7]; } MoveSoundButtons;
