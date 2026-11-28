@@ -839,6 +839,7 @@ static inline void fn_801C77D0_free(void *arg0, s32 zero) {
 
 #pragma push
 #pragma peephole on
+#pragma scheduling on
 void fn_801C9170(void *arg0) {
     void Process_ClearFunc(void *);
     void Ui_PlaySeCue(void *, s32);
