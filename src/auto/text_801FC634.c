@@ -297,8 +297,8 @@ void fn_801FCC68(s32 arg0) {
 #pragma optimization_level 4
 #pragma opt_strength_reduction off
 static inline void *Particle_FindFree(void **base) {
-    s32 j;
     s32 offset;
+    s32 j;
     for (j = 0, offset = 0; j < 1024; j++, offset += 16) {
         if (*(s16 *)((u8 *)*base + offset + 12) == 0)
             return (u8 *)*base + j * 16;
@@ -444,6 +444,7 @@ void fn_801FCCA0(void *self) {
 #pragma opt_common_subs off
 #pragma opt_common_subs on
 void fn_801FD3B4(void *arg0) {
+    typedef struct { f32 x, y; u8 ang, spd, pad, rnd; s16 life, age; } Part;
     void Prim2D_SetAlpha(u8);
     void Prim2D_SetColor(s32, s32, s32, s32);
     void Prim2D_SetPosCorners(f32, f32, f32, f32);
@@ -461,99 +462,81 @@ void fn_801FD3B4(void *arg0) {
     f64 fn_802380D0(f32);
     f64 sin(f32);
     extern void *gFallingParticleTex;
-    extern const f32 lbl_8036BAD8, gFloatZero, gFloatOne, lbl_8036BAE4;
+    extern const f32 gFloatZero, gFloatOne, gFloatTwo, lbl_8036BAD8, lbl_8036BAE4;
     extern const f32 lbl_8036BAE8, lbl_8036BAEC, lbl_8036BB04, lbl_8036BB08;
     extern const f32 lbl_8036BB0C, lbl_8036BB10, lbl_8036BB14, lbl_8036BB18;
     extern const f32 lbl_8036BB1C, lbl_8036BB20, lbl_8036BB24, lbl_8036BB28;
-    extern const f32 lbl_8036BB2C, lbl_8036BB30, lbl_8036BB34, lbl_8036BB38, gFloatTwo;
+    extern const f32 lbl_8036BB2C, lbl_8036BB30, lbl_8036BB34, lbl_8036BB38;
     extern const f64 lbl_8036BAF8, lbl_8036BB40;
-
-    f32 ang, dx, life;
-    u32 j;
-    s32 i;
-    void *slot;
-    void *base;
+    Part *p;
+    s32 i, k;
     u32 r;
-    s16 life16;
-    s32 k;
+    f32 f23, f22, dx, dy, t;
+    s16 life;
+    u8 *b;
 
-    *(f32 *)((u8 *)arg0 + 0x3C) = *(f32 *)((u8 *)arg0 + 0x34);
-    *(f32 *)((u8 *)arg0 + 0x40) = *(f32 *)((u8 *)arg0 + 0x38);
-    *(f32 *)((u8 *)arg0 + 0x34) = lbl_8036BAE8 * (f32)fn_802380D0(lbl_8036BB0C * (f32)*(s16 *)((u8 *)arg0 + 0x44)) + lbl_8036BAEC;
-    *(f32 *)((u8 *)arg0 + 0x38) = lbl_8036BB14 * (f32)sin(lbl_8036BB0C * (f32)*(s16 *)((u8 *)arg0 + 0x46)) + lbl_8036BB10;
-    *(s16 *)((u8 *)arg0 + 0x44) = *(s16 *)((u8 *)arg0 + 0x44) + (s8)*((u8 *)arg0 + 0x48);
-    *(s16 *)((u8 *)arg0 + 0x46) = *(s16 *)((u8 *)arg0 + 0x46) + (s8)*((u8 *)arg0 + 0x49);
-    if (*(s16 *)((u8 *)arg0 + 0x44) >= 0x4000) {
-        *(s16 *)((u8 *)arg0 + 0x44) -= 0x4000;
-    }
-    if (*(s16 *)((u8 *)arg0 + 0x46) >= 0x4000) {
-        *(s16 *)((u8 *)arg0 + 0x46) -= 0x4000;
-    }
-    dx = *(f32 *)((u8 *)arg0 + 0x34) - *(f32 *)((u8 *)arg0 + 0x3C);
-    ang = (f32)fn_80237E90((*(f32 *)((u8 *)arg0 + 0x38) - *(f32 *)((u8 *)arg0 + 0x40)) / dx);
-    ang *= lbl_8036BB18;
-    if (dx < gFloatZero) {
-        ang += lbl_8036BB1C;
-    }
-    life = ang;
-    for (i = 0; i < *((u8 *)arg0 + 0x4B); i++) {
-        slot = Particle_FindFree((void **)((u8 *)arg0 + 0x30));
-        if (slot == NULL) {
-            break;
-        }
+    b = (u8 *)arg0;
+    *(f32 *)(b + 0x3C) = *(f32 *)(b + 0x34);
+    *(f32 *)(b + 0x40) = *(f32 *)(b + 0x38);
+    *(f32 *)(b + 0x34) = lbl_8036BAE8 * (f32)fn_802380D0(lbl_8036BB0C * (f32)*(s16 *)(b + 0x44)) + lbl_8036BAEC;
+    *(f32 *)(b + 0x38) = lbl_8036BB14 * (f32)sin(lbl_8036BB0C * (f32)*(s16 *)(b + 0x46)) + lbl_8036BB10;
+    *(s16 *)(b + 0x44) = *(s16 *)(b + 0x44) + (s8)b[0x48];
+    *(s16 *)(b + 0x46) = *(s16 *)(b + 0x46) + (s8)b[0x49];
+    if (*(s16 *)(b + 0x44) >= 0x4000) *(s16 *)(b + 0x44) -= 0x4000;
+    if (*(s16 *)(b + 0x46) >= 0x4000) *(s16 *)(b + 0x46) -= 0x4000;
+    dx = *(f32 *)(b + 0x34) - *(f32 *)(b + 0x3C);
+    dy = *(f32 *)(b + 0x38) - *(f32 *)(b + 0x40);
+    f22 = (f32)fn_80237E90(dy / dx) * lbl_8036BB18;
+    if (dx < gFloatZero) f22 += lbl_8036BB1C;
+    f23 = f22;
+    for (i = 0; i < b[0x4B]; i++) {
+        p = (Part *)Particle_FindFree((void **)(b + 0x30));
+        if (p == NULL) break;
+        life = (s16)((Rand_Next() % 0xC8) + 0x190);
         r = Rand_Next();
-        life16 = (s16)((r % 200) + 0x190);
-        r = Rand_Next();
-        *(f32 *)slot = *(f32 *)((u8 *)arg0 + 0x34);
-        *(f32 *)((u8 *)slot + 4) = *(f32 *)((u8 *)arg0 + 0x38);
-        *((u8 *)slot + 8) = (u8)(s32)life;
-        *((u8 *)slot + 9) = (u8)((s8)*((u8 *)arg0 + 0x4C) + (r % (s8)*((u8 *)arg0 + 0x4D)));
-        *((u8 *)slot + 0xB) = (u8)Rand_Next();
-        *(s16 *)((u8 *)slot + 0xC) = life16;
-        *(s16 *)((u8 *)slot + 0xE) = 0;
+        p->x = *(f32 *)(b + 0x34);
+        p->y = *(f32 *)(b + 0x38);
+        p->ang = (u8)(s32)f23;
+        p->spd = (u8)((s8)b[0x4C] + (r % (s8)b[0x4D]));
+        p->rnd = (u8)Rand_Next();
+        p->life = life;
+        p->age = 0;
     }
-    if (*((u8 *)arg0 + 0x4A) != 0) {
-        f32 a = lbl_8036BB20 * ang;
-        f32 c = (f32)fn_802380D0(a);
-        f32 s = (f32)sin(a);
+    if (b[0x4A] != 0) {
+        t = lbl_8036BB20 * f22;
+        f22 = (f32)fn_802380D0(t);
+        f23 = (f32)sin(t);
         Prim2D_Begin();
         Prim2D_SetTransform(gFloatZero, gFloatZero, lbl_8036BB24, gFloatOne);
         Prim2D_SetTex(0, 0);
         Prim2D_PrepareTex();
         Prim2D_AddPrim(1);
-        Prim2D_SetRect(*(f32 *)((u8 *)arg0 + 0x34) - lbl_8036BB28, *(f32 *)((u8 *)arg0 + 0x38) - lbl_8036BB28, lbl_8036BB2C, lbl_8036BB2C);
+        Prim2D_SetRect(*(f32 *)(b + 0x34) - lbl_8036BB28, *(f32 *)(b + 0x38) - lbl_8036BB28, lbl_8036BB2C, lbl_8036BB2C);
         Prim2D_SetColor(0xFF, 0, 0, 0xFF);
         Prim2D_EndPrim();
         Prim2D_AddPrim(4);
-        Prim2D_SetRect(*(f32 *)((u8 *)arg0 + 0x34), *(f32 *)((u8 *)arg0 + 0x38), lbl_8036BB30 * c, lbl_8036BB30 * s);
+        Prim2D_SetRect(*(f32 *)(b + 0x34), *(f32 *)(b + 0x38), lbl_8036BB30 * f22, lbl_8036BB30 * f23);
         Prim2D_SetColor(0xFF, 0xFF, 0, 0xFF);
         Prim2D_EndPrim();
     }
-    for (k = 0; k < 0x400; k++) {
-        void *p = (u8 *)*(void **)((u8 *)arg0 + 0x30) + k * 0x10;
-        if (*(s16 *)((u8 *)p + 0xC) != 0) {
-            f32 fx, fy;
-            if (*(s16 *)((u8 *)p + 0xC) != 0) {
-            s16 age;
-
-            *(s16 *)((u8 *)p + 0xE) += 1;
-            *(s16 *)((u8 *)p + 0xC) -= 1;
-            fx = (f32)fn_802380D0(lbl_8036BB20 * (f32)*((u8 *)p + 8));
-            fx = (f32)*((u8 *)p + 9) * fx * lbl_8036BB34;
-            fy = (f32)sin(lbl_8036BB20 * (f32)*((u8 *)p + 8));
-            *(f32 *)p += fx;
-            fy = (f32)*((u8 *)p + 9) * fy * lbl_8036BB34;
-            *(f32 *)((u8 *)p + 4) += fy;
-            *((u8 *)p + 8) = (u8)(*((u8 *)p + 8) + (s8)((Rand_Next() % 9) - 4));
-            if (*(f32 *)p < lbl_8036BB38 || *(f32 *)p > lbl_8036BAE4) {
-                *(s16 *)((u8 *)p + 0xC) = 0;
+    for (i = 0; i < 0x400; i++) {
+        p = &(*(Part **)(b + 0x30))[i];
+        if (p->life != 0) {
+            if (p->life != 0) {
+                p->age++;
+                p->life--;
+                t = (f32)fn_802380D0(lbl_8036BB20 * (f32)p->ang);
+                dx = (f32)p->spd * t * lbl_8036BB34;
+                t = (f32)sin(lbl_8036BB20 * (f32)p->ang);
+                dy = (f32)p->spd * t * lbl_8036BB34;
+                p->x += dx;
+                p->y += dy;
+                p->ang = (u8)(p->ang + (s8)((s32)(Rand_Next() % 9) - 4));
+                if (p->x < lbl_8036BB38 || p->x > lbl_8036BAE4) p->life = 0;
+                if (p->y < lbl_8036BB38 || p->y > lbl_8036BB04) p->life = 0;
             }
-            if (*(f32 *)((u8 *)p + 4) < lbl_8036BB38 || *(f32 *)((u8 *)p + 4) > lbl_8036BB04) {
-                *(s16 *)((u8 *)p + 0xC) = 0;
-            }
-            }
-            p = (u8 *)*(void **)((u8 *)arg0 + 0x30) + k * 16;
-            if (*(s16 *)((u8 *)p + 0xC) != 0) {
+            p = &(*(Part **)(b + 0x30))[i];
+            if (p->life != 0) {
                 f32 sz;
                 s32 rad;
                 s16 a;
@@ -562,14 +545,12 @@ void fn_801FD3B4(void *arg0) {
                 Prim2D_BindTexture(gFallingParticleTex, 0xA, 0x20);
                 Prim2D_PrepareTex();
                 Prim2D_AddPrim(1);
-                rad = *(s16 *)((u8 *)p + 0xC);
-                if ((s32)*((u8 *)p + 9) < rad) {
-                    rad = *((u8 *)p + 9);
-                }
+                rad = p->life;
+                if ((s32)p->spd < rad) rad = p->spd;
                 sz = (f32)rad * lbl_8036BB08 + gFloatTwo;
-                Prim2D_SetPosCorners(*(f32 *)p - sz, *(f32 *)((u8 *)p + 4) - sz, *(f32 *)p + sz, *(f32 *)((u8 *)p + 4) + sz);
+                Prim2D_SetPosCorners(p->x - sz, p->y - sz, p->x + sz, p->y + sz);
                 Prim2D_SetUvRect(gFloatZero, gFloatZero, gFloatOne, gFloatOne);
-                a = *(s16 *)((u8 *)p + 0xE) - 0x3C;
+                a = p->age - 0x3C;
                 if (a > 0xFF) a = 0xFF;
                 if (a < 0) a = 0;
                 Prim2D_SetAlpha((u8)a);
@@ -578,8 +559,6 @@ void fn_801FD3B4(void *arg0) {
         }
     }
 }
-#pragma pop
-
 void fn_801FDA08(void *arg0) {
     extern u8 gFallingParticleTex;
 
