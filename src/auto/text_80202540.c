@@ -301,16 +301,12 @@ void C_MTXOrtho(f32 *m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f)
   extern const f32 lbl_8036BC5C;
   extern const f32 lbl_8036BC60;
   extern const f32 lbl_8036BC64;
-  f32 one;
-  f32 two;
-  f32 zero;
-  f32 rw;
-  f32 rh;
+  f32 one = lbl_8036BC58;
+  f32 two = lbl_8036BC5C;
+  f32 rw = one / (r - l);
+  f32 rh = one / (t - b);
   f32 rd;
-  one = lbl_8036BC58;
-  two = lbl_8036BC5C;
-  rw = one / (r - l);
-  rh = one / (t - b);
+  f32 zero;
   m[0] = rw * two;
   zero = lbl_8036BC60;
   m[1] = zero;
@@ -330,7 +326,6 @@ void C_MTXOrtho(f32 *m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f)
   m[14] = zero;
   m[15] = one;
 }
-#pragma pop
 
 #pragma push
 typedef f32 Mtx44[4][4];
