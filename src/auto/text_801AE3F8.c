@@ -1948,7 +1948,8 @@ extern "C" void fn_801B14DC(void *arg0) {
     void *self;
     Child *child;
     void *obj;
-    s16 saved;
+    s32 saved;
+    s32 a;
     s32 score;
     u16 addend;
     register int btn;
@@ -1965,7 +1966,8 @@ extern "C" void fn_801B14DC(void *arg0) {
     saved = *(s16 *)((u8 *)obj + 0x3E);
     *(u8 *)((u8 *)obj + 0x3C) = 1;
     Ui_UpdatePanelWidgets(arg0);
-    if (saved != *(s16 *)((u8 *)*(void **)((u8 *)arg0 + 0x48) + 0x3E)) {
+    a = saved;
+    if ((s16)a != *(s16 *)((u8 *)*(void **)((u8 *)arg0 + 0x48) + 0x3E)) {
         if (Ui_IsUnitInfoPopupOpen(gUnitInfoPopup) != 0) {
             *(Pair *)&pos1 = ((Obj *)*(void **)((u8 *)arg0 + 0x48))->v9();
             Ui_ShowUnitInfoText(gUnitInfoPopup, ((Obj *)*(void **)((u8 *)arg0 + 0x48))->v8(), (f32)*(s16 *)&pos1, (f32)*((s16 *)&pos1 + 1));

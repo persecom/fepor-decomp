@@ -598,7 +598,8 @@ void fn_80121A70(void) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma global_optimizer off
+#pragma use_lmw_stmw on
 int fn_80121A98(void *arg0) {
 extern u8 lbl_80274D20[];
 extern f32 lbl_8036A278,lbl_8036A27C,lbl_8036A280,lbl_8036A284,lbl_8036A288,lbl_8036A28C,lbl_8036A290,lbl_8036A294,lbl_8036A298;
@@ -606,7 +607,7 @@ void Prim2D_Begin(void); void Prim2D_SetTransform(f32,f32,f32,f32); void Prim2D_
 int sprintf(void *,void *,...); s32 fn_80234200(void *,s32); void fn_80057860(u32,s32); void fn_80057020(u32);
 
 s32 color; char text[32];
-s32 i, row; u8 *line; s32 adjust, y;
+s32 row,i; u8 *line; s32 y,adjust;
 M2C_FIELD(arg0,s16 *,0x4014)+=M2C_FIELD(arg0,s16 *,0x4016);
 if(M2C_FIELD(arg0,s16 *,0x4014)>255) M2C_FIELD(arg0,s16 *,0x4014)=255;
 if(M2C_FIELD(arg0,s16 *,0x4014)<0) M2C_FIELD(arg0,s16 *,0x4014)=0;
@@ -622,15 +623,17 @@ Prim2D_SetTransform(lbl_8036A27C,lbl_8036A27C,lbl_8036A278,lbl_8036A284);
 Prim2D_SetTex(0,19); Prim2D_SetCallback(fn_80121D30,0); Prim2D_PrepareTex();
 for(i=0,row=0;i<16;i++,row+=25) {
 s32 scroll=M2C_FIELD(arg0,s16 *,0x4010);
-s32 index=M2C_FIELD(arg0,s32 *,0x4000)-i-scroll/25;
+s32 q=scroll/25;
+s32 index=M2C_FIELD(arg0,s32 *,0x4000)-i-q;
 if(index<0) break;
 line=(u8 *)arg0+((index+256)&255)*64;
-y=(scroll-(scroll/25)*25)+(401-row);
+y=(scroll-q*25)+(401-row);
 if((s32)line[0]=='-') {
 if((s32)line[1]=='F') {
 Prim2D_AddPrim(6); Prim2D_SetPos(lbl_8036A294,(f32)y);
 color=*Ui_GetColor(13); Prim2D_SetColorPacked(&color);
-sprintf(text,lbl_80274D20+46,(u8 *)fn_80234200(line,42)+1);
+{ s32 last=fn_80234200(line,42);
+sprintf(text,lbl_80274D20+46,(u8 *)last+1); }
 Prim2D_SetText(text); Prim2D_EndPrim();
 }
 } else {
@@ -2280,7 +2283,7 @@ void fn_80123D1C(void *arg0) {
             PSMTXConcat(sp158, sp128, sp128);
             GXLoadPosMtxImm(sp128, 0);
             GXSetCurrentMtx(0);
-            GXBegin(0xA8, 0, (s32)(u16)total);
+            GXBegin(0xA8, 0, (u16)total);
             for (rem=last;rem>=0;rem--) {
                 *(volatile s16 *)0xCC008000=rem;
             }

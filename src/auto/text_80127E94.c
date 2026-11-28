@@ -489,9 +489,9 @@ u8 fn_801287C0(void *arg0)
     u8 Status_Test(void *, s32);
     extern u8 gAiState[];
 
+    volatile u32 *flags;
     u8 *self;
     u32 oldFlags;
-    volatile u32 *flags;
 
     self = (u8 *)arg0;
     flags = (volatile u32 *)(self + 0x254);
@@ -500,14 +500,14 @@ u8 fn_801287C0(void *arg0)
         return 0;
     }
 
-    oldFlags = *flags;
-    *flags |= 0x30000000;
+    oldFlags = flags[0];
+    flags[0] |= 0x30000000;
 
     if (!Ai_TryMoveAndAttack(self, -1)) {
         Ai_TryFallbackMove(self);
     }
 
-    *flags = oldFlags;
+    flags[0] = oldFlags;
     return gAiState[0x21C];
 }
 #pragma pop
@@ -1991,7 +1991,7 @@ void fn_8012B554(void *arg0) {
 #pragma opt_common_subs on
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-void fn_8012B7DC(void *self) {
+void fn_8012B7DC(register void *arg0) {
     void fn_80007124(void *);
     void fn_80007698(u8);
     void fn_800076AC(s32, s32, s32, u8);
@@ -2037,7 +2037,6 @@ void fn_8012B7DC(void *self) {
     extern const f32 lbl_8036A4C0;
     extern const f32 lbl_8036A4C4;
 
-    void *arg0 = self;
     char buf[0x40];
     void **list;
     u8 *p;

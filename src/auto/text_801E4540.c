@@ -751,44 +751,14 @@ void TabMenu_DrawTab2(u8 *arg0) {
     extern u8 gBattleState[];
     extern u8 lbl_80332000[];
     extern s16 lbl_8036833C[4];
-
     struct Node { struct Node *prev; struct Node *next; u8 *data; };
-
-    u8 color[4];
-    s32 color_word;
-    u8 *self;
-    struct Node *node;
-    s16 *rect;
-    s32 row;
-    s32 y1;
-    s16 y0;
-    u8 *tbl74;
-    u8 *tbl84;
-    struct Node *end;
-    s8 t;
-    s16 pad;
-    s16 pad2;
-    s16 y;
-    s32 yline;
-    s16 w;
-    s16 x2;
-    s32 rem;
-    s32 page;
-    s8 p;
-    s8 lim;
-    u8 in_view;
-    u8 mark;
-    s32 sel;
-    void *str;
-    void *str2;
-    s32 unk36;
-    struct Node *cur;
-
+    u8 color[4]; s32 color_word; u8 *self; struct Node *node; s16 *rect; s32 row; s32 y1; s16 y0;
+    u8 *tbl74; u8 *tbl84; struct Node *end; s8 t; s16 pad; s16 pad2; s16 y; s32 yline; s16 w; s16 x2;
+    s32 rem; s32 page; s8 p; s8 lim; u8 in_view; u8 mark; s32 sel; void *str; void *str2; s32 unk36; struct Node *cur;
     self = arg0;
     Prim2D_Begin();
     Prim2D_SetTransform(lbl_8036B70C, lbl_8036B710, lbl_8036B714, gTabMenuOne);
     Prim2D_PrepareTex();
-
     unk36 = *(s16 *)(self + 0x36);
     end = (struct Node *)(self + 0x54);
     node = *(struct Node **)(self + 0x58);
@@ -796,20 +766,13 @@ void TabMenu_DrawTab2(u8 *arg0) {
     t = row;
     if (row >= 0) {
         goto walk_fwd_chk;
-        walk_fwd:
-        node = node->next;
-        t -= 1;
-        walk_fwd_chk:
-        if (t > 0) goto walk_fwd;
+        walk_fwd: node = node->next; t -= 1;
+        walk_fwd_chk: if (t > 0) goto walk_fwd;
     } else {
         goto walk_back_chk;
-        walk_back:
-        node = node->prev;
-        t += 1;
-        walk_back_chk:
-        if (t < 0) goto walk_back;
+        walk_back: node = node->prev; t += 1;
+        walk_back_chk: if (t < 0) goto walk_back;
     }
-
     rem = unk36 % 32;
     y0 = 8 - rem;
     y1 = y0 + (s16)((0x20 - Text_MeasureHeight(-1, gTabMenuOne)) >> 1);
@@ -817,133 +780,70 @@ void TabMenu_DrawTab2(u8 *arg0) {
     tbl74 = gBattleState + 0x74;
     tbl84 = gBattleState + 0x84;
     goto loop_chk;
-
     loop_body:
     if ((s8)node->data[0] < 0) {
         pad = (s16)((0x20 - (s16)(rect[3] - rect[1])) >> 1);
         pad2 = (s16)(pad + 0xC);
         Ui_LoadAtlasTex(*(s32 *)(self + 0x64), lbl_80332000, 0xC);
-        Prim2D_Begin();
-        Prim2D_SetTex(lbl_80332000, 0x11);
-        Prim2D_PrepareTex();
-        Prim2D_AddPrim(1);
+        Prim2D_Begin(); Prim2D_SetTex(lbl_80332000, 0x11); Prim2D_PrepareTex(); Prim2D_AddPrim(1);
         y = (s16)((((s8)(row - page) << 5) + 8) - rem);
         yline = y + pad;
         Prim2D_SetRectUv(lbl_8036B718, (f32)(s16)yline, (f32)lbl_8036833C[0], (f32)rect[1],
                     (f32)(s16)(rect[2] - lbl_8036833C[0]), (f32)(s16)(rect[3] - rect[1]));
         Prim2D_SwapUvU();
         x2 = (s16)(0x208 - (s16)(rect[2] - lbl_8036833C[0]));
-        Prim2D_Begin();
-        Prim2D_SetTex(lbl_80332000, 0x11);
-        Prim2D_PrepareTex();
-        Prim2D_AddPrim(1);
+        Prim2D_Begin(); Prim2D_SetTex(lbl_80332000, 0x11); Prim2D_PrepareTex(); Prim2D_AddPrim(1);
         Prim2D_SetRectUv((f32)x2, (f32)(s16)yline, (f32)lbl_8036833C[0], (f32)rect[1],
                     (f32)(s16)(rect[2] - lbl_8036833C[0]), (f32)(s16)(rect[3] - rect[1]));
-        color[0] = 0xFF;
-        w = (s16)(rect[2] - lbl_8036833C[0]);
-        color[1] = 0xFF;
-        color[2] = 0xFF;
-        x2 = (s16)(0x208 - w);
-        color[3] = 0x4C;
-        Prim2D_Begin();
-        Prim2D_SetTex(0, 0x12);
-        Prim2D_PrepareTex();
-        Prim2D_AddPrim(4);
-        {
-            f32 fy = lbl_8036B71C + (f32)(s16)(y + pad2);
-            Prim2D_SetPosCorners(lbl_8036B71C + (f32)(s16)(w + 8), fy,
-                        lbl_8036B71C + (f32)x2, fy);
-        }
-        color_word = *(s32 *)color;
-        Prim2D_SetColorPacked(&color_word);
-        Prim2D_EndPrim();
+        color[0] = 0xFF; w = (s16)(rect[2] - lbl_8036833C[0]); color[1] = 0xFF; color[2] = 0xFF;
+        x2 = (s16)(0x208 - w); color[3] = 0x4C;
+        Prim2D_Begin(); Prim2D_SetTex(0, 0x12); Prim2D_PrepareTex(); Prim2D_AddPrim(4);
+        { f32 fy = lbl_8036B71C + (f32)(s16)(y + pad2);
+          Prim2D_SetPosCorners(lbl_8036B71C + (f32)(s16)(w + 8), fy, lbl_8036B71C + (f32)x2, fy); }
+        color_word = *(s32 *)color; Prim2D_SetColorPacked(&color_word); Prim2D_EndPrim();
     } else {
         if (fn_801E4A60(self, node->data[4]) == (s8)row) {
             str = Msg_Expand(((void **)*(void **)(self + 0x4C))[(s8)node->data[4]]);
-            sel = 0;
-            t = (s8)*(u8 *)(self + 0x33);
-            cur = *(struct Node **)(self + 0x58);
-            {
-                s8 idx = (s8)node->data[4];
-                if (t >= 0) {
-                    goto sel_fwd_chk;
-                    sel_fwd:
-                    cur = cur->next;
-                    t -= 1;
-                    sel_fwd_chk:
-                    if (t > 0) goto sel_fwd;
-                } else {
-                    goto sel_back_chk;
-                    sel_back:
-                    cur = cur->prev;
-                    t += 1;
-                    sel_back_chk:
-                    if (t < 0) goto sel_back;
+            sel = 0; t = (s8)*(u8 *)(self + 0x33); cur = *(struct Node **)(self + 0x58);
+            { s8 idx = (s8)node->data[4];
+              if (t >= 0) { goto sel_fwd_chk; sel_fwd: cur = cur->next; t -= 1; sel_fwd_chk: if (t > 0) goto sel_fwd; }
+              else { goto sel_back_chk; sel_back: cur = cur->prev; t += 1; sel_back_chk: if (t < 0) goto sel_back; }
+              switch ((s8)*(u8 *)(self + 0x31)) {
+              case 0: sel = (idx == (s8)*(u8 *)(self + 0x32)); break;
+              case 1:
+                switch ((s8)*(u8 *)(self + 0x30)) {
+                case 0: sel = (idx == (s8)cur->data[2]); break;
+                case 1: sel = (idx == (s8)cur->data[1]); break;
+                case 2: sel = (idx == (s8)cur->data[4]); break;
                 }
-                switch ((s8)*(u8 *)(self + 0x31)) {
-                case 0:
-                    sel = (idx == (s8)*(u8 *)(self + 0x32));
-                    break;
-                case 1:
-                    switch ((s8)*(u8 *)(self + 0x30)) {
-                    case 0:
-                        sel = (idx == (s8)cur->data[2]);
-                        break;
-                    case 1:
-                        sel = (idx == (s8)cur->data[1]);
-                        break;
-                    case 2:
-                        sel = (idx == (s8)cur->data[4]);
-                        break;
-                    }
-                    break;
-                }
-            }
+                break;
+              } }
             fn_801E5C1C(self, 0x13, (s16)(y0 + 3), 0x5A, 0x1A, sel, str);
         }
         mark = 0;
-        if (Status_Test(tbl74, node->data[0]) != 0) {
+        if (Status_Test(tbl74, node->data[0]) != 0)
             mark = Status_Test(tbl84, node->data[0]) != 0 ? 1 : 0x14;
-        }
-        Prim2D_Begin();
-        Prim2D_SetTex(0, 0x13);
-        Prim2D_PrepareTex();
+        Prim2D_Begin(); Prim2D_SetTex(0, 0x13); Prim2D_PrepareTex();
         fn_8001003C(0x88, (s16)y1, mark, 1, 0, Msg_Expand(*(void **)(node->data + 0xC)),
                     (f32)gTabMenuOne, (f32)gTabMenuZero);
-        Prim2D_Begin();
-        Prim2D_SetTex(0, 0x13);
-        Prim2D_PrepareTex();
+        Prim2D_Begin(); Prim2D_SetTex(0, 0x13); Prim2D_PrepareTex();
         str2 = Msg_Expand(((void **)*(void **)(self + 0x44))[(s8)node->data[2]]);
-        {
-            s16 x = (s16)((s16)((0x58 - Text_MeasureWidth(str2, -1, gTabMenuOne)) >> 1) + 0x140);
-            fn_8001003C(x, (s16)y1, mark, 1, 0, str2, (f32)gTabMenuOne, (f32)gTabMenuZero);
-        }
-        Prim2D_Begin();
-        Prim2D_SetTex(0, 0x13);
-        Prim2D_PrepareTex();
+        { s16 x = (s16)((s16)((0x58 - Text_MeasureWidth(str2, -1, gTabMenuOne)) >> 1) + 0x140);
+          fn_8001003C(x, (s16)y1, mark, 1, 0, str2, (f32)gTabMenuOne, (f32)gTabMenuZero); }
+        Prim2D_Begin(); Prim2D_SetTex(0, 0x13); Prim2D_PrepareTex();
         fn_8001003C(0x1A0, (s16)y1, mark, 1, 0,
                     Msg_Expand(((void **)*(void **)(self + 0x48))[(s8)node->data[1]]),
                     (f32)gTabMenuOne, (f32)gTabMenuZero);
     }
-
-    node = node->next;
-    y1 += 0x20;
-    y0 += 0x20;
-    row++;
-
+    node = node->next; y1 += 0x20; y0 += 0x20; row++;
     loop_chk:
     unk36 = *(s16 *)(self + 0x36);
     rem = unk36 % 32;
     page = unk36 / 32;
-    p = (s8)page;
-    lim = p + 8;
-    if (rem != 0) {
-        lim = p + 9;
-    }
+    p = (s8)page; lim = p + 8;
+    if (rem != 0) lim = p + 9;
     in_view = (p <= (s8)row && (s8)row <= lim);
-    if (in_view != 0 && node != end) {
-        goto loop_body;
-    }
+    if (in_view != 0 && node != end) goto loop_body;
 }
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
@@ -1143,8 +1043,8 @@ void TabMenu_DrawTab1(u8 *arg0) {
     s8 t;
     s16 pad;
     s16 pad2;
-    s16 y;
     s32 yline;
+    s16 y;
     s16 w;
     s16 x2;
     s32 rem;
@@ -1314,8 +1214,7 @@ void TabMenu_DrawTab1(u8 *arg0) {
         goto loop_body;
     }
 }
-#pragma pop
-void TabMenu_DrawTab0(void *self) {
+void TabMenu_DrawTab0(u8 *arg0) {
     void Prim2D_Begin(void);
     void Prim2D_SetTransform(f32, f32, f32, f32);
     void Prim2D_PrepareTex(void);
@@ -1329,7 +1228,7 @@ void TabMenu_DrawTab0(void *self) {
     void Prim2D_SetColorPacked(s32 *);
     void Prim2D_EndPrim(void);
     void *Msg_Expand(void *);
-    void fn_8001003C(s32, s32, s32, s32, s32, void *, ...);
+    void fn_8001003C(s32, s16, u8, s32, s32, void *, ...);
     u8 Status_Test(void *, u8);
     s8 fn_801E4A60(void *, u8);
     void fn_801E5C1C(void *, s16, s16, s16, s16, s32, void *);
@@ -1342,37 +1241,41 @@ void TabMenu_DrawTab0(void *self) {
 
     u8 color[4];
     s32 color_word;
+    u8 *self;
     struct Node *node;
-    struct Node *sent;
-    void *tbl74;
-    void *tbl84;
-    s8 row;
-    s8 t;
-    s16 y0;
+    s16 *rect;
+    s32 row;
     s32 y1;
+    s16 y0;
+    u8 *tbl74;
+    u8 *tbl84;
+    struct Node *end;
+    s8 t;
     s16 pad;
     s16 pad2;
     s16 y;
+    s32 yline;
     s16 w;
     s16 x2;
-    s32 yline;
     s32 rem;
     s32 page;
-    s32 lim;
+    s8 p;
+    s8 lim;
     u8 in_view;
-    u32 mark;
-    u32 sel;
+    u8 mark;
+    s32 sel;
     void *str;
     s32 unk36;
     struct Node *cur;
 
+    self = arg0;
     Prim2D_Begin();
     Prim2D_SetTransform(lbl_8036B70C, lbl_8036B710, lbl_8036B714, gTabMenuOne);
     Prim2D_PrepareTex();
 
-    unk36 = *(s16 *)((u8 *)self + 0x36);
-    sent = (struct Node *)((u8 *)self + 0x54);
-    node = *(struct Node **)((u8 *)self + 0x58);
+    unk36 = *(s16 *)(self + 0x36);
+    end = (struct Node *)(self + 0x54);
+    node = *(struct Node **)(self + 0x58);
     row = (s8)(unk36 / 32);
     t = row;
     if (row >= 0) {
@@ -1392,36 +1295,36 @@ void TabMenu_DrawTab0(void *self) {
     }
 
     rem = unk36 % 32;
-    y0 = (s16)(8 - rem);
+    y0 = 8 - rem;
     y1 = y0 + (s16)((0x20 - Text_MeasureHeight(-1, gTabMenuOne)) >> 1);
+    rect = lbl_8036833C;
     tbl74 = gBattleState + 0x74;
     tbl84 = gBattleState + 0x84;
     goto loop_chk;
 
     loop_body:
     if ((s8)node->data[0] < 0) {
-        pad = (s16)((0x20 - (s16)(lbl_8036833C[3] - lbl_8036833C[1])) >> 1);
+        pad = (s16)((0x20 - (s16)(rect[3] - rect[1])) >> 1);
         pad2 = (s16)(pad + 0xC);
-        Ui_LoadAtlasTex(*(s32 *)((u8 *)self + 0x64), lbl_80332000, 0xC);
+        Ui_LoadAtlasTex(*(s32 *)(self + 0x64), lbl_80332000, 0xC);
         Prim2D_Begin();
         Prim2D_SetTex(lbl_80332000, 0x11);
         Prim2D_PrepareTex();
         Prim2D_AddPrim(1);
-        y = (s16)((((s8)(row - (s8)page) << 5) + 8) - rem);
+        y = (s16)((((s8)(row - page) << 5) + 8) - rem);
         yline = y + pad;
-        w = (s16)(lbl_8036833C[2] - lbl_8036833C[0]);
-        Prim2D_SetRectUv(lbl_8036B718, (f32)(s16)yline, (f32)lbl_8036833C[0], (f32)lbl_8036833C[1],
-                    (f32)w, (f32)(s16)(lbl_8036833C[3] - lbl_8036833C[1]));
+        Prim2D_SetRectUv(lbl_8036B718, (f32)(s16)yline, (f32)lbl_8036833C[0], (f32)rect[1],
+                    (f32)(s16)(rect[2] - lbl_8036833C[0]), (f32)(s16)(rect[3] - rect[1]));
         Prim2D_SwapUvU();
-        x2 = (s16)(0x208 - (s16)(lbl_8036833C[2] - lbl_8036833C[0]));
+        x2 = (s16)(0x208 - (s16)(rect[2] - lbl_8036833C[0]));
         Prim2D_Begin();
         Prim2D_SetTex(lbl_80332000, 0x11);
         Prim2D_PrepareTex();
         Prim2D_AddPrim(1);
-        Prim2D_SetRectUv((f32)x2, (f32)(s16)yline, (f32)lbl_8036833C[0], (f32)lbl_8036833C[1],
-                    (f32)(s16)(lbl_8036833C[2] - lbl_8036833C[0]), (f32)(s16)(lbl_8036833C[3] - lbl_8036833C[1]));
+        Prim2D_SetRectUv((f32)x2, (f32)(s16)yline, (f32)lbl_8036833C[0], (f32)rect[1],
+                    (f32)(s16)(rect[2] - lbl_8036833C[0]), (f32)(s16)(rect[3] - rect[1]));
         color[0] = 0xFF;
-        w = (s16)(lbl_8036833C[2] - lbl_8036833C[0]);
+        w = (s16)(rect[2] - lbl_8036833C[0]);
         color[1] = 0xFF;
         color[2] = 0xFF;
         x2 = (s16)(0x208 - w);
@@ -1440,12 +1343,12 @@ void TabMenu_DrawTab0(void *self) {
         Prim2D_EndPrim();
     } else {
         if (fn_801E4A60(self, node->data[2]) == (s8)row) {
-            str = Msg_Expand(((void **)*(void **)((u8 *)self + 0x44))[(s8)node->data[2]]);
+            str = Msg_Expand(((void **)*(void **)(self + 0x44))[(s8)node->data[2]]);
             sel = 0;
-            t = (s8)*(u8 *)((u8 *)self + 0x33);
-            cur = *(struct Node **)((u8 *)self + 0x58);
+            t = (s8)*(u8 *)(self + 0x33);
+            cur = *(struct Node **)(self + 0x58);
             {
-                s32 idx = (s8)node->data[2];
+                s8 idx = (s8)node->data[2];
                 if (t >= 0) {
                     goto sel_fwd_chk;
                     sel_fwd:
@@ -1461,12 +1364,12 @@ void TabMenu_DrawTab0(void *self) {
                     sel_back_chk:
                     if (t < 0) goto sel_back;
                 }
-                switch ((s8)*(u8 *)((u8 *)self + 0x31)) {
+                switch ((s8)*(u8 *)(self + 0x31)) {
                 case 0:
-                    sel = (idx == (s8)*(u8 *)((u8 *)self + 0x32));
+                    sel = (idx == (s8)*(u8 *)(self + 0x32));
                     break;
                 case 1:
-                    switch ((s8)*(u8 *)((u8 *)self + 0x30)) {
+                    switch ((s8)*(u8 *)(self + 0x30)) {
                     case 0:
                         sel = (idx == (s8)cur->data[2]);
                         break;
@@ -1484,45 +1387,40 @@ void TabMenu_DrawTab0(void *self) {
         }
         mark = 0;
         if (Status_Test(tbl74, node->data[0]) != 0) {
-            mark = (u8)(Status_Test(tbl84, node->data[0]) != 0 ? 1 : 0x14);
+            mark = Status_Test(tbl84, node->data[0]) != 0 ? 1 : 0x14;
         }
         Prim2D_Begin();
         Prim2D_SetTex(0, 0x13);
         Prim2D_PrepareTex();
         fn_8001003C(0x88, (s16)y1, mark, 1, 0, Msg_Expand(*(void **)(node->data + 0xC)),
-                    gTabMenuOne, gTabMenuZero);
+                    (f32)gTabMenuOne, (f32)gTabMenuZero);
         Prim2D_Begin();
         Prim2D_SetTex(0, 0x13);
         Prim2D_PrepareTex();
         fn_8001003C(0x148, (s16)y1, mark, 1, 0,
-                    Msg_Expand(((void **)*(void **)((u8 *)self + 0x48))[(s8)node->data[1]]),
-                    gTabMenuOne, gTabMenuZero);
+                    Msg_Expand(((void **)*(void **)(self + 0x48))[(s8)node->data[1]]),
+                    (f32)gTabMenuOne, (f32)gTabMenuZero);
     }
 
     node = node->next;
     y1 += 0x20;
     y0 += 0x20;
-    row += 1;
+    row++;
 
     loop_chk:
-    unk36 = *(s16 *)((u8 *)self + 0x36);
+    unk36 = *(s16 *)(self + 0x36);
     rem = unk36 % 32;
     page = unk36 / 32;
-    lim = (s8)page + 8;
+    p = (s8)page;
+    lim = p + 8;
     if (rem != 0) {
-        lim = (s8)page + 9;
+        lim = p + 9;
     }
-    in_view = 0;
-    if ((s8)page <= (s8)row && (s8)row <= (s8)lim) {
-        in_view = 1;
-    }
-    if (in_view != 0 && node != sent) {
+    in_view = (p <= (s8)row && (s8)row <= lim);
+    if (in_view != 0 && node != end) {
         goto loop_body;
     }
 }
-#pragma push
-#pragma optimization_level 4
-#pragma peephole off
 void fn_801E6CEC(void *arg0) {
     typedef struct { s16 x, y, x2, y2; } Rect;
     typedef struct { u8 r, g, b, a; } Color;

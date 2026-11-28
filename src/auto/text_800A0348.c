@@ -936,9 +936,6 @@ extern "C" void fn_800A14A4(void *unused, void *parent, void *item) {
     s32 index;
     u8 *tbl;
     s32 off;
-    u8 *p0;
-    u8 *p1;
-    u8 *p2;
 
     (void)unused;
     tbl = lbl_8026D7C8;
@@ -961,10 +958,7 @@ extern "C" void fn_800A14A4(void *unused, void *parent, void *item) {
     Prim2D_AddPrim(5);
     Prim2D_SetPos((f32)*(s16 *)((u8 *)item + 0x30), (f32)*(s16 *)((u8 *)item + 0x32));
     off = index * 3;
-    p0 = (u8 *)buf.vals + 12;
-    p1 = (u8 *)buf.vals + 13;
-    p2 = (u8 *)buf.vals + 14;
-    Prim2D_SetColor(p0[off], p1[off], p2[off], 0xFF);
+    Prim2D_SetColor(((u8 *)buf.vals + 12)[off], ((u8 *)buf.vals + 13)[off], ((u8 *)buf.vals + 14)[off], 0xFF);
     Prim2D_SetText(gItemMenuTextBuf);
     Prim2D_SetScale(gItemMenuTextScale);
     Prim2D_EndPrim();

@@ -88,6 +88,7 @@ extern f64 lbl_80368C20;
 s32 fn_80010770(u8 *str, s32 idx, f32 scale) {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma optimization_level 2
     extern f32 lbl_80368BDC;
     extern f32 lbl_80368BE0;
     u32 *tbl;
@@ -95,13 +96,12 @@ s32 fn_80010770(u8 *str, s32 idx, f32 scale) {
     s32 i;
     s32 result;
     f32 fmax;
-    u8 *p;
+    s8 *p;
     s32 c;
-    s32 code;
     f32 ftmp;
     s32 rnd;
 
-    p = str;
+    p = (s8 *)str;
     if (idx == -1) {
         idx = 0;
     }
@@ -124,99 +124,93 @@ s32 fn_80010770(u8 *str, s32 idx, f32 scale) {
     fmax = lbl_80368BDC;
     result = 0;
 
-    while ((s8)*p != 0) {
-        c = *p;
-        p++;
-        if ((s8)c == '#') {
-            c = (s8)*p;
-            p++;
-            code = c - 0x23;
-            if ((((u32)code) + 1) <= (0x56U + 1)) {
-                switch (code) {
-                case 30:
-                case 31:
-                case 32:
-                case 36:
-                case 38:
-                case 47:
-                case 53:
-                case 85:
-                    p += 2;
-                    break;
-                case 45:
-                    p += 3;
-                    break;
-                case 35: {
-                    s16 shift;
-                    s16 digi;
-                    u8 n;
-                    s32 val;
-                    u8 *digits;
-                    digits = (u8 *)__alloca(8);
-                    n = 0;
-                    while (n < 2) {
-                        c = (s8)*p++;
-                        if (c >= '0' && c <= '9') {
-                            digits[n] = (u8)(c - '0');
-                        } else if (c >= 'a' && c <= 'f') {
-                            digits[n] = (u8)(c - 0x57);
-                        } else if (c >= 'A' && c <= 'F') {
-                            digits[n] = (u8)(c - 0x37);
-                        }
-                        n += 1;
+    while (*p != 0) {
+        if (*p++ == '#') {
+            c = *p++;
+            switch (c - 0x23) {
+            case 30:
+            case 31:
+            case 32:
+            case 36:
+            case 38:
+            case 47:
+            case 53:
+            case 85:
+                p += 2;
+                break;
+            case 45:
+                p += 3;
+                break;
+            case 35: {
+                s16 shift;
+                s16 digi;
+                u8 n;
+                s32 val;
+                u8 *digits;
+                digits = (u8 *)__alloca(8);
+                n = 0;
+                while (n < 2) {
+                    c = *p++;
+                    if (c >= '0' && c <= '9') {
+                        digits[n] = (u8)(c - '0');
+                    } else if (c >= 'a' && c <= 'f') {
+                        digits[n] = (u8)(c - 0x57);
+                    } else if (c >= 'A' && c <= 'F') {
+                        digits[n] = (u8)(c - 0x37);
                     }
+                    n += 1;
+                }
+                val = 0;
+                digi = 1;
+                shift = val;
+                while (digi >= 0) {
+                    val += digits[digi] << shift;
+                    digi -= 1;
+                    shift += 4;
+                }
+                if (val == -1) {
                     val = 0;
-                    digi = (s16)(val + 1);
-                    shift = (s16)val;
-                    while (digi >= 0) {
-                        val += digits[digi] << shift;
-                        digi -= 1;
-                        shift += 4;
-                    }
-                    if (val == -1) {
-                        val = 0;
-                    }
-                    found = (u32)fn_8010494C((void *)lbl_802AEE20[val]);
-                    Text_FindFontIndex(tbl, found);
-                    break;
                 }
-                case 48:
-                case 54: {
-                    s16 shift;
-                    s16 digi;
-                    u8 n;
-                    s32 val;
-                    u8 *digits;
-                    digits = (u8 *)__alloca(8);
-                    n = 0;
-                    while (n < 2) {
-                        c = (s8)*p++;
-                        if (c >= '0' && c <= '9') {
-                            digits[n] = (u8)(c - '0');
-                        } else if (c >= 'a' && c <= 'f') {
-                            digits[n] = (u8)(c - 0x57);
-                        } else if (c >= 'A' && c <= 'F') {
-                            digits[n] = (u8)(c - 0x37);
-                        }
-                        n += 1;
+                found = (u32)fn_8010494C((void *)lbl_802AEE20[val]);
+                Text_FindFontIndex(tbl, found);
+                break;
+            }
+            case 48:
+            case 54: {
+                s16 shift;
+                s16 digi;
+                u8 n;
+                s32 val;
+                u8 *digits;
+                digits = (u8 *)__alloca(8);
+                n = 0;
+                while (n < 2) {
+                    c = *p++;
+                    if (c >= '0' && c <= '9') {
+                        digits[n] = (u8)(c - '0');
+                    } else if (c >= 'a' && c <= 'f') {
+                        digits[n] = (u8)(c - 0x57);
+                    } else if (c >= 'A' && c <= 'F') {
+                        digits[n] = (u8)(c - 0x37);
                     }
-                    val = 0;
-                    digi = (s16)(val + 1);
-                    shift = (s16)val;
-                    while (digi >= 0) {
-                        val += digits[digi] << shift;
-                        digi -= 1;
-                        shift += 4;
-                    }
-                    ftmp = (f32)(u32)val * lbl_80368BE0;
-                    if (ftmp > fmax) {
-                        fmax = ftmp;
-                    }
-                    break;
+                    n += 1;
                 }
-                default:
-                    break;
+                val = 0;
+                digi = 1;
+                shift = val;
+                while (digi >= 0) {
+                    val += digits[digi] << shift;
+                    digi -= 1;
+                    shift += 4;
                 }
+                ftmp = (f32)(u32)val * lbl_80368BE0;
+                if (ftmp > fmax) {
+                    fmax = ftmp;
+                }
+                break;
+            }
+            default:
+                break;
             }
         } else {
             rnd = fn_80104E40();

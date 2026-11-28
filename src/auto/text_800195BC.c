@@ -671,13 +671,13 @@ void fn_8001A5E4(void) {
     extern s32 lbl_803671D8;
     extern void *lbl_803671DC;
 
+    u32 v;
     s32 count;
+    u8 *data;
     u8 *ptr;
     void *rec;
-    u8 *data;
     s32 i;
     u32 id;
-    u32 v;
     void *dest;
     char *base;
 
@@ -980,9 +980,10 @@ void fn_8001B134(void) {
     u8 *src;
     u8 *rec;
     u8 *p;
-    s32 n;
+    u32 n;
     s32 i;
     s32 val;
+    s32 unk4;
 
     Archive_Load();
     Archive_Load(lbl_80268510 + 0xCF);
@@ -1107,8 +1108,9 @@ void fn_8001B134(void) {
 
     fn_8017A7D4(&tmp, Hash_Lookup(lbl_80268510 + 0x27));
     lbl_80367208 = fn_8017A950(&tmp);
+    unk4 = tmp.unk4;
     tmp.vt = lbl_802842B8;
-    lbl_80367204 = tmp.unk4;
+    lbl_80367204 = unk4;
     tmp.vt = gStreamBaseVtbl;
     if (tmp.flag != 0) {
         fn_800C4588((s32)tmp.ptr);

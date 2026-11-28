@@ -19,11 +19,7 @@ struct Record {
 #pragma opt_propagation off
 void fn_80033080(void) {
 #pragma opt_propagation off
-    typedef struct {
-        u8 pad[4];
-        void *volatile table;
-    } Record;
-
+#pragma opt_strength_reduction off
     void *Item_Init(void *);
     void Item_Destroy(void);
     void __register_global_object(void *, void (*)(void), void *);
@@ -34,9 +30,9 @@ void fn_80033080(void) {
     extern u8 lbl_80285458[];
     extern u8 lbl_80367278;
 
-    u8 *base;
-    register Record *slot0;
-    register Record *slot1;
+    register u8 *base;
+    register u8 *slot1;
+    register u8 *slot0;
     void *table;
     void *lastTable;
 
@@ -44,18 +40,19 @@ void fn_80033080(void) {
     base = lbl_802EFCB8;
     lastTable = lbl_80285424;
 
-    slot1 = (Record *)(base + 0xC);
-    slot1->table = table;
-    slot0 = (Record *)base;
-    slot0->table = table;
+    slot1 = base + 0xC;
+    slot0 = base;
+    *(void **)(slot1 + 4) = table;
+    *(void **)(slot0 + 4) = table;
 
     table = lbl_80285458;
-    slot1->table = table;
-    slot0->table = table;
-    slot1->table = lastTable;
+    *(void **)(slot1 + 4) = table;
+    *(void **)(slot0 + 4) = table;
+    *(void **)(slot1 + 4) = lastTable;
 
     __register_global_object(Item_Init(&lbl_80367278), Item_Destroy,
                              base + 0xDC);
+#pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 }
 #pragma opt_propagation reset

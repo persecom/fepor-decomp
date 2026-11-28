@@ -690,6 +690,7 @@ void fn_80086C14(s32 arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
     void **fn_8006EDD8(void *, s32);
     s32 *Ui_GetColor(u8);
     extern void *gUiAtlas;
+    extern f64 lbl_80369440;
     extern f32 lbl_80369418;
     extern f32 lbl_8036942C;
     extern f32 lbl_80369430;
@@ -907,6 +908,7 @@ void fn_80086C14(s32 arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
     Prim2D_Begin();
     Prim2D_AddZ(lbl_80369430);
     Prim2D_PrepareTex();
+    (void)lbl_80369440;
 }
 
 #pragma push

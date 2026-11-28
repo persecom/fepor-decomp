@@ -2003,19 +2003,9 @@ int fn_801CB7F0(void *arg0, void *arg1, void *unused) {
 #pragma opt_unroll_loops off
 void fn_801CB934(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
-    struct Vector32 {
-        u32 capacity;
-        u32 size;
-        u8 *data;
-    };
-    struct Raw32 {
-        u32 w0, w1, w2, w3, w4, w5, w6, w7;
-    };
-    struct Float32 {
-        f32 f0, f1, f2, f3, f4, f5, f6;
-        u32 last;
-    };
-
+    struct Vector32 { u32 capacity; u32 size; u8 *data; };
+    struct Raw32 { u32 w0, w1, w2, w3, w4, w5, w6, w7; };
+    struct Float32 { f32 f0, f1, f2, f3, f4, f5, f6; u32 last; };
     void fprintf(void *, void *, ...);
     void abort(void);
     void *Heap_Alloc(s32);
@@ -2023,7 +2013,6 @@ void fn_801CB934(void *arg0, void *arg1, s32 arg2, s32 arg3)
     void fn_801CC030(void *);
     extern u8 __files[];
     extern u8 lbl_8027DAB0[];
-
     struct Vector32 *vec;
     u8 *fill;
     u32 count;
@@ -2033,94 +2022,67 @@ void fn_801CB934(void *arg0, void *arg1, s32 arg2, s32 arg3)
     u8 *dst;
     u32 required;
     u32 i;
-
     vec = (struct Vector32 *)arg0;
     position = (u8 *)arg1;
     fill = (u8 *)arg3;
     count = (u32)arg2;
-
-    if (count == 0) {
-        return;
-    }
-
+    if (count == 0) return;
     if (count > 0x07FFFFFFU || vec->size > 0x07FFFFFFU - count) {
         fprintf(__files + 0xA0, lbl_8027DAB0 + 0x1A7);
         abort();
     }
-
     required = vec->size + count;
     if (required <= vec->capacity) {
         u8 *fillPtr = fill;
         s32 after;
         u32 remaining;
-
         end = vec->data + (vec->size << 5);
         after = (s32)(end - position) / 0x20;
-
         if (count > (u32)after) {
             u32 extra;
             extra = count - after;
             dst = end;
             for (; count > (u32)after;) {
-                if (dst != 0) {
-                    *(struct Raw32 *)dst = *(struct Raw32 *)fill;
-                }
+                if (dst != 0) *(struct Raw32 *)dst = *(struct Raw32 *)fill;
                 vec->size++;
                 dst += 0x20;
                 count--;
             }
-
             src = position;
-            {
-                for (; src < end;) {
-                    if (dst != 0) {
-                        *(struct Raw32 *)dst = *(struct Raw32 *)src;
-                    }
-                    vec->size++;
-                    src += 0x20;
-                    dst += 0x20;
-                }
-            }
-        } else {
-            u8 *shiftFrom;
-            u8 *shiftTo;
-
-            src = end - (count << 5);
-            dst = end;
             for (; src < end;) {
-                if (dst != 0) {
-                    *(struct Raw32 *)dst = *(struct Raw32 *)src;
-                }
+                if (dst != 0) *(struct Raw32 *)dst = *(struct Raw32 *)src;
                 vec->size++;
                 src += 0x20;
                 dst += 0x20;
             }
-
+        } else {
+            u8 *shiftFrom;
+            u8 *shiftTo;
+            src = end - (count << 5);
+            dst = end;
+            for (; src < end;) {
+                if (dst != 0) *(struct Raw32 *)dst = *(struct Raw32 *)src;
+                vec->size++;
+                src += 0x20;
+                dst += 0x20;
+            }
             remaining = (u32)after - count;
             shiftFrom = position + (remaining << 5);
             shiftTo = end;
-
-            if ((u32)(end - (remaining << 5)) <= (u32)fill &&
-                (u32)fill < (u32)end) {
-                fillPtr += count << 5;
-            }
-
-            {
-                for (; shiftFrom > position;) {
-                    shiftFrom -= 0x20;
-                    shiftTo -= 0x20;
-                    ((struct Float32 *)shiftTo)->f0 = ((struct Float32 *)shiftFrom)->f0;
-                    ((struct Float32 *)shiftTo)->f1 = ((struct Float32 *)shiftFrom)->f1;
-                    ((struct Float32 *)shiftTo)->f2 = ((struct Float32 *)shiftFrom)->f2;
-                    ((struct Float32 *)shiftTo)->f3 = ((struct Float32 *)shiftFrom)->f3;
-                    ((struct Float32 *)shiftTo)->f4 = ((struct Float32 *)shiftFrom)->f4;
-                    ((struct Float32 *)shiftTo)->f5 = ((struct Float32 *)shiftFrom)->f5;
-                    ((struct Float32 *)shiftTo)->f6 = ((struct Float32 *)shiftFrom)->f6;
-                    ((struct Float32 *)shiftTo)->last = ((struct Float32 *)shiftFrom)->last;
-                }
+            if ((u32)(end - (remaining << 5)) <= (u32)fill && (u32)fill < (u32)end) fillPtr += count << 5;
+            for (; shiftFrom > position;) {
+                shiftFrom -= 0x20;
+                shiftTo -= 0x20;
+                ((struct Float32 *)shiftTo)->f0 = ((struct Float32 *)shiftFrom)->f0;
+                ((struct Float32 *)shiftTo)->f1 = ((struct Float32 *)shiftFrom)->f1;
+                ((struct Float32 *)shiftTo)->f2 = ((struct Float32 *)shiftFrom)->f2;
+                ((struct Float32 *)shiftTo)->f3 = ((struct Float32 *)shiftFrom)->f3;
+                ((struct Float32 *)shiftTo)->f4 = ((struct Float32 *)shiftFrom)->f4;
+                ((struct Float32 *)shiftTo)->f5 = ((struct Float32 *)shiftFrom)->f5;
+                ((struct Float32 *)shiftTo)->f6 = ((struct Float32 *)shiftFrom)->f6;
+                ((struct Float32 *)shiftTo)->last = ((struct Float32 *)shiftFrom)->last;
             }
         }
-
         dst = position;
         for (i = 0; i < count; i++) {
             ((struct Float32 *)dst)->f0 = ((struct Float32 *)fillPtr)->f0;
@@ -2137,23 +2099,15 @@ void fn_801CB934(void *arg0, void *arg1, s32 arg2, s32 arg3)
         struct Vector32 tmp;
         u32 newCapacity;
         u8 *allocated;
-
         tmp.capacity = 0;
         tmp.size = 0;
         tmp.data = 0;
-
         newCapacity = vec->capacity;
-        if (newCapacity == 0) {
-            newCapacity = 1;
-        }
+        if (newCapacity == 0) newCapacity = 1;
         while (required > newCapacity) {
-            if (newCapacity < 0x03FFFFFFU) {
-                newCapacity <<= 1;
-            } else {
-                newCapacity = 0x07FFFFFFU;
-            }
+            if (newCapacity < 0x03FFFFFFU) newCapacity <<= 1;
+            else newCapacity = 0x07FFFFFFU;
         }
-
         allocated = Heap_Alloc(newCapacity << 5);
         if (allocated == 0) {
             fprintf(__files + 0xA0, lbl_8027DAB0 + 0x1C4);
@@ -2161,45 +2115,30 @@ void fn_801CB934(void *arg0, void *arg1, s32 arg2, s32 arg3)
         }
         tmp.data = allocated;
         tmp.capacity = newCapacity;
-
         src = vec->data;
         end = src + (vec->size << 5);
         dst = tmp.data;
-        {
-            for (; src < position;) {
-                if (dst != 0) {
-                    *(struct Raw32 *)dst = *(struct Raw32 *)src;
-                }
-                tmp.size++;
-                dst += 0x20;
-                src += 0x20;
-            }
+        for (; src < position;) {
+            if (dst != 0) *(struct Raw32 *)dst = *(struct Raw32 *)src;
+            tmp.size++;
+            dst += 0x20;
+            src += 0x20;
         }
-
         for (i = 0; i < count; i++) {
-            if (dst != 0) {
-                *(struct Raw32 *)dst = *(struct Raw32 *)fill;
-            }
+            if (dst != 0) *(struct Raw32 *)dst = *(struct Raw32 *)fill;
             tmp.size++;
             dst += 0x20;
         }
-
-        {
-            for (; src < end;) {
-                if (dst != 0) {
-                    *(struct Raw32 *)dst = *(struct Raw32 *)src;
-                }
-                tmp.size++;
-                dst += 0x20;
-                src += 0x20;
-            }
+        for (; src < end;) {
+            if (dst != 0) *(struct Raw32 *)dst = *(struct Raw32 *)src;
+            tmp.size++;
+            dst += 0x20;
+            src += 0x20;
         }
-
         if (&tmp != vec) {
             u32 oldCapacity;
             u32 oldSize;
             u8 *oldData;
-
             oldCapacity = tmp.capacity;
             tmp.capacity = vec->capacity;
             vec->capacity = oldCapacity;
@@ -2210,11 +2149,8 @@ void fn_801CB934(void *arg0, void *arg1, s32 arg2, s32 arg3)
             tmp.size = vec->size;
             vec->size = oldSize;
         }
-
         fn_801CC030(&tmp);
-        if (tmp.data != 0) {
-            Heap_Free(tmp.data);
-        }
+        if (tmp.data != 0) Heap_Free(tmp.data);
     }
 }
 #pragma pop
@@ -2284,10 +2220,6 @@ extern "C" void fn_801CC094(void *arg0) {
         virtual s16 v12() { return 0; }
         virtual s16 v13() { return 0; }
         virtual s16 v14() { return 0; }
-        u8 *GetCell(s16 x, s16 y) {
-            u8 *fn_801CD480(void *, s16, s16);
-            return fn_801CD480(*(void **)((u8 *)this + 0x3C), x, y);
-        }
     };
 
     Obj *self;
@@ -2330,7 +2262,9 @@ extern "C" void fn_801CC094(void *arg0) {
             s8 done = 0;
             s8 dir = -1;
             while (done == 0) {
-                s8 ch = (s8)*self->GetCell(*(s16 *)((u8 *)self + 0x48), *(s16 *)((u8 *)self + 0x4A));
+                s16 x = *(s16 *)((u8 *)self + 0x48);
+                s16 y = *(s16 *)((u8 *)self + 0x4A);
+                s8 ch = (s8)*fn_801CD480(*(void **)((u8 *)self + 0x3C), x, y);
                 switch (ch) {
                 case 0xA:
                     if (pressed == held) {
@@ -2358,7 +2292,9 @@ extern "C" void fn_801CC094(void *arg0) {
             s8 done = 0;
             s8 dir = 1;
             while (done == 0) {
-                s8 ch = (s8)*self->GetCell(*(s16 *)((u8 *)self + 0x48), *(s16 *)((u8 *)self + 0x4A));
+                s16 x = *(s16 *)((u8 *)self + 0x48);
+                s16 y = *(s16 *)((u8 *)self + 0x4A);
+                s8 ch = (s8)*fn_801CD480(*(void **)((u8 *)self + 0x3C), x, y);
                 switch (ch) {
                 case 0xA:
                     if (pressed == held) {
@@ -2415,7 +2351,9 @@ extern "C" void fn_801CC094(void *arg0) {
         s8 done = 0;
         s8 dir = -1;
         while (done == 0) {
-            s8 ch = (s8)*self->GetCell(*(s16 *)((u8 *)self + 0x48), *(s16 *)((u8 *)self + 0x4A));
+            s16 x = *(s16 *)((u8 *)self + 0x48);
+            s16 y = *(s16 *)((u8 *)self + 0x4A);
+            s8 ch = (s8)*fn_801CD480(*(void **)((u8 *)self + 0x3C), x, y);
             switch (ch) {
             case 0xA:
                 dir *= -1;
@@ -2619,7 +2557,7 @@ extern "C" void fn_801CC844(void *arg0, void *arg1) {
     extern const f32 lbl_8036B4DC;
     extern f32 lbl_80367098[];
 
-    void *arg;
+    s16 scrollShort;
     s16 *rect;
     s16 half;
     s32 scroll;
@@ -2637,7 +2575,7 @@ extern "C" void fn_801CC844(void *arg0, void *arg1) {
     s16 x;
     void *ptr;
     s32 rowIndex;
-    s16 scrollShort;
+    void *arg;
     Obj *self;
 
     self = (Obj *)arg0;
@@ -2664,10 +2602,9 @@ extern "C" void fn_801CC844(void *arg0, void *arg1) {
     half = (s16)((self->v12() - Text_MeasureHeight(-1, lbl_8036B4CC)) >> 1);
     scroll = (s32)self->unk58;
     {
-        
         f32 fval = self->unk58;
         if (fval < lbl_8036B4D0) {
-            f32 value = (f32)self->v12() * lbl_8036B4D4 + self->unk58;
+            f32 value = lbl_8036B4D4 * (f32)self->v12() + self->unk58;
             self->unk58 = value;
             if (value >= -lbl_80367098[0]) {
                 self->unk58 = lbl_8036B4D0;

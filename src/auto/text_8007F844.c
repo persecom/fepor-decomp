@@ -772,12 +772,12 @@ void fn_800810BC(void *arg0) {
     extern f32 lbl_803695A0;
 
     Color color;
-    f32 by;
     f32 bx;
+    f32 by;
     void *unit;
     f32 h, w, sw, sh, tx;
-    f32 y;
     f32 x;
+    f32 y;
     u16 *tex;
     void *str;
     s32 id;
@@ -875,6 +875,8 @@ void fn_800810BC(void *arg0) {
 #pragma pop
 void fn_80081830(void *arg0)
 {
+#pragma push
+#pragma optimization_level 2
   u8 *new_var;
   char new_var3;
   f32 new_var4;
@@ -931,8 +933,8 @@ void fn_80081830(void *arg0)
   extern f32 lbl_803695A8;
   f32 by;
   f32 bx;
-  f32 y = *((f32 *) (((s8 *) arg0) + 0x18));
   f32 x = lbl_80369430 + (*((f32 *) (((s8 *) arg0) + 0x14)));
+  f32 y = *((f32 *) (((s8 *) arg0) + 0x18));
   void *obj58 = *((void **) (((s8 *) arg0) + 0x58));
   void *unit = *((void **) (((s8 *) obj58) + 0x18C));
   Color color;
@@ -949,6 +951,7 @@ void fn_80081830(void *arg0)
   s8 spC;
   s8 sp8;
   char buf[8];
+  bx = bx;
   fn_800875B4(0xB3, 0, obj58, x, y, lbl_8036953C, lbl_80369458);
   Prim2D_Begin();
   Prim2D_AddZ(lbl_8036942C);
@@ -1011,4 +1014,5 @@ void fn_80081830(void *arg0)
   Prim2D_Begin();
   Prim2D_AddZ(lbl_80369430);
   Prim2D_PrepareTex();
+#pragma pop
 }

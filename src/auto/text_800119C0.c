@@ -145,13 +145,13 @@ void fn_80011D20(void)
   void *resource;
   s32 *stack;
   s32 base;
-  s32 i;
+  s32 size;
   s32 *p;
   s32 zero;
   void *table;
   s32 val;
   s32 count;
-  s32 size;
+  s32 i;
   s32 sp;
   index = Script_ReadSignedShort();
   inner = *((void **) (((u8 *) lbl_80367180) + 8));
@@ -180,9 +180,9 @@ void fn_80011D20(void)
   {
     ctx = lbl_803671A4;
   }
+  size = *((s16 *) (((u8 *) script) + 0x12));
   i = (s8) (*((u8 *) (((u8 *) script) + 0xD)));
   zero = 0;
-  size = *((s16 *) (((u8 *) script) + 0x12));
   sp = *((s32 *) (((u8 *) ctx) + 0x18));
   i = i << 2;
   tidx = *((u16 *) (((u8 *) inner) + 0x20));
@@ -201,7 +201,7 @@ void fn_80011D20(void)
   }
 
   lbl_80367180 = ctx;
-  Script_PushWord(*((s32 *) (((u8 *) ctx) + 0xC)));
+  Script_PushWordTo(ctx, *((s32 *) (((u8 *) ctx) + 0xC)));
   Script_PushWord(*((s32 *) (((u8 *) ctx) + 8)));
   Script_PushWord(*((s32 *) (((u8 *) ctx) + 0x10)));
   Script_PushWord(*((s32 *) (((u8 *) ctx) + 0x14)));

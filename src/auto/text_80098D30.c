@@ -285,7 +285,7 @@ void fn_80099094(void *arg0)
 
 #pragma push
 #pragma use_lmw_stmw on
-void fn_8009933C(void *self) {
+void fn_8009933C(void *arg0) {
 s32 fn_80098140(void); u8 Pad_IsActive(void *); u8 Pad_IsButton(void *,s32);
 s32 Event_GetCmdKind(s16); s32 Event_GetCmdFlags(s16); void Event_AdvanceCmd(s16);
 void fn_8009A0A4(void *,s16); void *fn_800958C4(s32);
@@ -307,6 +307,8 @@ void *unit;
 u8 *input;
 u8 advance;
 s32 old;
+void *self;
+self=arg0;
 unit=(void *)fn_80098140();
 input=(u8 *)unit+0x1c;
 if(Pad_IsActive(input)) {
@@ -431,19 +433,19 @@ void fn_8009991C(void *arg0) {
 void fn_80099994(void *arg0) {
     void fn_8004FC70(s32);
     u8 fn_800504FC(s32, s32);
-    u8 fn_80096C78(s16);
-    s32 fn_800971F8(s16);
+    u8 fn_80096C78(s32);
+    u32 Event_GetCmdFlags(s32);
     s32 fn_80098140(void);
     s32 fn_80096D64(void);
     void fn_800056A0(s32);
-    void fn_8000C070(void *, s32);
+    void Process_Goto(void *, s32);
     s32 temp_r29;
-    s32 temp_r30;
+    u32 temp_r30;
     s32 temp_r3_2;
     u8 temp_r3;
 
     temp_r29 = fn_80098140();
-    temp_r30 = fn_800971F8(M2C_FIELD(arg0, s16 *, 0x46));
+    temp_r30 = Event_GetCmdFlags(M2C_FIELD(arg0, s16 *, 0x46));
     temp_r3 = fn_80096C78(M2C_FIELD(arg0, s16 *, 0x46));
     M2C_FIELD(arg0, s16 *, 0x44) = -1;
     if ((temp_r30 & 0xFFC00000) && (fn_800504FC(temp_r29, 4) != 0)) {
@@ -471,7 +473,7 @@ void fn_80099994(void *arg0) {
     }
     if ((s16)M2C_FIELD(arg0, s16 *, 0x44) < 0) {
         fn_800056A0(0);
-        fn_8000C070(arg0, 7);
+        Process_Goto(arg0, 7);
         return;
     }
     fn_8004FC70(temp_r29);

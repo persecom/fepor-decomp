@@ -1691,7 +1691,7 @@ void fn_800AB75C(void *arg0) {
 extern "C" void *Item_Copy(void *, void *);
 extern "C" void Item_Clear(void *);
 #pragma cplusplus off
-void fn_800ABA3C(void) {
+void fn_800ABA3C(void *arg) {
     void Item_Init(void *);
     void Item_Clear(void *);
     void Item_Copy(void *, void *);
@@ -1702,7 +1702,8 @@ void fn_800ABA3C(void) {
     } Item;
     extern u8 lbl_80312ACC[];
     u8 *base;
-    s32 i, n;
+    s32 i;
+    s32 n;
     Item *q;
     Item *qa;
     u8 *p;
@@ -1710,67 +1711,120 @@ void fn_800ABA3C(void) {
     u8 *check;
     {
         Item a[4];
-        Item_Init(&a[0]); Item_Init(&a[1]); Item_Init(&a[2]); Item_Init(&a[3]);
-
+        Item_Init(&a[0]);
+        Item_Init(&a[1]);
+        Item_Init(&a[2]);
+        Item_Init(&a[3]);
         q = a;
-        for (i = 0, qa = q; i < 4; i++, qa++) Item_Clear(qa);
+        for (i = 0, qa = q; i < 4; i++, qa++)
+        {
+            Item_Clear(qa);
+        }
         base = lbl_80312ACC;
-        for (i = 0, n = 0, p = base; i < 4; i++, p += 16) {
-            if (*(u32 *)(p + 4) != 0) {
+        for (i = 0, n = 0, p = base; i < 4; i++, p += 16)
+        {
+            if ((*((u32 *) (p + 4))) != 0)
+            {
                 Item_Copy(&a[n++], p + 4);
             }
             Item_Clear(p + 4);
         }
-        for (i = 0, p = base; i < n; q++, p += 16, i++) Item_Copy(p + 4, q);
-        Item_Destroy(&a[3], -1); Item_Destroy(&a[2], -1); Item_Destroy(&a[1], -1); Item_Destroy(&a[0], -1);
+        for (i = 0, p = base; i < n; q++, p += 16, i++)
+        {
+            Item_Copy(p + 4, q);
+        }
+        Item_Destroy(&a[3], -1);
+        Item_Destroy(&a[2], -1);
+        Item_Destroy(&a[1], -1);
+        Item_Destroy(&a[0], -1);
     }
     {
         Item a[4];
-        Item_Init(&a[0]); Item_Init(&a[1]); Item_Init(&a[2]); Item_Init(&a[3]);
-
+        Item_Init(&a[0]);
+        Item_Init(&a[1]);
+        Item_Init(&a[2]);
+        base = lbl_80312ACC;
+        Item_Init(&a[3]);
         q = a;
-        for (i = 0, qa = q; i < 4; i++, qa++) Item_Clear(qa);
+        for (i = 0, qa = q; i < 4; i++, qa++)
+        {
+            Item_Clear(qa);
+        }
         dst = lbl_80312ACC + 64;
-        for (i = 0, n = 0, p = dst, check = base; i < 4; i++, p += 16, check += 16) {
-            if (*(u32 *)(check + 68) != 0) {
+        for (i = 0, n = 0, p = dst, check = base; i < 4; i++, p += 16, check += 16)
+        {
+            if ((*((u32 *) (check + 68))) != 0)
+            {
                 Item_Copy(&a[n++], p + 4);
             }
             Item_Clear(p + 4);
         }
-        for (i = 0; i < n; q++, dst += 16, i++) Item_Copy(dst + 4, q);
-        Item_Destroy(&a[3], -1); Item_Destroy(&a[2], -1); Item_Destroy(&a[1], -1); Item_Destroy(&a[0], -1);
+        for (i = 0; i < n; q++, dst += 16, i++)
+        {
+            Item_Copy(dst + 4, q);
+        }
+        Item_Destroy(&a[3], -1);
+        Item_Destroy(&a[2], -1);
+        Item_Destroy(&a[1], -1);
+        Item_Destroy(&a[0], -1);
     }
     {
         Item a[4];
-        Item_Init(&a[0]); Item_Init(&a[1]); Item_Init(&a[2]); Item_Init(&a[3]);
-
+        Item_Init(&a[0]);
+        Item_Init(&a[1]);
+        Item_Init(&a[2]);
+        Item_Init(&a[3]);
         q = a;
-        for (i = 0, qa = q; i < 4; i++, qa++) Item_Clear(qa);
+        for (i = 0, qa = q; i < 4; i++, qa++)
+        {
+            Item_Clear(qa);
+        }
         dst = lbl_80312ACC + 128;
-        for (i = 0, n = 0, p = dst, check = base; i < 4; i++, p += 16, check += 16) {
-            if (*(u32 *)(check + 132) != 0) {
+        for (i = 0, n = 0, p = dst, check = base; i < 4; i++, p += 16, check += 16)
+        {
+            if ((*((u32 *) (check + 132))) != 0)
+            {
                 Item_Copy(&a[n++], p + 4);
             }
             Item_Clear(p + 4);
         }
-        for (i = 0; i < n; q++, dst += 16, i++) Item_Copy(dst + 4, q);
-        Item_Destroy(&a[3], -1); Item_Destroy(&a[2], -1); Item_Destroy(&a[1], -1); Item_Destroy(&a[0], -1);
+        for (i = 0; i < n; q++, dst += 16, i++)
+        {
+            Item_Copy(dst + 4, q);
+        }
+        Item_Destroy(&a[3], -1);
+        Item_Destroy(&a[2], -1);
+        Item_Destroy(&a[1], -1);
+        Item_Destroy(&a[0], -1);
     }
     {
         Item a[4];
-        Item_Init(&a[0]); Item_Init(&a[1]); Item_Init(&a[2]); Item_Init(&a[3]);
-
+        Item_Init(&a[0]);
+        Item_Init(&a[1]);
+        Item_Init(&a[2]);
+        Item_Init(&a[3]);
         q = a;
-        for (i = 0, qa = q; i < 4; i++, qa++) Item_Clear(qa);
+        for (i = 0, qa = q; i < 4; i++, qa++)
+        {
+            Item_Clear(qa);
+        }
         dst = lbl_80312ACC + 192;
-        for (i = 0, n = 0, p = dst, check = base; i < 4; i++, p += 16, check += 16) {
-            if (*(u32 *)(check + 196) != 0) {
+        for (i = 0, n = 0, p = dst, check = base; i < 4; i++, p += 16, check += 16)
+        {
+            if ((*((u32 *) (check + 196))) != 0)
+            {
                 Item_Copy(&a[n++], p + 4);
             }
             Item_Clear(p + 4);
         }
-        for (i = 0; i < n; q++, dst += 16, i++) Item_Copy(dst + 4, q);
-        Item_Destroy(&a[3], -1); Item_Destroy(&a[2], -1); Item_Destroy(&a[1], -1); Item_Destroy(&a[0], -1);
+        for (i = 0; i < n; q++, dst += 16, i++)
+        {
+            Item_Copy(dst + 4, q);
+        }
+        Item_Destroy(&a[3], -1);
+        Item_Destroy(&a[2], -1);
+        Item_Destroy(&a[1], -1);
+        Item_Destroy(&a[0], -1);
     }
 }
 void fn_800ABE74(void *arg0) {
@@ -2410,8 +2464,8 @@ void fn_800ACD18(void *arg0)
     s32 i;
     u8 *ent4;
     s32 v27;
-    u8 b0;
     u8 b1;
+    u8 b0;
 
     t = *(s16 *)((u8 *)arg0 + 0x28) + 1;
     switch (*(u8 *)((u8 *)arg0 + 0x42)) {
@@ -2515,14 +2569,14 @@ void fn_800ACD18(void *arg0)
             row = lbl_80312ACC + ((s8)b0 << 7);
             col = (s8)b1 << 4;
             sum = v38 + *(s16 *)(row + col);
-            sum = ((u32)sum >> 31) + sum;
+            sum = sum + ((u32)sum >> 31);
             *(s16 *)((u8 *)arg0 + 0x38) = sum >> 1;
             b0 = *(u8 *)((u8 *)arg0 + 0x3C);
             b1 = *(u8 *)((u8 *)arg0 + 0x3D);
             row = lbl_80312ACC + ((s8)b0 << 7);
             col = (s8)b1 << 4;
             sum = *(s16 *)((u8 *)arg0 + 0x3A) + *(s16 *)(row + col + 2);
-            sum = ((u32)sum >> 31) + sum;
+            sum = sum + ((u32)sum >> 31);
             *(s16 *)((u8 *)arg0 + 0x3A) = sum >> 1;
         }
 
@@ -2530,8 +2584,8 @@ void fn_800ACD18(void *arg0)
         b1 = *(u8 *)((u8 *)arg0 + 0x3F);
         row = lbl_80312ACC + ((s8)b0 << 7);
         col = (s8)b1 << 4;
-        tmp = (s32)(row + col);
         x27 = *(s16 *)(row + col);
+        tmp = (s32)(row + col);
         y28 = *(s16 *)(tmp + 2);
 
         Prim2D_Begin();

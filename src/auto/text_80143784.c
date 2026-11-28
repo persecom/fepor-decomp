@@ -2569,6 +2569,8 @@ void fn_80145E9C(void) {
     fn_800B28FC();
 }
 
+#pragma push
+#pragma optimization_level 3
 void *fn_80145EBC(void *arg0) {
  extern u8 lbl_80276BC8[];
  void *Hash_Lookup(void *); s32 Str_Cmp(void *,void *);
@@ -2581,7 +2583,7 @@ void *fn_80145EBC(void *arg0) {
  }
  return NULL;
 }
-
+#pragma pop
 s32 fn_80145F58(void *arg0, void **arg1) {
     extern u8 lbl_80276BC8[];
     void *Hash_Lookup(void *);

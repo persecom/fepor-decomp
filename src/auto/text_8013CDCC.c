@@ -4892,8 +4892,6 @@ extern "C" void fn_80142C00(void *self, void *other) {
     fn_8000A248();
 }
 
-#pragma use_lmw_stmw on
-#pragma opt_strength_reduction off
 #pragma push
 #pragma optimization_level 4
 #pragma opt_common_subs on
@@ -4923,16 +4921,16 @@ s32 sign;
 s32 page;
 u8 *table, *slot, *node;
 s16 count;
-self->prepare();
-self->draw(arg);
+self->prepare(); self->draw(arg);
 {
-s16 *rect = (s16 *)((u8 *)self + 0x114);
 s16 h = M2C_FIELD(self, s16 *, 0x18) - M2C_FIELD(self, s16 *, 0x14);
 s16 w = M2C_FIELD(self, s16 *, 0x16) - M2C_FIELD(self, s16 *, 0x12);
-rect[0] = 0; rect[1] = 0; rect[2] = w; rect[3] = h;
-fn_8013F748(self, rect, rect);
-rect = (s16 *)((u8 *)self + 0x118);
-fn_8013F748(self, rect, rect);
+((s16 *)((u8 *)self + 0x114))[0] = 0;
+((s16 *)((u8 *)self + 0x114))[1] = 0;
+((s16 *)((u8 *)self + 0x114))[2] = w;
+((s16 *)((u8 *)self + 0x114))[3] = h;
+fn_8013F748(self, (s16 *)((u8 *)self + 0x114), (s16 *)((u8 *)self + 0x114));
+fn_8013F748(self, (s16 *)((u8 *)self + 0x118), (s16 *)((u8 *)self + 0x118));
 }
 {
 s32 pg = self->page();
@@ -5039,9 +5037,6 @@ u8 *child = M2C_FIELD(self, u8 **, 0x48);
 cb.method = lbl_802922FC; cb.arg = arg;
 Menu42Visit(M2C_FIELD(self, void **, 0x44), (u8 *)self + 0x40, cb);
 }
-#pragma pop
-#pragma opt_strength_reduction reset
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset

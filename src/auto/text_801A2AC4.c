@@ -1739,6 +1739,7 @@ void fn_801A601C(s32 self, s32 u1, s32 u2, u8 flag) {
     s8 *row;
     u8 cur;
     u8 cls;
+    s8 key;
 
 
     if (!(*(u32 *)(self + 0xCAC) & 1)) {
@@ -1754,8 +1755,9 @@ void fn_801A601C(s32 self, s32 u1, s32 u2, u8 flag) {
         }
         goto after_table;
     loop_body:
+        key = (s8)cur;
         cls = Battle_ItemClass(u1);
-        if (cls == (s8)cur) {
+        if (cls == key) {
             cls = Battle_ItemClass(u2);
             if ((s32)cls == *(s8 *)(row + 1)) {
                 *(s16 *)(u1 + 0x2C2) = *(s8 *)(row + 3);
@@ -1896,9 +1898,7 @@ void fn_801A601C(s32 self, s32 u1, s32 u2, u8 flag) {
         fn_80033E70(self + 0x8A0);
     }
 }
-#pragma use_lmw_stmw on
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
+#pragma pop
 void Battle_PerformAttacks(void *arg0, void *arg1, void *arg2) {
     u8 Rand_Chance(s32);
     u64 *Item_GetFlagsPtr(void *);

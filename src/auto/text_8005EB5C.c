@@ -357,13 +357,12 @@ void fn_8005EC18(void *arg0, s32 arg1, s32 arg2) {
         goto anim_check;
     anim_load:
         anim = *(void **)((u8 *)p + 0x40);
-        if (anim != 0) {
-
-        } else {
+        if (anim == 0) {
             p = *(void **)((u8 *)p + 4);
             goto anim_check;
+        } else {
+            goto anim_found;
         }
-        goto anim_found;
     anim_check:
         if (p != 0) {
             goto anim_load;

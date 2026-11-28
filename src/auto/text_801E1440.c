@@ -1214,17 +1214,17 @@ void fn_801E1540(u8 **arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4) {
     } w;
     u32 minSize;
     s32 off;
+    u8 *rec;
     s32 i;
     void *other;
     s32 ctr;
     u8 *slot;
     u8 hdrOk;
     u32 clamped;
-    u8 *rec;
     s32 n;
     u8 *found;
     u8 b;
-    u32 freeId;
+    u8 freeId;
     u8 *hp;
     u8 idx;
     u8 *p;
@@ -1665,9 +1665,9 @@ void fn_801E2620(void **arg0, u8 arg1) {
     u8 hist[6];
     u8 *slots[2];
     u64 seed;
-    u8 *blk;
-    s32 off;
     s32 i;
+    s32 off;
+    u8 *blk;
     u8 *sys;
     u8 ok;
     u8 ok2;
@@ -2364,8 +2364,20 @@ void fn_801E3CA8(void *arg0)
   void *memcpy(void *, void *, s32);
   extern void *gSaveDataBase;
   extern u8 gSaveStrings[];
-  s32 cal[10];
   u8 sp58[0x20];
+  struct 
+  {
+    s32 sec;
+    s32 min;
+    s32 hour;
+    s32 mday;
+    s32 mon;
+    s32 year;
+    s32 wday;
+    s32 yday;
+    s32 msec;
+    s32 usec;
+  } cal;
   int new_var;
   u8 sp10[0x20];
   s32 i;
@@ -2413,10 +2425,10 @@ void fn_801E3CA8(void *arg0)
     ++tmpl;
   }
 
-  fn_8020B294(OSGetTime(), cal);
-  cal[4] += 1;
+  fn_8020B294(OSGetTime(), &cal);
+  cal.mon += 1;
   sp10[0] = 0;
-  fn_80231E74(sp58, new_var, gSaveStrings + 0x1D0, cal[4], cal[3], cal[5] % 100, cal[2], cal[1], &sp10);
+  fn_80231E74(sp58, new_var, gSaveStrings + 0x1D0, cal.mon, cal.mday, cal.year % 100, cal.hour, cal.min, &sp10);
   memcpy(arg0, name, strlen(name));
   memcpy(((u8 *) arg0) + new_var, sp58, strlen(sp58));
   buf = fn_800C4638(0x400, gSaveStrings + 0x14E, 0);

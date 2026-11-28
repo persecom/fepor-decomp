@@ -422,6 +422,8 @@ void OSInit(void) {
     void DCInvalidateRange(void *, u32);
     void DVDInquiryAsync(void *, void *, void *);
 
+    u8 *strings;
+    u8 *drive;
     u8 *bi2;
     u32 console;
     void *hi;
@@ -430,8 +432,6 @@ void OSInit(void) {
     u32 *endp;
     u32 end;
     void *arena;
-    u8 *strings;
-    u8 *drive;
 
     drive = DriveInfo_80339360;
     strings = lbl_8029B928;
@@ -2494,12 +2494,12 @@ void fn_80206998(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     void fn_80206888(void);
     void __OSHotReset(s32);
     void DVDReadAbsAsyncPrio(void *, u32, s32, s32, s32, s32);
-    void fn_8020ED90(void *, s32);
     s32 DVDGetCommandBlockStatus(void *);
+    void fn_8020ED90(void *, s32);
     void fn_8020F058(s32);
-    void fn_8020F068(void);
     u8 *fn_8020F404(void);
     s32 DVDKeepAlive(void);
+    void fn_8020F068(void);
     void fn_8020F504(void *);
     void fn_8021382C(s32);
     void fn_80213AEC(s32);
@@ -2508,8 +2508,8 @@ void fn_80206998(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     void *memcpy(void *, void *, u32);
     int OSReport(void *msg, ...);
     extern s32 __OSIsGcam;
-    extern s32 lbl_803684B0;
     extern s32 sAppLoaderOffset;
+    extern s32 lbl_803684B0;
     extern char lbl_8029C2D8[];
 
     typedef void (*CB0)(void *);
@@ -2518,18 +2518,20 @@ void fn_80206998(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     typedef void (*SetupFn)(CB0 *, CB1 *, CB2 *);
 
     u8 spDC[0x34];
-    s32 spD4;
-    s32 spD0;
-    void *spCC;
     CB2 spC8;
     CB1 spC4;
     CB0 spC0;
+    s32 spD0;
+    s32 spD4;
+    void *spCC;
     u8 sp8C[0x30];
     u8 sp2C[0x30];
-    s32 temp_r28;
-    u32 temp_r31;
+    s32 off;
+    s32 len;
+    register u32 temp_r28;
+    unsigned int temp_r31;
     u32 temp_r30;
-    u32 temp_r3;
+    s32 temp_r3;
     s32 var_r0;
 
     OSDisableInterrupts();
@@ -2557,12 +2559,12 @@ void fn_80206998(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
             __OSHotReset(0);
     }
 
-    if (__OSIsGcam == 0) {
+    if (!__OSIsGcam) {
         if (fn_8020F404()[8] != 0)
             var_r0 = 1;
         else
             var_r0 = 0;
-        if (var_r0 != 0) {
+        if (var_r0) {
             fn_80213AEC(0);
             fn_80213B18(0);
             fn_8020ED90(spDC, 0);
@@ -2577,8 +2579,8 @@ void fn_80206998(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     temp_r30 = OSAllocFromArenaLo(0x20, 0x20);
     fn_8020681C(temp_r30, 0x20, DVDGetAppLoaderOffset());
     {
-        s32 off = DVDGetAppLoaderOffset() + 0x20;
-        fn_8020681C(0x81200000, (*(s32 *)(temp_r30 + 0x14) + 0x1F) & ~0x1F, off);
+        unsigned long off2 = DVDGetAppLoaderOffset() + 0x20;
+        fn_8020681C(0x81200000, (*(s32 *)(temp_r30 + 0x14) + 0x1F) & ~0x1F, off2);
     }
     ICInvalidateRange((void *)0x81200000, (*(s32 *)(temp_r30 + 0x14) + 0x1F) & ~0x1F);
 
@@ -2587,7 +2589,7 @@ void fn_80206998(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     else
         var_r0 = 0;
 
-    if (var_r0 != 0) {
+    if (var_r0) {
         if ((u32)(arg0 + 0x10000) == 0xFFFFU) {
             arg0 = Boot_GetAppLoaderOffset() + *(s32 *)(temp_r30 + 0x14);
             arg0 += 0x20;
@@ -2596,12 +2598,17 @@ void fn_80206998(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
         ((SetupFn)*(void **)(temp_r30 + 0x10))(&spC0, &spC4, &spC8);
         temp_r3 = OSAllocFromArenaLo(0x1C, 1);
         memcpy((void *)temp_r3, (void *)temp_r31, 0x1C);
-        *(u32 *)0x800030F0 = temp_r3;
-        spC0((void *)OSReport);
+        {
+            CB0 cb0 = spC0;
+            *(u32 *)0x800030F0 = temp_r3;
+            cb0((void *)OSReport);
+        }
         OSSetArenaLo((void *)temp_r3);
 
         while (spC4(&spCC, &spD0, &spD4) != 0) {
-            { s32 off = spD4; s32 len = spD0; u32 dest = (u32)spCC; DVDReadAbsAsyncPrio(sp2C, dest, len, off, 0, 0); }
+            off = spD4;
+            len = spD0;
+            DVDReadAbsAsyncPrio(sp2C, (u32)spCC, len, off, 0, 0);
             while (DVDGetCommandBlockStatus(sp2C) != 0) {
                 if (DVDKeepAlive() == 0)
                     __OSHotReset(0);
@@ -2611,15 +2618,19 @@ void fn_80206998(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
         temp_r28 = spC8();
         temp_r3 = OSAllocFromArenaLo(0x1C, 1);
         memcpy((void *)temp_r3, (void *)temp_r31, 0x1C);
-        *(u32 *)0x800030F0 = temp_r3;
-        *(s32 *)0xCC003024 = 7;
+        {
+            u32 *regs = (u32 *)0xCC003000;
+            *(u32 *)0x800030F0 = temp_r3;
+            regs[9] = 7;
+        }
         OSDisableInterrupts();
         fn_802067E0(temp_r28);
     } else {
         *(s32 *)0x812FDFF0 = arg2;
         *(s32 *)0x812FDFEC = arg3;
         *(u8 *)0x800030E2 = 1;
-        DVDReadAbsAsyncPrio(sp8C, 0x81300000, (*(s32 *)(temp_r30 + 0x18) + 0x1F) & ~0x1F, DVDGetAppLoaderOffset() + *(s32 *)(temp_r30 + 0x14) + 0x20, 0, 0);
+        off = DVDGetAppLoaderOffset() + *(s32 *)(temp_r30 + 0x14);
+        DVDReadAbsAsyncPrio(sp8C, 0x81300000, (*(s32 *)(temp_r30 + 0x18) + 0x1F) & ~0x1F, off + 0x20, 0, 0);
         while (DVDGetCommandBlockStatus(sp8C) != 0) {
             if (DVDKeepAlive() == 0)
                 __OSHotReset(0);

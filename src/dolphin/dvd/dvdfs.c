@@ -1045,8 +1045,8 @@ void fn_8020D90C(u32 arg0) {
     extern u8 DummyCommandBlock_80339F80[];
     extern void (*lbl_803685BC)(void *, void *);
 
-    s32 flag;
     DVDReadyCommand *block;
+    s32 flag;
 
     if (arg0 == 0x10) {
         __DVDStoreErrorCode(0x01234568);
@@ -1064,15 +1064,15 @@ void fn_8020D90C(u32 arg0) {
     flag = 0;
     lbl_803685CC = flag;
     if (lbl_803685B8 != 0) {
-        block = (DVDReadyCommand *)executing_80368598;
         ResumeFromHere_803685C0 = 1;
-        lbl_803685B8 = flag;
+        block = (DVDReadyCommand *)executing_80368598;
+        lbl_803685B8 = (u32)flag;
         executing_80368598 = DummyCommandBlock_80339F80;
-        block->state = 0xA;
-        if (block->callback != NULL) {
+        block->state = 10;
+        if (block->callback != 0) {
             block->callback(-3, block);
         }
-        if (lbl_803685BC != NULL) {
+        if (lbl_803685BC != 0) {
             lbl_803685BC((void *)0, block);
         }
         stateReady();
@@ -1116,7 +1116,8 @@ void fn_8020DA08(u32 arg0) {
         fn_8020BF58((void *)fn_8020D27C);
     }
 }
-#pragma optimization_level reset
+#pragma push
+#pragma optimization_level 3
 void fn_8020DAE0(u32 arg0) {
     void __DVDStoreErrorCode(u32);
     void DVDReset(void);
@@ -1124,35 +1125,27 @@ void fn_8020DAE0(u32 arg0) {
     void fn_8020BF58(void *);
     void stateBusy_8020E178(void *);
     void fn_8020D27C(void);
-
     extern s32 lbl_803685CC;
     extern s32 ResumeFromHere_803685C0;
-
-    DVDReadyCommand *block;
     s32 cleaned;
-
+    DVDReadyCommand *block;
     if (arg0 == 0x10) {
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
         return;
     }
-
     if (arg0 & 1) {
         cleaned = 0;
         lbl_803685CC = 0;
         if (lbl_803685B8 != 0) {
             ResumeFromHere_803685C0 = 0;
             block = (DVDReadyCommand *)executing_80368598;
-            lbl_803685B8 = 0;
             executing_80368598 = DummyCommandBlock_80339F80;
+            lbl_803685B8 = 0;
             block->state = 10;
-            if (block->callback != 0) {
-                block->callback(-3, block);
-            }
-            if (lbl_803685BC != 0) {
-                lbl_803685BC((void *)0, block);
-            }
+            if (block->callback != 0) block->callback(-3, block);
+            if (lbl_803685BC != 0) lbl_803685BC((void *)0, block);
             stateReady();
             cleaned = 1;
         }
@@ -1164,7 +1157,7 @@ void fn_8020DAE0(u32 arg0) {
         fn_8020BF58((void *)fn_8020D27C);
     }
 }
-
+#pragma pop
 void AlarmHandler(void *alarm, void *context) {
     void DVDReset(void);
     void DCInvalidateRange(void *, u32);
@@ -1601,7 +1594,7 @@ void fn_8020E4B8(u32 arg0) {
             ResumeFromHere_803685C0 = 7;
             block = (DVDReadyCommand *)executing_80368598;
             lbl_803685B8 = 0;
-            *(s32 *)((u8 *)block + 0xC) = 0xA;
+            block->state = 0xA;
             executing_80368598 = base + 0x40;
             if (block->callback != NULL) {
                 block->callback(-3, block);
@@ -1638,7 +1631,7 @@ void fn_8020E4B8(u32 arg0) {
         block = (DVDReadyCommand *)executing_80368598;
         lbl_803685B8 = 0;
         executing_80368598 = base + 0x40;
-        *(s32 *)((u8 *)block + 0xC) = 0xA;
+        block->state = 0xA;
         if (block->callback != NULL) {
             block->callback(-3, block);
         }
@@ -1666,7 +1659,7 @@ void fn_8020E4B8(u32 arg0) {
             ResumeFromHere_803685C0 = 0;
             block = (DVDReadyCommand *)executing_80368598;
             lbl_803685B8 = 0;
-            *(s32 *)((u8 *)block + 0xC) = 0xA;
+            block->state = 0xA;
             executing_80368598 = base + 0x40;
             if (block->callback != NULL) {
                 block->callback(-3, block);
@@ -1790,7 +1783,7 @@ void fn_8020E4B8(u32 arg0) {
                 ResumeFromHere_803685C0 = 0;
                 lbl_803685B8 = 0;
                 executing_80368598 = base + 0x40;
-                *(s32 *)((u8 *)block + 0xC) = 0xA;
+                block->state = 0xA;
                 if (block->callback != NULL) {
                     block->callback(-3, block);
                 }

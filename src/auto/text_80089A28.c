@@ -1048,18 +1048,24 @@ void fn_8008B464(void *self, s32 x, s32 y) {
 
     struct { u8 buf[0x20]; u16 w, h; } sp;
     f32 tmp;
+    f32 base;
     f32 width;
     s32 cb;
     void *tex;
-    s32 handle;
-    void *name;
+    s32 yy;
+    s32 xx;
+    void *s;
     void *cls;
+    void *name;
+    s32 handle;
 
-
-    tex = Face_Create(fn_8003A114(self), 0);
+    s = self;
+    xx = x;
+    yy = y;
+    tex = Face_Create(fn_8003A114(s), 0);
     handle = gUiAtlas;
-    cls = *(void **)((u8 *)self + 0x18C);
-    name = *(void **)((u8 *)self + 0x188);
+    cls = *(void **)((u8 *)s + 0x18C);
+    name = *(void **)((u8 *)s + 0x188);
 
     Ui_LoadAtlasTex(handle, sp.buf, 0x16);
     sp.w = GXGetTexObjWidth(sp.buf);
@@ -1068,11 +1074,12 @@ void fn_8008B464(void *self, s32 x, s32 y) {
     Prim2D_SetTex(sp.buf, 0x10);
     Prim2D_PrepareTex();
     Prim2D_AddPrim(1);
-    Prim2D_SetRect((f32)x, (f32)y, (f32)sp.w, (f32)sp.h);
+    Prim2D_SetRect((f32)xx, (f32)yy, (f32)sp.w, (f32)sp.h);
     Prim2D_EndPrim();
 
     tmp = *(f32 *)((u8 *)Prim2D_PushZ(0) + 0xC);
-    cb = (u32)(lbl_8036970C + (tmp + (f32)x));
+    base = tmp + (f32)xx;
+    cb = (u32)(lbl_8036970C + base);
     Prim2D_Begin();
     Prim2D_SetCallback(fn_8008BA50, cb);
     Prim2D_PrepareTex();
@@ -1081,7 +1088,7 @@ void fn_8008B464(void *self, s32 x, s32 y) {
     Prim2D_PrepareTex();
 
     if (tex) {
-        fn_8007B4D8(x + 0xC0, y + 0x5D, 0xFF, tex);
+        fn_8007B4D8(xx + 0xC0, yy + 0x5D, 0xFF, tex);
     }
     Prim2D_Begin();
     Prim2D_AddZ(lbl_80369714);
@@ -1100,7 +1107,7 @@ void fn_8008B464(void *self, s32 x, s32 y) {
     Prim2D_SetTex(sp.buf, 0x10);
     Prim2D_PrepareTex();
     Prim2D_AddPrim(1);
-    Prim2D_SetRect((f32)(x - 5), (f32)(y - 0xB), (f32)sp.w, (f32)sp.h);
+    Prim2D_SetRect((f32)(xx - 5), (f32)(yy - 0xB), (f32)sp.w, (f32)sp.h);
     Prim2D_EndPrim();
     Prim2D_Begin();
     Prim2D_SetTex(NULL, 0x13);
@@ -1113,38 +1120,38 @@ void fn_8008B464(void *self, s32 x, s32 y) {
         void *str = Msg_ResolveName(name);
         width = (f32)Text_MeasureWidth(str, -1, lbl_80369704);
         str = Msg_ResolveName(name);
-        fn_8001003C((s16)(lbl_80369718 + (f32)x - lbl_80369700 * width),
-                    (s16)(y - 0xB), 1, 0, 0, str, lbl_80369704, lbl_803696E0);
+        fn_8001003C((s16)(lbl_80369718 + (f32)xx - lbl_80369700 * width),
+                    (s16)(yy - 0xB), 1, 0, 0, str, lbl_80369704, lbl_803696E0);
     }
     {
         void *str = fn_800A8978(cls);
         width = (f32)Text_MeasureWidth(str, -1, lbl_80369704);
         str = fn_800A8978(cls);
-        fn_8001003C((s16)(lbl_8036971C + (f32)x - lbl_80369700 * width),
-                    (s16)(y + 0xF), 2, 0, 0, str, lbl_80369704, lbl_803696E0);
+        fn_8001003C((s16)(lbl_8036971C + (f32)xx - lbl_80369700 * width),
+                    (s16)(yy + 0xF), 2, 0, 0, str, lbl_80369704, lbl_803696E0);
     }
 
-    fn_8001003C((s16)(x + 0x12), (s16)(y + 0x23), 8, 0, 0,
+    fn_8001003C((s16)(xx + 0x12), (s16)(yy + 0x23), 8, 0, 0,
                 Msg_Expand(lbl_8026CC88 + 0x3B), lbl_80369704, lbl_803696E0);
-    fn_8001003C((s16)(x + 0x28), (s16)(y + 0x23), 2, 0, 0,
-                lbl_8026CC88 + 0x41, (s32)((u8 *)self)[0x19A], lbl_80369704, lbl_803696E0);
-    fn_8001003C((s16)(x + 0x4C), (s16)(y + 0x23), 8, 0, 0,
+    fn_8001003C((s16)(xx + 0x28), (s16)(yy + 0x23), 2, 0, 0,
+                lbl_8026CC88 + 0x41, (s32)((u8 *)s)[0x19A], lbl_80369704, lbl_803696E0);
+    fn_8001003C((s16)(xx + 0x4C), (s16)(yy + 0x23), 8, 0, 0,
                 Msg_Expand(lbl_8026CC88 + 0x45), lbl_80369704, lbl_803696E0);
 
-    if (fn_800386B0(self) == 0xFF) {
-        fn_8001003C((s16)(x + 0x62), (s16)(y + 0x23), 2, 0, 0,
+    if (fn_800386B0(s) == 0xFF) {
+        fn_8001003C((s16)(xx + 0x62), (s16)(yy + 0x23), 2, 0, 0,
                     lbl_8026CC88 + 0x4B, lbl_80369704, lbl_803696E0);
     } else {
-        fn_8001003C((s16)(x + 0x62), (s16)(y + 0x23), 2, 0, 0,
-                    lbl_8026CC88 + 0x41, (u8)fn_800386B0(self), lbl_80369704, lbl_803696E0);
+        fn_8001003C((s16)(xx + 0x62), (s16)(yy + 0x23), 2, 0, 0,
+                    lbl_8026CC88 + 0x41, (u8)fn_800386B0(s), lbl_80369704, lbl_803696E0);
     }
 
-    fn_8001003C((s16)(x + 0x10), (s16)(y + 0x3A), 8, 0, 0,
+    fn_8001003C((s16)(xx + 0x10), (s16)(yy + 0x3A), 8, 0, 0,
                 Msg_Expand(lbl_8026CC88 + 0x50), lbl_80369704, lbl_803696E0);
-    fn_8001003C((s16)(x + 0x3A), (s16)(y + 0x3A), 2, 0, 0,
-                lbl_8026CC88 + 0x41, (s32)((u8 *)self)[0x1A8], lbl_80369704, lbl_803696E0);
-    fn_8001003C((s16)(x + 0x54), (s16)(y + 0x3A), 0xC, 0, 0,
-                lbl_8026CC88 + 0x56, Unit_GetMaxHp(self), lbl_80369704, lbl_803696E0);
+    fn_8001003C((s16)(xx + 0x3A), (s16)(yy + 0x3A), 2, 0, 0,
+                lbl_8026CC88 + 0x41, (s32)((u8 *)s)[0x1A8], lbl_80369704, lbl_803696E0);
+    fn_8001003C((s16)(xx + 0x54), (s16)(yy + 0x3A), 0xC, 0, 0,
+                lbl_8026CC88 + 0x56, Unit_GetMaxHp(s), lbl_80369704, lbl_803696E0);
 
     Prim2D_Begin();
     Prim2D_AddZ(lbl_80369720);

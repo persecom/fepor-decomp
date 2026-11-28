@@ -2001,129 +2001,162 @@ void fn_800227F8(void *arg0, void *arg1) {
 #pragma optimization_level 3
 void Map_RefreshUnitMap(void *arg0)
 {
-    void Allegiance_SetMask(s32, s32, s32, s32, s32, s32, s32, s32, void *);
-    void fn_8001F140(void *);
-    void Map_FillLayer(void *, s32, u8);
-    s8 fn_8003A1C4(void *);
-    void fn_8010FAA8(void);
-    extern u8 gUnits[];
-    extern u8 gBattleState[];
-    extern u8 gMapBlendMode;
-
-    u8 buf1[8];
-    u8 buf2[8];
-    u8 buf3[8];
-    void *self;
-    u8 *unit;
-    s32 i;
-    s8 x, y;
-    s8 rad;
-    s8 ux, uy;
-    s32 adx;
-    s32 ax;
-    s32 ady;
-    u8 *row;
-    u8 *cursor;
-    u8 f;
-    s32 saved;
-
-    f = 1;
-    self = arg0;
-    if (!((u8)(gMapBlendMode - 1) <= 1)) {
-        f = 0;
+#pragma push
+#pragma optimization_level 2
+  void Allegiance_SetMask(s32, s32, s32, s32, s32, s32, s32, s32, void *);
+  void fn_8001F140(void *);
+  void Map_FillLayer(void *, s32, u8);
+  s8 fn_8003A1C4(void *);
+  void fn_8010FAA8(void);
+  u8 *new_var;
+  extern u8 gUnits[];
+  extern u8 gBattleState[];
+  extern u8 gMapBlendMode;
+  u8 buf1[8];
+  s8 new_var2;
+  u8 buf2[8];
+  u8 buf3[8];
+  void *self;
+  u8 *unit;
+  s32 i;
+  u8 *cursor;
+  u8 *row;
+  s32 ady;
+  s32 ax;
+  s32 adx;
+  s8 uy;
+  s8 ux;
+  s8 rad;
+  s8 y;
+  s8 x;
+  u8 f;
+  s32 saved;
+  f = 1;
+  self = arg0;
+  if (!(((u8) (gMapBlendMode - 1)) <= 1))
+  {
+    f = 0;
+  }
+  saved = f != 0;
+  Map_FillLayer(self, 0, 0);
+  Map_FillLayer(self, 2, (u8) (saved == 0));
+  Map_FillLayer(self, 3, 0);
+  Allegiance_SetMask(1, 0, 1, 1, 0, 0, 0, 0, buf1);
+  unit = 0;
+  for (i = 0x9F; i >= 1; i--)
+  {
+    if (((u8) i) != 0)
+    {
+      unit = gUnits + ((((u8) i) - 1) * 0x280);
     }
-    saved = (f != 0);
-    Map_FillLayer(self, 0, 0);
-    Map_FillLayer(self, 2, (u8)(saved == 0));
-    Map_FillLayer(self, 3, 0);
-    Allegiance_SetMask(1, 0, 1, 1, 0, 0, 0, 0, buf1);
+    else
+    {
+      unit = 0;
+    }
+    if ((((*((u32 *) (unit + 0x188))) != 0) && (buf1[*((u8 *) ((*((u8 **) (unit + 0x190))) - (-8)))] != 0)) && (((*((u32 *) (unit + 0x1A0))) & 0x010000DC) == 0))
+    {
+      ((u8 *) self)[((*((s8 *) (unit + 0x19E))) + ((*((s8 *) (unit + 0x19F))) << 6)) + 0xD] = unit[0x198];
+      rad = fn_8003A1C4(unit);
+      uy = *((s8 *) (unit + 0x19F));
+      row = (u8 *) self;
+      ux = *((s8 *) (unit + 0x19E));
+      for (y = 0; y < (*((s32 *) (((u8 *) self) + 4))); y++)
+      {
+        ady = y - uy;
+        adx = ady;
+        cursor = row;
+        for (x = 0; x < (*((s32 *) self)); x++)
+        {
+          ax = ((adx < 0) ? (-adx) : (adx)) & 0xFFFFFFFFFFFFFFFF;
+          new_var2 = ux;
+          ady = ((x - new_var2) < 0) ? (-(x - new_var2)) : (x - new_var2);
+          if ((ady + ax) <= rad)
+          {
+            cursor[0x200D] = 1;
+          }
+          cursor += 1;
+        }
 
-    unit = 0;
-    for (i = 0x9F; i >= 1; i--) {
-        if ((u8)i != 0) {
-            unit = gUnits + ((u8)i - 1) * 0x280;
-        } else {
-            unit = 0;
-        }
-        if (*(u32 *)(unit + 0x188) != 0
-            && buf1[*(u8 *)(*(u8 **)(unit + 0x190) + 8)] != 0
-            && (*(u32 *)(unit + 0x1A0) & 0x010000DC) == 0) {
-            ((u8 *)self)[*(s8 *)(unit + 0x19E) + (*(s8 *)(unit + 0x19F) << 6) + 0xD] =
-                unit[0x198];
-            rad = fn_8003A1C4(unit);
-            uy = *(s8 *)(unit + 0x19F);
-            row = (u8 *)self;
-            ux = *(s8 *)(unit + 0x19E);
-            for (y = 0; y < *(s32 *)((u8 *)self + 4); y++) {
-                adx = y - uy;
-                cursor = row;
-                for (x = 0; x < *(s32 *)self; x++) {
-                    ax = (adx < 0) ? -adx : adx;
-                    ady = (x - ux < 0) ? -(x - ux) : (x - ux);
-                    if (ady + ax <= rad) {
-                        cursor[0x200D] = 1;
-                    }
-                    cursor += 1;
-                }
-                row += 0x40;
+        row += 0x40;
+      }
+
+    }
+  }
+
+  if (gBattleState[0x11] != 1)
+  {
+    Allegiance_SetMask(0, 1, 0, 0, 0, 0, 0, 0, buf2);
+    for (i = 0x9F; i > 0; i--)
+    {
+      if (((u8) i) != 0)
+      {
+        unit = gUnits + ((((u8) i) - 1) * 0x280);
+      }
+      else
+      {
+        unit = 0;
+      }
+      if ((((*((u32 *) (unit + 0x188))) != 0) && (buf2[*((u8 *) ((*((u8 **) (unit + 0x190))) + 8))] != 0)) && (((*((u32 *) (unit + 0x1A0))) & 0x0100009C) == 0))
+      {
+        if (((0, (u8 *) self))[(((*((s8 *) (unit + 0x19E))) + ((*((s8 *) (unit + 0x19F))) << 6)) & 0xFFFF) + 0x200D] != 0)
+        {
+          ((u8 *) self)[((*((s8 *) (unit + 0x19E))) + ((*((s8 *) (unit + 0x19F))) << 6)) + 0xD] = unit[0x198];
+          {
+            u32 fr = *((u32 *) (unit + 0x1A0));
+            if (fr & 0x40)
+            {
+              *((u32 *) (unit + 0x1A0)) = fr & (~0x40);
+              *((u32 *) (unit + 0x1A0)) = (*((u32 *) (unit + 0x1A0))) | 0x200;
             }
+          }
         }
+        else
+        {
+          ((u8 *) self)[((*((s8 *) (unit + 0x19E))) + ((*((s8 *) (unit + 0x19F))) << 6)) + 0x300D] |= 1;
+          {
+            u32 fr = *((u32 *) (unit + 0x1A0));
+            if (!(fr & 0x40))
+            {
+              *((u32 *) (unit + 0x1A0)) = fr | 0x240;
+            }
+          }
+        }
+      }
     }
 
-    if (gBattleState[0x11] != 1) {
-        Allegiance_SetMask(0, 1, 0, 0, 0, 0, 0, 0, buf2);
-        for (i = 0x9F; i > 0; i--) {
-            if ((u8)i != 0) {
-                unit = gUnits + ((u8)i - 1) * 0x280;
-            } else {
-                unit = 0;
-            }
-            if (*(u32 *)(unit + 0x188) != 0
-                && buf2[*(u8 *)(*(u8 **)(unit + 0x190) + 8)] != 0
-                && (*(u32 *)(unit + 0x1A0) & 0x0100009C) == 0) {
-                if (((u8 *)self)[*(s8 *)(unit + 0x19E) + (*(s8 *)(unit + 0x19F) << 6) + 0x200D] != 0) {
-                    ((u8 *)self)[*(s8 *)(unit + 0x19E) + (*(s8 *)(unit + 0x19F) << 6) + 0xD] = unit[0x198];
-                    {
-                        u32 fr = *(u32 *)(unit + 0x1A0);
-                        if (fr & 0x40) {
-                            *(u32 *)(unit + 0x1A0) = fr & ~0x40;
-                            *(u32 *)(unit + 0x1A0) = *(u32 *)(unit + 0x1A0) | 0x200;
-                        }
-                    }
-                } else {
-                    ((u8 *)self)[*(s8 *)(unit + 0x19E) + (*(s8 *)(unit + 0x19F) << 6) + 0x300D] |= 1;
-                    {
-                        u32 fr = *(u32 *)(unit + 0x1A0);
-                        if (!(fr & 0x40)) {
-                            *(u32 *)(unit + 0x1A0) = fr | 0x240;
-                        }
-                    }
-                }
-            }
+  }
+  else
+  {
+    Allegiance_SetMask(0, 1, 0, 0, 0, 0, 0, 0, buf3);
+    for (i = 0x9F; i > 0; i--)
+    {
+      if (((u8) i) != 0)
+      {
+        unit = gUnits + ((((u8) i) - 1) * 0x280);
+      }
+      else
+      {
+        unit = 0;
+      }
+      if ((((*((u32 *) (unit + 0x188))) != 0) && (buf3[*((u8 *) ((*((u8 **) (unit + 0x190))) + 8))] != 0)) && (((*((u32 *) (unit + 0x1A0))) & 4) == 0))
+      {
+        if (((u8 *) self)[((*((s8 *) (unit - -0x19E))) + ((*((s8 *) (unit + 0x19F))) << 6)) + 0x200D] != 0)
+        {
+          *((u32 *) (unit + 0x1A0)) &= ~0x40;
         }
-    } else {
-        Allegiance_SetMask(0, 1, 0, 0, 0, 0, 0, 0, buf3);
-        for (i = 0x9F; i > 0; i--) {
-            if ((u8)i != 0) {
-                unit = gUnits + ((u8)i - 1) * 0x280;
-            } else {
-                unit = 0;
-            }
-            if (*(u32 *)(unit + 0x188) != 0
-                && buf3[*(u8 *)(*(u8 **)(unit + 0x190) + 8)] != 0
-                && (*(u32 *)(unit + 0x1A0) & 4) == 0) {
-                if (((u8 *)self)[*(s8 *)(unit + 0x19E) + (*(s8 *)(unit + 0x19F) << 6) + 0x200D] != 0) {
-                    *(u32 *)(unit + 0x1A0) &= ~0x40;
-                } else {
-                    *(u32 *)(unit + 0x1A0) |= 0x40;
-                }
-                ((u8 *)self)[*(s8 *)(unit + 0x19E) + (*(s8 *)(unit + 0x19F) << 6) + 0xD] =
-                    unit[0x198];
-            }
+        else
+        {
+          *((u32 *) (unit + 0x1A0)) |= 0x40;
         }
+        new_var = unit + 0x19F;
+        ((u8 *) self)[((*((s8 *) (unit + 0x19E))) + ((*((s8 *) new_var)) << 6)) + 0xD] = unit[0x198];
+      }
     }
-    fn_8010FAA8();
-    fn_8001F140(self);
+
+  }
+  fn_8010FAA8();
+  fn_8001F140(self);
+#pragma pop
 }
 #pragma pop
 extern u16 jumptable_80284514[12];

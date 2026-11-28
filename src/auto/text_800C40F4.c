@@ -21859,10 +21859,10 @@ s32 fn_800EE72C(void *arg0, s32 arg1) {
     void *cam;
     f32 scaleY;
     void *unk2C;
+    void *mtx2;
     s32 t29, t28, t27, t26, t25;
     s32 t26b, t27b, t28b, t29b, t30;
     void *mtx;
-    void *mtx2;
     s32 alpha;
     f32 tmpf;
     f32 zero, one;

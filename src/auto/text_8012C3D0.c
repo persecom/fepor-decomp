@@ -683,7 +683,7 @@ extern "C" void fn_8012CF7C(void *arg0) {
             col = (s8)col_u;
             base = (u8 *)item;
             base += col * 2;
-            register int xpos = *(s16 *)(base + 0x38);
+            register xpos = *(s16 *)(base + 0x38);
             text = item->v2(col);
             fn_80167190(lbl_80330D68, text, (f32)xpos, lbl_8036A4E8);
         }
@@ -739,7 +739,7 @@ extern "C" void fn_8012CF7C(void *arg0) {
             col = (s8)col_u;
             base = (u8 *)item;
             base += col * 2;
-            register int xpos = *(s16 *)(base + 0x38);
+            register xpos = *(s16 *)(base + 0x38);
             text = item->v2(col);
             fn_80167190(lbl_80330D68, text, (f32)xpos, lbl_8036A4E8);
         }
@@ -809,8 +809,8 @@ void fn_8012D6A4(void *arg0) {
     u8 *entry;
     u8 idx;
     u8 fr;
-    s32 a;
     s32 b;
+    s32 a;
 
     self = arg0;
     pad = (u32 *)gPadInput;

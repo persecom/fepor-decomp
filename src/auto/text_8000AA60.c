@@ -786,80 +786,46 @@ void fn_8000B9A4(void *arg0, void (*arg1)(void *)) {
     }
 }
 #pragma inline_depth(0)
-void *Process_FindByName(u8 *arg0) {
+void *Process_FindByName(u8 *arg0)
+{
     extern u8 gProcesses[];
+    u8 *a;
+    u8 *b;
     s32 c2;
     s32 c1;
     u32 raw2;
     u32 raw1;
-    u32 diff;
     s32 i;
     u8 *entry;
-    s32 n;
-    u8 *b;
-    u8 *a;
 
     entry = gProcesses;
-    n = 0;
-    for (i = 0; i < 0x80; i++) {
+    for (i = 0; i < 0x100; i++, entry += 0x70) {
         if (*(u32 *)entry != 0) {
+            u32 diff;
+
+            b = (u8 *)arg0;
             a = *(u8 **)(entry + 0x14);
-            b = arg0;
             goto cmp1_ld;
-        cmp1:
+            cmp1_cmp:
             if ((s8)raw1 != (s8)raw2) {
-                diff = (u32)(c1 - c2);
+                diff = (u32)((s8)raw1 - (s8)raw2);
                 goto cmp1_done;
             }
-            a += 1;
-            b += 1;
-        cmp1_ld:
+            a++;
+            b++;
+            cmp1_ld:
             raw1 = *a;
             raw2 = *b;
             c1 = (s8)raw1;
             c2 = (s8)raw2;
-            if ((c1 | c2) != 0) {
-                goto cmp1;
-            }
+            if ((c1 | c2) != 0) goto cmp1_cmp;
             diff = 0;
-        cmp1_done:
-            if (diff == 0) {
-                n = n + 0;
-                return entry;
-            }
+            cmp1_done:
+            if (diff == 0) return entry;
         }
-        if (*(u32 *)(entry += 0x70) != 0) {
-            b = arg0;
-            a = *(u8 **)(entry + 0x14);
-            goto cmp2_ld;
-        cmp2:
-            if ((s8)raw1 != (s8)raw2) {
-                diff = (u32)(c1 - c2);
-                goto cmp2_done;
-            }
-            a += 1;
-            b += 1;
-        cmp2_ld:
-            raw1 = *a;
-            raw2 = *b;
-            c1 = (s8)raw1;
-            c2 = (s8)raw2;
-            if ((c1 | c2) != 0) {
-                goto cmp2;
-            }
-            diff = 0;
-        cmp2_done:
-            if (diff == 0) {
-                n = n + 0;
-                return entry;
-            }
-        }
-        n += 1;
-        entry += 0x70;
     }
     return 0;
 }
-
 #pragma optimization_level 4
 void GfxEnt_UnlinkByName(u8 *arg0) {
     void Process_Unlink(void *);
@@ -904,12 +870,27 @@ void GfxEnt_UnlinkByName(u8 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma optimization_level 3
 #pragma opt_strength_reduction off
-#pragma opt_common_subs off
 void fn_8000BE54(u32 arg0) {
- extern u8 lbl_802A66D8[]; u8 *p=lbl_802A66D8; s32 i,j;
- for(i=0;i<32;i++){for(j=0;j<8;j++){if(*(u32*)p==arg0)*(u32*)(p+0x10)=0;p+=0x70;}}
+    extern u8 gProcesses[];
+    register u32 zero;
+    register u8 *p;
+    register s32 i;
+    s32 j;
+
+    i = 0;
+    p = gProcesses;
+    for (; i < 0x100; i++) {
+        zero = i - i;
+        for (j = 0; j < 8; j++) {
+            if (*(u32 *)p == arg0) {
+                *(u32 *)(p + 0x10) = zero;
+            }
+            p += 0x70;
+        }
+        i += 7;
+    }
 }
 #pragma pop
 void Process_UnlinkByKey(u32 arg0) {

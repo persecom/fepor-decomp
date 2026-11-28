@@ -3317,7 +3317,11 @@ void UiCtx_BeginMoveSelect(void **arg0, void *arg1) {
     u8 *map;
     u8 *dst;
 
-    UiCtx_Put0_NoCse(arg0, arg1);
+#pragma push
+#pragma opt_lifetimes on
+    *(void **)arg0 = arg1;
+#pragma pop
+    dst = (u8 *)arg0;
     *((u8 *)arg0 + 0xB) = *((u8 *)arg1 + 0x19E);
     *((u8 *)arg0 + 0xC) = *((u8 *)arg1 + 0x19F);
     *((s8 *)arg0 + 0x11) = Unit_GetMov(arg1);

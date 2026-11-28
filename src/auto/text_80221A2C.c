@@ -688,10 +688,11 @@ void fn_802220E8(void *lt_obj_, u32 light_) {
     (*(GXData *const *)&__GXData)->bpSentNot = 1;
 }
 
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 4
 void fn_80222164(s32 arg0, void *arg1) {
-    u32 value;
     s32 index;
+    u32 value;
     struct GXChanData { u16 unused; u16 dirty; u8 pad[0xA4]; u32 color[2]; } *gx;
     switch (arg0) {
     case 0: index = 0; value = *(u32 *)((u8 *)__GXData + 0xA8); value = __rlwimi(value, *(u32 *)arg1, 0, 0, 23); break;
@@ -709,7 +710,7 @@ void fn_80222164(s32 arg0, void *arg1) {
     gx->dirty = 1;
     gx->color[index] = value;
 }
-#pragma optimization_level 3
+#pragma pop
 void GXSetChanMatColor(s32 arg0, void *arg1)
 {
   s32 index;

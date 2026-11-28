@@ -23,11 +23,13 @@ void fn_8013275C(void) {
     extern void *lbl_80367AC0;
     extern void *lbl_80367AC4[2];
     extern void *lbl_80367ACC;
+    register void *v;
     void **p;
 
     p = lbl_80367AC4;
     p[1] = gUiMenuDrawVtbl;
-    lbl_80367AA8 = lbl_802916E0;
+    v = lbl_802916E0;
+    lbl_80367AA8 = v;
     lbl_80367AAC = lbl_80291694;
     lbl_80367AB0 = lbl_80291648;
     lbl_80367AB4 = lbl_802915FC;

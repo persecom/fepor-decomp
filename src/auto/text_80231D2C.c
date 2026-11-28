@@ -521,9 +521,7 @@ invalid:
     return total;
 }
 
-#pragma push
-#pragma optimization_level 4
-#pragma opt_propagation off
+#pragma opt_propagation on
 char *float2str(char *buffer, void *format, f64 value)
 {
     void fn_8022E660(void *, void *);
@@ -560,7 +558,7 @@ char *float2str(char *buffer, void *format, f64 value)
     s32 frac;
     s32 exp;
     s32 n;
-    s32 signch;
+    s8 signch;
     s32 prec;
     u8 conv;
 
@@ -667,7 +665,7 @@ do_exp:
     if ((s32)dec.length > fmt->precision + 1) {
         fn_80233174(&dec, fmt->precision + 1);
     }
-    exp = (s32)dec.exponent;
+    exp = dec.exponent;
     signch = 0x2B;
     if (exp < 0) {
         exp = -exp;
@@ -770,7 +768,7 @@ do_f:
 done:
     return out;
 }
-#pragma pop
+#pragma opt_propagation off
 typedef struct decimal_80233174 {
     char sign;
     char unk1;

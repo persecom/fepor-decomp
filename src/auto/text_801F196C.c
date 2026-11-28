@@ -2514,12 +2514,12 @@ void BattlePreview_DrawDetails(void *arg0, f32 farg0, f32 farg1) {
     u16 w;
     u16 h;
     void *str;
-    s32 val;
+    s32 tw;
     f32 f31;
     f32 f28;
     f32 f27;
     f32 rowY;
-    s32 tw;
+    s32 val;
     void *label;
     void *self = arg0;
 

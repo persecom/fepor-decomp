@@ -1102,7 +1102,11 @@ clamp79:
 done:
     lim = *((u8 *)other + 0x16);
     lim = (u8)(lim + (u8)(lim == 0));
-    return (u8)((u32)result >= (u32)lim);
+    {
+        u32 a = (u32)lim;
+        u32 b = (u32)result;
+        return (u8)(a <= b);
+    }
 }
 #pragma pop
 
@@ -1367,10 +1371,8 @@ equip:
     ((Unk80037BD0 *)((u8 *)arg0 + 0x204))->unk5_bit7 = 0;
     if (arg1 - 4 >= 0) {
         u8 result;
-        s32 off;
-        off = (arg1 - 4) << 3;
-        off += 0x1EC;
-        slot = (Unk80037BD0 *)((u8 *)arg0 + off);
+        arg1 = ((arg1 - 4) << 3) + 0x1EC;
+        slot = (Unk80037BD0 *)((u8 *)arg0 + arg1);
         obj = (void *)slot->unk0;
         if (*(u64 *)((u8 *)obj + 0x38) & 0x10ULL) {
             result = fn_800940B0(arg0, obj);
@@ -1547,7 +1549,8 @@ void *fn_8009542C(void *unit, s8 slot) {
     off = 8;
     do {
         if (*(u32 *)Unit_GetHeldItemSlot(self, i) != 0) {
-            Item_Copy(items + off + (off += 8) * 0, Unit_GetHeldItemSlot(self, i));
+            Item_Copy(items + off, Unit_GetHeldItemSlot(self, i));
+            off += 8;
         }
         i += 1;
     } while (i < 4);

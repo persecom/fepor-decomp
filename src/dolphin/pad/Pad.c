@@ -1292,17 +1292,15 @@ void fn_80213CB0(s32 arg0, OSContext *context)
 {
     extern void (*lbl_80368698)(u32);
     OSContext tempContext;
-    OSContext *ctx;
-    *(u32 *)0xCC006C00 |= 8;
-    ctx = context;
+    *(u32 *)0xCC006C00 = *(u32 *)0xCC006C00 | 8;
     OSClearContext(&tempContext);
     OSSetCurrentContext(&tempContext);
     if (lbl_80368698 != 0) {
-        u32 *regs = (u32 *)0xCC006C00;
-        lbl_80368698(regs[2]);
-    }
+ u32 *regs = (u32 *)0xCC006C00;
+ lbl_80368698(regs[2]);
+ }
     OSClearContext(&tempContext);
-    OSSetCurrentContext(ctx);
+    OSSetCurrentContext(context);
 }
 #pragma optimization_level reset
 #pragma opt_lifetimes off

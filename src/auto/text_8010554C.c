@@ -2047,6 +2047,7 @@ void Dispos_ParseEntry(u32 *cursor, u32 *out, u8 dispos_id) {
                 *(s8 *)((u8 *)parsed + 0xE));
 }
 
+#pragma opt_propagation off
 s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void *arg5) {
     void *Map_Get(void);
     u8 fn_8004434C(void *, s32, s32);
@@ -2068,8 +2069,8 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
     s32 bestY;
     s32 bestCost;
     s32 i;
-    u8 *p;
     void *unit;
+    u8 *p;
     s32 row;
     u8 id;
     void *tmp;
@@ -2119,9 +2120,10 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
             bestX = -1;
             bestY = -1;
             bestCost = 0x2710;
+            i = 0;
             ring += 1;
             y -= 1;
-            for (i = 0; i < ring; i++, x -= 1, y += 1) {
+            while (i < ring) {
                 p = arg5;
                 if (x < 0 || y < 0 || x >= *(s32 *)gBattleMap || y >= *(s32 *)(gBattleMap + 4)) {
                     cost = -1;
@@ -2139,8 +2141,8 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
                         }
                     }
                     {
-                        s32 yy = (s8)y << 6;
                         s32 xx = (s8)x;
+                        s32 yy = (s8)y << 6;
                         cell = gBattleMap + xx + yy;
                         tmp = Terrain_GetEntry(cell[0x100D]);
                         if (*(u8 *)(*(u8 **)((u8 *)tmp + 8) + 7) != 0) {
@@ -2172,8 +2174,12 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
                     bestX = x;
                     bestY = y;
                 }
+                i += 1;
+                x -= 1;
+                y += 1;
             }
-            for (i = 0; i < ring; i++, x += 1, y += 1) {
+            i = 0;
+            while (i < ring) {
                 p = arg5;
                 if (x < 0 || y < 0 || x >= *(s32 *)gBattleMap || y >= *(s32 *)(gBattleMap + 4)) {
                     cost = -1;
@@ -2191,8 +2197,8 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
                         }
                     }
                     {
-                        s32 yy = (s8)y << 6;
                         s32 xx = (s8)x;
+                        s32 yy = (s8)y << 6;
                         cell = gBattleMap + xx + yy;
                         tmp = Terrain_GetEntry(cell[0x100D]);
                         if (*(u8 *)(*(u8 **)((u8 *)tmp + 8) + 7) != 0) {
@@ -2224,8 +2230,12 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
                     bestX = x;
                     bestY = y;
                 }
+                i += 1;
+                x += 1;
+                y += 1;
             }
-            for (i = 0; i < ring; i++, x += 1, y -= 1) {
+            i = 0;
+            while (i < ring) {
                 p = arg5;
                 if (x < 0 || y < 0 || x >= *(s32 *)gBattleMap || y >= *(s32 *)(gBattleMap + 4)) {
                     cost = -1;
@@ -2243,8 +2253,8 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
                         }
                     }
                     {
-                        s32 yy = (s8)y << 6;
                         s32 xx = (s8)x;
+                        s32 yy = (s8)y << 6;
                         cell = gBattleMap + xx + yy;
                         tmp = Terrain_GetEntry(cell[0x100D]);
                         if (*(u8 *)(*(u8 **)((u8 *)tmp + 8) + 7) != 0) {
@@ -2276,8 +2286,12 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
                     bestX = x;
                     bestY = y;
                 }
+                i += 1;
+                x += 1;
+                y -= 1;
             }
-            for (i = 0; i < ring; i++, x -= 1, y -= 1) {
+            i = 0;
+            while (i < ring) {
                 p = arg5;
                 if (x < 0 || y < 0 || x >= *(s32 *)gBattleMap || y >= *(s32 *)(gBattleMap + 4)) {
                     cost = -1;
@@ -2295,8 +2309,8 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
                         }
                     }
                     {
-                        s32 yy = (s8)y << 6;
                         s32 xx = (s8)x;
+                        s32 yy = (s8)y << 6;
                         cell = gBattleMap + xx + yy;
                         tmp = Terrain_GetEntry(cell[0x100D]);
                         if (*(u8 *)(*(u8 **)((u8 *)tmp + 8) + 7) != 0) {
@@ -2328,6 +2342,9 @@ s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void 
                     bestX = x;
                     bestY = y;
                 }
+                i += 1;
+                x -= 1;
+                y -= 1;
             }
             if (bestCost != 0x2710) {
                 x = bestX;
@@ -2351,8 +2368,7 @@ found:
     fn_8001FC24(gBattleMap);
     return 0;
 }
-
-#pragma use_lmw_stmw reset
+#pragma opt_propagation reset
 
 s32 fn_8010866C(void) {
     M2C_UNK fn_800D758C(s32);

@@ -622,7 +622,7 @@ void fn_801A8F80(void *arg0, void *arg1) {
         } else {
             base = (u8 *)self + 0x284;
         }
-        *(s16 *)((u8 *)self + 0x298) = (s16)((u8)fn_8001D500(base) + t2c2);
+        *(s16 *)((u8 *)self + 0x298) = (s16)(t2c2 + (u8)fn_8001D500(base));
         if (*(u8 *)((u8 *)self + 0x296) != 0) {
             *(s16 *)((u8 *)self + 0x298) = (s16)(*(s16 *)((u8 *)self + 0x298) * 2);
         }
@@ -683,7 +683,7 @@ void fn_801A8F80(void *arg0, void *arg1) {
         base = (u8 *)self + 0x284;
     }
     tmp = fn_8003AF28(self) * 2;
-    *(s16 *)((u8 *)self + 0x29E) = (s16)((u8)fn_8001D47C(base) + tmp);
+    *(s16 *)((u8 *)self + 0x29E) = (s16)(tmp + (u8)fn_8001D47C(base));
 
     t = fn_8003ACF8(self);
     *(s16 *)((u8 *)self + 0x29E) =
@@ -1305,373 +1305,552 @@ void fn_801AA1B0(void *arg0) {
     }
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
 void fn_801AA228(void *arg0)
 {
-    extern u8 *gPadInput;
-    extern u8 gOptionsTable[];
-    extern u8 lbl_8027B838[];
-    extern f32 lbl_8036AF98;
-    extern f32 lbl_8036AF9C;
-    extern u8 lbl_80367AE8;
-    extern u8 lbl_80367AEA;
-    void Ui_PlaySeCue(void *, s32);
-    void Process_Goto(void *, s32);
-    void fn_80057E6C(void *);
-    void fn_80145E9C(s32);
-    void fn_80209854(s32);
-    void fn_80025624(void *, s32);
-    u8 *p = (u8 *)arg0;
-    u8 before = p[0x3C];
-    u32 held = *(u32 *)(gPadInput + 4);
-    u32 previous = *(u32 *)(gPadInput + 8);
-    u32 repeat = *(u32 *)(gPadInput + 12);
-    u32 edge = held & (previous ^ held);
-    s32 i;
-    u8 *entry;
-    s32 top;
-    u8 value;
-    s32 next;
-    u16 flags;
+  extern u8 *gPadInput;
+  extern u8 gOptionsTable[];
+  extern u8 lbl_8027B838[];
+  extern f32 lbl_8036AF98;
+  extern f32 lbl_8036AF9C;
+  extern u8 lbl_80367AE8;
+  extern u8 lbl_80367AEA;
+  void Ui_PlaySeCue(void *, s32);
+  void Process_Goto(void *, s32);
+  void fn_80057E6C(void *);
+  void fn_80145E9C(s32);
+  void fn_80209854(s32);
+  void fn_80025624(void *, s32);
+  u8 *p = (u8 *) arg0;
+  u8 before = p[0x3C];
+  u32 repeat = *((u32 *) (gPadInput + 12));
+  u32 held = *((u32 *) (gPadInput + 4));
+  u32 previous = *((u32 *) (gPadInput + 8));
+  u32 edge = held & (previous ^ held);
+  s32 i;
+  u8 *entry;
+  s32 top;
+  s32 value;
+  s32 next;
+  u16 flags;
+  if (edge & 0x200)
+  {
+    Ui_PlaySeCue(lbl_8027B838 + 0x2C8, 100);
+    Process_Goto(arg0, 3);
+    return;
+  }
+  if (repeat & 0x08000008)
+  {
+    i = before;
+    entry = gOptionsTable + (i * 12);
+    while (i > 0)
+    {
+      entry -= 12;
+      --i;
+      if ((*entry) != 0)
+      {
+        break;
+      }
+    }
 
-    if (edge & 0x200) {
-        Ui_PlaySeCue(lbl_8027B838 + 0x2C8, 100);
-        Process_Goto(arg0, 3);
-        return;
+    if (i >= 0)
+    {
+      p[0x3C] = (u8) i;
     }
-    if (repeat & 0x08000008) {
-        i = before;
-        entry = gOptionsTable + i * 12;
-        while (i > 0) {
-            entry -= 12;
-            --i;
-            if (*entry != 0) break;
-        }
-        if (i >= 0) p[0x3C] = (u8)i;
-        top = p[0x36];
-        if ((s32)p[0x3C] - top <= 0 && top != 0) {
-            p[0x36] = (u8)(top - 1);
-            *(f32 *)(p + 0x38) = lbl_8036AF98;
-            fn_80057E6C(*(void **)(p + 0x54));
-        }
-        p[0x3D] = 4;
-        *(s16 *)(p + 0x48) = *(s16 *)(p + 0x44);
-        *(s16 *)(p + 0x4A) = *(s16 *)(p + 0x46);
-        *(s16 *)(p + 0x4C) = 20;
-        *(s16 *)(p + 0x4E) = (s16)((p[0x3C] - p[0x36]) * 32 + 127);
+    top = p[0x36];
+    if (((((s32) p[0x3C]) - top) <= 0) && (top != ((repeat & 0x02000002) * 0)))
+    {
+      p[0x36] = (u8) (top - 1);
+      *((f32 *) (p + 0x38)) = lbl_8036AF98;
+      fn_80057E6C(*((void **) (p + 0x54)));
     }
-    if (repeat & 0x04000004) {
-        i = p[0x3C];
-        entry = gOptionsTable + i * 12;
-        while (i < 22) {
-            entry += 12;
-            ++i;
-            if (*entry != 0) break;
-        }
-        if (i < 22) p[0x3C] = (u8)i;
-        top = p[0x36];
-        if ((s32)p[0x3C] - top >= 7 && top < p[0x31] - 8) {
-            p[0x36] = (u8)(top + 1);
-            *(f32 *)(p + 0x38) = lbl_8036AF9C;
-            fn_80057E6C(*(void **)(p + 0x58));
-        }
-        p[0x3D] = 4;
-        *(s16 *)(p + 0x48) = *(s16 *)(p + 0x44);
-        *(s16 *)(p + 0x4A) = *(s16 *)(p + 0x46);
-        *(s16 *)(p + 0x4C) = 20;
-        *(s16 *)(p + 0x4E) = (s16)((p[0x3C] - p[0x36]) * 32 + 127);
+    p[0x3D] = 4;
+    *((s16 *) (p + 0x48)) = *((s16 *) (p + 0x44));
+    *((s16 *) (p + 0x4A)) = *((s16 *) (p + 0x46));
+    *((s16 *) (p + 0x4C)) = 20;
+    *((s16 *) (p + 0x4E)) = (s16) (((p[0x3C] - p[0x36]) * 32) + 127);
+  }
+  if (repeat & 0x04000004)
+  {
+    i = p[0x3C];
+    entry = gOptionsTable + (i * 12);
+    while (i < 22)
+    {
+      entry += 12;
+      ++i;
+      if ((*entry) != 0)
+      {
+        break;
+      }
     }
-    if (p[0x3C] != before)
-        Ui_PlaySeCue(lbl_8027B838 + 0x2D8, 100);
 
-    switch (p[0x3C]) {
+    if (i < 22)
+    {
+      p[0x3C] = (u8) i;
+    }
+    top = p[0x36];
+    if (((((s32) p[0x3C]) - top) >= 7) && (top < (p[0x31] - 8)))
+    {
+      p[0x36] = (u8) (top + 1);
+      *((f32 *) (p + 0x38)) = lbl_8036AF9C;
+      fn_80057E6C(*((void **) (p + 0x58)));
+    }
+    p[0x3D] = 4;
+    *((s16 *) (p + 0x48)) = *((s16 *) (p + 0x44));
+    *((s16 *) (p + 0x4A)) = *((s16 *) (p + 0x46));
+    *((s16 *) (p + 0x4C)) = 20;
+    *((s16 *) (p + 0x4E)) = (s16) (((p[0x3C] - p[0x36]) * 32) + 127);
+  }
+  if (p[0x3C] != before)
+  {
+    Ui_PlaySeCue(lbl_8027B838 + 0x2D8, 100);
+  }
+  switch (p[0x3C])
+  {
     case 0:
-        if ((edge & 0x100) && p[0x5E] == 2) {
-            Process_Goto(arg0, 1);
-            Ui_PlaySeCue(lbl_8027B838 + 0x2F4, 100);
-            break;
-        }
-        value = p[0x5E];
-        if (repeat & 0x01000001) {
-            next = (s32)p[0x5E] - 1;
-            next &= ~(next >> 31);
-            p[0x5E] = (u8)next;
-        }
-        if (repeat & 0x02000002) {
-            next = (s32)p[0x5E] + 1;
-            if (next > 2) next = 2;
-            p[0x5E] = (u8)next;
-        }
-        if (p[0x5E] != value) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 1:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x4000;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x4000;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 2:
-        value = p[0x5F];
-        if (repeat & 0x01000001) {
-            next = (s32)p[0x5F] - 1;
-            next &= ~(next >> 31);
-            p[0x5F] = (u8)next;
-        }
-        if (repeat & 0x02000002) {
-            next = (s32)p[0x5F] + 1;
-            if (next > 1) next = 1;
-            p[0x5F] = (u8)next;
-        }
-        if (p[0x5F] != value) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 3:
-        value = p[0x60];
-        if (repeat & 0x01000001) {
-            next = (s32)p[0x60] - 1;
-            next &= ~(next >> 31);
-            p[0x60] = (u8)next;
-        }
-        if (repeat & 0x02000002) {
-            next = (s32)p[0x60] + 1;
-            if (next > 3) next = 3;
-            p[0x60] = (u8)next;
-        }
-        if (p[0x60] != value) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 4:
-        if (edge & 0x400) p[0x61] = 20;
-        if (held & 0x01000001) {
-            next = (s32)p[0x61] - 1;
-            next &= ~(next >> 31);
-            p[0x61] = (u8)next;
-        }
-        if (held & 0x02000002) {
-            next = (s32)p[0x61] + 1;
-            if (next > 100) next = 100;
-            p[0x61] = (u8)next;
-        }
-        break;
-    case 5:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x1;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x1;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 6:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x2;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x2;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 7:
-        value = p[0x62];
-        if (repeat & 0x01000001) {
-            next = (s32)p[0x62] - 1;
-            next &= ~(next >> 31);
-            p[0x62] = (u8)next;
-        }
-        if (repeat & 0x02000002) {
-            next = (s32)p[0x62] + 1;
-            if (next > 2) next = 2;
-            p[0x62] = (u8)next;
-        }
-        if (p[0x62] != value) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 8:
-        value = p[0x63];
-        if (repeat & 0x01000001) {
-            next = (s32)p[0x63] - 1;
-            next &= ~(next >> 31);
-            p[0x63] = (u8)next;
-        }
-        if (repeat & 0x02000002) {
-            next = (s32)p[0x63] + 1;
-            if (next > 2) next = 2;
-            p[0x63] = (u8)next;
-        }
-        if (p[0x63] != value) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 9:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x20;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x20;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 10:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x40;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x40;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 11:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x80;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x80;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 12:
-        if (edge & 0x100) {
-            Process_Goto(arg0, 2);
-            Ui_PlaySeCue(lbl_8027B838 + 0x2F4, 100);
-        }
-        break;
-    case 13:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x100;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x100;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 14:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x200;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x200;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 15:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x400;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x400;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 16:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x2000;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x2000;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
-    case 17:
-        value = p[0x66];
-        if (repeat & 0x01000001) {
-            next = (s32)p[0x66] - 1;
-            next &= ~(next >> 31);
-            p[0x66] = (u8)next;
-            fn_80145E9C(p[0x66]);
-        }
-        if (repeat & 0x02000002) {
-            next = (s32)p[0x66] + 1;
-            if (next > 2) next = 2;
-            p[0x66] = (u8)next;
-            fn_80145E9C(p[0x66]);
-        }
-        if (p[0x66] != value) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-            if (p[0x66] == 0) fn_80209854(0);
-            else if (p[0x66] < 3) fn_80209854(1);
-        }
-        break;
-    case 18:
-        value = p[0x67];
-        if (held & 0x01000001) {
-            next = (s32)p[0x67] - 1;
-            next &= ~(next >> 31);
-            p[0x67] = (u8)next;
-            lbl_80367AE8 = p[0x67];
-        }
-        if (held & 0x02000002) {
-            next = (s32)p[0x67] + 1;
-            if (next > 100) next = 100;
-            p[0x67] = (u8)next;
-            lbl_80367AE8 = p[0x67];
-        }
-        if ((edge & 0x400) && p[0x67] != value) {
-            p[0x68] = p[0x67];
-            lbl_80367AEA = p[0x68];
-        }
-        break;
-    case 19:
-        value = p[0x68];
-        if (held & 0x01000001) {
-            next = (s32)p[0x68] - 1;
-            next &= ~(next >> 31);
-            p[0x68] = (u8)next;
-            lbl_80367AEA = p[0x68];
-        }
-        if (held & 0x02000002) {
-            next = (s32)p[0x68] + 1;
-            if (next > 100) next = 100;
-            p[0x68] = (u8)next;
-            lbl_80367AEA = p[0x68];
-        }
-        if ((edge & 0x400) && p[0x68] != value) {
-            p[0x67] = p[0x68];
-            lbl_80367AE8 = p[0x67];
-        }
-        break;
-    case 20:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x800;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x800;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-            if (*(u16 *)(p + 0x5C) & 0x800)
-                fn_80025624(gPadInput, 8);
-        }
-        break;
-    case 21:
-        flags = *(u16 *)(p + 0x5C);
-        if (repeat & 0x01000001)
-            *(u16 *)(p + 0x5C) = flags | 0x1000;
-        if (repeat & 0x02000002)
-            *(u16 *)(p + 0x5C) &= (u16)~0x1000;
-        if (*(u16 *)(p + 0x5C) != flags) {
-            Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
-        }
-        break;
+      if ((edge & 0x100) && (p[0x5E] == 2))
+    {
+      Process_Goto(arg0, 1);
+      Ui_PlaySeCue(lbl_8027B838 + 0x2F4, 100);
+      break;
     }
-}
+      value = p[0x5E];
+      if (repeat & 0x01000001)
+    {
+      next = ((s32) p[0x5E]) - 1;
+      next &= ~(next >> 31);
+      p[0x5E] = (u8) next;
+    }
+      if (repeat & 0x02000002)
+    {
+      next = ((s32) p[0x5E]) + 1;
+      if (next > 2)
+      {
+        next = 2;
+      }
+      p[0x5E] = (u8) next;
+    }
+      if (value != p[0x5E])
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
 
-#pragma peephole off
+    case 1:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x4000;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= ~0x4000;
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 2:
+      value = p[0x5F];
+      if (repeat & 0x01000001)
+    {
+      next = ((s32) p[0x5F]) - 1;
+      next &= ~(next >> 31);
+      p[0x5F] = (u8) next;
+    }
+      if (repeat & 0x02000002)
+    {
+      next = ((s32) p[0x5F]) + 1;
+      if (next > 1)
+      {
+        next = 1;
+      }
+      p[0x5F] = (u8) next;
+    }
+      if (value != p[0x5F])
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 3:
+      value = p[0x60];
+      if (repeat & 0x01000001)
+    {
+      next = ((s32) p[0x60]) - 1;
+      next &= ~(next >> 31);
+      p[0x60] = (u8) next;
+    }
+      if (repeat & 0x02000002)
+    {
+      next = ((s32) p[0x60]) + 1;
+      if (next > 3)
+      {
+        next = 3;
+      }
+      p[0x60] = (u8) next;
+    }
+      if (value != p[0x60])
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 4:
+      if (edge & 0x400)
+    {
+      p[0x61] = 20;
+    }
+      if (held & 0x01000001)
+    {
+      next = ((s32) p[0x61]) - 1;
+      next &= ~(next >> 31);
+      p[0x61] = (u8) next;
+    }
+      if (held & 0x02000002)
+    {
+      next = ((s32) p[0x61]) + 1;
+      if (next > 100)
+      {
+        next = 100;
+      }
+      p[0x61] = (u8) next;
+    }
+      break;
+
+    case 5:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x1;
+      if (!p)
+      {
+      }
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x1);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 6:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x2;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x2);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 7:
+      value = p[0x62];
+      if (repeat & 0x01000001)
+    {
+      next = ((s32) p[0x62]) - 1;
+      next &= ~(next >> 31);
+      p[0x62] = (u8) next;
+    }
+      if (repeat & 0x02000002)
+    {
+      next = (s32) p[0x62];
+      next = next + 1;
+      if (next > 2)
+      {
+        next = 2;
+      }
+      p[0x62] = (u8) next;
+    }
+      if (value != p[0x62])
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 8:
+      value = p[0x63];
+      if (repeat & 0x01000001)
+    {
+      next = ((s32) p[0x63]) - 1;
+      next &= ~(next >> 31);
+      p[0x63] = (u8) next;
+    }
+      if (repeat & 0x02000002)
+    {
+      next = ((s32) p[0x63]) + 1;
+      if ((next - 1) >= 2)
+      {
+        next = 2;
+      }
+      p[0x63] = (u8) next;
+    }
+      if (value != p[0x63])
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 9:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x20;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x20);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 10:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x40;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x40);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 11:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x80;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x80);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 12:
+      if (edge & 0x100)
+    {
+      Process_Goto(arg0, 2);
+      Ui_PlaySeCue(lbl_8027B838 + 0x2F4, 100);
+    }
+      break;
+
+    case 13:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x100;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x100);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 14:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x200;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x200);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 15:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x400;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x400);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 16:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x2000;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= ~0x2000;
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+    case 17:
+      value = p[0x66];
+      if (repeat & 0x01000001)
+    {
+      next = ((s32) p[0x66]) - 1;
+      next &= ~(next >> 31);
+      p[0x66] = (u8) next;
+      fn_80145E9C(p[0x66]);
+    }
+      if (repeat & 0x02000002)
+    {
+      next = ((s32) p[0x66]) + 1;
+      if (next > 2)
+      {
+        next = 2;
+      }
+      p[0x66] = (u8) next;
+      fn_80145E9C(p[0x66]);
+    }
+      if (value != p[0x66])
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+      if (!(p[0x66] == 0))
+      {
+        if (p[0x66] < 3)
+        {
+          fn_80209854(1);
+        }
+      }
+      else
+      {
+        fn_80209854(0);
+      }
+    }
+      break;
+
+    case 18:
+      value = p[0x67];
+      if (held & 0x01000001)
+    {
+      next = ((s32) p[0x67]) - 1;
+      next &= ~(next >> 31);
+      p[0x67] = (u8) next;
+      lbl_80367AE8 = p[0x67];
+    }
+      if (held & 0x02000002)
+    {
+      next = ((s32) p[0x67]) + 1;
+      if (next > 100)
+      {
+        next = 100;
+      }
+      p[0x67] = (u8) next;
+      lbl_80367AE8 = p[0x67];
+    }
+      if ((edge & 0x400) && (value != p[0x67]))
+    {
+      lbl_80367AEA = (p[0x68] = p[0x67]);
+    }
+      break;
+
+    case 19:
+      value = p[0x68];
+      if (held & 0x01000001)
+    {
+      next = ((s32) p[0x68]) - 1;
+      next &= ~(next >> 31);
+      p[0x68] = (u8) next;
+      lbl_80367AEA = p[0x68];
+    }
+      if (held & 0x02000002)
+    {
+      next = ((s32) p[0x68]) + 1;
+      if (next > 100)
+      {
+        next = 100;
+      }
+      p[0x68] = (u8) next;
+      lbl_80367AEA = p[0x68];
+    }
+      if ((edge & 0x400) && (value != p[0x68]))
+    {
+      p[0x67] = p[0x68];
+      lbl_80367AE8 = p[0x67];
+    }
+      break;
+
+    case 20:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x800;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x800);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+      if ((*((u16 *) (p + 0x5C))) & 0x800)
+      {
+        fn_80025624(gPadInput, 8);
+      }
+    }
+      break;
+
+    case 21:
+      flags = *((u16 *) (p + 0x5C));
+      if (repeat & 0x01000001)
+    {
+      *((u16 *) (p + 0x5C)) = flags | 0x1000;
+    }
+      if (repeat & 0x02000002)
+    {
+      *((u16 *) (p + 0x5C)) &= (u16) (~0x1000);
+    }
+      if ((*((u16 *) (p + 0x5C))) != flags)
+    {
+      Ui_PlaySeCue(lbl_8027B838 + 0x304, 100);
+    }
+      break;
+
+  }
+
+}
+#pragma pop
 void fn_801AAD74(void *arg0)
 {
     void fn_801AA228(void *);

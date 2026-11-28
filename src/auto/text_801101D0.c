@@ -4701,8 +4701,8 @@ void fn_80118C84(void *arg0) {
     void *node;
     void *ret;
     u8 *ef;
-    s32 cur_y;
     s32 cur_x;
+    s32 cur_y;
     s32 sel_x;
     s32 sel_y;
     u8 *map;
@@ -4710,9 +4710,9 @@ void fn_80118C84(void *arg0) {
     u8 id;
     u8 found;
     u8 flag;
+    u8 skip;
     u32 buttons;
     u32 flags;
-    u8 skip;
     s32 i;
     void *self;
     void *unit;
@@ -5133,6 +5133,7 @@ void fn_80119884(void *arg0)
     u32 unitFlags;
     u8 unitId;
     u8 locked;
+    s32 menuId;
 
     process = (u8 *)arg0;
     unit = (u8 *)Map_GetCursorUnit();
@@ -5261,9 +5262,10 @@ move_limit_done:
             if (gUiInputFlags & 0x400) {
                 Map_HideMoveLimitView();
             }
-            *(s8 *)(gUiContext + 0xD) = cx;
-            *(s8 *)(gUiContext + 0xE) = cy;
-            Process_Goto(process, 6);
+            menuId = 6;
+            gUiContext[0xD] = (u8)cx;
+            gUiContext[0xE] = (u8)cy;
+            Process_Goto(process, menuId);
             Ui_PlaySeCue((const char *)(lbl_80274508 + 0x2D4), 0x64);
         } else goto cancel_menu;
         return;

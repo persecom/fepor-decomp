@@ -418,14 +418,14 @@ void fn_8009B028(void *self, u32 tex, s32 arg2, f32 farg0, f32 farg1) {
     extern f32 lbl_80369878;
 
     void *str;
-    s32 y;
+    void *unit;
     s32 x;
-    u8 *unit;
+    s32 y;
     s32 kind;
     void *obj;
     void *walk;
     s32 i;
-    const u8 *p;
+    u8 *p;
     s32 w;
     s32 half;
     u8 alpha;

@@ -1985,320 +1985,341 @@ void fn_800A70A0(void *arg0) {
 
 void fn_800A70DC(void *self)
 {
-    typedef struct {
-        f32 x, y, z;
-    } Position;
-    typedef union {
-        u32 word;
-        struct {
-            u8 r, g, b, a;
-        } rgba;
-    } Color;
-    typedef struct {
-        Color v[4];
-    } ColorTable;
-
-    void fn_8004E670(f32 *, void *, s32);
-    void *fn_8003A114(void *);
-    void *fn_8007C3BC(void *);
-    u8 fn_8007C484(void *);
-    void fn_8007C4D4(void *, s32);
-    void fn_800793EC(void *, s32);
-    s32 fn_8010424C(void *);
-    s32 fn_8010418C(void *, s32);
-    void Ui_DrawIcon(void *, s32, s32, s32);
-    u8 Status_Test(s32, s32);
-    void *Unit_GetActiveItemPtr(void *);
-    void fn_8008CFB4(void **, s32, s32);
-    s32 Msg_ResolveName(void *);
-    s8 Unit_GetMaxHp(void *);
-    s32 UnitRef_GetName(void *);
-    void fn_80006B18(s32, s32, s32, s32, s32);
-    void fn_8001003C(s16, s32, s32, s32, s32, void *, ...);
-    void fn_800A7938(s32, s32, void *);
-    void Prim2D_Begin(void);
-    void Prim2D_SetTransform(f32, f32, f32, f32);
-    void Prim2D_SetColorByte(u8);
-    void Prim2D_PrepareTex(void);
-    void Prim2D_AddZ(f32);
-    void Prim2D_SetTex(s32, s32);
-    void Prim2D_AddPrim(s32);
-    void Prim2D_SetRectUv(f32, f32, f32, f32, f32, f32);
-    void Prim2D_EmitQuad(void);
-    void Prim2D_EndPrim(void);
-    void Prim2D_SetScale(f32);
-    void Prim2D_SetPos(f32, f32);
-    void Prim2D_SetText(void *);
-    void Prim2D_SetTint(s32, s32, s32, s32);
-    void Prim2D_SetColor(s32, s32, s32, s32);
-    void Prim2D_BindTexture(s32, s32, s32);
-    void Prim2D_SetCornerColors(u32 *, u32 *, u32 *, u32 *);
-    void Prim2D_ResetState(void);
-
-    extern u8 gBattleState[];
-    extern u8 gUiIconDrawer[];
-    extern u8 lbl_8026E378[];
-    extern ColorTable lbl_8026E358;
-    extern ColorTable lbl_8026E368;
-    extern f32 lbl_80369AA4;
-    extern f32 lbl_80369AB0;
-    extern f32 lbl_80369AB4;
-    extern f32 lbl_80369AB8;
-    extern f32 lbl_80369ABC;
-    extern f32 lbl_80369AC0;
-    extern f32 lbl_80369AC4;
-    extern f32 lbl_80369AC8;
-    extern f32 lbl_80369ACC;
-    extern f32 lbl_80369AD0;
-    extern f32 lbl_80369AD4;
-    extern f32 lbl_80369AD8;
-    extern f32 lbl_80369ADC;
-    extern f32 lbl_80369AE0;
-    extern f32 lbl_80369AE4;
-    extern f32 lbl_80369AE8;
-    extern f32 lbl_80369AEC;
-    extern f32 lbl_80369AF0;
-    extern f32 lbl_80369AF4;
-
-    Position position;
-    Position screen;
-    ColorTable corners;
-    ColorTable tints;
-    ColorTable colors;
-    Color c3, c2, c1, c0;
-    register s32 iconX;
-    register u8 *p = (u8 *)self;
-    register s32 n;
-    register u8 *status;
-    register s32 count;
-    register u8 *drawer;
-    register s32 i;
-    register f32 x;
-    register f32 y;
-    s32 ix, iy;
-    s32 left, top;
-    u8 *unit;
-    u8 *resource;
-
-    unit = *(u8 **)(p + 0x30);
-    if (unit == 0) {
-        return;
-    }
-
-    fn_8004E670(&screen.x, unit, 1);
-    position = screen;
-    ix = (s32)(lbl_80369AB0 + position.x);
-    iy = (s32)(lbl_80369AB0 + position.y);
-    x = (f32)ix;
-    y = (f32)iy;
-    left = (s32)(x - lbl_80369AB4);
-    top = (s32)(y - lbl_80369AB8);
-    *(s16 *)(p + 0x44) = (s16)left;
-    *(s16 *)(p + 0x46) = (s16)top;
-
-    if (p[0x38] == 0) {
-        return;
-    }
-    unit = *(u8 **)(p + 0x30);
-    if (*(u32 *)(unit + 0x1A0) & 0x18) {
-        return;
-    }
-    if (((gBattleState[0x9C] >> 1) & 1U) == 1U) {
-        return;
-    }
-    if (*(void **)(p + 0x40) == 0) {
-        return;
-    }
-
-    if (*(s16 *)(p + 0x36) < 0) {
-        resource = (u8 *)fn_8007C3BC(fn_8003A114(unit));
-        if (resource == 0) {
-            return;
-        }
-        if (fn_8007C484(resource) == 0) {
-            fn_8007C4D4(resource, 0);
-            return;
-        }
-        *(s16 *)(p + 0x36) = *(u16 *)(resource + 0x1A);
-    }
-
-    Prim2D_Begin();
-    Prim2D_SetTransform(x, y, lbl_80369ABC, lbl_80369AC0);
-    Prim2D_SetColorByte(p[0x38]);
-    Prim2D_PrepareTex();
-
-    iconX = 0x6E;
-    status = *(u8 **)(p + 0x30) + 0x1A4;
-    count = fn_8010424C(status);
-    drawer = gUiIconDrawer;
-    i = 0;
-    goto icon_test;
-icon_body:
+  int new_var2;
+  u8 *new_var3;
+  u32 new_var;
+  typedef struct 
+  {
+    f32 x;
+    f32 y;
+    f32 z;
+  } Position;
+  typedef union 
+  {
+    u32 word;
+    struct 
     {
-        n = count - i - 1;
-        Ui_DrawIcon(drawer, iconX, -0x8C, fn_8010418C(status, n));
-        switch (fn_8010418C(status, n)) {
-        case 0x1B:
-            n = (status[0] >> 5) & 7;
-            break;
-        case 0x1C:
-            n = (*(u16 *)status >> 7) & 7;
-            break;
-        case 0x1D:
-            n = (status[1] >> 4) & 7;
-            break;
-        case 0x1E:
-            n = (status[0] >> 2) & 7;
-            break;
-        case 0x1F:
-            n = status[1] & 7;
-            break;
-        default:
-            n = 0;
-            break;
-        }
-        if (n >= 1) {
-            Prim2D_Begin();
-            Prim2D_AddZ(lbl_80369AC4);
-            Prim2D_SetTex(0, 0x13);
-            Prim2D_PrepareTex();
-            fn_8001003C((s16)(iconX + 0x10), -0x8C, 3, 0, 1,
-                        lbl_8026E378 + 0x3F, n, lbl_80369AC0, lbl_80369AA4);
-            Prim2D_Begin();
-            Prim2D_AddZ(lbl_80369AC0);
-            Prim2D_PrepareTex();
-        }
-        iconX -= 0x18;
-        ++i;
-    }
-icon_test:
-    if (i < count) {
-        goto icon_body;
-    }
-
-    if (!Status_Test((s32)(*(u8 **)(p + 0x30) + 0x1BC), 8)) {
-        if (Unit_GetActiveItemPtr(*(void **)(p + 0x30)) != 0) {
-            fn_8008CFB4((void **)Unit_GetActiveItemPtr(*(void **)(p + 0x30)), -0x14, -0x48);
-        }
-    }
-
-    Prim2D_Begin();
-    Prim2D_SetTransform(x, y, lbl_80369ABC, lbl_80369AC0);
-    fn_800793EC(fn_8003A114(*(void **)(p + 0x30)), 0x11);
-    Prim2D_SetColorByte(p[0x38]);
-    Prim2D_PrepareTex();
-    Prim2D_AddPrim(1);
+      u8 r;
+      u8 g;
+      u8 b;
+      u8 a;
+    } rgba;
+  } Color;
+  typedef struct 
+  {
+    Color v[4];
+  } ColorTable;
+  void fn_8004E670(f32 *, void *, s32);
+  void *fn_8003A114(void *);
+  void *fn_8007C3BC(void *);
+  u8 fn_8007C484(void *);
+  void fn_8007C4D4(void *, s32);
+  void fn_800793EC(void *, s32);
+  s32 fn_8010424C(void *);
+  s32 fn_8010418C(void *, s32);
+  void Ui_DrawIcon(void *, s32, s32, s32);
+  u8 Status_Test(s32, s32);
+  void *Unit_GetActiveItemPtr(void *);
+  void fn_8008CFB4(void **, s32, s32);
+  s32 Msg_ResolveName(void *);
+  s8 Unit_GetMaxHp(void *);
+  s32 UnitRef_GetName(void *);
+  void fn_80006B18(s32, s32, s32, s32, s32);
+  void fn_8001003C(s16, s32, s32, s32, s32, void *, ...);
+  void fn_800A7938(s32, s32, void *);
+  void Prim2D_Begin(void);
+  void Prim2D_SetTransform(f32, f32, f32, f32);
+  void Prim2D_SetColorByte(u8);
+  void Prim2D_PrepareTex(void);
+  void Prim2D_AddZ(f32);
+  void Prim2D_SetTex(s32, s32);
+  void Prim2D_AddPrim(s32);
+  void Prim2D_SetRectUv(f32, f32, f32, f32, f32, f32);
+  void Prim2D_EmitQuad(void);
+  void Prim2D_EndPrim(void);
+  void Prim2D_SetScale(f32);
+  void Prim2D_SetPos(f32, f32);
+  void Prim2D_SetText(void *);
+  void Prim2D_SetTint(s32, s32, s32, s32);
+  void Prim2D_SetColor(s32, s32, s32, s32);
+  void Prim2D_BindTexture(s32, s32, s32);
+  void Prim2D_SetCornerColors(u32 *, u32 *, u32 *, u32 *);
+  void Prim2D_ResetState(void);
+  extern u8 gBattleState[];
+  extern u8 gUiIconDrawer[];
+  extern u8 lbl_8026E378[];
+  extern ColorTable lbl_8026E358;
+  extern ColorTable lbl_8026E368;
+  extern f32 lbl_80369AA4;
+  extern f32 lbl_80369AB0;
+  extern f32 lbl_80369AB4;
+  extern f32 lbl_80369AB8;
+  extern f32 lbl_80369ABC;
+  extern f32 lbl_80369AC0;
+  extern f32 lbl_80369AC4;
+  extern f32 lbl_80369AC8;
+  extern f32 lbl_80369ACC;
+  extern f32 lbl_80369AD0;
+  extern f32 lbl_80369AD4;
+  extern f32 lbl_80369AD8;
+  extern f32 lbl_80369ADC;
+  extern f32 lbl_80369AE0;
+  extern f32 lbl_80369AE4;
+  extern f32 lbl_80369AE8;
+  extern f32 lbl_80369AEC;
+  extern f32 lbl_80369AF0;
+  extern f32 lbl_80369AF4;
+  register s32 iconX;
+  Position position;
+  Position screen;
+  ColorTable corners;
+  ColorTable tints;
+  ColorTable colors;
+  Color c3;
+  Color c2;
+  Color c1;
+  Color c0;
+  register u8 *p = (u8 *) self;
+  register s32 n;
+  register u8 *status;
+  register s32 count;
+  register u8 *drawer;
+  register s32 i;
+  register f32 x;
+  register f32 y;
+  s32 ix;
+  s32 iy;
+  s32 left;
+  s32 top;
+  u8 *unit;
+  u8 *resource;
+  unit = *((u8 **) (p + 0x30));
+  if (unit == 0)
+  {
+    return;
+  }
+  fn_8004E670(&screen.x, unit, 1);
+  position = screen;
+  ix = (s32) (lbl_80369AB0 + position.x);
+  iy = (s32) (lbl_80369AB0 + position.y);
+  x = (f32) ix;
+  y = (f32) iy;
+  left = (s32) (x - lbl_80369AB4);
+  top = (s32) (y - lbl_80369AB8);
+  *((s16 *) (((u8 *) self) + 0x44)) = (s16) left;
+  *((s16 *) (p + 0x46)) = (s16) top;
+  if (p[0x38] == 0)
+  {
+    return;
+  }
+  unit = *((u8 **) (p + 0x30));
+  new_var = *((u32 *) (unit + 0x1A0));
+  if (new_var & 0x18)
+  {
+    return;
+  }
+  if (((gBattleState[0x9C] >> 1) & 1U) == 1U)
+  {
+    return;
+  }
+  if ((*((void **) (p + 0x40))) == 0)
+  {
+    return;
+  }
+  if ((*((s16 *) (p + 0x36))) < 0)
+  {
+    resource = (u8 *) fn_8007C3BC(fn_8003A114(unit));
+    if (resource == 0)
     {
-        f32 uvZero;
-        f32 uvSize;
-        uvZero = *(volatile f32 *)&lbl_80369AA4;
-        uvSize = *(volatile f32 *)&lbl_80369AD0;
-        Prim2D_SetRectUv(lbl_80369AC8, lbl_80369ACC, uvZero,
-                         uvZero, uvSize, uvSize);
+      return;
     }
-    Prim2D_EmitQuad();
-    Prim2D_EndPrim();
+    if (fn_8007C484(resource) == 0)
+    {
+      fn_8007C4D4(resource, 0);
+      return;
+    }
+    *((s16 *) (p + 0x36)) = *((u16 *) (resource + 0x1A));
+  }
+  Prim2D_Begin();
+  Prim2D_SetTransform(x, (double) y, lbl_80369ABC, lbl_80369AC0);
+  Prim2D_SetColorByte(p[0x38]);
+  Prim2D_PrepareTex();
+  iconX = 0x6E;
+  status = (*((u8 **) (p + 0x30))) + 0x1A4;
+  count = fn_8010424C(status);
+  drawer = gUiIconDrawer;
+  i = 0;
+  goto icon_test;
+  icon_body:
+  {
+    n = (count - i) - 1;
+    Ui_DrawIcon(drawer, iconX, -0x8C, fn_8010418C(status, n));
+    switch (fn_8010418C(status, n))
+    {
+      case 0x1B:
+        n = (status[0] >> 5) & 7;
+        break;
 
-    Prim2D_Begin();
-    Prim2D_SetTransform(x, y, lbl_80369ABC, lbl_80369AC0);
-    Prim2D_SetTex(0, 0x13);
-    Prim2D_PrepareTex();
+      case 0x1C:
+        n = ((*((u16 *) status)) >> 7) & 7;
+        break;
 
+      case 0x1D:
+        n = (status[1] >> 4) & 7;
+        break;
+
+      case 0x1E:
+        n = (status[0] >> 2) & 7;
+        break;
+
+      case 0x1F:
+        n = status[1] & 7;
+        break;
+
+      default:
+        n = 0;
+        break;
+
+    }
+
+    if (n >= 1)
+    {
+      Prim2D_Begin();
+      Prim2D_AddZ(lbl_80369AC4);
+      Prim2D_SetTex(0, 0x13);
+      Prim2D_PrepareTex();
+      fn_8001003C((s16) (iconX + 0x10), -0x8C, 3, 0, 1, lbl_8026E378 + 0x3F, n, lbl_80369AC0, lbl_80369AA4);
+      Prim2D_Begin();
+      Prim2D_AddZ(lbl_80369AC0);
+      Prim2D_PrepareTex();
+    }
+    iconX -= 0x18;
+    ++i;
+  }
+
+  icon_test:
+  if (i < count)
+  {
+    goto icon_body;
+  }
+
+  if (!Status_Test((s32) ((*((u8 **) (p + 0x30))) + 0x1BC), 8))
+  {
+    if (Unit_GetActiveItemPtr(*((void **) (p + 0x30))) != 0)
+    {
+      fn_8008CFB4((void **) Unit_GetActiveItemPtr(*((void **) (p + 0x30))), -0x14, -0x48);
+    }
+  }
+  Prim2D_Begin();
+  Prim2D_SetTransform(x, y, lbl_80369ABC, lbl_80369AC0);
+  fn_800793EC(fn_8003A114(*((void **) (p + 0x30))), 0x11);
+  Prim2D_SetColorByte(p[0x38]);
+  Prim2D_PrepareTex();
+  Prim2D_AddPrim(1);
+  {
+    f32 uvZero;
+    f32 uvSize;
+    uvZero = *((volatile f32 *) (&lbl_80369AA4));
+    uvSize = *((volatile f32 *) (&lbl_80369AD0));
+    Prim2D_SetRectUv(lbl_80369AC8, lbl_80369ACC, uvZero, uvZero, uvSize, uvSize);
+  }
+  Prim2D_EmitQuad();
+  Prim2D_EndPrim();
+  Prim2D_Begin();
+  Prim2D_SetTransform(x, y, lbl_80369ABC, lbl_80369AC0);
+  Prim2D_SetTex(0, 0x13);
+  Prim2D_PrepareTex();
+  Prim2D_AddPrim(6);
+  Prim2D_SetScale(lbl_80369AC0);
+  Prim2D_SetPos(lbl_80369AD4, lbl_80369AD8);
+  Prim2D_SetText((void *) Msg_ResolveName(*((void **) ((*((u8 **) (p + 0x30))) + 0x188))));
+  Prim2D_SetTint(0, 0, 0, 0xFF);
+  Prim2D_SetColor(0, 0, 0, 0xFF);
+  Prim2D_EndPrim();
+  Prim2D_AddPrim(6);
+  Prim2D_SetScale(lbl_80369AC0);
+  fn_80006B18(0x19, -0x5E, 0, 0, *((s8 *) ((*((u8 **) (p + 0x30))) + 0x19A)));
+  Prim2D_SetTint(0, 0, 0, 0xFF);
+  new_var2 = 0xFF;
+  Prim2D_SetColor(0, 0, 0, 0xFF);
+  Prim2D_EndPrim();
+  Prim2D_AddPrim(6);
+  Prim2D_SetScale(lbl_80369AC0);
+  Prim2D_SetPos(lbl_80369ADC, lbl_80369AE0);
+  Prim2D_SetText(lbl_8026E378 + 0x42);
+  Prim2D_SetTint(0, 0x80, 0, new_var2);
+  Prim2D_SetColor(0, 0x80, 0, 0xFF);
+  Prim2D_EndPrim();
+  Prim2D_AddPrim(6);
+  Prim2D_SetScale(lbl_80369AC0);
+  fn_80006B18(0x55, -0x5E, 0, 0, *((s8 *) ((*((u8 **) (p + 0x30))) + 0x1A8)));
+  Prim2D_SetTint(0, 0, 0, 0xFF);
+  Prim2D_SetColor(0, 0, 0, 0xFF);
+  Prim2D_EndPrim();
+  Prim2D_AddPrim(6);
+  Prim2D_SetScale(lbl_80369AC0);
+  fn_80006B18(0x7D, -0x5E, 0, 0, (s8) Unit_GetMaxHp(*((void **) (p + 0x30))));
+  Prim2D_SetTint(0, 0x80, 0, 0xFF);
+  Prim2D_SetColor(0, 0x80, 0, 0xFF);
+  Prim2D_EndPrim();
+  if (Status_Test((s32) ((*((u8 **) (p + 0x30))) + 0x1BC), 8))
+  {
+    fn_800A7938((s32) (lbl_80369AE4 + x), (s32) (y - lbl_80369AB8), p);
+  }
+  else
+    if (Unit_GetActiveItemPtr(*((void **) (p + 0x30))) != 0)
+  {
     Prim2D_AddPrim(6);
     Prim2D_SetScale(lbl_80369AC0);
-    Prim2D_SetPos(lbl_80369AD4, lbl_80369AD8);
-    Prim2D_SetText((void *)Msg_ResolveName(*(void **)(*(u8 **)(p + 0x30) + 0x188)));
+    Prim2D_SetPos(lbl_80369AE8, lbl_80369AEC);
+    Prim2D_SetText((void *) UnitRef_GetName(Unit_GetActiveItemPtr(*((void **) (p + 0x30)))));
     Prim2D_SetTint(0, 0, 0, 0xFF);
     Prim2D_SetColor(0, 0, 0, 0xFF);
     Prim2D_EndPrim();
-
-    Prim2D_AddPrim(6);
-    Prim2D_SetScale(lbl_80369AC0);
-    fn_80006B18(0x19, -0x5E, 0, 0, *(s8 *)(*(u8 **)(p + 0x30) + 0x19A));
-    Prim2D_SetTint(0, 0, 0, 0xFF);
-    Prim2D_SetColor(0, 0, 0, 0xFF);
-    Prim2D_EndPrim();
-
-    Prim2D_AddPrim(6);
-    Prim2D_SetScale(lbl_80369AC0);
-    Prim2D_SetPos(lbl_80369ADC, lbl_80369AE0);
-    Prim2D_SetText(lbl_8026E378 + 0x42);
-    Prim2D_SetTint(0, 0x80, 0, 0xFF);
-    Prim2D_SetColor(0, 0x80, 0, 0xFF);
-    Prim2D_EndPrim();
-
-    Prim2D_AddPrim(6);
-    Prim2D_SetScale(lbl_80369AC0);
-    fn_80006B18(0x55, -0x5E, 0, 0, *(s8 *)(*(u8 **)(p + 0x30) + 0x1A8));
-    Prim2D_SetTint(0, 0, 0, 0xFF);
-    Prim2D_SetColor(0, 0, 0, 0xFF);
-    Prim2D_EndPrim();
-
-    Prim2D_AddPrim(6);
-    Prim2D_SetScale(lbl_80369AC0);
-    fn_80006B18(0x7D, -0x5E, 0, 0, (s8)Unit_GetMaxHp(*(void **)(p + 0x30)));
-    Prim2D_SetTint(0, 0x80, 0, 0xFF);
-    Prim2D_SetColor(0, 0x80, 0, 0xFF);
-    Prim2D_EndPrim();
-
-    if (Status_Test((s32)(*(u8 **)(p + 0x30) + 0x1BC), 8)) {
-        fn_800A7938((s32)(lbl_80369AE4 + x), (s32)(y - lbl_80369AB8), p);
-    } else if (Unit_GetActiveItemPtr(*(void **)(p + 0x30)) != 0) {
-        Prim2D_AddPrim(6);
-        Prim2D_SetScale(lbl_80369AC0);
-        Prim2D_SetPos(lbl_80369AE8, lbl_80369AEC);
-        Prim2D_SetText((void *)UnitRef_GetName(Unit_GetActiveItemPtr(*(void **)(p + 0x30))));
-        Prim2D_SetTint(0, 0, 0, 0xFF);
-        Prim2D_SetColor(0, 0, 0, 0xFF);
-        Prim2D_EndPrim();
-    }
-
-    Prim2D_Begin();
-    Prim2D_SetTransform((f32)*(s16 *)(p + 0x44), (f32)*(s16 *)(p + 0x46),
-                        lbl_80369ABC, lbl_80369AC0);
-    Prim2D_SetColorByte(p[0x38]);
-    Prim2D_PrepareTex();
-    Prim2D_Begin();
-    Prim2D_BindTexture(*(s32 *)(p + 0x40), 0, 0x11);
-    Prim2D_PrepareTex();
-    Prim2D_AddPrim(3);
-    Prim2D_SetRectUv(lbl_80369AA4, lbl_80369AA4, lbl_80369AA4, lbl_80369AA4,
-                     lbl_80369AF0, lbl_80369AF4);
-    Prim2D_EmitQuad();
-
+  }
+  Prim2D_Begin();
+  Prim2D_SetTransform((f32) (*((s16 *) (p + 0x44))), (f32) (*((s16 *) (p + 0x46))), lbl_80369ABC, lbl_80369AC0);
+  Prim2D_SetColorByte(p[0x38]);
+  Prim2D_PrepareTex();
+  Prim2D_Begin();
+  Prim2D_BindTexture(*((s32 *) (new_var3 = p + 0x40)), 0, 0x11);
+  Prim2D_PrepareTex();
+  Prim2D_AddPrim(3);
+  Prim2D_SetRectUv(lbl_80369AA4, lbl_80369AA4, lbl_80369AA4, lbl_80369AA4, lbl_80369AF0, lbl_80369AF4);
+  Prim2D_EmitQuad();
+  {
+    Color *base;
+    Color *out;
+    Color *tint;
+    s32 j;
+    s32 faction;
+    faction = (*((u8 **) ((*((u8 **) (p + 0x30))) + 0x190)))[8];
+    colors = lbl_8026E358;
+    tints = lbl_8026E368;
+    tint = &tints.v[faction];
+    base = colors.v;
+    out = corners.v;
+    for (j = 0; j < 2; ++j)
     {
-        Color *base;
-        Color *out;
-        Color *tint;
-        s32 j;
-        s32 faction;
-
-        faction = (*(u8 **)(*(u8 **)(p + 0x30) + 0x190))[8];
-        colors = lbl_8026E358;
-        tints = lbl_8026E368;
-        tint = &tints.v[faction];
-        base = colors.v;
-        out = corners.v;
-        for (j = 0; j < 2; ++j) {
-            out[0].rgba.r = (u8)((tint->rgba.r * base[0].rgba.r) / 255);
-            out[0].rgba.g = (u8)((tint->rgba.g * base[0].rgba.g) / 255);
-            out[0].rgba.b = (u8)((tint->rgba.b * base[0].rgba.b) / 255);
-            out[0].rgba.a = tint->rgba.a;
-            out[1].rgba.r = (u8)((tint->rgba.r * base[1].rgba.r) / 255);
-            out[1].rgba.g = (u8)((tint->rgba.g * base[1].rgba.g) / 255);
-            out[1].rgba.b = (u8)((tint->rgba.b * base[1].rgba.b) / 255);
-            out[1].rgba.a = tint->rgba.a;
-            base += 2;
-            out += 2;
-        }
+      out[0].rgba.r = (u8) ((tint->rgba.r * base[0].rgba.r) / 255);
+      out[0].rgba.g = (u8) ((tint->rgba.g * base[0].rgba.g) / 255);
+      out[0].rgba.b = (u8) ((tint->rgba.b * base[0].rgba.b) / 255);
+      out[1].rgba.a = (out[0].rgba.a = tint->rgba.a);
+      out[1].rgba.r = (u8) ((tint->rgba.r * base[1].rgba.r) / 255);
+      out[1].rgba.g = (u8) ((tint->rgba.g * base[1].rgba.g) / 255);
+      out[1].rgba.b = (u8) ((tint->rgba.b * base[1].rgba.b) / 255);
+      base += 2;
+      out += 2;
     }
-    c3 = corners.v[3];
-    c2 = corners.v[2];
-    c1 = corners.v[1];
-    c0 = corners.v[0];
-    Prim2D_SetCornerColors(&c0.word, &c1.word, &c2.word, &c3.word);
-    Prim2D_EndPrim();
-    Prim2D_ResetState();
+
+  }
+  c3 = corners.v[3];
+  c2 = corners.v[2];
+  c1 = corners.v[1];
+  c0 = corners.v[0];
+  Prim2D_SetCornerColors(&c0.word, &c1.word, &c2.word, &c3.word);
+  Prim2D_EndPrim();
+  Prim2D_ResetState();
 }
 
 #pragma push
@@ -2815,8 +2836,8 @@ u32 ka,kb;
 strcpy(lbl_80312A80,(u8 *)lbl_8026E408+8);
 a=(u8 *)strchr(*(char **)arg0,'_')+1;
 b=(u8 *)strchr(*(char **)arg1,'_')+1;
-ka=((s8)a[2]<<8)+((s8)a[1]<<16)+(s8)a[3]+(a[0]<<24);
-kb=((s8)b[2]<<8)+((s8)b[1]<<16)+(s8)b[3]+(b[0]<<24);
+ka=Name_Key(a);
+kb=Name_Key(b);
 if(ka<kb) {
 strcat(lbl_80312A80,a);
 strcat(lbl_80312A80,(u8 *)lbl_8026E408+15);

@@ -1037,7 +1037,7 @@ void fn_80265E90(s32 arg0, s32 arg1)
 
     u8 *entry;
     u8 *queue;
-    u8 *config;
+    volatile u8 *config;
     u32 accumulator;
     u32 value;
     u32 crc;
@@ -1052,8 +1052,9 @@ void fn_80265E90(s32 arg0, s32 arg1)
     s32 result;
     s32 status;
     s32 j;
-    u8 *cfg;
+    volatile u8 *cfg;
     void (*callback)(s32, s32);
+    u8 dummy[16];
 
 
     config = lbl_802A4DE8;
@@ -1166,10 +1167,10 @@ void fn_80265E90(s32 arg0, s32 arg1)
         temp = *(s32 *)(queue + 0x34) + (config[0x0B] << 20);
         accumulator ^= (u32)(-temp);
 
-        value = (*(config + 0x0B) << 24) |
+        value = *(config + 0x0B) |
+                (config[0x0B] << 24) |
                 (config[0x13] << 16) |
-                (config[0x12] << 8) |
-                config[0x0B];
+                (config[0x12] << 8);
 
         accumulator ^= value;
 

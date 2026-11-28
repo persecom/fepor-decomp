@@ -3568,7 +3568,7 @@ void fn_801EFDC8(void *arg0) {
     void **slot;
     char *s;
     char *strBase;
-    char *p204;
+    register char *p204;
     char *p184;
     void *file;
     void *file2;

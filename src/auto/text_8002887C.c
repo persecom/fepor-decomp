@@ -1154,6 +1154,7 @@ extern "C" void fn_8002A784(void *arg0, u8 *arg1) {
         virtual void v0(s8, s8) = 0;
         virtual void visit(s8, s8) = 0;
     };
+    u8 zero;
     struct {
         void *vtbl;
         u8 flag;
@@ -1166,8 +1167,9 @@ extern "C" void fn_8002A784(void *arg0, u8 *arg1) {
     void *pf;
     u8 val;
 
+    zero = 0;
     obj.vtbl = lbl_80284E20;
-    obj.flag = 0;
+    obj.flag = zero;
     val = *arg1;
     pf = &obj.flag;
     obj.vtbl = lbl_80284DB0;
@@ -2285,14 +2287,14 @@ extern "C" void fn_8002BEFC(void *arg0, void *arg1) {
     void Map_FillAttackRange(void *, s32, s32, s32, s32);
     struct Visitor { virtual void v0(s32, s32) = 0; virtual void visit(s32, s32) = 0; };
     struct { void *vtable; void *unit; s32 range; } visitor;
+    u8 *map;
     s32 x;
     s32 y;
     s32 index;
-    u8 *map;
     s32 rowOffset;
     u8 *p;
     s32 threshold;
-    s32 r;
+    s32 zero;
 
     visitor.vtable = lbl_80284E20;
     visitor.vtable = lbl_80284CE0;
@@ -2306,15 +2308,15 @@ extern "C" void fn_8002BEFC(void *arg0, void *arg1) {
     map = (u8 *)(u32)((u8 *)visitor.unit)[0x19E];
     Map_FillAttackRange(gBattleMap, (s32)map, x, y, Item_GetMaxRange(arg1));
     map = gBattleMap;
-    r = p[0x1D];
-    y = 0;
-    visitor.range = r;
-    rowOffset = y;
+    visitor.range = p[0x1D];
+    zero = 0;
+    y = zero;
+    rowOffset = zero;
     p = map + 0x10000;
-    threshold = (s8)r;
+    threshold = (s8)visitor.range;
     while ((s8)y < *(s32 *)(map + 4)) {
         index = rowOffset;
-        x = 0;
+        x = zero;
         while ((s8)x < *(s32 *)map) {
             if (*(s16 *)((u8 *)*(void **)(p + 0x4190) + index * 2) >= threshold) {
                 ((Visitor *)&visitor)->visit(x, y);
@@ -2329,11 +2331,8 @@ extern "C" void fn_8002BEFC(void *arg0, void *arg1) {
 #pragma cplusplus reset
 }
 
-#pragma use_lmw_stmw on
-#pragma global_optimizer off
-#pragma peephole off
+#pragma optimization_level 3
 extern "C" void fn_8002C034(void *arg0, void *arg1) {
-#pragma optimization_level 1
     extern u8 lbl_80284E20[], lbl_80284CE0[], gTargetList[], gBattleMap[], gUnits[];
     void fn_8002F728(void *);
     void Map_SelectRangeBuffer(void *, s32);
@@ -2368,8 +2367,8 @@ extern "C" void fn_8002C034(void *arg0, void *arg1) {
     x=((u8 *)visitor.unit)[0x19E];
     Map_FillAttackRange(gBattleMap,x,y,range,Item_GetMaxRange(arg1));
     map=gBattleMap;
-    rowIndex=0;
     visitor.range=item[0x1D];
+    rowIndex=0;
     rowOffset=rowIndex;
     row=map;
     rangeBase=map+0x10000;
@@ -2395,8 +2394,6 @@ extern "C" void fn_8002C034(void *arg0, void *arg1) {
         row+=0x40;
         rowIndex++;
     }
-#pragma optimization_level reset
-#pragma peephole reset
 #pragma global_optimizer reset
 #pragma cplusplus reset
 }
@@ -3365,6 +3362,7 @@ extern "C" void fn_8002DA30(void)
 
     void *ctx;
     u8 ok;
+    Obj *first;
     Obj *obj;
     void *str;
     s32 idx;
@@ -3404,7 +3402,8 @@ extern "C" void fn_8002DA30(void)
     }
 
     if (EventFlag_IsSet(gBattleState + 0xB4, Battle_str + 0x26D, gBattleState) == 0) {
-        obj = &gFxChannels[0];
+        first = gFxChannels;
+        obj = first;
         ok = 0;
         if ((obj->flag & 1) && obj->v0()) {
             ok = 1;
@@ -4422,8 +4421,7 @@ void fn_8002F82C(s32 arg0) {
     fn_8002EB54(lbl_802EFDA0, arg0);
 }
 
-#pragma push
-#pragma opt_propagation off
+#pragma optimization_level 3
 void fn_8002F8DC(void) {
     void fn_8002FC64(u32,s32,s32,s32);
     void Item_Init(void *);
@@ -4457,7 +4455,7 @@ void fn_8002F8DC(void) {
         }
     }
 }
-#pragma pop
+#pragma optimization_level reset
 void fn_8002FA54(void) {
     void MapObj_BuildAttackTargetList(void *, s32);
     void TargetList_GetAt(void *, s32);

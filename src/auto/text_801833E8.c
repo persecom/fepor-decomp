@@ -3223,334 +3223,480 @@ void MoveAnim_Update(void *anim, f32 scaleArg) {
 
 #pragma dont_inline on
 #pragma global_optimizer off
-void fn_80189698(void *self) {
-    void GfxEnt_ForEachKey(void *, void *, void *);
-    void *Process_CreateEx(void *, void *);
-    void Process_Goto(void *, s32);
-    u8 fn_8004C0F0(void *);
-    u8 fn_8004C00C(void *);
-    void fn_8004FE90(void *, u8);
-    void fn_8004FE98(void *, s32);
-    void fn_800506E0(void *, s32);
-    void *fn_800508C4(void *);
-    f32 Math_Lerp(f32, f32, f32, f32);
-    void fn_8005FC74(void *, void *, s32);
-    void fn_8005FEE8(void *, f32);
-    s32 fn_80060440(void *);
-    void *fn_800639B4(void);
-    f32 Map_SampleHeightRaw(void *, f32, f32);
-    void fn_8012B3C0(s32, s32, s32);
-    void MuFade_UnlinkSame(void *, void *);
-    extern u8 E_MuBlend_script[];
-    extern u8 gBattleState[];
-    extern u8 gBattleMap[];
-    extern u8 gUnits[];
-    extern u8 gMapBlendMode;
-    extern void *gPadInput;
-    extern f32 lbl_8036ACEC, lbl_8036ACF0, lbl_8036ACF4, lbl_8036ACF8, lbl_8036ACE8, gHalf;
-
-    u8 key1a[0x38];
-    u8 key1b[0x38];
-    u8 key2a[0x38];
-    u8 key2b[0x38];
-    u8 keyAng[0x38];
-    u8 *base;
-    u32 dir;
-    u32 bump;
-    void *unit;
-    s32 yShift;
-    s32 ox, oy, x, y;
-    s32 frames;
-
-    M2C_FIELD(self, f32 *, 0x3C) = lbl_8036ACEC;
-    base = E_MuBlend_script;
-    dir = M2C_FIELD(self, u8 **, 0x54)[M2C_FIELD(self, u8 *, 0x58)];
-    M2C_FIELD(self, u8 *, 0x40) = M2C_FIELD(self, u8 *, 0x42);
-    M2C_FIELD(self, u8 *, 0x41) = M2C_FIELD(self, u8 *, 0x43);
-
-    switch (dir) {
-    case 16: {
-        u8 fast;
-        u32 padFlags;
-        void *end;
-        void *old;
-        void *model;
-        s32 frame;
-        s32 lvl;
-        f32 start;
-        void *obj;
-        void *proc;
-        s32 count;
-        M2C_FIELD(M2C_FIELD(self, void **, 0x30), f32 *, 0x78) = lbl_8036ACF8;
-        padFlags = M2C_FIELD(gPadInput, u32 *, 4);
-        if (M2C_FIELD(self, u16 *, 0x52) & 0x80)
-            fast = 0;
-        else if ((((u32)gBattleState[0x9C] >> 5U) & 1U) == 1U)
-            fast = 1;
-        else if (gBattleState[0x57] >= 2 && (padFlags & 0x100))
-            fast = 1;
-        else
-            fast = 0;
-        if (fast) {
-            obj = M2C_FIELD(self, void **, 0x30);
-            count = 0x10;
-            if (fn_8004C0F0(obj)) {
-                M2C_FIELD(key1a, void **, 0x30) = obj;
-                GfxEnt_ForEachKey(base + 0, MuFade_UnlinkSame, key1a);
-                M2C_FIELD(key1b, void **, 0x30) = obj;
-                GfxEnt_ForEachKey(base + 0x20, MuFade_UnlinkSame, key1b);
-                lvl = M2C_FIELD(fn_800508C4(obj), u8 *, 9);
-                if (lvl > 0x14) {
-                    if (lvl > 0x28)
-                        count <<= 1;
-                    else
-                        count = (s32)((f32)count + Math_Lerp(lbl_8036ACEC, lbl_8036ACF4, lbl_8036ACF0, (f32)(lvl - 0x14)));
-                }
-                if (count == 0 || fn_80060440((u8 *)obj + 0x1C) >= 4) {
-                    fn_8004FE98(obj, 0);
-                } else {
-                    proc = Process_CreateEx(base + 0, 0);
-                    M2C_FIELD(proc, void **, 0x30) = obj;
-                    M2C_FIELD(proc, void **, 0x34) = (u8 *)obj + 0x1C;
-                    M2C_FIELD(proc, s32 *, 0x38) = 0;
-                    M2C_FIELD(proc, s32 *, 0x3C) = count;
-                    M2C_FIELD(proc, s32 *, 0x40) = 0;
-                    fn_800506E0(M2C_FIELD(proc, void **, 0x30), 0);
-                    end = fn_800639B4();
-                    model = M2C_FIELD(proc, void **, 0x34);
-                    frame = 0;
-                    old = M2C_FIELD(model, void **, 0x44);
-                    if (old) {
-                        start = (f32)M2C_FIELD(old, s32 *, 0x14);
-                        frame = (s32)Math_Lerp((f32)M2C_FIELD(end, s32 *, 0x14), (f32)M2C_FIELD(end, s32 *, 0x18),
-                                               (f32)M2C_FIELD(old, s32 *, 0x18) - start,
-                                               M2C_FIELD(model, f32 *, 0x58) - start);
-                    }
-                    fn_8005FC74(M2C_FIELD(proc, void **, 0x34), end, 1);
-                    fn_8005FEE8(M2C_FIELD(proc, void **, 0x34), (f32)frame);
-                    fn_8004FE90(M2C_FIELD(proc, void **, 0x30), (u8)M2C_FIELD(proc, s32 *, 0x38));
-                }
-            }
-        } else {
-            obj = M2C_FIELD(self, void **, 0x30);
-            count = 0x10;
-            if (fn_8004C0F0(obj)) {
-                M2C_FIELD(key2a, void **, 0x30) = obj;
-                GfxEnt_ForEachKey(base + 0, MuFade_UnlinkSame, key2a);
-                M2C_FIELD(key2b, void **, 0x30) = obj;
-                GfxEnt_ForEachKey(base + 0x20, MuFade_UnlinkSame, key2b);
-                lvl = M2C_FIELD(fn_800508C4(obj), u8 *, 9);
-                if (lvl > 0x14) {
-                    if (lvl > 0x28)
-                        count <<= 1;
-                    else
-                        count = (s32)((f32)count + Math_Lerp(lbl_8036ACEC, lbl_8036ACF4, lbl_8036ACF0, (f32)(lvl - 0x14)));
-                }
-                if (count == 0 || fn_80060440((u8 *)obj + 0x1C) >= 4) {
-                    fn_8004FE98(obj, 0);
-                } else {
-                    proc = Process_CreateEx(base + 0, 0);
-                    M2C_FIELD(proc, void **, 0x30) = obj;
-                    M2C_FIELD(proc, void **, 0x34) = (u8 *)obj + 0x1C;
-                    M2C_FIELD(proc, s32 *, 0x38) = 0;
-                    M2C_FIELD(proc, s32 *, 0x3C) = count;
-                    M2C_FIELD(proc, s32 *, 0x40) = 0;
-                    fn_800506E0(M2C_FIELD(proc, void **, 0x30), 0);
-                    end = fn_800639B4();
-                    model = M2C_FIELD(proc, void **, 0x34);
-                    frame = 0;
-                    old = M2C_FIELD(model, void **, 0x44);
-                    if (old) {
-                        start = (f32)M2C_FIELD(old, s32 *, 0x14);
-                        frame = (s32)Math_Lerp((f32)M2C_FIELD(end, s32 *, 0x14), (f32)M2C_FIELD(end, s32 *, 0x18),
-                                               (f32)M2C_FIELD(old, s32 *, 0x18) - start,
-                                               M2C_FIELD(model, f32 *, 0x58) - start);
-                    }
-                    fn_8005FC74(M2C_FIELD(proc, void **, 0x34), end, 1);
-                    fn_8005FEE8(M2C_FIELD(proc, void **, 0x34), (f32)frame);
-                    fn_8004FE90(M2C_FIELD(proc, void **, 0x30), (u8)M2C_FIELD(proc, s32 *, 0x38));
-                }
-            }
-        }
+void fn_80189698(void *self)
+{
+  void GfxEnt_ForEachKey(void *, void *, void *);
+  void *Process_CreateEx(void *, void *);
+  void Process_Goto(void *, s32);
+  u8 fn_8004C0F0(void *);
+  u8 fn_8004C00C(void *);
+  void fn_8004FE90(void *, u8);
+  void fn_8004FE98(void *, s32);
+  f32 new_var2;
+  void fn_800506E0(void *, s32);
+  void *fn_800508C4(void *);
+  f32 Math_Lerp(f32, f32, f32, f32);
+  void fn_8005FC74(void *, void *, s32);
+  s8 *new_var;
+  void fn_8005FEE8(void *, f32);
+  s32 fn_80060440(void *);
+  void *fn_800639B4(void);
+  f32 Map_SampleHeightRaw(void *, f32, f32);
+  void fn_8012B3C0(s32, s32, s32);
+  void MuFade_UnlinkSame(void *, void *);
+  extern u8 E_MuBlend_script[];
+  extern u8 gBattleState[];
+  extern u8 gBattleMap[];
+  extern u8 gUnits[];
+  extern u8 gMapBlendMode;
+  extern void *gPadInput;
+  extern f32 lbl_8036ACEC;
+  extern f32 lbl_8036ACF0;
+  extern f32 lbl_8036ACF4;
+  extern f32 lbl_8036ACF8;
+  extern f32 lbl_8036ACE8;
+  extern f32 gHalf;
+  u8 key1a[0x38];
+  u8 key1b[0x38];
+  u8 key2a[0x38];
+  u8 key2b[0x38];
+  u8 keyAng[0x38];
+  u8 *base;
+  u32 dir;
+  u32 bump;
+  void *unit;
+  s32 yShift;
+  s32 ox;
+  s32 oy;
+  s32 x;
+  s32 y;
+  s32 frames;
+  *((f32 *) (((s8 *) self) + 0x3C)) = lbl_8036ACEC;
+  base = E_MuBlend_script;
+  dir = (*((u8 **) (((s8 *) self) + 0x54)))[*((u8 *) (((s8 *) self) + 0x58))];
+  *((u8 *) (((s8 *) self) + 0x40)) = *((u8 *) (((s8 *) self) + 0x42));
+  *((u8 *) (((s8 *) self) + 0x41)) = *((u8 *) (((s8 *) self) + 0x43));
+  switch (dir)
+  {
+    case 16:
+    {
+      u8 fast;
+      u32 padFlags;
+      void *end;
+      void *old;
+      void *model;
+      s32 frame;
+      s32 lvl;
+      f32 start;
+      void *obj;
+      void *proc;
+      s32 count;
+      *((f32 *) (((s8 *) (*((void **) (((s8 *) self) + 0x30)))) + 0x78)) = lbl_8036ACF8;
+      padFlags = *((u32 *) (((s8 *) gPadInput) + 4));
+      if ((*((u16 *) (((s8 *) self) + 0x52))) & 0x80)
+      {
+        fast = 0;
+      }
+      else
+        if (((((u32) gBattleState[0x9C]) >> 5U) & 1U) == 1U)
+      {
+        fast = 1;
+      }
+      else
+        if ((gBattleState[0x57] >= 2) && (padFlags & 0x100))
+      {
+        fast = 1;
+      }
+      else
+      {
+        fast = 0;
+      }
+      if (fast)
+      {
+        obj = *((void **) (((s8 *) self) + 0x30));
+        count = 0x10;
+        if (fn_8004C0F0(obj) != 0)
         {
-            void *u = M2C_FIELD(self, void **, 0x30);
-            f32 z0 = lbl_8036ACEC;
-            M2C_FIELD(u, f32 *, 0x10) = z0;
-            M2C_FIELD(u, f32 *, 0x14) = z0;
-            M2C_FIELD(u, f32 *, 0x18) = z0;
+          *((void **) (((s8 *) key1b) + 0x30)) = (*((void **) (((s8 *) key1a) + 0x30)) = obj);
+          GfxEnt_ForEachKey(base + 0, MuFade_UnlinkSame, key1a);
+          GfxEnt_ForEachKey(base + 0x20, MuFade_UnlinkSame, key1b);
+          lvl = *((u8 *) (((s8 *) fn_800508C4(obj)) + 9));
+          if ((lvl - 1) > (0x14 - 1))
+          {
+            if (lvl > 0x28)
+            {
+              count <<= 1;
+            }
+            else
+            {
+              count = (s32) (((f32) count) + Math_Lerp(lbl_8036ACEC, lbl_8036ACF4, lbl_8036ACF0, (f32) (lvl - 0x14)));
+            }
+          }
+          if ((count == 0) || (fn_80060440(((u8 *) obj) + 0x1C) >= 4))
+          {
+            fn_8004FE98(obj, 0);
+          }
+          else
+          {
+            proc = Process_CreateEx(base + 0, 0);
+            *((void **) (((s8 *) proc) + 0x30)) = obj;
+            *((void **) (((s8 *) proc) + 0x34)) = ((u8 *) obj) + 0x1C;
+            new_var = ((s8 *) proc) + 0x38;
+            *((s32 *) new_var) = 0;
+            *((s32 *) (((s8 *) proc) + 0x3C)) = count;
+            *((s32 *) (((s8 *) proc) + 0x40)) = 0;
+            fn_800506E0((0, *((void **) (((s8 *) proc) + 0x30))), 0);
+            end = fn_800639B4();
+            model = *((void **) (((s8 *) proc) + 0x34));
+            frame = 0;
+            old = *((void **) (((s8 *) model) + 0x44));
+            if (old)
+            {
+              start = (f32) (*((s32 *) (((s8 *) old) + 0x14)));
+              frame = (s32) Math_Lerp((f32) (*((s32 *) (((s8 *) end) + 0x14))), (f32) (*((s32 *) (((s8 *) end) + 0x18))), ((f32) (*((s32 *) (((s8 *) old) + 0x18)))) - start, (*((f32 *) (((s8 *) model) + 0x58))) - start);
+            }
+            fn_8005FC74(*((void **) (((s8 *) proc) + 0x34)), end, 1);
+            fn_8005FEE8(*((void **) (((s8 *) proc) + 0x34)), (f32) frame);
+            fn_8004FE90(*((void **) (((s8 *) proc) + 0x30)), (u8) (*((s32 *) new_var)));
+          }
         }
-        Process_Goto(self, 0);
-        return;
+      }
+      else
+      {
+        obj = *((void **) (((s8 *) self) + 0x30));
+        count = 0x10;
+        if (fn_8004C0F0(obj))
+        {
+          *((void **) (((s8 *) key2a) + 0x30)) = obj;
+          GfxEnt_ForEachKey(base + 0, MuFade_UnlinkSame, key2a);
+          *((void **) (((s8 *) key2b) + 0x30)) = obj;
+          GfxEnt_ForEachKey(base + 0x20, MuFade_UnlinkSame, key2b);
+          lvl = *((u8 *) (((s8 *) fn_800508C4(obj)) + 9));
+          if (lvl > 0x14)
+          {
+            if (lvl > 0x28)
+            {
+              count <<= 1;
+            }
+            else
+            {
+              count = (s32) (((f32) count) + Math_Lerp(lbl_8036ACEC, lbl_8036ACF4, lbl_8036ACF0, (f32) (lvl - 0x14)));
+            }
+          }
+          if ((count == (1 * 0)) || (fn_80060440(((u8 *) obj) + 0x1C) >= 4))
+          {
+            fn_8004FE98(obj, 0);
+          }
+          else
+          {
+            proc = Process_CreateEx(base + 0, 0);
+            *((void **) (((s8 *) proc) + 0x30)) = obj;
+            *((void **) (((s8 *) proc) + 0x34)) = ((u8 *) obj) + 0x1C;
+            *((s32 *) (((s8 *) proc) + 0x38)) = 0;
+            *((s32 *) (((s8 *) proc) + 0x3C)) = count;
+            *((s32 *) (((s8 *) proc) + 0x40)) = 0;
+            fn_800506E0(*((void **) (((s8 *) proc) + 0x30)), 0);
+            end = fn_800639B4();
+            model = *((void **) (((s8 *) proc) + 0x34));
+            frame = 0;
+            old = *((void **) (((s8 *) model) + 0x44));
+            if (old)
+            {
+              start = (f32) (*((s32 *) (((s8 *) old) + 0x14)));
+              frame = (s32) Math_Lerp((f32) (*((s32 *) (((s8 *) end) + 0x14))), (f32) (*((s32 *) (((s8 *) end) + 0x18))), ((f32) (*((s32 *) (((s8 *) old) + 0x18)))) - start, (*((f32 *) (((s8 *) model) + 0x58))) - start);
+            }
+            fn_8005FC74(*((void **) (((s8 *) proc) + 0x34)), end, 1);
+            fn_8005FEE8(*((void **) (((s8 *) proc) + 0x34)), (f32) frame);
+            fn_8004FE90(*((void **) (((s8 *) proc) + 0x30)), (u8) (*((s32 *) (((s8 *) proc) + 0x38))));
+          }
+        }
+      }
+      {
+        void *u = *((void **) (((s8 *) self) + 0x30));
+        f32 z0 = lbl_8036ACEC;
+        *((f32 *) (((s8 *) u) + 0x10)) = z0;
+        *((f32 *) (((s8 *) u) + 0x14)) = z0;
+        *((f32 *) (((s8 *) u) + 0x18)) = z0;
+      }
+      Process_Goto(self, 0);
+      return;
     }
+
     case 1:
-        M2C_FIELD(self, u8 *, 0x42) = M2C_FIELD(self, u8 *, 0x40) - 1;
-        M2C_FIELD(self, u8 *, 0x43) = M2C_FIELD(self, u8 *, 0x41);
-        break;
+      *((u8 *) (((s8 *) self) + 0x42)) = (*((u8 *) (((s8 *) self) + 0x40))) - 1;
+      *((u8 *) (((s8 *) self) + 0x43)) = *((u8 *) (((s8 *) self) + 0x41));
+      break;
+
     case 2:
-        M2C_FIELD(self, u8 *, 0x42) = M2C_FIELD(self, u8 *, 0x40) + 1;
-        M2C_FIELD(self, u8 *, 0x43) = M2C_FIELD(self, u8 *, 0x41);
-        break;
+      *((u8 *) (((s8 *) self) + 0x42)) = (*((u8 *) (((s8 *) self) + 0x40))) + 1;
+      *((u8 *) (((s8 *) self) + 0x43)) = *((u8 *) (((s8 *) self) + 0x41));
+      break;
+
     case 4:
-        M2C_FIELD(self, u8 *, 0x42) = M2C_FIELD(self, u8 *, 0x40);
-        M2C_FIELD(self, u8 *, 0x43) = M2C_FIELD(self, u8 *, 0x41) + 1;
-        break;
+      *((u8 *) (((s8 *) self) + 0x42)) = *((u8 *) (((s8 *) self) + 0x40));
+      *((u8 *) (((s8 *) self) + 0x43)) = (*((u8 *) (((s8 *) self) + 0x41))) + 1;
+      break;
+
     case 8:
-        M2C_FIELD(self, u8 *, 0x42) = M2C_FIELD(self, u8 *, 0x40);
-        M2C_FIELD(self, u8 *, 0x43) = M2C_FIELD(self, u8 *, 0x41) - 1;
-        break;
-    case 0: case 3: case 5: case 6: case 7: case 9:
-    case 10: case 11: case 12: case 13: case 14: case 15:
-        break;
-    }
+      *((u8 *) (((s8 *) self) + 0x42)) = *((u8 *) (((s8 *) self) + 0x40));
+      *((u8 *) (((s8 *) self) + 0x43)) = (*((u8 *) (((s8 *) self) + 0x41))) - 1;
+      break;
 
-    x = (s8)M2C_FIELD(self, u8 *, 0x42);
-    y = (s8)M2C_FIELD(self, u8 *, 0x43);
-    ox = (s8)M2C_FIELD(self, u8 *, 0x40);
-    oy = (s8)M2C_FIELD(self, u8 *, 0x41);
-    yShift = y << 6;
+    case 0:
+
+    case 3:
+
+    case 5:
+
+    case 6:
+
+    case 7:
+
+    case 9:
+
+    case 10:
+
+    case 11:
+
+    case 12:
+
+    case 13:
+
+    case 14:
+
+    case 15:
+      break;
+
+  }
+
+  x = (s8) (*((u8 *) (((s8 *) self) + 0x42)));
+  y = (s8) (*((u8 *) (((s8 *) self) + 0x43)));
+  ox = (s8) (*((u8 *) (((s8 *) self) + 0x40)));
+  yShift = *((u8 *) (((s8 *) self) + 0x41));
+  oy = (s8) yShift;
+  new_var2 = gHalf;
+  yShift = y << 6;
+  {
+    u8 mapId = ((gBattleMap + x) + yShift)[0xD];
+    bump = (*((u8 **) (((s8 *) self) + 0x54)))[(*((u8 *) (((s8 *) self) + 0x58))) + 1];
+    if (mapId != 0)
     {
-        u8 mapId = (gBattleMap + x + yShift)[0xD];
-        bump = M2C_FIELD(self, u8 **, 0x54)[M2C_FIELD(self, u8 *, 0x58) + 1];
-        if (mapId != 0)
-            unit = gUnits + (mapId - 1) * 0x280;
-        else
-            unit = 0;
+      unit = gUnits + ((mapId - 1) * 0x280);
     }
-
-    if (!(M2C_FIELD(self, u16 *, 0x52) & 0x200) && unit != 0 && unit != M2C_FIELD(self, void **, 0x30) && fn_8004C00C(unit) == 0) {
-        u8 fast;
-        u32 padFlags = M2C_FIELD(gPadInput, u32 *, 4);
-        void *proc;
-        s32 bit80 = M2C_FIELD(self, u16 *, 0x52) & 0x80;
-        if (bit80)
-            fast = 0;
-        else if ((((u32)gBattleState[0x9C] >> 5U) & 1U) == 1U)
-            fast = 1;
-        else if (gBattleState[0x57] >= 2 && (padFlags & 0x100))
-            fast = 1;
-        else
-            fast = 0;
-        if (bit80 != 0) {
-            void *parent = M2C_FIELD(self, void **, 0x18);
-            if (!(M2C_FIELD(unit, u32 *, 0x1A0) & 0x10000DC)) {
-                proc = Process_CreateEx(base + 0x184, parent);
-                M2C_FIELD(proc, void **, 0x30) = unit;
-                M2C_FIELD(proc, s32 *, 0x38) = dir;
-                M2C_FIELD(proc, s32 *, 0x3C) = bump;
-                M2C_FIELD(proc, u8 *, 0x64) = fast;
-            }
-        } else if (!(M2C_FIELD(unit, u32 *, 0x1A0) & 0x10000DC)) {
-            proc = Process_CreateEx(base + 0x184, 0);
-            M2C_FIELD(proc, void **, 0x30) = unit;
-            M2C_FIELD(proc, s32 *, 0x38) = dir;
-            M2C_FIELD(proc, s32 *, 0x3C) = bump;
-            M2C_FIELD(proc, u8 *, 0x64) = fast;
-        }
+    else
+    {
+      unit = 0;
     }
-
-    if (M2C_FIELD(self, u16 *, 0x52) & 0x8000) {
-        {
-            u8 *p = (u8 *)M2C_FIELD(self, void **, 0x6C) + M2C_FIELD(self, u8 *, 0x58) * 0xC;
-            M2C_FIELD(self, f32 *, 0x44) = *(f32 *)(p + 4);
-        }
-        {
-            u8 *p = (u8 *)M2C_FIELD(self, void **, 0x6C) + M2C_FIELD(self, u8 *, 0x58) * 0xC;
-            M2C_FIELD(self, f32 *, 0x48) = *(f32 *)(p + 0x10);
-        }
-    } else {
-        f32 h0;
-        f32 mapX;
-        void *obj;
-        obj = M2C_FIELD(self, void **, 0x30);
-        h0 = M2C_FIELD(obj, f32 *, 0xC);
-        mapX = gHalf + (f32)x;
-        M2C_FIELD(self, f32 *, 0x44) = h0;
-        M2C_FIELD(self, f32 *, 0x48) = Map_SampleHeightRaw(gBattleMap, mapX, gHalf + (f32)y);
+  }
+  if ((((!((*((u16 *) (((s8 *) self) + 0x52))) & 0x200)) && (unit != 0)) && (unit != (*((void **) (((s8 *) self) + 0x30))))) && (fn_8004C00C(unit) == 0))
+  {
+    u8 fast;
+    u32 padFlags = *((u32 *) (((s8 *) gPadInput) + 4));
+    void *proc;
+    s32 bit80 = (*((u16 *) (((s8 *) self) + 0x52))) & 0x80;
+    if (bit80)
+    {
+      fast = 0;
     }
-
-    fn_8012B3C0(x, y, 0);
-    M2C_FIELD(self, u8 *, 0x50) = 0xFF;
-    M2C_FIELD(self, u8 *, 0x51) = 0xFF;
-    switch (M2C_FIELD(self, u16 *, 0x52) & 0x30) {
+    else
+      if (((((u32) gBattleState[0x9C]) >> 5U) & 1U) == 1U)
+    {
+      fast = 1;
+    }
+    else
+      if ((gBattleState[0x57] >= 2) && (padFlags & 0x100))
+    {
+      fast = 1;
+    }
+    else
+    {
+      fast = 0;
+    }
+    if (bit80 != 0)
+    {
+      void *parent = *((void **) (((s8 *) self) + 0x18));
+      if (!((*((u32 *) (((s8 *) unit) + 0x1A0))) & 0x10000DC))
+      {
+        proc = Process_CreateEx(base + 0x184, parent);
+        *((void **) (((s8 *) proc) + 0x30)) = unit;
+        *((s32 *) (((s8 *) proc) + 0x38)) = dir;
+        *((s32 *) (((s8 *) proc) + 0x3C)) = bump;
+        *((u8 *) (((s8 *) proc) + 0x64)) = fast;
+      }
+    }
+    else
+      if (!((*((u32 *) (((s8 *) unit) + 0x1A0))) & 0x10000DC))
+    {
+      proc = Process_CreateEx(base + 0x184, 0);
+      *((void **) (((s8 *) proc) + 0x30)) = unit;
+      *((s32 *) (((s8 *) proc) + 0x38)) = dir;
+      *((s32 *) (((s8 *) proc) + 0x3C)) = bump;
+      *((u8 *) (((s8 *) proc) + 0x64)) = fast;
+    }
+  }
+  if ((*((u16 *) (((s8 *) self) + 0x52))) & 0x8000)
+  {
+    {
+      u8 *p = ((u8 *) (*((void **) (((s8 *) self) + 0x6C)))) + ((*((u8 *) (((s8 *) self) + 0x58))) * 0xC);
+      *((f32 *) (((s8 *) self) + 0x44)) = *((f32 *) (p + 4));
+    }
+    {
+      u8 *p = ((u8 *) (*((void **) (((s8 *) self) + 0x6C)))) + ((*((u8 *) (((s8 *) self) + 0x58))) * 0xC);
+      *((f32 *) (((s8 *) self) + 0x48)) = *((f32 *) (p + 0x10));
+    }
+  }
+  else
+  {
+    f32 h0;
+    f32 mapX;
+    void *obj;
+    obj = *((void **) (((s8 *) self) + 0x30));
+    h0 = *((f32 *) (((s8 *) obj) + 0xC));
+    mapX = gHalf + ((f32) x);
+    *((f32 *) (((s8 *) self) + 0x44)) = h0;
+    *((f32 *) (((s8 *) self) + 0x48)) = Map_SampleHeightRaw(gBattleMap, mapX, new_var2 + ((f32) y));
+  }
+  fn_8012B3C0(x, y, 0);
+  *((u8 *) (((s8 *) self) + 0x50)) = 0xFF;
+  *((u8 *) (((s8 *) self) + 0x51)) = 0xFF;
+  switch ((*((u16 *) (((s8 *) self) + 0x52))) & 0x30)
+  {
     case 0x10:
-        if (M2C_FIELD(self, u8 *, 0x58) == 0)
-            M2C_FIELD(self, u8 *, 0x50) = 0;
-        break;
+      if ((*((u8 *) (((s8 *) self) + 0x58))) == 0)
+    {
+      *((u8 *) (((s8 *) self) + 0x50)) = 0;
+    }
+      break;
+
     case 0x20:
-        if ((s32)M2C_FIELD(self, u8 *, 0x58) == (s32)M2C_FIELD(self, u8 *, 0x59) - 1)
-            M2C_FIELD(self, u8 *, 0x51) = 0;
+      if (((s32) (*((u8 *) (((s8 *) self) + 0x58)))) == (((s32) (*((u8 *) (((s8 *) self) + 0x59)))) - 1))
+    {
+      *((u8 *) (((s8 *) self) + 0x51)) = 0;
+    }
+      break;
+
+  }
+
+  {
+    u8 flag = 1;
+    u32 mode = (u8) (gMapBlendMode - 1);
+    u32 test = (((u32) flag) | (~((u8) (gMapBlendMode - 1)))) - ((((u32) flag) - mode) >> 1);
+    if ((test >> 31) == 0)
+    {
+      flag = 0;
+    }
+    if (flag)
+    {
+      void *obj;
+      obj = *((void **) (((s8 *) self) + 0x30));
+      if ((*((u8 **) (((s8 *) obj) + 0x190)))[8] == 1)
+      {
+        u8 *mapTile = gBattleMap + 0x200D;
+        if (mapTile[ox + (oy << 6)] == 0)
+        {
+          *((u8 *) (((s8 *) self) + 0x50)) = 0;
+        }
+        if (mapTile[x + yShift] == 0)
+        {
+          *((u8 *) (((s8 *) self) + 0x51)) = 0;
+        }
+      }
+    }
+  }
+  {
+    u8 fast;
+    u32 padFlags;
+    frames = (s32) (*((f32 *) (((s8 *) self) + 0x38)));
+    padFlags = *((u32 *) (((s8 *) gPadInput) + 4));
+    if ((*((u16 *) (((s8 *) self) + 0x52))) & 0x80)
+    {
+      fast = 0;
+    }
+    else
+      if ((((((u32) gBattleState[0x9C]) >> 4) >> 1) & 1U) == 1U)
+    {
+      fast = 1;
+    }
+    else
+      if ((gBattleState[0x57] >= 2) && (padFlags & 0x100))
+    {
+      fast = 1;
+    }
+    else
+    {
+      fast = 0;
+    }
+    if (fast)
+    {
+      frames = frames / 2;
+    }
+  }
+  {
+    s16 angle;
+    f32 degrees;
+    f32 scale;
+    void *obj;
+    void *proc;
+    obj = *((void **) (((s8 *) self) + 0x30));
+    switch (dir & 0xFF)
+    {
+      case 4:
+        angle = 0;
         break;
+
+      case 6:
+        angle = 0x2D;
+        break;
+
+      case 2:
+        angle = 0x5A;
+        break;
+
+      case 10:
+        angle = 0x87;
+        break;
+
+      case 8:
+        angle = 0xB4;
+        break;
+
+      case 9:
+        angle = 0xE1;
+        break;
+
+      case 1:
+        angle = 0x10E;
+        break;
+
+      case 5:
+        angle = 0x13B;
+        break;
+
+      default:
+        angle = 0;
+        break;
+
     }
 
+    degrees = (f32) angle;
+    *((void **) (((s8 *) keyAng) + 0x30)) = obj;
+    GfxEnt_ForEachKey(base + 0x78, MuFade_UnlinkSame, keyAng);
+    scale = lbl_8036ACE8;
+    if (degrees != (((f32) (*((s16 *) (((s8 *) obj) + 0x15C)))) / scale))
     {
-        u8 flag = 1;
-        u32 mode = (u8)(gMapBlendMode - 1);
-        u32 test = ((u32)flag | ~mode) - (((u32)flag - mode) >> 1);
-        if ((test >> 31) == 0)
-            flag = 0;
-        if (flag) {
-            void *obj;
-            obj = M2C_FIELD(self, void **, 0x30);
-            if (M2C_FIELD(obj, u8 **, 0x190)[8] == 1) {
-                u8 *mapTile = gBattleMap + 0x200D;
-                if (mapTile[ox + (oy << 6)] == 0)
-                    M2C_FIELD(self, u8 *, 0x50) = 0;
-                if (mapTile[x + yShift] == 0)
-                    M2C_FIELD(self, u8 *, 0x51) = 0;
-            }
-        }
+      if (frames <= 0)
+      {
+        *((s16 *) (((s8 *) obj) + 0x15C)) = (s16) ((s32) (scale * degrees));
+      }
+      else
+      {
+        proc = Process_CreateEx(base + 0x78, 0);
+        *((void **) (((s8 *) proc) + 0x30)) = obj;
+        *((f32 *) (((s8 *) proc) + 0x34)) = degrees;
+        *((s32 *) (((s8 *) proc) + 0x38)) = frames;
+      }
     }
-
-    {
-        u8 fast;
-        u32 padFlags;
-        frames = (s32)M2C_FIELD(self, f32 *, 0x38);
-        padFlags = M2C_FIELD(gPadInput, u32 *, 4);
-        if (M2C_FIELD(self, u16 *, 0x52) & 0x80)
-            fast = 0;
-        else if ((((u32)gBattleState[0x9C] >> 5U) & 1U) == 1U)
-            fast = 1;
-        else if (gBattleState[0x57] >= 2 && (padFlags & 0x100))
-            fast = 1;
-        else
-            fast = 0;
-        if (fast)
-            frames = frames / 2;
-    }
-
-    {
-        s16 angle;
-        f32 degrees;
-        f32 scale;
-        void *obj;
-        void *proc;
-        obj = M2C_FIELD(self, void **, 0x30);
-        switch (dir & 0xFF) {
-        case 4: angle = 0; break;
-        case 6: angle = 0x2D; break;
-        case 2: angle = 0x5A; break;
-        case 10: angle = 0x87; break;
-        case 8: angle = 0xB4; break;
-        case 9: angle = 0xE1; break;
-        case 1: angle = 0x10E; break;
-        case 5: angle = 0x13B; break;
-        default: angle = 0; break;
-        }
-        degrees = (f32)angle;
-        M2C_FIELD(keyAng, void **, 0x30) = obj;
-        GfxEnt_ForEachKey(base + 0x78, MuFade_UnlinkSame, keyAng);
-        scale = lbl_8036ACE8;
-        if (degrees != (f32)M2C_FIELD(obj, s16 *, 0x15C) / scale) {
-            if (frames <= 0) {
-                M2C_FIELD(obj, s16 *, 0x15C) = (s16)(s32)(scale * degrees);
-            } else {
-                proc = Process_CreateEx(base + 0x78, 0);
-                M2C_FIELD(proc, void **, 0x30) = obj;
-                M2C_FIELD(proc, f32 *, 0x34) = degrees;
-                M2C_FIELD(proc, s32 *, 0x38) = frames;
-            }
-        }
-    }
+  }
 }
 #pragma global_optimizer reset
 #pragma dont_inline reset
@@ -5288,9 +5434,7 @@ static inline void Ui_DrawStatusPanelTextureAt(u8 *self, u16 index, f32 x, f32 y
     }
 }
 
-#pragma push
 #pragma cplusplus on
-#pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 extern "C" void fn_8018DE24(void *arg0) {
@@ -5484,8 +5628,6 @@ extern "C" void fn_8018DE24(void *arg0) {
         }
     }
 }
-#pragma pop
-#pragma cplusplus on
 extern "C" void fn_8018E98C(void *arg0, s32 arg1) {
     struct Obj {
         virtual void v0() = 0;
@@ -9821,11 +9963,7 @@ void fn_80195170(void *arg0, s8 arg1) {
 
 #pragma opt_common_subs off
 void fn_80195178(void *arg0) {
-    struct Vec3_s {
-        f32 x;
-        f32 y;
-        f32 z;
-    };
+    struct Vec3_s { f32 x; f32 y; f32 z; };
     f32 Math_Hermite(f32, f32, f32, f32, f32);
     f32 Math_Lerp(f32, f32, f32, f32);
     f32 Math_EaseOutPow(s32, f32, f32, f32, f32);
@@ -9840,19 +9978,14 @@ void fn_80195178(void *arg0) {
     extern const f32 lbl_8036AE58;
     extern const f32 lbl_8036AE5C;
 
-    struct Vec3_s sp30;
-    struct Vec3_s sp24;
-    struct Vec3_s sp18;
-    struct Vec3_s spC;
+    struct Vec3_s sp30, sp24, sp18, spC;
     u32 sp8;
-    void *self;
     u8 *p;
     f32 *p0, *p2, *p3;
     f32 *dst;
-    f32 *pos;
     f32 *nrm;
     f32 *a, *b;
-    f32 *curpt;
+    u8 *curpt;
     s32 i, j, k;
     s32 n;
     s32 cur, prev;
@@ -9860,6 +9993,7 @@ void fn_80195178(void *arg0) {
     f32 t2;
     f32 frac;
     f32 w;
+    void *self;
 
     self = arg0;
     *(s16 *)((u8 *)arg0 + 0xA) = 0;
@@ -9883,28 +10017,17 @@ void fn_80195178(void *arg0) {
             *((u8 *)self + 3) = ((u8 *)&sp8)[3];
         }
     }
-
-    if (*(u8 *)((u8 *)self + 8) < 2) {
-        return;
-    }
-    if (*(f32 *)((u8 *)self + 0x14) >= *(f32 *)((u8 *)self + 0x18)) {
-        return;
-    }
-
+    if (*(u8 *)((u8 *)self + 8) < 2) return;
+    if (*(f32 *)((u8 *)self + 0x14) >= *(f32 *)((u8 *)self + 0x18)) return;
     *(f32 *)((u8 *)self + 0x1C) = *(f32 *)((u8 *)self + 0x1C) + lbl_8036AE54;
     t = *(f32 *)((u8 *)self + 0x18) - *(f32 *)((u8 *)self + 0x14);
-    if (*(f32 *)((u8 *)self + 0x1C) > t) {
-        *(f32 *)((u8 *)self + 0x1C) = t;
-    }
+    if (*(f32 *)((u8 *)self + 0x1C) > t) *(f32 *)((u8 *)self + 0x1C) = t;
     {
         f32 a14 = *(f32 *)((u8 *)self + 0x14);
         f32 a18 = *(f32 *)((u8 *)self + 0x18);
         *(f32 *)((u8 *)self + 0x10) = Math_EaseOutPow(2, a14, a18, a18 - a14, *(f32 *)((u8 *)self + 0x1C));
     }
-    if (*(f32 *)((u8 *)self + 0x10) > *(f32 *)((u8 *)self + 0x18)) {
-        *(f32 *)((u8 *)self + 0x10) = *(f32 *)((u8 *)self + 0x18);
-    }
-
+    if (*(f32 *)((u8 *)self + 0x10) > *(f32 *)((u8 *)self + 0x18)) *(f32 *)((u8 *)self + 0x10) = *(f32 *)((u8 *)self + 0x18);
     n = *(u8 *)((u8 *)self + 8);
     w = *(f32 *)((u8 *)self + 0x10);
     if ((u32)n < 2) {
@@ -9912,9 +10035,7 @@ void fn_80195178(void *arg0) {
     } else {
         p = (u8 *)self;
         for (k = 0; k < n; k++) {
-            if ((f32)*(s32 *)(p + 0x20) >= w) {
-                break;
-            }
+            if ((f32)*(s32 *)(p + 0x20) >= w) break;
             p += 4;
         }
         if (k == 0) {
@@ -9923,58 +10044,47 @@ void fn_80195178(void *arg0) {
             p = (u8 *)self + k * 4;
             cur = *(s32 *)(p + 0x20);
             prev = *(s32 *)(p + 0x1C);
-            if (cur == prev) {
-                t = (f32)(k - 1);
-            } else {
-                t = Math_Lerp((f32)(k - 1), (f32)k, (f32)(cur - prev), w - (f32)prev);
-            }
+            if (cur == prev) t = (f32)(k - 1);
+            else t = Math_Lerp((f32)(k - 1), (f32)k, (f32)(cur - prev), w - (f32)prev);
         }
     }
     *(f32 *)((u8 *)self + 0xC) = t;
-
     *(f32 *)((u8 *)self + 0x220) = *(f32 *)((u8 *)self + 0xA0);
     *(f32 *)((u8 *)self + 0x224) = *(f32 *)((u8 *)self + 0xA4);
     *(f32 *)((u8 *)self + 0x228) = *(f32 *)((u8 *)self + 0xA8);
     dst = (f32 *)((u8 *)self + 0x22C);
-    curpt = (f32 *)self;
+    curpt = (u8 *)self;
     for (i = 0; i < *(u8 *)((u8 *)self + 8) - 1; i++) {
-        if (i == 0) {
-            p0 = (f32 *)((u8 *)self + 0xA0);
-        } else {
-            p0 = (f32 *)((u8 *)self + 0xA0 + (i - 1) * 0xC);
-        }
+        if (i == 0) p0 = (f32 *)((u8 *)self + 0xA0);
+        else p0 = (f32 *)((u8 *)self + 0xA0 + (i - 1) * 0xC);
         p2 = (f32 *)((u8 *)self + 0xA0 + (i + 1) * 0xC);
-        if (i == *(u8 *)((u8 *)self + 8) - 2) {
-            p3 = (f32 *)((u8 *)self + 0xA0 + (*(u8 *)((u8 *)self + 8) - 1) * 0xC);
-        } else {
-            p3 = (f32 *)((u8 *)self + 0xA0 + (i + 2) * 0xC);
-        }
+        if (i == *(u8 *)((u8 *)self + 8) - 2) p3 = (f32 *)((u8 *)self + 0xA0 + (*(u8 *)((u8 *)self + 8) - 1) * 0xC);
+        else p3 = (f32 *)((u8 *)self + 0xA0 + (i + 2) * 0xC);
         for (j = 1; j <= 0x10; j++) {
             t2 = (f32)j * lbl_8036AE58;
-            dst[0] = Math_Hermite(p0[0], curpt[0xA0 / 4], p2[0], p3[0], t2);
-            dst[1] = Math_Hermite(p0[1], curpt[0xA4 / 4], p2[1], p3[1], t2);
-            dst[2] = Math_Hermite(p0[2], curpt[0xA8 / 4], p2[2], p3[2], t2);
+            dst[0] = Math_Hermite(p0[0], *(f32 *)(curpt + 0xA0), p2[0], p3[0], t2);
+            dst[1] = Math_Hermite(p0[1], *(f32 *)(curpt + 0xA4), p2[1], p3[1], t2);
+            dst[2] = Math_Hermite(p0[2], *(f32 *)(curpt + 0xA8), p2[2], p3[2], t2);
             dst += 3;
         }
-        curpt = (f32 *)((u8 *)curpt + 0xC);
+        curpt += 0xC;
     }
     dst[0] = dst[-3] + (dst[-3] - dst[-6]);
     dst[1] = dst[-2] + (dst[-2] - dst[-5]);
     dst[2] = dst[-1] + (dst[-1] - dst[-4]);
     *(s16 *)((u8 *)self + 0xA) = (s16)((*(u8 *)((u8 *)self + 8) - 1) * 0x10 + 1);
-
-    pos = (f32 *)((u8 *)self + 0x220);
+    p0 = (f32 *)((u8 *)self + 0x220);
     nrm = (f32 *)((u8 *)self + 0x1A38);
     for (i = 0; i < *(s16 *)((u8 *)self + 0xA); i++) {
         sp18 = lbl_8027A580;
-        sp18.x = -(pos[4] - pos[1]);
-        sp18.y = pos[3] - pos[0];
+        sp18.x = -(p0[4] - p0[1]);
+        sp18.y = p0[3] - p0[0];
         sp30 = sp18;
         fn_802031E8(&sp30, &sp30);
         if (i > 0) {
             spC = lbl_8027A58C;
-            spC.x = pos[-2] - pos[1];
-            spC.y = -(pos[-3] - pos[0]);
+            spC.x = p0[-2] - p0[1];
+            spC.y = -(p0[-3] - p0[0]);
             sp24 = spC;
             fn_802031E8(&sp24, &sp24);
             sp30.x = (sp30.x + sp24.x) * lbl_8036AE5C;
@@ -9983,20 +10093,14 @@ void fn_80195178(void *arg0) {
         nrm[0] = sp30.x;
         nrm[1] = sp30.y;
         nrm[2] = sp30.z;
-        pos += 3;
+        p0 += 3;
         nrm += 3;
     }
-
-    frac = lbl_8036AE54 + Math_Lerp(
-        lbl_8036AE50,
-        (f32)(*(s16 *)((u8 *)self + 0xA) - 1),
-        (f32)(*(u8 *)((u8 *)self + 8) - 1),
-        *(f32 *)((u8 *)self + 0xC));
+    frac = lbl_8036AE54 + Math_Lerp(lbl_8036AE50, (f32)(*(s16 *)((u8 *)self + 0xA) - 1), (f32)(*(u8 *)((u8 *)self + 8) - 1), *(f32 *)((u8 *)self + 0xC));
     if ((f32)*(s16 *)((u8 *)self + 0xA) > frac) {
         k = (s32)frac;
-        if (lbl_8036AE50 == frac - (f32)k) {
-            *(s16 *)((u8 *)self + 0xA) = (s16)k;
-        } else {
+        if (lbl_8036AE50 == frac - (f32)k) *(s16 *)((u8 *)self + 0xA) = (s16)k;
+        else {
             *(s16 *)((u8 *)self + 0xA) = (s16)(k + 1);
             t2 = frac - (f32)k;
             a = (f32 *)((u8 *)self + 0x220 + (*(s16 *)((u8 *)self + 0xA) - 2) * 0xC);
@@ -10011,7 +10115,6 @@ void fn_80195178(void *arg0) {
             b[2] = Math_Lerp(a[2], b[2], lbl_8036AE54, t2);
         }
     }
-
     if (*(u8 *)((u8 *)self + 4) != 0) {
         if (!(*(f32 *)((u8 *)self + 0x10) >= *(f32 *)((u8 *)self + 0x18))) {
             b = (f32 *)((u8 *)self + 0x220 + (*(s16 *)((u8 *)self + 0xA) - 1) * 0xC);
@@ -10091,207 +10194,273 @@ void fn_801958C8(void *arg0, s32 arg1, void *arg2) {
 }
 
 #pragma use_lmw_stmw on
-void fn_801959FC(u8 *self) {
-    f32 Math_Lerp(f32, f32, f32, f32);
-    void *Camera_GetViewMtx(void);
-    u32 fn_8006D948(void *);
-    void PSMTXConcat(void *, void *, void *);
-    void PSMTXTrans(void *, f32, f32, f32);
-    void GXSetVtxDesc(s32, s32);
-    void GXClearVtxDesc(void);
-    void GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
-    void GXSetNumChans(s32);
-    void GXBegin(s32, s32, s32);
-    void fn_8022100C(s32);
-    void GXSetChanMatColor(s32, void *);
-    void GXSetCullMode(s32);
-    void GXSetBlendMode(s32, s32, s32, s32, s32, s32, s32);
-    void GXSetNumTexGens(s32, s32);
-    void GXSetTevOrder(s32, s32, s32, s32);
-    void GXSetNumTevStages(s32);
-    void GXLoadPosMtxImm(void *, s32);
-    void GXSetCurrentMtx(s32);
-    extern u8 lbl_8027A598[];
-    extern u32 lbl_80368210;
-    extern s32 lbl_8036AE48;
-    extern f32 lbl_8036AE50;
-    extern f64 lbl_8036AE60;
-    extern f32 lbl_8036AE68;
-    extern f32 lbl_8036AE6C;
-    extern f32 lbl_8036AE70;
-    extern f32 lbl_8036AE74;
-    extern f32 lbl_8036AE78;
-    extern f64 lbl_8036AE80;
+void fn_801959FC(u8 *self)
+{
+  f32 Math_Lerp(f32, f32, f32, f32);
+  void *Camera_GetViewMtx(void);
+  u32 fn_8006D948(void *);
+  void PSMTXConcat(void *, void *, void *);
+  void PSMTXTrans(void *, f32, f32, f32);
+  void GXSetVtxDesc(s32, s32);
+  void GXClearVtxDesc(void);
+  void GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
+  void GXSetNumChans(s32);
+  void GXBegin(s32, s32, s32);
+  void fn_8022100C(s32);
+  void GXSetChanMatColor(s32, void *);
+  void GXSetCullMode(s32);
+  void GXSetBlendMode(s32, s32, s32, s32, s32, s32, s32);
+  void GXSetNumTexGens(s32, s32);
+  void GXSetTevOrder(s32, s32, s32, s32);
+  void GXSetNumTevStages(s32);
+  void GXLoadPosMtxImm(void *, s32);
+  void GXSetCurrentMtx(s32);
+  extern u8 lbl_8027A598[];
+  extern u32 lbl_80368210;
+  extern s32 lbl_8036AE48;
+  extern f32 lbl_8036AE50;
+  extern f64 lbl_8036AE60;
+  extern f32 lbl_8036AE68;
+  extern f32 lbl_8036AE6C;
+  extern f32 lbl_8036AE70;
+  extern f32 lbl_8036AE74;
+  extern f32 lbl_8036AE78;
+  extern f64 lbl_8036AE80;
+  f32 mtx[3][4];
+  s32 color;
+  s32 r;
+  s32 g;
+  volatile f32 *fifo;
+  u8 alphaByte;
+  s32 i;
+  s32 alpha;
+  f32 *nrm;
+  f32 *pos;
+  void *view;
+  f32 f29;
+  u8 *tip;
+  f32 s;
+  f32 t;
+  if (self[8] == 0)
+  {
+    return;
+  }
+  if (lbl_8036AE50 == (*((f32 *) (self + 0xC))))
+  {
+    return;
+  }
+  if ((*((s16 *) (self + 0xA))) == 0)
+  {
+    return;
+  }
+  if (lbl_80368210 == 0)
+  {
+    lbl_80368210 = fn_8006D948(lbl_8027A598 + 0xE2);
+  }
+  fn_8022100C(0);
+  PSMTXTrans(mtx, lbl_8036AE50, lbl_8036AE50, lbl_8036AE68);
+  view = Camera_GetViewMtx();
+  PSMTXConcat(view, mtx, mtx);
+  GXLoadPosMtxImm(mtx, 0);
+  GXSetCurrentMtx(0);
+  color = lbl_8036AE48;
+  GXSetChanMatColor(4, &color);
+  GXSetBlendMode(4, 0, 1, 1, 0, 0, 2);
+  GXSetCullMode(1);
+  GXSetNumTevStages(1);
+  GXSetTevOrder(0, 0xFF, 0xFF, 4);
+  GXSetNumTexGens(0, 4);
+  GXSetNumChans(0);
+  GXClearVtxDesc();
+  GXSetVtxDesc(9, 1);
+  GXSetVtxDesc(0xB, 1);
+  GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+  GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+  pos = (f32 *) (self + 0x220);
+  alpha = self[3];
+  nrm = (f32 *) (self + 0x1A38);
+  if ((*((s16 *) (self + 6))) > 0)
+  {
+    alpha = (s32) ((((f32) ((s32) alpha)) * Math_Lerp(lbl_8036AE6C, lbl_8036AE50, lbl_8036AE70, (f32) (*((s16 *) (self + 6))))) / lbl_8036AE6C);
+  }
+  GXBegin(0x98, 0, ((*((s16 *) (self + 0xA))) << 1) & 0xFFFE);
+  alphaByte = (u8) alpha;
+  i = 0;
+  f29 = lbl_8036AE74;
+  fifo = (volatile f32 *) 0xCC008000;
+  while (i < (*((s16 *) (self + 0xA))))
+  {
+    s32 b;
+    f32 px;
+    f32 py;
+    f32 pz;
+    r = (s32) Math_Lerp((f32) ((u32) self[0]), lbl_8036AE6C, (f32) ((*((s16 *) (self + 0xA))) - 1), (f32) i);
+    g = (s32) Math_Lerp((f32) ((u32) self[1]), lbl_8036AE6C, (f32) ((*((s16 *) (self + 0xA))) - 1), (f32) i);
+    b = (s32) Math_Lerp((f32) ((u32) self[2]), lbl_8036AE6C, (f32) ((*((s16 *) (self + 0xA))) - 1), (f32) i);
+    i += 1;
+    px = (nrm[0] * f29) + pos[0];
+    py = (nrm[1] * f29) + pos[1];
+    pz = pos[2];
+    fifo[0] = px;
+    fifo[0] = py;
+    fifo[0] = pz;
+    ((volatile u8 *) fifo)[0] = r;
+    ((volatile u8 *) fifo)[0] = g;
+    ((volatile u8 *) fifo)[0] = b;
+    ((volatile u8 *) fifo)[0] = alphaByte;
+    px = pos[0] - (nrm[0] * f29);
+    py = pos[1] - (nrm[1] * f29);
+    pz = pos[2];
+    fifo[0] = px;
+    fifo[0] = py;
+    fifo[0] = pz;
+    ((volatile u8 *) fifo)[0] = r;
+    ((volatile u8 *) fifo)[0] = g;
+    ((volatile u8 *) fifo)[0] = b;
+    ((volatile u8 *) fifo)[0] = alphaByte;
+    nrm += 3;
+    pos += 3;
+  }
 
-    f32 mtx[3][4];
-    s32 color;
-    s32 r;
-    s32 g;
-    volatile f32 *fifo;
-    u8 alphaByte;
-    s32 i;
-    s32 alpha;
-    f32 *nrm;
-    f32 *pos;
-    void *view;
-    f32 f29;
-    u8 *tip;
-    f32 s;
-    f32 t;
-
-    if (self[8] == 0) return;
-    if (lbl_8036AE50 == *(f32 *)(self + 0xC)) return;
-    if (*(s16 *)(self + 0xA) == 0) return;
-
-    if (lbl_80368210 == 0) {
-        lbl_80368210 = fn_8006D948(lbl_8027A598 + 0xE2);
-    }
-    fn_8022100C(0);
-    PSMTXTrans(mtx, lbl_8036AE50, lbl_8036AE50, lbl_8036AE68);
-    view = Camera_GetViewMtx();
-    PSMTXConcat(view, mtx, mtx);
-    GXLoadPosMtxImm(mtx, 0);
-    GXSetCurrentMtx(0);
-    color = lbl_8036AE48;
-    GXSetChanMatColor(4, &color);
-    GXSetBlendMode(4, 0, 1, 1, 0, 0, 2);
-    GXSetCullMode(1);
-    GXSetNumTevStages(1);
-    GXSetTevOrder(0, 0xFF, 0xFF, 4);
-    GXSetNumTexGens(0, 4);
-    GXSetNumChans(0);
-    GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxDesc(0xB, 1);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
-
-    pos = (f32 *)(self + 0x220);
-    alpha = self[3];
-    nrm = (f32 *)(self + 0x1A38);
-    if (*(s16 *)(self + 6) > 0) {
-        alpha = (s32)(((f32)(s32)alpha * Math_Lerp(lbl_8036AE6C, lbl_8036AE50, lbl_8036AE70, (f32)*(s16 *)(self + 6))) / lbl_8036AE6C);
-    }
-    GXBegin(0x98, 0, (*(s16 *)(self + 0xA) << 1) & 0xFFFE);
-    alphaByte = (u8)alpha;
-    i = 0;
-    f29 = lbl_8036AE74;
-    fifo = (volatile f32 *)0xCC008000;
-    while (i < *(s16 *)(self + 0xA)) {
-        s32 b;
-        f32 px, py, pz;
-        r = (s32)Math_Lerp((f32)(u32)self[0], lbl_8036AE6C, (f32)(*(s16 *)(self + 0xA) - 1), (f32)i);
-        g = (s32)Math_Lerp((f32)(u32)self[1], lbl_8036AE6C, (f32)(*(s16 *)(self + 0xA) - 1), (f32)i);
-        b = (s32)Math_Lerp((f32)(u32)self[2], lbl_8036AE6C, (f32)(*(s16 *)(self + 0xA) - 1), (f32)i);
-        i += 1;
-        px = nrm[0] * f29 + pos[0];
-        py = nrm[1] * f29 + pos[1];
-        pz = pos[2];
-        fifo[0] = px; fifo[0] = py; fifo[0] = pz;
-        ((volatile u8 *)fifo)[0] = r;
-        ((volatile u8 *)fifo)[0] = g;
-        ((volatile u8 *)fifo)[0] = b;
-        ((volatile u8 *)fifo)[0] = alphaByte;
-        px = pos[0] - nrm[0] * f29;
-        py = pos[1] - nrm[1] * f29;
-        pz = pos[2];
-        fifo[0] = px; fifo[0] = py; fifo[0] = pz;
-        ((volatile u8 *)fifo)[0] = r;
-        ((volatile u8 *)fifo)[0] = g;
-        ((volatile u8 *)fifo)[0] = b;
-        ((volatile u8 *)fifo)[0] = alphaByte;
-        nrm += 3;
-        pos += 3;
-    }
-    tip = self + (*(s16 *)(self + 0xA) - 1) * 0xC;
-    GXBegin(0x90, 0, 9);
-    s = lbl_8036AE74;
-    {
-        volatile f32 *out = (volatile f32 *)0xCC008000;
-        f32 nx, ny, px, py, pz;
-        nx = *(f32 *)(tip + 0x1A38);
-        px = *(f32 *)(tip + 0x220);
-        ny = *(f32 *)(tip + 0x1A3C);
-        py = *(f32 *)(tip + 0x224);
-        px = nx * s + px;
-        pz = *(f32 *)(tip + 0x228);
-        py = ny * s + py;
-        t = lbl_8036AE78;
-        out[0] = px; out[0] = py; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-        nx = *(f32 *)(tip + 0x1A38);
-        px = *(f32 *)(tip + 0x220);
-        ny = *(f32 *)(tip + 0x1A3C);
-        py = *(f32 *)(tip + 0x224);
-        px = px - nx * s;
-        pz = *(f32 *)(tip + 0x228);
-        py = py - ny * s;
-        out[0] = px; out[0] = py; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-        ny = *(f32 *)(tip + 0x1A3C);
-        nx = *(f32 *)(tip + 0x1A38);
-        ny = ny * s;
-        px = *(f32 *)(tip + 0x220);
-        nx = nx * s;
-        py = *(f32 *)(tip + 0x224);
-        pz = *(f32 *)(tip + 0x228);
-        out[0] = t * ny + px; out[0] = py - t * nx; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-        nx = *(f32 *)(tip + 0x1A38);
-        px = *(f32 *)(tip + 0x220);
-        ny = *(f32 *)(tip + 0x1A3C);
-        py = *(f32 *)(tip + 0x224);
-        px = px - nx * s;
-        pz = *(f32 *)(tip + 0x228);
-        py = py - ny * s;
-        out[0] = px; out[0] = py; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-        nx = *(f32 *)(tip + 0x1A38);
-        ny = *(f32 *)(tip + 0x1A3C);
-        nx = nx * s;
-        px = *(f32 *)(tip + 0x220);
-        ny = ny * s;
-        py = *(f32 *)(tip + 0x224);
-        pz = *(f32 *)(tip + 0x228);
-        out[0] = px - t * nx; out[0] = py - t * ny; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-        ny = *(f32 *)(tip + 0x1A3C);
-        nx = *(f32 *)(tip + 0x1A38);
-        ny = ny * s;
-        px = *(f32 *)(tip + 0x220);
-        nx = nx * s;
-        py = *(f32 *)(tip + 0x224);
-        pz = *(f32 *)(tip + 0x228);
-        out[0] = t * ny + px; out[0] = py - t * nx; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-        nx = *(f32 *)(tip + 0x1A38);
-        px = *(f32 *)(tip + 0x220);
-        ny = *(f32 *)(tip + 0x1A3C);
-        py = *(f32 *)(tip + 0x224);
-        px = nx * s + px;
-        pz = *(f32 *)(tip + 0x228);
-        py = ny * s + py;
-        out[0] = px; out[0] = py; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-        ny = *(f32 *)(tip + 0x1A3C);
-        nx = *(f32 *)(tip + 0x1A38);
-        ny = ny * s;
-        px = *(f32 *)(tip + 0x220);
-        nx = nx * s;
-        py = *(f32 *)(tip + 0x224);
-        pz = *(f32 *)(tip + 0x228);
-        out[0] = t * ny + px; out[0] = py - t * nx; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-        nx = *(f32 *)(tip + 0x1A38);
-        ny = *(f32 *)(tip + 0x1A3C);
-        nx = nx * s;
-        px = *(f32 *)(tip + 0x220);
-        ny = ny * s;
-        py = *(f32 *)(tip + 0x224);
-        pz = *(f32 *)(tip + 0x228);
-        out[0] = t * nx + px; out[0] = t * ny + py; out[0] = pz;
-        ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = 0xFF; ((volatile u8 *)out)[0] = alpha;
-    }
+  tip = self + (((*((s16 *) (self + 0xA))) - 1) * 0xC);
+  GXBegin(0x90, 0, 9);
+  s = lbl_8036AE74;
+  {
+    volatile f32 *out = (volatile f32 *) 0xCC008000;
+    f32 nx;
+    f32 ny;
+    f32 px;
+    f32 py;
+    f32 pz;
+    nx = *((f32 *) (tip + 0x1A38));
+    px = *((f32 *) (tip + 0x220));
+    ny = *((f32 *) (tip + 0x1A3C));
+    py = *((f32 *) (tip + 0x224));
+    px = (nx * s) + px;
+    pz = *((f32 *) (tip + 0x228));
+    py = (ny * s) + py;
+    t = lbl_8036AE78;
+    out[0] = px;
+    out[0] = py;
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+    nx = *((f32 *) (tip + 0x1A38));
+    px = *((f32 *) (tip + 0x220));
+    ny = *((f32 *) (tip + 0x1A3C));
+    py = *((f32 *) (tip + 0x224));
+    px = px - (nx * s);
+    pz = *((f32 *) (tip + 0x228));
+    py = py - (ny * s);
+    out[0] = px;
+    out[0] = py;
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+    ny = *((f32 *) (tip + 0x1A3C));
+    nx = *((f32 *) (tip + 0x1A38));
+    ny = ny * s;
+    px = *((f32 *) (tip + 0x220));
+    nx = nx * s;
+    py = *((f32 *) (tip + 0x224));
+    pz = *((f32 *) (tip + 0x228));
+    out[0] = (t * ny) + px;
+    out[0] = py - (t * nx);
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+    nx = *((f32 *) (tip + 0x1A38));
+    px = *((f32 *) (tip + 0x220));
+    ny = *((f32 *) (tip + 0x1A3C));
+    py = *((f32 *) (tip + 0x224));
+    px = px - (nx * s);
+    pz = *((f32 *) (tip + 0x228));
+    py = py - (ny * s);
+    out[0] = px;
+    out[0] = py;
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+    nx = *((f32 *) (tip + 0x1A38));
+    ny = *((f32 *) (tip + 0x1A3C));
+    nx = nx * s;
+    px = *((f32 *) (tip + 0x220));
+    ny = ny * s;
+    py = *((f32 *) (tip + 0x224));
+    pz = *((f32 *) (tip + 0x228));
+    out[0] = px - (t * nx);
+    out[0] = py - (t * ny);
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+    ny = *((f32 *) (tip + 0x1A3C));
+    nx = *((f32 *) (tip + 0x1A38));
+    ;
+    px = *((f32 *) (tip + 0x220));
+    nx = nx * s;
+    py = *((f32 *) (tip + 0x224));
+    pz = *((f32 *) (tip + 0x228));
+    out[0] = (t * (ny * s)) + px;
+    out[0] = py - (t * nx);
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+    nx = *((f32 *) (tip + 0x1A38));
+    px = *((f32 *) (tip + 0x220));
+    ny = *((f32 *) (tip + 0x1A3C));
+    py = *((f32 *) (tip + 0x224));
+    px = (nx * s) + px;
+    pz = *((f32 *) (tip + 0x228));
+    py = py;
+    py = (ny * s) + py;
+    out[0] = px;
+    out[0] = py;
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+    ny = *((f32 *) (tip + 0x1A3C));
+    nx = *((f32 *) (tip + 0x1A38));
+    ny = ny * s;
+    px = *((f32 *) (tip + 0x220));
+    nx = nx * s;
+    py = *((f32 *) (tip + 0x224));
+    pz = *((f32 *) (tip + 0x228));
+    out[0] = (t * ny) + px;
+    out[0] = py - (t * nx);
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+    nx = *((f32 *) (tip + 0x1A38));
+    ny = *((f32 *) (tip + 0x1A3C));
+    nx = nx * s;
+    px = *((f32 *) (tip + 0x220));
+    ny = ny * s;
+    py = *((f32 *) (tip + 0x224));
+    pz = *((f32 *) (tip + 0x228));
+    out[0] = (t * nx) + px;
+    out[0] = (t * ny) + py;
+    out[0] = pz;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = 0xFF;
+    ((volatile u8 *) out)[0] = alpha;
+  }
 }
 void fn_80196018(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x8) = 0;
@@ -10829,11 +10998,9 @@ void fn_80196F10(void *self, s32 arg) {
     s32 rect1b[4];
     s32 rect2d[4];
     s32 rect1d[4];
-        s32 ySave, d;
+        s32 a, b, c, d, pad, x0, y0, h, alpha, padbase, yp, db, ySave;
     void *obj38;
-    s32 a, padbase, h;
-    u8 bl, g, r;
-    s32 alpha, b, c, pad, x0, y0, yp, db;
+    u8 r, g, bl;
 
     padbase = *(s32 *)((u8 *)self + 0x70) - 0x28;
     copy2b[3] = 0; copy2b[2] = 0; copy2b[1] = 0; copy2b[0] = 0;

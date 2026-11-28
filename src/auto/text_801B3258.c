@@ -447,6 +447,10 @@ f32 y,x,w,h,faceX;
 u8 *p;
 s32 alpha,backAlpha,skipped,stat;
 u8 *table=lbl_80297928;
+s16 *xs=(s16 *)(table+0x28);
+s16 *ys=(s16 *)(table+0x3c);
+u8 *order;
+f32 *fp;
 u32 pressed=gPadInput[1] & (gPadInput[2]^gPadInput[1]);
 void *effect,*face; u16 *tex;
 p=*(u8 **)((u8 *)proc+0x30);alpha=255;backAlpha=255;skipped=0;
@@ -487,8 +491,9 @@ case 9:
 if(*(s32 *)(p+12)>=20) {*(s32 *)(p+4)=10;*(s32 *)(p+12)=0;} break;
 case 10:
 scan:
+order = table + 0x50;
 for(;;) {
-stat=(table+0x50)[*(s32 *)(p+8)];
+stat=order[*(s32 *)(p+8)];
 if(*(s32 *)(p+8)>=10) {*(s32 *)(p+4)=19; goto draw;}
 if(*(s8 *)(p+0x27+stat)) {
 *(s32 *)(p+4)=15;*(s32 *)(p+12)=0;
@@ -499,13 +504,14 @@ goto draw;
 }
 case 15:
 animate:
-stat=(table+0x50)[*(s32 *)(p+8)];
+order = table + 0x50;
+stat=order[*(s32 *)(p+8)];
 if(!skipped) Ui_PlaySeCue(gUnitStatusStr+0x7F,100);
 if(*(u32 *)p&1) skipped=1;
 effect=fn_8005397C(gUnitStatusStr+0x95,proc);
-Effect_SetPos(effect,lbl_8036B0E4+(lbl_8036B0E8+(f32)((s16 *)(table+0x28))[stat]),lbl_8036B0EC+(lbl_8036B0F0+(f32)((s16 *)(table+0x3C))[stat]),lbl_8036B0C4);
+Effect_SetPos(effect,lbl_8036B0E4+(lbl_8036B0E8+(f32)xs[stat]),lbl_8036B0EC+(lbl_8036B0F0+(f32)ys[stat]),lbl_8036B0C4);
 ((Anim *)(p+stat*16))->state=5;
-*(s32 *)(p+4)=16; *(s32 *)(p+12)=0; ((f32 *)(p+stat*4))[14]=2.0f;
+*(s32 *)(p+4)=16; *(s32 *)(p+12)=0; fp=(f32 *)(p+stat*4); fp[14]=2.0f;
 if(*(u32 *)p&1) {*(s32 *)(p+4)=10;++*(s32 *)(p+8);*(s32 *)(p+12)=0;goto scan;} break;
 case 16:
 ++*(s32 *)(p+12);

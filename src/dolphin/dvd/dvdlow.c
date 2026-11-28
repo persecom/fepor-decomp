@@ -332,6 +332,8 @@ void AlarmHandlerForTimeout(void *arg0, void *arg1)
     OSSetCurrentContext((OSContext *)arg1);
 }
 
+#pragma push
+#pragma opt_propagation off
 BOOL fn_8020B940(void *addr, u32 length, u32 offset, void *callback) {
     extern void *Callback_80368538;
     extern s32 StopAtNextInt_80368530;
@@ -367,7 +369,7 @@ BOOL fn_8020B940(void *addr, u32 length, u32 offset, void *callback) {
         OSSetAlarm(base + 0x68, (s64)(u32)timeout, AlarmHandlerForTimeout);
     }
 }
-
+#pragma pop
 void fn_8020BA50(void *addr, u32 length, u32 offset, void *callback) {
     extern s32 NextCommandNumber_80368574;
     extern u32 WorkAroundSeekLocation_80368558;

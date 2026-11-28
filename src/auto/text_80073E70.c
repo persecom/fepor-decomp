@@ -3,9 +3,11 @@
 #include "common.h"
 
 #pragma cplusplus on
-extern "C" void fn_80073E70(void) {
+#pragma push
 #pragma use_lmw_stmw on
-#pragma opt_propagation off
+extern "C" void fn_80073E70(void) {
+
+
     void *fn_8001C76C(void *);
     void *fn_8001C5F8(void *, s16);
     void __register_global_object(s32, s32, void *);
@@ -304,6 +306,7 @@ extern "C" void fn_80073E70(void) {
     lbl_80367474 = table87438;
     *(void **)(records + 0xC0) = pool + 0x150;
     recordC0->table = table873B8;
-#pragma opt_propagation reset
-#pragma use_lmw_stmw reset
+
+
 }
+#pragma pop

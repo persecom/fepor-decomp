@@ -467,8 +467,7 @@ u32 fn_8005B580(void *arg0, u8 *name, u8 flag) {
         }
         idx = 0;
     }
-    off = (stride + 1) * idx;
-    off += 1;
+    off = (stride + 1) * idx + 1;
     sp[0] = sp[2] + ((col + off) * 4);
     result = Bin_ReadU32(&sp[0]);
     if (result == 0) {

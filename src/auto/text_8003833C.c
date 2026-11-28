@@ -1556,36 +1556,51 @@ s8 fn_8003AA40(void *arg0) {
     }
     return result;
 }
-#pragma pop
+#pragma optimization_level 3
 s32 fn_8003ACF8(void *arg0) {
-u8 *unit = arg0;
-s32 temp;
-s8 value;
-s8 bonus;
-s8 result;
-value = (s8)(*(u8 *)(*(u8 **)(unit+0x188)+0x22)+unit[0x1B0]);
-if(value>40) value=40;
-if(value<0) value=0;
-bonus=0;
-if (((unit[465] >> 7)&1) && *(u32 *)(unit+460) != 0) temp=bonus;
-else if (((unit[473] >> 7)&1) && *(u32 *)(unit+468) != 0) temp=1;
-else if (((unit[481] >> 7)&1) && *(u32 *)(unit+476) != 0) temp=2;
-else if (((unit[489] >> 7)&1) && *(u32 *)(unit+484) != 0) temp=3;
-else temp=-1;
-if ((s8)temp<0) temp=0;
-else {temp=(s8)temp*8; temp+=460; temp+=(s32)unit;}
-if(temp!=0) bonus=(s8)*(u8 *)(*(u8 **)temp+0x24);
-if (((unit[497] >> 7)&1) && *(u32 *)(unit+492) != 0) temp=0;
-else if (((unit[505] >> 7)&1) && *(u32 *)(unit+500) != 0) temp=1;
-else if (((unit[513] >> 7)&1) && *(u32 *)(unit+508) != 0) temp=2;
-else if (((unit[521] >> 7)&1) && *(u32 *)(unit+516) != 0) temp=3;
-else temp=-1;
-if ((s8)temp<0) temp=0;
-else {temp=(s8)temp*8; temp+=492; temp+=(s32)unit;}
-if(temp!=0) bonus=(s8)(bonus+*(u8 *)(*(u8 **)temp+0x24));
-result=(s8)(value+bonus); if(result<0) result=0; return result;
-}
+    struct Slot { s8 *item; u8 pad; u8 flags; u8 pad2[2]; };
+    struct Unit { u8 pad[0x1CC]; struct Slot weapons[4]; struct Slot acc[4]; };
+    struct Unit *u = (struct Unit *)arg0;
+    s8 value;
+    s8 bonus;
+    s8 temp;
+    s32 i;
+    struct Slot *slot;
+    s8 result;
 
+    value = (s8)(*(u8 *)(*(u8 **)((u8 *)u + 0x188) + 0x22) + ((u8 *)u)[0x1B0]);
+    if (value > 40) value = 40;
+    if (value < 0) value = 0;
+    bonus = 0;
+    for (i = 0; i < 4; i++) {
+        if (((u->weapons[i].flags >> 7) & 1) && u->weapons[i].item != 0) {
+            temp = i;
+            goto found1;
+        }
+    }
+    temp = -1;
+found1:
+    slot = temp < 0 ? 0 : &u->weapons[temp];
+    if (slot != 0) {
+        bonus = (s8)slot->item[0x24];
+    }
+    for (i = 0; i < 4; i++) {
+        if (((u->acc[i].flags >> 7) & 1) && u->acc[i].item != 0) {
+            temp = i;
+            goto found2;
+        }
+    }
+    temp = -1;
+found2:
+    slot = temp < 0 ? 0 : &u->acc[temp];
+    if (slot != 0) {
+        bonus = (s8)(bonus + slot->item[0x24]);
+    }
+    result = (s8)(value + bonus);
+    if (result < 0) return 0;
+    return result;
+}
+#pragma optimization_level reset
 s8 fn_8003AEB0(void *arg0) {
     s8 fn_80038A48(void *);
     s32 p;

@@ -6973,7 +6973,7 @@ void *fn_8006CE14(char *name) {
     extern u32 FileCache_GetFlags(void *);
     void *Archive_LoadFlags(char *, s32);
     extern f32 lbl_803692AC;
-    u8 fresh;
+    s32 fresh;
     void *archive;
     u32 *reloc;
     s32 b, g, r;

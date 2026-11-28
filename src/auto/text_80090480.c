@@ -678,7 +678,6 @@ void fn_8009149C(s32 arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
 void fn_80091518(void **arg0, s32 arg1, s32 arg2) {
     void fn_8000D864(s32, char *);
     s32 fn_8000D910(char *, s32, void *);
@@ -703,8 +702,7 @@ void fn_80091518(void **arg0, s32 arg1, s32 arg2) {
     fn_8000D864(0, sp8);
     Ui_OpenHelpPopup(fn_8000D910((char *)gBattleHelpStrings + 0x25A, Status_Test(arg2 + 0x1BC, 1), gBattleHelpStrings), gBattleHelpStrings + 0x23E, arg1, 0);
 }
-#pragma opt_common_subs reset
-#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw off
 void fn_800915E8(void **arg0, s32 arg1, s32 arg2) {
 #pragma scheduling off
     void fn_8000D864(s32, char *);

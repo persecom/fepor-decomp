@@ -970,13 +970,13 @@ extern "C" void fn_80133760(void *arg0, s32 arg1) {
         virtual void v12() = 0;
     };
     u32 sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
-    register s32 t48;
-    register s32 t46;
-    register s32 divv;
-    register s16 x0;
+    s32 t4a;
+    s32 t48;
+    s32 t46;
+    s32 divv;
+    s16 x0;
     s32 y0;
     s32 bar;
-    s32 t4a;
     Obj *self;
     s32 arg;
 
@@ -2381,7 +2381,7 @@ extern "C" void fn_8013577C(void *arg0) {
     s16 page;
     register s16 saved;
     s32 edge;
-    s32 held;
+    register s32 held;
     long rows_m1;
 
     vret = ((Obj *)arg0)->v10();
@@ -2697,7 +2697,7 @@ extern "C" void fn_80135CE8(u8 *self, s32 arg1) {
         if (value<=lbl_80367098[0]) ((Obj *)self)->a58=zero;
     }
     sign=scroll<0 ? -1 : (scroll>0 ? 1 : 0);
-    if(sign>0 && index-rows>=0) index-=rows;
+    if(sign>0 && (s16)(index-rows)>=0) index-=rows;
     node=*(Node **)(self+0x70);
     s16 n=index;
     if(index>=0) { while(n>0) {node=node->next; --n;} }
@@ -2720,16 +2720,16 @@ extern "C" void fn_80135CE8(u8 *self, s32 arg1) {
 done:
     Prim2D_Begin(); Prim2D_ClearCallbacks(); Prim2D_PrepareTex();
     Prim2D_Begin(); Prim2D_AddZ(lbl_8036A5F4); Prim2D_PrepareTex();
-    s32 rm1=rows-1;
-    s16 pages=(rm1+((Obj *)self)->a68)/(u32)rows;
+    s16 rm1=(s16)(rows-1);
+    s16 pages=(s16)((rm1+((Obj *)self)->a68)/(u32)rows);
     *(u8 *)(self+0x88)=((Obj *)self)->a54>0;
-    s16 page=((Obj *)self)->a54;
+    s16 page=(s16)((Obj *)self)->a54;
     s32 available=pages-(s16)((Obj *)self)->v10();
     *(u8 *)(self+0xb0)=page<available;
     ((Sub *)(self+0x7c))->v9(16); ((Sub *)(self+0xa4))->v9(16);
-    s16 bw=((rm1+((Obj *)self)->a68)/(u32)rows)<<5;
+    s16 bw=(s16)(((rm1+((Obj *)self)->a68)/(u32)rows)<<5);
     s16 bh=(s16)visible<<5;
-    s16 by=(((Obj *)self)->a54<<5)-scroll;
+    s16 by=(s16)(((Obj *)self)->a54<<5)-scroll;
     u8 *bar=*(u8 **)(self+0x48);
     *(s16 *)(bar+0x3c)=bw;
     *(s16 *)(bar+0x3e)=bh;
@@ -3606,7 +3606,7 @@ extern "C" void fn_8013729C(void *arg0, s32 arg1) {
         fn_8000A248();
         obj = fn_8007BA4C(fn_8003A114(unit), 0x100);
         lim = 0x130;
-        register int mid = (s16)(self->unkA + ((s16)(self->unkE - self->unkA) >> 1));
+        register mid = (s16)(self->unkA + ((s16)(self->unkE - self->unkA) >> 1));
         *(u16 *)((u8 *)obj + 0x46) &= (u16)~1;
         *(u16 *)((u8 *)obj + 0x46) |= (u16)(lim > mid);
         dw = (s16)(self->unk16 - self->unk12);
@@ -3682,8 +3682,10 @@ void *fn_801378F0(void *arg0, s16 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
+#pragma push
+#pragma optimization_level 3
 #pragma use_lmw_stmw on
+#pragma cplusplus on
 extern "C" void fn_8013795C(void *arg0, s32 arg1) {
     struct Obj {
         virtual void v0() = 0;
@@ -3805,14 +3807,16 @@ extern "C" void fn_8013795C(void *arg0, s32 arg1) {
 
     if (self->unk48 != 0) {
         s16 x0, x1, y0, y1, t;
+        s16 left, width;
         Prim2D_Begin();
         Prim2D_AddZ(lbl_8036A624);
         Prim2D_PrepareTex();
         obj = Face_Create(fn_8003A114(unit), 0x100);
         lim = 0x130;
-        register int mid = (s16)(self->unkA + ((s16)(self->unkE - self->unkA) >> 1));
+        left = self->unkA;
+        width = (s16)(self->unkE - left);
         *(u16 *)((u8 *)obj + 0x46) &= (u16)~1;
-        *(u16 *)((u8 *)obj + 0x46) = (u16)(lim > mid) | *(u16 *)((u8 *)obj + 0x46);
+        *(u16 *)((u8 *)obj + 0x46) |= (u16)(lim > (s16)(left + (width >> 1)));
         x0 = self->unk12;
         x1 = self->unk16;
         info = *(void **)((u8 *)obj + 0x34);
@@ -3829,9 +3833,7 @@ extern "C" void fn_8013795C(void *arg0, s32 arg1) {
     Prim2D_ClearCallbacks();
     Prim2D_PrepareTex();
 }
-
-#pragma cplusplus reset
-#pragma peephole off
+#pragma pop
 void fn_80137D74(void *self,s16 x,s16 y,s32 message,s8 current,s8 maximum,s8 threshold) {
 extern f32 lbl_8036A620,lbl_8036A628;
 extern u8 lbl_802767E0[192];
@@ -4431,7 +4433,7 @@ extern "C" void fn_80139084(void *arg0, s32 arg1) {
         f32 a5c;
         s16 a60, a62, a64;
         s16 rect[4];
-        u32 a70;
+        unsigned long a70;
         u8 pad74[4];
         Node *list;
     };
@@ -4445,8 +4447,8 @@ extern "C" void fn_80139084(void *arg0, s32 arg1) {
     void fn_8000A258(void);
     void fn_8000A248(void);
     void fn_80009D74(f32, f32, f32, f32);
-    void fn_8000A174(s32, s32);
     void fn_80009B8C(s32);
+    void fn_8000A174(s32, s32);
     void fn_80009BC0(void (*)(void *), s16 *);
     void fn_8013F920(void *);
     void fn_80007898(s32);
@@ -4462,20 +4464,20 @@ extern "C" void fn_80139084(void *arg0, s32 arg1) {
     void fn_8004DDB8(s32);
     void fn_80009B98(void);
     extern const f32 lbl_8036A67C, lbl_8036A680, lbl_8036A684;
-    extern const f32 lbl_8036A668, lbl_8036A688, lbl_8036A674, lbl_8036A68C;
     extern void fn_80069F04;
-    extern void fn_8013B120;
+    extern const f32 lbl_8036A668, lbl_8036A688, lbl_8036A674, lbl_8036A68C;
     u8 sp4C[0x30];
+    extern void fn_8013B120;
     u8 sp1C[0x30];
     f32 sp10[3];
-    s32 spC;
-    s32 sp8;
+    register s32 spC;
+    u32 sp8;
     s16 s14, s16v, s18;
     s32 index, width, scroll, n, row, col;
     s16 rows, row_h, endrow;
     s32 sign;
-    s16 y, x, t;
     s16 *rect;
+    s16 y, x, t;
     s16 w, h;
     s32 visible, ypos, xpos, arg;
     Node *node;
@@ -4516,21 +4518,21 @@ extern "C" void fn_80139084(void *arg0, s32 arg1) {
         index = (s16)(page0 * self->a58);
     }
     width = self->v11();
-    scroll = (s32)self->a5c;
+    scroll = self->a5c;
     row_h = self->a5a;
     if ((s16)scroll < 0) {
         sign = -1;
     } else {
         t = scroll;
-        sign = (s16)((-(u32)(s32)t & ~(u32)(s32)t) >> 31);
+        sign = (s16)((-(u32)t & ~(u32)(s32)t) >> 31);
     }
-    if ((s16)sign > 0 && index - (s16)rows >= 0) {
+    if ((s16)sign > 0 && (unsigned)index - (s16)rows >= 0) {
         index = index - rows;
     }
     node = self->list;
     n = index;
     if ((s16)index >= 0) {
-        while ((s16)n > 0) { node = node->next; n--; }
+        while ((s16)n > 0) { node = node->next; n -= 1; }
     } else {
         while ((s16)n < 0) { node = node->prev; n++; }
     }
@@ -4555,14 +4557,14 @@ extern "C" void fn_80139084(void *arg0, s32 arg1) {
     fn_8000A248();
 
     endrow = (s16)visible;
-    row = (-(s32)sign & ~(s32)sign) >> 31;
+    row = (-sign & ~sign) >> 31;
     row = (s16)row;
     if (sign < 0) {
         endrow = (s16)(endrow + 1);
     }
-    ypos = (s32)(s16)row * (s32)row_h;
+    ypos = (s32)(s16)row * row_h;
     for (; (s16)row < (s16)endrow; ypos += row_h, row++) {
-        col = 0;
+        register col = 0;
         xpos = 0;
         y = (s16)((s16)scroll + ypos + self->a64 + self->a5a);
         while ((s16)col < (s16)rows) {
@@ -4589,8 +4591,8 @@ extern "C" void fn_80139084(void *arg0, s32 arg1) {
             fn_80007884();
             node = node->next;
             xpos += (s16)width;
-            col++;
-            index++;
+            ++col;
+            ++index;
         }
     }
 done:
@@ -5105,15 +5107,15 @@ extern "C" void fn_80139E88(void *arg0) {
         virtual void v9() = 0; virtual void v10() = 0; virtual void v11() = 0;
         virtual void v12() = 0; virtual s32 v13() = 0;
     };
-    s32 vret;
+    register s32 vret;
     s32 rows;
     s32 raw;
-    s32 total;
+    s32 trig;
     s16 pages;
     s16 page;
     s16 col;
     u8 skip;
-    s32 trig;
+    s32 total;
     s32 edge;
     s16 saved;
     s16 rows2;
@@ -5392,9 +5394,11 @@ extern "C" void fn_8013A39C(void *self, void *other) {
     Prim2D_PrepareTex();
 }
 
+#pragma push
+#pragma optimization_level 3
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_8013A5A0(void *arg0, s32 arg1) {
+extern "C" void fn_8013A5A0(u8 *self, s32 arg1) {
     struct Obj {
         virtual void v0()=0; virtual void v1()=0; virtual void v2()=0;
         virtual void v3(s32)=0; virtual void v4()=0; virtual void v5()=0;
@@ -5426,30 +5430,26 @@ extern "C" void fn_8013A5A0(void *arg0, s32 arg1) {
     extern f32 lbl_8036A668,lbl_8036A6AC,lbl_8036A670;
     extern f32 lbl_80367098[];
     extern PTMF lbl_80291A68;
-    s16 index;
-    s16 row;
-    s16 endrow;
-    s16 y;
-    s16 col;
-    s16 x;
-    u8 *self;
-    s16 width;
+    s32 visible;
     s16 rows;
+    s16 width;
     Node *node;
     s32 xpos;
     s32 ypos;
     s16 scroll;
     s16 rowHeight;
+    s16 index;
+    s16 row;
+    s16 endrow;
+    s16 y;
+    s16 col;
     Node *it,*sent;
-    s32 arg;
-    s32 visible;
+    s16 x;
     s16 sign;
-    self=(u8 *)arg0;
-    arg=arg1;
     Pair p[2];
     s16 *rect;
     ((Obj *)self)->v17();
-    ((Obj *)self)->v3(arg);
+    ((Obj *)self)->v3(arg1);
     rect=(s16 *)(self+0x66);
     s16 h=((Obj *)self)->a18-((Obj *)self)->a14;
     s16 w=((Obj *)self)->a16-((Obj *)self)->a12;
@@ -5460,8 +5460,7 @@ extern "C" void fn_8013A5A0(void *arg0, s32 arg1) {
     Prim2D_SetCallback(Prim2D_ScissorFromRect,(s16 *)(self+0x66)); Prim2D_PrepareTex();
     rows=((Obj *)self)->a58;
     visible=((Obj *)self)->v13();
-    s16 page0=((Obj *)self)->a56;
-    index=(s16)(((Obj *)self)->a58 * page0);
+    index=(s16)(((Obj *)self)->a58 * ((Obj *)self)->a56);
     width=(s16)((Obj *)self)->v11();
     s16 conv=(s16)((Obj *)self)->a5c;
     rowHeight=((Obj *)self)->a5a;
@@ -5494,8 +5493,8 @@ extern "C" void fn_8013A5A0(void *arg0, s32 arg1) {
         while(col<(s16)rows) {
             if((u32)(s16)index>=((Obj *)self)->a70) goto done;
             x=xpos+((Obj *)self)->a62;
-            s32 value=((Obj *)self)->v14(node->obj);
-            ((Obj *)self)->v15(x,y,-1,node->obj,value);
+            s32 value2=((Obj *)self)->v14(node->obj);
+            ((Obj *)self)->v15(x,y,-1,node->obj,value2);
             node=node->next; xpos+=width; ++col; ++index;
         }
     }
@@ -5516,13 +5515,12 @@ done:
     *(s16 *)(bar+0x3c)=bw;
     *(s16 *)(bar+0x3e)=bh;
     *(s16 *)(bar+0x40)=by;
-    p[1].arg=arg;
-    p[0].ptmf=lbl_80291A68; p[0].arg=arg; p[1].ptmf=lbl_80291A68;
+    p[1].arg=arg1;
+    p[0].ptmf=lbl_80291A68; p[0].arg=arg1; p[1].ptmf=lbl_80291A68;
     it=*(Node **)(self+0x44); sent=(Node *)(self+0x40);
     while(it!=sent) { (it->obj->*p[0].ptmf)(p[0].arg); it=it->next; }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma global_optimizer on
 #pragma cplusplus reset
@@ -5993,7 +5991,7 @@ extern "C" void *Ui_DtorPanelB(void *self, s16 doFree) {
 }
 #pragma cplusplus reset
 
-#pragma opt_propagation on
+#pragma optimization_level 4
 void fn_8013B254(void *arg0)
 {
   s16 new_var;
@@ -6013,8 +6011,11 @@ void fn_8013B254(void *arg0)
   s16 new_a;
   void *q;
   void *p;
+  s16 *cur;
+
   zero = 0;
-  Increment16(arg0);
+  cur = (s16 *) (((s8 *) arg0) + 0x64);
+  *cur += 8;
   new_var4 = *((s16 *) (((s8 *) arg0) + 0x12));
   x0 = new_var4;
   x1 = *((s16 *) (((s8 *) arg0) + 0x16));

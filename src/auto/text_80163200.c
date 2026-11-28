@@ -5901,21 +5901,17 @@ void fn_8016C3C8(void *arg0) {
     f32 y;
     u8 kind;
     u8 t;
-
     self = arg0;
     *(void **)((u8 *)self + 0x3C) = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
     memset(*(void **)((u8 *)self + 0x3C), 0, 0x3C);
     *(s8 *)*(void **)((u8 *)self + 0x3C) = -1;
     strcpy((u8 *)*(void **)((u8 *)self + 0x3C) + 0x14, lbl_80277EA0 + 0xF9);
-
     tail = *(void **)((u8 *)self + 0x3C);
     while ((next = *(void **)((u8 *)tail + 0x38)) != NULL) tail = next;
     node = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
     memset(node, 0, 0x3C);
     *(u8 *)node = 0;
-    if (lbl_80277EA0 + 0xFE) {
-        strcpy((u8 *)node + 0x14, lbl_80277EA0 + 0xFE);
-    }
+    if (lbl_80277EA0 + 0xFE) strcpy((u8 *)node + 0x14, lbl_80277EA0 + 0xFE);
     *(s32 *)((u8 *)node + 0x2C) = 0;
     *(s32 *)((u8 *)node + 0x10) = 7;
     *(s32 *)((u8 *)node + 0xC) = 1;
@@ -5923,15 +5919,12 @@ void fn_8016C3C8(void *arg0) {
     *(void **)((u8 *)node + 0x38) = NULL;
     *(void **)((u8 *)tail + 0x38) = node;
     *(void **)((u8 *)node + 0x30) = NULL;
-
     tail = *(void **)((u8 *)self + 0x3C);
     while ((next = *(void **)((u8 *)tail + 0x38)) != NULL) tail = next;
     node = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
     memset(node, 0, 0x3C);
     *(u8 *)node = 0;
-    if (lbl_80277EA0 + 0x108) {
-        strcpy((u8 *)node + 0x14, lbl_80277EA0 + 0x108);
-    }
+    if (lbl_80277EA0 + 0x108) strcpy((u8 *)node + 0x14, lbl_80277EA0 + 0x108);
     *(s32 *)((u8 *)node + 0x2C) = 0;
     *(s32 *)((u8 *)node + 0x10) = 6;
     *(s32 *)((u8 *)node + 0xC) = 1;
@@ -5939,15 +5932,12 @@ void fn_8016C3C8(void *arg0) {
     *(void **)((u8 *)node + 0x38) = NULL;
     *(void **)((u8 *)tail + 0x38) = node;
     *(void **)((u8 *)node + 0x30) = NULL;
-
     tail = *(void **)((u8 *)self + 0x3C);
     while ((next = *(void **)((u8 *)tail + 0x38)) != NULL) tail = next;
     node = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
     memset(node, 0, 0x3C);
     *(u8 *)node = 0;
-    if (lbl_80277EA0 + 0x113) {
-        strcpy((u8 *)node + 0x14, lbl_80277EA0 + 0x113);
-    }
+    if (lbl_80277EA0 + 0x113) strcpy((u8 *)node + 0x14, lbl_80277EA0 + 0x113);
     *(s32 *)((u8 *)node + 0x2C) = 0;
     *(s32 *)((u8 *)node + 0x10) = 3;
     *(s32 *)((u8 *)node + 0xC) = 1;
@@ -5955,15 +5945,12 @@ void fn_8016C3C8(void *arg0) {
     *(void **)((u8 *)node + 0x38) = NULL;
     *(void **)((u8 *)tail + 0x38) = node;
     *(void **)((u8 *)node + 0x30) = NULL;
-
     tail = *(void **)((u8 *)self + 0x3C);
     while ((next = *(void **)((u8 *)tail + 0x38)) != NULL) tail = next;
     node = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
     memset(node, 0, 0x3C);
     *(u8 *)node = 0;
-    if (lbl_80277EA0 + 0x11C) {
-        strcpy((u8 *)node + 0x14, lbl_80277EA0 + 0x11C);
-    }
+    if (lbl_80277EA0 + 0x11C) strcpy((u8 *)node + 0x14, lbl_80277EA0 + 0x11C);
     *(s32 *)((u8 *)node + 0x2C) = 0;
     *(s32 *)((u8 *)node + 0x10) = 4;
     *(s32 *)((u8 *)node + 0xC) = 1;
@@ -5971,17 +5958,12 @@ void fn_8016C3C8(void *arg0) {
     *(void **)((u8 *)node + 0x38) = NULL;
     *(void **)((u8 *)tail + 0x38) = node;
     *(void **)((u8 *)node + 0x30) = NULL;
-
     *(u32 *)counts = lbl_8036C4F0;
     Allegiance_FillMask(3, flags);
-
     i = 1;
     do {
-        if ((u8)i != 0) {
-            unit = gUnits + (((u8)i - 1) * 0x280);
-        } else {
-            unit = NULL;
-        }
+        if ((u8)i != 0) unit = gUnits + (((u8)i - 1) * 0x280);
+        else unit = NULL;
         if (*(u32 *)((u8 *)unit + 0x188) != 0) {
             kind = *(u8 *)(*(u8 **)((u8 *)unit + 0x190) + 8);
             if (flags[kind] != 0) {
@@ -5991,23 +5973,15 @@ void fn_8016C3C8(void *arg0) {
                     cur = *(void **)((u8 *)self + 0x3C);
                     while (cur != NULL) {
                         t = *(u8 *)cur;
-                        if ((s8)t == -1) {
-                            cur = *(void **)((u8 *)cur + 0x38);
-                            continue;
-                        }
-                        if ((s8)t == 0) {
-                            cur = *(void **)((u8 *)cur + 0x38);
-                            continue;
-                        }
+                        if ((s8)t == -1) { cur = *(void **)((u8 *)cur + 0x38); continue; }
+                        if ((s8)t == 0) { cur = *(void **)((u8 *)cur + 0x38); continue; }
                         if (Str_Cmp((u8 *)cur + 0x14, name) == 0) {
                             allegiance = *(u8 **)((u8 *)unit + 0x190);
                             if ((allegiance[8] == 0 && (s32)*(u8 *)cur == 1) ||
                                 ((kind = allegiance[8]) == 3 && (s32)*(u8 *)cur == 2) ||
                                 (kind == 1 && (s32)*(u8 *)cur == 3) ||
                                 (kind == 2 && (s32)*(u8 *)cur == 4)) {
-                                if (unit == Unit_FindDisposLeader(unit)) {
-                                    *(void **)((u8 *)cur + 0x2C) = unit;
-                                }
+                                if (unit == Unit_FindDisposLeader(unit)) *(void **)((u8 *)cur + 0x2C) = unit;
                                 *(s32 *)((u8 *)cur + 0xC) = *(s32 *)((u8 *)cur + 0xC) + 1;
                                 goto next_unit;
                             }
@@ -6020,117 +5994,85 @@ void fn_8016C3C8(void *arg0) {
                         case 0:
                             cur = *(void **)((u8 *)self + 0x3C);
                             while (cur != NULL) {
-                                if (Str_Cmp((u8 *)cur + 0x14, lbl_80277EA0 + 0xFE) == 0) {
-                                    break;
-                                }
+                                if (Str_Cmp((u8 *)cur + 0x14, lbl_80277EA0 + 0xFE) == 0) break;
                                 cur = *(void **)((u8 *)cur + 0x38);
                             }
                             next = *(void **)((u8 *)cur + 0x38);
                             node = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
                             memset(node, 0, 0x3C);
                             *(u8 *)node = 1;
-                            if (name != NULL) {
-                                strcpy((u8 *)node + 0x14, name);
-                            }
+                            if (name != NULL) strcpy((u8 *)node + 0x14, name);
                             *(s32 *)((u8 *)node + 0x10) = 1;
                             *(s32 *)((u8 *)node + 0xC) = 1;
                             *(void **)((u8 *)node + 0x34) = cur;
                             *(void **)((u8 *)node + 0x38) = next;
                             *(void **)((u8 *)cur + 0x38) = node;
                             *(void **)((u8 *)node + 0x30) = NULL;
-                            if (next != NULL) {
-                                *(void **)((u8 *)next + 0x34) = node;
-                            }
-                            if (unit == Unit_FindDisposLeader(unit)) {
-                                *(void **)((u8 *)node + 0x2C) = unit;
-                            }
+                            if (next != NULL) *(void **)((u8 *)next + 0x34) = node;
+                            if (unit == Unit_FindDisposLeader(unit)) *(void **)((u8 *)node + 0x2C) = unit;
                             counts[0]++;
                             break;
                         case 3:
                             cur = *(void **)((u8 *)self + 0x3C);
                             while (cur != NULL) {
-                                if (Str_Cmp((u8 *)cur + 0x14, lbl_80277EA0 + 0x108) == 0) {
-                                    break;
-                                }
+                                if (Str_Cmp((u8 *)cur + 0x14, lbl_80277EA0 + 0x108) == 0) break;
                                 cur = *(void **)((u8 *)cur + 0x38);
                             }
                             next = *(void **)((u8 *)cur + 0x38);
                             node = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
                             memset(node, 0, 0x3C);
                             *(u8 *)node = 2;
-                            if (name != NULL) {
-                                strcpy((u8 *)node + 0x14, name);
-                            }
+                            if (name != NULL) strcpy((u8 *)node + 0x14, name);
                             *(s32 *)((u8 *)node + 0x10) = 1;
                             *(s32 *)((u8 *)node + 0xC) = 1;
                             *(void **)((u8 *)node + 0x34) = cur;
                             *(void **)((u8 *)node + 0x38) = next;
                             *(void **)((u8 *)cur + 0x38) = node;
                             *(void **)((u8 *)node + 0x30) = NULL;
-                            if (next != NULL) {
-                                *(void **)((u8 *)next + 0x34) = node;
-                            }
-                            if (unit == Unit_FindDisposLeader(unit)) {
-                                *(void **)((u8 *)node + 0x2C) = unit;
-                            }
+                            if (next != NULL) *(void **)((u8 *)next + 0x34) = node;
+                            if (unit == Unit_FindDisposLeader(unit)) *(void **)((u8 *)node + 0x2C) = unit;
                             counts[1]++;
                             break;
                         case 1:
                             cur = *(void **)((u8 *)self + 0x3C);
                             while (cur != NULL) {
-                                if (Str_Cmp((u8 *)cur + 0x14, lbl_80277EA0 + 0x113) == 0) {
-                                    break;
-                                }
+                                if (Str_Cmp((u8 *)cur + 0x14, lbl_80277EA0 + 0x113) == 0) break;
                                 cur = *(void **)((u8 *)cur + 0x38);
                             }
                             next = *(void **)((u8 *)cur + 0x38);
                             node = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
                             memset(node, 0, 0x3C);
                             *(u8 *)node = 3;
-                            if (name != NULL) {
-                                strcpy((u8 *)node + 0x14, name);
-                            }
+                            if (name != NULL) strcpy((u8 *)node + 0x14, name);
                             *(s32 *)((u8 *)node + 0x10) = 1;
                             *(s32 *)((u8 *)node + 0xC) = 1;
                             *(void **)((u8 *)node + 0x34) = cur;
                             *(void **)((u8 *)node + 0x38) = next;
                             *(void **)((u8 *)cur + 0x38) = node;
                             *(void **)((u8 *)node + 0x30) = NULL;
-                            if (next != NULL) {
-                                *(void **)((u8 *)next + 0x34) = node;
-                            }
-                            if (unit == Unit_FindDisposLeader(unit)) {
-                                *(void **)((u8 *)node + 0x2C) = unit;
-                            }
+                            if (next != NULL) *(void **)((u8 *)next + 0x34) = node;
+                            if (unit == Unit_FindDisposLeader(unit)) *(void **)((u8 *)node + 0x2C) = unit;
                             counts[2]++;
                             break;
                         case 2:
                             cur = *(void **)((u8 *)self + 0x3C);
                             while (cur != NULL) {
-                                if (Str_Cmp((u8 *)cur + 0x14, lbl_80277EA0 + 0x11C) == 0) {
-                                    break;
-                                }
+                                if (Str_Cmp((u8 *)cur + 0x14, lbl_80277EA0 + 0x11C) == 0) break;
                                 cur = *(void **)((u8 *)cur + 0x38);
                             }
                             next = *(void **)((u8 *)cur + 0x38);
                             node = fn_800C4638(0x3C, lbl_80277EA0 + 0xF8, 0);
                             memset(node, 0, 0x3C);
                             *(u8 *)node = 4;
-                            if (name != NULL) {
-                                strcpy((u8 *)node + 0x14, name);
-                            }
+                            if (name != NULL) strcpy((u8 *)node + 0x14, name);
                             *(s32 *)((u8 *)node + 0x10) = 1;
                             *(s32 *)((u8 *)node + 0xC) = 1;
                             *(void **)((u8 *)node + 0x34) = cur;
                             *(void **)((u8 *)node + 0x38) = next;
                             *(void **)((u8 *)cur + 0x38) = node;
                             *(void **)((u8 *)node + 0x30) = NULL;
-                            if (next != NULL) {
-                                *(void **)((u8 *)next + 0x34) = node;
-                            }
-                            if (unit == Unit_FindDisposLeader(unit)) {
-                                *(void **)((u8 *)node + 0x2C) = unit;
-                            }
+                            if (next != NULL) *(void **)((u8 *)next + 0x34) = node;
+                            if (unit == Unit_FindDisposLeader(unit)) *(void **)((u8 *)node + 0x2C) = unit;
                             counts[3]++;
                             break;
                         }
@@ -6148,9 +6090,7 @@ next_unit:
             next = *(void **)((u8 *)cur + 0x38);
             if (next != NULL && Str_Cmp((u8 *)next + 0x14, lbl_80277EA0 + 0xFE) == 0) {
                 *(void **)((u8 *)cur + 0x38) = *(void **)((u8 *)next + 0x38);
-                if (*(void **)((u8 *)next + 0x38) != NULL) {
-                    *(void **)((u8 *)*(void **)((u8 *)next + 0x38) + 0x34) = cur;
-                }
+                if (*(void **)((u8 *)next + 0x38) != NULL) *(void **)((u8 *)*(void **)((u8 *)next + 0x38) + 0x34) = cur;
                 fn_800C4588(next);
                 break;
             }
@@ -6163,9 +6103,7 @@ next_unit:
             next = *(void **)((u8 *)cur + 0x38);
             if (next != NULL && Str_Cmp((u8 *)next + 0x14, lbl_80277EA0 + 0x108) == 0) {
                 *(void **)((u8 *)cur + 0x38) = *(void **)((u8 *)next + 0x38);
-                if (*(void **)((u8 *)next + 0x38) != NULL) {
-                    *(void **)((u8 *)*(void **)((u8 *)next + 0x38) + 0x34) = cur;
-                }
+                if (*(void **)((u8 *)next + 0x38) != NULL) *(void **)((u8 *)*(void **)((u8 *)next + 0x38) + 0x34) = cur;
                 fn_800C4588(next);
                 break;
             }
@@ -6178,9 +6116,7 @@ next_unit:
             next = *(void **)((u8 *)cur + 0x38);
             if (next != NULL && Str_Cmp((u8 *)next + 0x14, lbl_80277EA0 + 0x113) == 0) {
                 *(void **)((u8 *)cur + 0x38) = *(void **)((u8 *)next + 0x38);
-                if (*(void **)((u8 *)next + 0x38) != NULL) {
-                    *(void **)((u8 *)*(void **)((u8 *)next + 0x38) + 0x34) = cur;
-                }
+                if (*(void **)((u8 *)next + 0x38) != NULL) *(void **)((u8 *)*(void **)((u8 *)next + 0x38) + 0x34) = cur;
                 fn_800C4588(next);
                 break;
             }
@@ -6193,16 +6129,13 @@ next_unit:
             next = *(void **)((u8 *)cur + 0x38);
             if (next != NULL && Str_Cmp((u8 *)next + 0x14, lbl_80277EA0 + 0x11C) == 0) {
                 *(void **)((u8 *)cur + 0x38) = *(void **)((u8 *)next + 0x38);
-                if (*(void **)((u8 *)next + 0x38) != NULL) {
-                    *(void **)((u8 *)*(void **)((u8 *)next + 0x38) + 0x34) = cur;
-                }
+                if (*(void **)((u8 *)next + 0x38) != NULL) *(void **)((u8 *)*(void **)((u8 *)next + 0x38) + 0x34) = cur;
                 fn_800C4588(next);
                 break;
             }
             cur = *(void **)((u8 *)cur + 0x38);
         }
     }
-
     y = lbl_8036AA94;
     cur = *(void **)((u8 *)*(void **)((u8 *)self + 0x3C) + 0x38);
     while (cur != NULL) {

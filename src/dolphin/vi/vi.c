@@ -513,6 +513,8 @@ void fn_802100F4(u32 arg0) {
 
 #pragma optimization_level 3
 extern volatile u16 __VIRegs[59] : 0xCC002000;
+#pragma push
+#pragma optimization_level 4
 void VIInit(void){
 extern u8 lbl_8029D2C8[],lbl_8033A068[];extern s32 lbl_80368600,lbl_80368604,lbl_80368608;extern const char *lbl_80366F90;
 extern s16 lbl_80368626;extern u32 CurrTvMode_8036864C;extern u8 lbl_8036860C[8];
@@ -572,7 +574,7 @@ __VIRegs[0x30/2]=__VIRegs[0x30/2]&0x7fff;__VIRegs[0x34/2]=__VIRegs[0x34/2]&0x7ff
 lbl_80368614=0;lbl_80368618=0;__OSSetInterruptHandler(24,fn_8020FD50);__OSUnmaskInterrupts(0x80);
 }
 }
-#pragma peephole on
+#pragma pop
 void VIWaitForRetrace(void) {
 extern u32 lbl_80368604;
 extern u8 lbl_8036860C;

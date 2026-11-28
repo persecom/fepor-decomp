@@ -503,6 +503,7 @@ void fn_800AECC0(void) {
 #pragma pop
 #pragma use_lmw_stmw on
 void fn_800AF0B4(void) {
+#pragma opt_propagation off
     s32 OSDisableInterrupts(void);
     void OSRestoreInterrupts(s32);
     void fn_800B49D0(void *);
@@ -708,6 +709,7 @@ void fn_800AF0B4(void) {
         i += 1;
         off += 0x13C;
         off2 += 0x13C;
+#pragma opt_propagation reset
     } while (i < 3);
 }
 #pragma use_lmw_stmw reset
@@ -10368,10 +10370,10 @@ void fn_800AFF28(s32 arg0, u32 arg1) {
     u8 *sys;
     u8 *src;
     u8 kind;
-    u32 aligned, size;
+    u32 size, aligned;
     u8 *stream;
     StreamB *slot;
-    u32 offset, limit;
+    u32 limit, offset;
     u32 base;
     u32 clear;
     u8 *p;

@@ -1875,9 +1875,9 @@ void fn_8003DFB8(void *arg0) {
     void *self = arg0;
     void *partner = *(void **)((u8 *)self + 0x194);
     s32 flags;
-    void *p;
-    s32 b, a;
     void *other;
+    s32 b, a;
+    void *p;
     void *next;
 
     if (partner == NULL) {

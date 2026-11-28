@@ -399,6 +399,7 @@ void fn_800177E0(s32 arg0) {
     M2C_FIELD(p, u8 *, 0x3C) = 0;
 }
 
+#pragma opt_common_subs off
 void CamPath_AddPoint(s32 arg0, s32 arg1, f32 x, f32 y, f32 z) {
     void *Process_Find(void *);
     extern f32 lbl_80368C90;
@@ -435,7 +436,7 @@ void CamPath_AddPoint(s32 arg0, s32 arg1, f32 x, f32 y, f32 z) {
         p[0x44]++;
     }
 }
-
+#pragma opt_common_subs reset
 extern s32 gUiInputFlags;
 extern f32 lbl_80368C88;
 extern f64 lbl_80368C98;

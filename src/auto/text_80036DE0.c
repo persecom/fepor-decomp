@@ -419,284 +419,361 @@ void fn_8003708C(void *arg0, void *arg1) {
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void fn_8003712C(void *arg0) {
-    void *cls;
-    void *unit;
-    s8 excess;
-    s8 v;
-    s8 lim;
-    s8 sum;
-    s8 bonus;
-    u8 lim_u;
-    s32 index;
-    s32 ptr;
-    s8 slot_bonus;
-    s8 cur;
-
+void fn_8003712C(void *arg0)
+{
+  void *cls;
+  u32 *new_var3;
+  void *unit;
+  s8 excess;
+  int new_var2;
+  s8 v;
+  s8 lim;
+  s8 sum;
+  unsigned int bonus;
+  u8 lim_u;
+  u8 *new_var;
+  s32 index;
+  s32 ptr;
+  s8 slot_bonus;
+  s8 cur;
+  {
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 s = c[0x44];
+    u8 t = u[0x1D];
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1AB));
+    u32 p = t + s;
+    u8 l = c[0x4C];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - l);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1AB)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x1AB))) - excess);
+  {
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 s = c[0x45];
+    u8 t = u[0x1E];
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1AC));
+    u32 p = t + s;
+    u8 l = c[0x4D];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - l);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1AC)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x1AC))) - excess);
+  {
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 s = c[0x46];
+    u8 t = u[0x1F];
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1AD));
+    u32 p = t + s;
+    u8 l = c[0x4E];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - l);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1AD)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x1AD))) - excess);
+  {
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 s = c[0x47];
+    u8 t = u[0x20];
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1AE));
+    u32 p = t + s;
+    u8 l = c[0x4F];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - l);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1AE)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x1AE))) - excess);
+  new_var2 = 0x53;
+  {
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 s = c[0x48];
+    u8 t = u[0x21];
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1AF));
+    u32 p = t + s;
+    u8 l = c[0x50];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - l);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1AF)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x1AF))) - excess);
+  {
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 t = u[0x22];
+    u8 s = c[0x49];
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1B0));
+    u32 p = t + c[0x49];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - 0x28);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1B0)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x1B0))) - excess);
+  {
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 s = c[0x4A];
+    u8 t = u[0x23];
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1B1));
+    u32 p = t + s;
+    u8 l = c[0x52];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - l);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1B1)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x1B1))) - excess);
+  {
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 s = c[0x4B];
+    u8 t = u[0x24];
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1B2));
+    u32 p = t + s;
+    u8 l = c[new_var2];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - l);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1B2)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x1B2))) - excess);
+  {
+    u8 *u = (u8 *) (*((void **) (((u8 *) arg0) + 0x188)));
+    u8 *c = (u8 *) (*((void **) (((u8 *) arg0) + 0x18C)));
+    u8 t = u[0x1B];
+    u8 s;
+    u8 b = *((u8 *) (((u8 *) arg0) + 0x1A9));
+    u32 p = t + c[0x3C];
+    s8 sm = (s8) (b + p);
+    excess = (s8) (sm - 0x63);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (((u8 *) arg0) + 0x1A9)) = (u8) ((*((u8 *) ((new_var = (u8 *) arg0) + 0x1A9))) - excess);
+  {
+    u8 *c = (u8 *) (*((void **) (new_var + 0x18C)));
+    u8 b = *((u8 *) (new_var + 0x1AA));
+    u8 s = c[0x3E];
+    u32 p = b + s;
+    s8 sm = (s8) p;
+    excess = (s8) (sm - 0x14);
+  }
+  if (excess < 0)
+  {
+    excess = 0;
+  }
+  *((u8 *) (new_var + 0x1AA)) = (u8) ((*((u8 *) (new_var + 0x1AA))) - excess);
+  cls = *((void **) (new_var + 0x18C));
+  unit = *((void **) (new_var + 0x188));
+  bonus = *((s8 *) (new_var + 0x1AB));
+  lim_u = *((u8 *) (((u8 *) cls) + 0x4C));
+  lim = (s8) lim_u;
+  sum = (s8) ((*((u8 *) (((u8 *) unit) + 0x1D))) + ((*((u8 *) (((u8 *) cls) + 0x44))) + bonus));
+  if (sum > lim)
+  {
+    sum = lim;
+  }
+  if (sum < 0)
+  {
+    sum = 0;
+  }
+  slot_bonus = 0;
+  if (((((*((u8 *) (new_var + 0x1D1))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1CC))) != 0))
+  {
+    index = 0;
+  }
+  else
+    if (((((*((u8 *) (new_var + 0x1D9))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1D4))) != 0))
+  {
+    index = 1;
+  }
+  else
+    if (((((*((u8 *) (new_var + 0x1E1))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1DC))) != 0))
+  {
+    index = 2;
+  }
+  else
+    if (((((*((u8 *) (new_var + 0x1E9))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1E4))) != 0))
+  {
+    index = 3;
+  }
+  else
+  {
+    index = -1;
+  }
+  bonus = index;
+  if (((s8) bonus) < 0)
+  {
+    ptr = 0;
+  }
+  else
+  {
+    ptr = ((s8) bonus) * 8;
+    ptr = ptr + 0x1CC;
+    ptr = ((s32) arg0) + ptr;
+  }
+  if (((u32) ptr) != 0)
+  {
+    slot_bonus = *((s8 *) (((u8 *) (*((void **) ptr))) + 0x1F));
+  }
+  if (((((*((u8 *) (new_var + 0x1F1))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1EC))) != 0))
+  {
+    index = 0;
+  }
+  else
+    if (((((*((u8 *) (new_var + 0x1F9))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1F4))) != 0))
+  {
+    index = 1;
+  }
+  else
+    if (((((*((u8 *) (new_var + 0x201))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1FC))) != 0))
+  {
+    index = 2;
+  }
+  else
+    if (((((*((u8 *) (new_var + 0x209))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x204))) != 0))
+  {
+    index = 3;
+  }
+  else
+  {
+    index = -1;
+  }
+  if (((s8) index) < 0)
+  {
+    ptr = 0;
+  }
+  else
+  {
+    ptr = ((s8) index) * 8;
+    ptr = ptr + 0x1EC;
+    ptr = ptr + ((s32) arg0);
+  }
+  if (((u32) ptr) != 0)
+  {
+    slot_bonus = (s8) (slot_bonus + (*((s8 *) (((u8 *) (*((void **) ptr))) + 0x1F))));
+  }
+  cur = *((s8 *) (new_var + 0x1A8));
+  if (cur > ((s8) (sum + slot_bonus)))
+  {
+    v = (s8) (((*((u8 *) (((u8 *) cls) + 0x44))) + bonus) + (*((u8 *) (((u8 *) unit) + 0x1D))));
+    if (v > lim)
     {
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 s = c[0x44];
-        u8 t = u[0x1D];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1AB);
-        u32 p = t + s;
-        u8 l = c[0x4C];
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - l);
+      v = lim;
     }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1AB) = (u8)(*(u8 *)((u8 *)arg0 + 0x1AB) - excess);
-
+    if (v < 0)
     {
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 s = c[0x45];
-        u8 t = u[0x1E];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1AC);
-        u32 p = t + s;
-        u8 l = c[0x4D];
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - l);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1AC) = (u8)(*(u8 *)((u8 *)arg0 + 0x1AC) - excess);
-
-    {
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 s = c[0x46];
-        u8 t = u[0x1F];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1AD);
-        u32 p = t + s;
-        u8 l = c[0x4E];
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - l);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1AD) = (u8)(*(u8 *)((u8 *)arg0 + 0x1AD) - excess);
-
-    {
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 s = c[0x47];
-        u8 t = u[0x20];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1AE);
-        u32 p = t + s;
-        u8 l = c[0x4F];
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - l);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1AE) = (u8)(*(u8 *)((u8 *)arg0 + 0x1AE) - excess);
-
-    {
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 s = c[0x48];
-        u8 t = u[0x21];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1AF);
-        u32 p = t + s;
-        u8 l = c[0x50];
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - l);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1AF) = (u8)(*(u8 *)((u8 *)arg0 + 0x1AF) - excess);
-
-    {
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 t = u[0x22];
-        u8 s = c[0x49];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1B0);
-        u32 p = t + s;
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - 0x28);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1B0) = (u8)(*(u8 *)((u8 *)arg0 + 0x1B0) - excess);
-
-    {
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 s = c[0x4A];
-        u8 t = u[0x23];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1B1);
-        u32 p = t + s;
-        u8 l = c[0x52];
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - l);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1B1) = (u8)(*(u8 *)((u8 *)arg0 + 0x1B1) - excess);
-
-    {
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 s = c[0x4B];
-        u8 t = u[0x24];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1B2);
-        u32 p = t + s;
-        u8 l = c[0x53];
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - l);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1B2) = (u8)(*(u8 *)((u8 *)arg0 + 0x1B2) - excess);
-
-    {
-        u8 *u = (u8 *)*(void **)((u8 *)arg0 + 0x188);
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 t = u[0x1B];
-        u8 s = c[0x3C];
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1A9);
-        u32 p = t + s;
-        s8 sm = (s8)(b + p);
-        excess = (s8)(sm - 0x63);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1A9) = (u8)(*(u8 *)((u8 *)arg0 + 0x1A9) - excess);
-
-    {
-        u8 *c = (u8 *)*(void **)((u8 *)arg0 + 0x18C);
-        u8 b = *(u8 *)((u8 *)arg0 + 0x1AA);
-        u8 s = c[0x3E];
-        u32 p = b + s;
-        s8 sm = (s8)p;
-        excess = (s8)(sm - 0x14);
-    }
-    if (excess < 0) {
-        excess = 0;
-    }
-    *(u8 *)((u8 *)arg0 + 0x1AA) = (u8)(*(u8 *)((u8 *)arg0 + 0x1AA) - excess);
-
-    cls = *(void **)((u8 *)arg0 + 0x18C);
-    unit = *(void **)((u8 *)arg0 + 0x188);
-    bonus = *(s8 *)((u8 *)arg0 + 0x1AB);
-    lim_u = *(u8 *)((u8 *)cls + 0x4C);
-    lim = (s8)lim_u;
-    sum = (s8)(*(u8 *)((u8 *)unit + 0x1D) + (*(u8 *)((u8 *)cls + 0x44) + bonus));
-    if (sum > lim) {
-        sum = lim;
-    }
-    if (sum < 0) {
-        sum = 0;
+      v = 0;
     }
     slot_bonus = 0;
-    if ((((*(u8 *)((u8 *)arg0 + 0x1D1) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1CC) != 0)) {
-        index = 0;
-    } else if ((((*(u8 *)((u8 *)arg0 + 0x1D9) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1D4) != 0)) {
-        index = 1;
-    } else if ((((*(u8 *)((u8 *)arg0 + 0x1E1) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1DC) != 0)) {
-        index = 2;
-    } else if ((((*(u8 *)((u8 *)arg0 + 0x1E9) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1E4) != 0)) {
+    if (((((*((u8 *) (new_var + 0x1D1))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1CC))) != 0))
+    {
+      index = 0;
+    }
+    else
+      if (((((*((u8 *) (new_var + 0x1D9))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1D4))) != 0))
+    {
+      index = 1;
+    }
+    else
+      if (((((*((u8 *) (new_var + 0x1E1))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1DC))) != 0))
+    {
+      index = 2;
+    }
+    else
+    {
+      new_var3 = (u32 *) (new_var + 0x1E4);
+      if (((((*((u8 *) (new_var + 0x1E9))) >> 7) & 1) != 0) && ((*new_var3) != 0))
+      {
         index = 3;
-    } else {
+      }
+      else
+      {
         index = -1;
+      }
     }
-    if ((s8)index < 0) {
-        ptr = 0;
-    } else {
-        ptr = (s8)index * 8;
-        ptr = ptr + 0x1CC;
-        ptr = ptr + (s32)arg0;
+    if (((s8) index) < 0)
+    {
+      ptr = 0;
     }
-    if ((u32)ptr != 0) {
-        slot_bonus = *(s8 *)((u8 *)*(void **)ptr + 0x1F);
+    else
+    {
+      ptr = ((s8) index) * 8;
+      ptr = ptr + 0x1CC;
+      ptr = ptr + ((s32) arg0);
     }
-    if ((((*(u8 *)((u8 *)arg0 + 0x1F1) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1EC) != 0)) {
-        index = 0;
-    } else if ((((*(u8 *)((u8 *)arg0 + 0x1F9) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1F4) != 0)) {
-        index = 1;
-    } else if ((((*(u8 *)((u8 *)arg0 + 0x201) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1FC) != 0)) {
-        index = 2;
-    } else if ((((*(u8 *)((u8 *)arg0 + 0x209) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x204) != 0)) {
-        index = 3;
-    } else {
-        index = -1;
+    if (((u32) ptr) != 0)
+    {
+      slot_bonus = *((s8 *) (((u8 *) (*((void **) ptr))) + 0x1F));
     }
-    if ((s8)index < 0) {
-        ptr = 0;
-    } else {
-        ptr = (s8)index * 8;
-        ptr = ptr + 0x1EC;
-        ptr = ptr + (s32)arg0;
+    if (((((*((u8 *) (new_var + 0x1F1))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1EC))) != 0))
+    {
+      index = 0;
     }
-    if ((u32)ptr != 0) {
-        slot_bonus = (s8)(slot_bonus + *(s8 *)((u8 *)*(void **)ptr + 0x1F));
+    else
+      if (((((*((u8 *) (new_var + 0x1F9))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1F4))) != 0))
+    {
+      index = 1;
     }
-    cur = *(s8 *)((u8 *)arg0 + 0x1A8);
-    if (cur > (s8)(sum + slot_bonus)) {
-        v = (s8)(*(u8 *)((u8 *)cls + 0x44) + bonus + *(u8 *)((u8 *)unit + 0x1D));
-        if (v > lim) {
-            v = lim;
-        }
-        if (v < 0) {
-            v = 0;
-        }
-        slot_bonus = 0;
-        if ((((*(u8 *)((u8 *)arg0 + 0x1D1) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1CC) != 0)) {
-            index = 0;
-        } else if ((((*(u8 *)((u8 *)arg0 + 0x1D9) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1D4) != 0)) {
-            index = 1;
-        } else if ((((*(u8 *)((u8 *)arg0 + 0x1E1) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1DC) != 0)) {
-            index = 2;
-        } else if ((((*(u8 *)((u8 *)arg0 + 0x1E9) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1E4) != 0)) {
-            index = 3;
-        } else {
-            index = -1;
-        }
-        if ((s8)index < 0) {
-            ptr = 0;
-        } else {
-            ptr = (s8)index * 8;
-            ptr = ptr + 0x1CC;
-            ptr = ptr + (s32)arg0;
-        }
-        if ((u32)ptr != 0) {
-            slot_bonus = *(s8 *)((u8 *)*(void **)ptr + 0x1F);
-        }
-        if ((((*(u8 *)((u8 *)arg0 + 0x1F1) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1EC) != 0)) {
-            index = 0;
-        } else if ((((*(u8 *)((u8 *)arg0 + 0x1F9) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1F4) != 0)) {
-            index = 1;
-        } else if ((((*(u8 *)((u8 *)arg0 + 0x201) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x1FC) != 0)) {
-            index = 2;
-        } else if ((((*(u8 *)((u8 *)arg0 + 0x209) >> 7) & 1) != 0) && (*(u32 *)((u8 *)arg0 + 0x204) != 0)) {
-            index = 3;
-        } else {
-            index = -1;
-        }
-        if ((s8)index < 0) {
-            ptr = 0;
-        } else {
-            ptr = (s8)index * 8;
-            ptr = ptr + 0x1EC;
-            ptr = ptr + (s32)arg0;
-        }
-        if ((u32)ptr != 0) {
-            slot_bonus = (s8)(slot_bonus + *(s8 *)((u8 *)*(void **)ptr + 0x1F));
-        }
-        *(u8 *)((u8 *)arg0 + 0x1A8) = (u8)(v + slot_bonus);
+    else
+      if (((((*((u8 *) (new_var + 0x201))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x1FC))) != 0))
+    {
+      index = 2;
     }
+    else
+      if (((((*((u8 *) (new_var + 0x209))) >> 7) & 1) != 0) && ((*((u32 *) (new_var + 0x204))) != 0))
+    {
+      index = 3;
+    }
+    else
+    {
+      index = -1;
+    }
+    if (((s8) index) < 0)
+    {
+      ptr = 0;
+    }
+    else
+    {
+      ptr = ((s8) index) * 8;
+      ptr = ptr + 0x1EC;
+      ptr = ptr + ((s32) arg0);
+    }
+    if (((u32) ptr) != 0)
+    {
+      slot_bonus = (s8) (slot_bonus + (*((s8 *) (((u8 *) (*((void **) ptr))) + 0x1F))));
+    }
+    *((u8 *) (new_var + 0x1A8)) = (u8) (v + slot_bonus);
+  }
 }
 #pragma pop
 /* Return the first deployed unit with the same faction and disposId as unit, and state flags 0x100 set / 8 clear. */

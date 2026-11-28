@@ -461,7 +461,7 @@ s32 fn_80243FB8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, u8 a
     s32 z;
     s32 ctr;
     s32 channel;
-    register SynthVoice *sv;
+    SynthVoice *sv;
 
     sv = lbl_8036896C;
     if (sv == NULL) {
@@ -1166,8 +1166,8 @@ void fn_80245518(void *arg0, s32 *arg1, u8 arg2) {
     Pair *dst;
     Pair *src;
     u8 pan;
-    u32 pitch;
     u32 vol;
+    u32 pitch;
 
     id = SynthFindVoice(*(u32 *)arg0);
     flags = *((u8 *)arg0 + 0x26);
@@ -2044,13 +2044,14 @@ void fn_80246D48(void) {
 
 #pragma dont_inline reset
 
+#pragma push
 #pragma opt_strength_reduction off
 s32 fn_80246EBC(u8 arg0,u32 arg1){
 StreamQueueNode *fn_80246288(StreamQueueNode*,u8,u32*);void fn_80247F1C(s32,u8,s32);
 extern u32 lbl_80368960;extern f32 lbl_8036C1B0,lbl_8036C1B4,lbl_8036C1B8;extern f64 lbl_8036C1C0;
 f64 fn_802387A8(f64,f64);f64 fn_802381A4(f64);
 u32 changed=0;u32 off=arg0*0x38;StreamTempo *tempo=(StreamTempo*)((u8*)lbl_80368968+off+0x1508);
-StreamTempo *t;StreamQueueNode *node;u32 time;s32 i,j;u32 *event;f32 f;
+StreamTempo *t;StreamQueueNode *node;u32 time;u32 i;s32 j;u32 *event;f32 f;
 goto check;
 for(;;){
 if(node){StreamQueueNode *next=node->next;tempo->head=next;if(next)tempo->head->prev=0;}
@@ -2094,18 +2095,14 @@ node=tempo->head;time=node?node->time:0;
 if(time>tempo->buffers[tempo->active*2+1])return 1;
 }
 }
-
-#pragma push
-#pragma optimization_level 4
-#pragma opt_strength_reduction off
 void fn_80247358(u32 arg0) {
     extern SynthVoice *gKeyedVoices;
     extern SynthVoice *lbl_8036896C;
     extern VidList *lbl_80368964;
     extern u8 lbl_8036895C;
     extern u32 lbl_80368960;
-    extern f32 lbl_8036C1B0, lbl_8036C1B4, lbl_8036C1B8;
-    extern f64 lbl_8036C1C0, lbl_8036C1C8;
+    extern const f32 lbl_8036C1B0, lbl_8036C1B4, lbl_8036C1B8;
+    extern const f64 lbl_8036C1C0, lbl_8036C1C8;
     s32 fn_80246EBC(u8, u32);
     void fn_80247F1C(s32, u8, s32);
     void fn_8024A6F8(u32);

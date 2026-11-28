@@ -3712,8 +3712,9 @@ void fn_8011FB58(void *arg0, s32 arg1) {
     extern u8 gUiContext[24];
     extern s32 gUiInputFlags;
     extern u8 lbl_8028FED0[];
+    s32 arg;
     void *unit;
-    void *self;
+    TalkUiWork *self;
     s32 i;
     u8 flag;
     void **infop;
@@ -3723,16 +3724,17 @@ void fn_8011FB58(void *arg0, s32 arg1) {
     u32 flags;
     void *tmp;
 
-    self = arg0;
-    if (Str_Cmp(arg1, (u8 *)TalkUi_str + 0x90) == 0) {
+    arg = arg1;
+    self = (TalkUiWork *)arg0;
+    if (Str_Cmp(arg, (u8 *)TalkUi_str + 0x90) == 0) {
         unit = fn_8003A114(*(void **)gUiContext);
         goto got_unit;
     }
-    if (Str_Cmp(arg1, (u8 *)TalkUi_str + 0x97) == 0) {
+    if (Str_Cmp(arg, (u8 *)TalkUi_str + 0x97) == 0) {
         unit = fn_8003A064(*(void **)gUiContext);
         goto got_unit;
     }
-    unit = TalkUi_ResolveNamedUnit(arg1);
+    unit = TalkUi_ResolveNamedUnit(arg);
 got_unit:
     flags = gUiInputFlags & 3;
     if (flags != 0) {
@@ -3740,7 +3742,7 @@ got_unit:
         for (i = 0; i < 4; i++, cur += 4) {
             if (*(void **)(cur + 0x48) == NULL) {
                 if (flags != 0) {
-                    *(u16 *)((u8 *)self + 0x5C) = 0x180;
+                    self->unk5C = 0x180;
                 }
                 infop = fn_8007C3BC(unit);
                 info = (u8 *)*infop;
@@ -3749,27 +3751,27 @@ got_unit:
                     flag = 1;
                 }
                 if (flag == 0) {
-                    *(u16 *)((u8 *)self + 0x5C) |= 0x4000;
+                    self->unk5C |= 0x4000;
                 }
-                *(void **)((u8 *)self + i * 4 + 0x48) = fn_8007BC3C(unit, 0, 0, *(u16 *)((u8 *)self + 0x5C), self);
-                *(u16 *)((u8 *)self + 0x5C) = 0x82;
-                if (*(void **)((u8 *)self + 0x58) != NULL && fn_80109B24(*(void **)((u8 *)self + 0x58)) != 0
-                    && fn_80109B24(*(void **)((u8 *)self + 0x58)) != 0xFF) {
-                    v = fn_80109B24(*(void **)((u8 *)self + 0x58));
+                self->slots[i] = fn_8007BC3C(unit, 0, 0, self->unk5C, self);
+                self->unk5C = 0x82;
+                if (self->unk58 != NULL && fn_80109B24(self->unk58) != 0
+                    && fn_80109B24(self->unk58) != 0xFF) {
+                    v = fn_80109B24(self->unk58);
                 } else {
                     v = 0xFF;
                 }
                 *(u8 *)((u8 *)*(void **)(cur + 0x48) + 0x41) = (u8)(v - 0x4D);
-                fn_80079300(*(void **)(cur + 0x48), *(u8 *)((u8 *)self + 0x5E));
+                fn_80079300(*(void **)(cur + 0x48), self->unk5E);
                 if ((gUiInputFlags & 3) == 0) {
                     fn_800791F0(*(void **)(cur + 0x48), self);
                 }
                 {
-                    u8 t = *(u8 *)((u8 *)self + 0x5E);
+                    u8 t = self->unk5E;
                     s8 s = (s8)t;
                     if (s != (s8)*(u8 *)((u8 *)self + 0x5E)) {
-                        *(u8 *)((u8 *)self + 0x65) = t;
-                        *(u8 *)((u8 *)self + 0x5E) = (u8)s;
+                        self->unk65 = t;
+                        self->unk5E = (u8)s;
                         fn_80120F94();
                     }
                 }
@@ -3784,7 +3786,7 @@ got_unit:
             for (i = 0; i < 4; i++, cur += 4) {
                 if (*(void **)(cur + 0x48) == NULL) {
                     if (gUiInputFlags & 3) {
-                        *(u16 *)((u8 *)self + 0x5C) = 0x180;
+                        self->unk5C = 0x180;
                     }
                     infop = fn_8007C3BC(unit);
                     info = (u8 *)*infop;
@@ -3793,27 +3795,27 @@ got_unit:
                         flag = 1;
                     }
                     if (flag == 0) {
-                        *(u16 *)((u8 *)self + 0x5C) |= 0x4000;
+                        self->unk5C |= 0x4000;
                     }
-                    *(void **)((u8 *)self + i * 4 + 0x48) = fn_8007BC3C(unit, 0, 0, *(u16 *)((u8 *)self + 0x5C), self);
-                    *(u16 *)((u8 *)self + 0x5C) = 0x82;
-                    if (*(void **)((u8 *)self + 0x58) != NULL && fn_80109B24(*(void **)((u8 *)self + 0x58)) != 0
-                        && fn_80109B24(*(void **)((u8 *)self + 0x58)) != 0xFF) {
-                        v = fn_80109B24(*(void **)((u8 *)self + 0x58));
+                    self->slots[i] = fn_8007BC3C(unit, 0, 0, self->unk5C, self);
+                    self->unk5C = 0x82;
+                    if (self->unk58 != NULL && fn_80109B24(self->unk58) != 0
+                        && fn_80109B24(self->unk58) != 0xFF) {
+                        v = fn_80109B24(self->unk58);
                     } else {
                         v = 0xFF;
                     }
                     *(u8 *)((u8 *)*(void **)(cur + 0x48) + 0x41) = (u8)(v - 0x4D);
-                    fn_80079300(*(void **)(cur + 0x48), *(u8 *)((u8 *)self + 0x5E));
+                    fn_80079300(*(void **)(cur + 0x48), self->unk5E);
                     if ((gUiInputFlags & 3) == 0) {
                         fn_800791F0(*(void **)(cur + 0x48), self);
                     }
                     {
-                        u8 t = *(u8 *)((u8 *)self + 0x5E);
+                        u8 t = self->unk5E;
                         s8 s = (s8)t;
                         if (s != (s8)*(u8 *)((u8 *)self + 0x5E)) {
-                            *(u8 *)((u8 *)self + 0x65) = t;
-                            *(u8 *)((u8 *)self + 0x5E) = (u8)s;
+                            self->unk65 = t;
+                            self->unk5E = (u8)s;
                             fn_80120F94();
                         }
                     }

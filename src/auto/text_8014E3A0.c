@@ -457,7 +457,7 @@ void fn_8014E864(void *arg0) {
                             if (vp[0x28] != 0) {
                                 f32 dx, dy, dz;
                                 f32 x, y, z, length;
-                                u8 r, g, b, a;
+                                u8 a, b, g, r;
                                 GXBegin(0xA8, 0, 2);
                                 z = *(f32 *)(vp + 8); y = *(f32 *)(vp + 4); x = *(f32 *)(vp + 0);
                                 *(volatile f32 *)0xCC008000 = x;
@@ -2411,9 +2411,9 @@ void fn_80152010(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4)
     s16 w2;
     u8 color[4];
     u32 c2, c1, c0;
-    s16 x1,x2,right,h2,h1,w1,left;
-    s32 w0,h0;
-    register s32 raw;
+    s16 right,x1,x2,h2,h1,w1,left;
+    s32 h0,w0;
+    s32 raw;
 
     color[0] = 255;
     color[1] = 255;
@@ -4896,7 +4896,9 @@ void fn_80158DD8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     }
     Prim2D_PopZ(handle, sp14);
 }
-#pragma pop
+#pragma push
+#pragma optimization_level 4
+#pragma opt_propagation off
 void fn_80159898(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
     void Prim2D_SetCornerColors(s32 *, s32 *, s32 *, s32 *, s32, s32, s32);
     void Prim2D_EmitQuad(void);
@@ -4906,8 +4908,8 @@ void fn_80159898(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
     void Prim2D_EndPrim(void);
     void Prim2D_AddPrim(s32);
     void Prim2D_AddZ(f32);
-    void *Prim2D_PushZ(f32 *);
-    void Prim2D_PopZ(void *, f32);
+    s32 Prim2D_PushZ(f32 *);
+    void Prim2D_PopZ(s32, f32);
     void Prim2D_SetTex(void *, u16);
     void Prim2D_PrepareTex(void);
     void Prim2D_Begin(void);
@@ -4942,7 +4944,7 @@ void fn_80159898(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
     s16 sx, sy;
     s8 alpha;
     s32 flags;
-    void *saved;
+    s32 saved;
     s32 c0, c1, c2, c3;
     s16 edgeBot;
 
@@ -5114,9 +5116,7 @@ void fn_80159898(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
     }
     Prim2D_PopZ(saved, zsave);
 }
-#pragma push
-#pragma optimization_level 4
-#pragma opt_strength_reduction off
+#pragma pop
 void fn_8015A2D8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     void Ui_LoadAtlasTex(s32, void *, s32);
     void Prim2D_Begin(void);
