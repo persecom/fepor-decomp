@@ -910,7 +910,7 @@ void fn_80048478(void *arg0, void *arg1, u32 arg2, u32 arg3) {
     }
 }
 
-#pragma optimization_level 3
+#pragma optimization_level 2
 void fn_80048518(void *arg0) {
     void Ui_LoadAtlasTex(s32, void *, s32);
     void fn_80222C50(void *, s32);
@@ -1943,7 +1943,6 @@ void fn_8004A2EC(void *arg0) {
     f32 sp8[12];
     s8 y;
     s8 x;
-    f32 fy;
 
     if (fn_800AA188() != 0) {
         GXClearVtxDesc();
@@ -1966,6 +1965,7 @@ void fn_8004A2EC(void *arg0) {
         fn_802245D8(1, 4, 1, 0);
 
         for (y = *(s32 *)(gBattleMap + 4) - 1; y >= 0; y--) {
+            f32 fy;
             x = *(s32 *)gBattleMap - 1;
             fy = lbl_80368F8C + (f32)y;
             for (; x >= 0; x--) {
@@ -2168,20 +2168,22 @@ void Map_SetupColorGx(void) {
 s32 fn_8004ABD4(void *arg0, u8 arg1) {
     s32 Item_GetMaxRange(void *);
     u64 *Item_GetFlagsPtr(void *);
+    void *item;
     u8 range;
     u8 kind;
 
+    item = arg0;
     if (arg0 != NULL) {
         if (arg1 == 0) {
-            if (*(void **)arg0 != NULL) {
-                range = (u8)Item_GetMaxRange(*(void **)arg0);
+            if (*(void **)item != NULL) {
+                range = (u8)Item_GetMaxRange(*(void **)item);
             } else {
                 range = 0;
             }
             if (range > 1U) {
-                if ((*Item_GetFlagsPtr(arg0) & 0x40ULL) == 0ULL) {
-                    if (*(void **)arg0 != NULL) {
-                        kind = *((u8 *)*(void **)arg0 + 0x12);
+                if ((*Item_GetFlagsPtr(item) & 0x40ULL) == 0ULL) {
+                    if (*(void **)item != NULL) {
+                        kind = *((u8 *)*(void **)item + 0x12);
                     } else {
                         kind = 0xC;
                     }
@@ -2194,8 +2196,8 @@ s32 fn_8004ABD4(void *arg0, u8 arg1) {
                 }
             }
         }
-        if (*(void **)arg0 != NULL) {
-            kind = *((u8 *)*(void **)arg0 + 0x12);
+        if (*(void **)item != NULL) {
+            kind = *((u8 *)*(void **)item + 0x12);
         } else {
             kind = 0xC;
         }
