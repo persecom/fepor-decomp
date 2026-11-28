@@ -6492,6 +6492,7 @@ static inline s32 SplitNewline2_8016D5A8C(const char *src, char *buf, char *line
     return hasSecond;
 }
 
+#pragma optimization_level 3
 void fn_8016D5A8(void *arg0, f32 farg0, f32 farg1) {
     void fn_800075D8(void);
     void fn_800076AC(u8, u8, u8, s32);
@@ -6515,7 +6516,7 @@ void fn_8016D5A8(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_8036AAB4;
     extern f32 lbl_8036AAB8;
     extern f32 lbl_8036AADC;
-    extern f64 lbl_8036AAF8;
+    extern const f64 lbl_8036AAF8;
     extern f32 lbl_8036AB00;
     extern f32 lbl_8036AB04;
     extern f32 lbl_8036AB08;
@@ -6532,19 +6533,19 @@ void fn_8016D5A8(void *arg0, f32 farg0, f32 farg1) {
     char sp8C[0x40];
     char sp4C[0x40];
     char spC[0x40];
+    void **tex;
     register void *self;
     s32 split;
     s32 i;
     u32 sp8;
     f32 f29;
+    f32 y;
 
     self = arg0;
     sp8 = *fn_8018D900(1);
-    {
-        void **tex = fn_8006EDD8(*(void **)((u8 *)self + 0x38), 1);
-        split = *(u16 *)((u8 *)*tex + 2);
-        i = *(u16 *)*tex;
-    }
+    tex = fn_8006EDD8(*(void **)((u8 *)self + 0x38), 1);
+    split = *(u16 *)((u8 *)*tex + 2);
+    i = *(u16 *)*tex;
     fn_8000A258();
     fn_80009F90(*(void **)((u8 *)self + 0x38), 1, 0x11);
     fn_8000A248();
@@ -6580,17 +6581,17 @@ void fn_8016D5A8(void *arg0, f32 farg0, f32 farg1) {
     {
         char *out;
         s32 flag = SplitNewline2_8016D5A8C(fn_8014CA20(gBattleState, 0), spCC, sp10C, sp14C, &out);
-        fn_8001003C((s32)(farg0 + lbl_8036AADC), (s32)(f29 = lbl_8036AB08 + farg1), 2, 0, 0, out, lbl_8036AAB4, lbl_8036AA34);
+        fn_8001003C((s32)(farg0 + lbl_8036AADC), (s32)(y = lbl_8036AB08 + farg1), 2, 0, 0, out, lbl_8036AAB4, lbl_8036AA34);
         if (flag == 1) {
-            fn_8001003C((s32)(farg0 + lbl_8036AADC), (s32)(lbl_8036AA48 + f29), 2, 0, 0, sp14C, lbl_8036AAB4, lbl_8036AA34);
+            fn_8001003C((s32)(farg0 + lbl_8036AADC), (s32)(lbl_8036AA48 + y), 2, 0, 0, sp14C, lbl_8036AAB4, lbl_8036AA34);
         }
     }
     {
         char *out;
         s32 flag = SplitNewline2_8016D5A8C(fn_8014CA20(gBattleState, 1), spC, sp4C, sp8C, &out);
-        fn_8001003C((s32)(farg0 + lbl_8036AADC), (s32)(f29 = lbl_8036AB04 + f29), 2, 0, 0, out, lbl_8036AAB4, lbl_8036AA34);
+        fn_8001003C((s32)(farg0 + lbl_8036AADC), (s32)(y = lbl_8036AB04 + y), 2, 0, 0, out, lbl_8036AAB4, lbl_8036AA34);
         if (flag == 1) {
-            fn_8001003C((s32)(farg0 + lbl_8036AADC), (s32)(lbl_8036AA48 + f29), 2, 0, 0, sp8C, lbl_8036AAB4, lbl_8036AA34);
+            fn_8001003C((s32)(farg0 + lbl_8036AADC), (s32)(lbl_8036AA48 + y), 2, 0, 0, sp8C, lbl_8036AAB4, lbl_8036AA34);
         }
     }
 
