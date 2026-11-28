@@ -1,5 +1,4 @@
 #include "common.h"
-typedef struct { u8 pad[0x15]; u8 rank; } Item8016CD1C;
 static inline s16 Ui_CursorRowY(s32 height, s32 row, s32 top) { return row * height + top; }
 static inline s16 Ui_AverageCursorCoord(s16 target, s16 current) { return (current + (target + 1)) >> 1; }
 
