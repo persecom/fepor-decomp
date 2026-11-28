@@ -2,6 +2,7 @@
 #include "common.h"
 #include "global.h"
 
+static inline void Battle_SetFlag(u8 *battle, u32 mask) { *(u32 *)(battle + 0xCAC) |= mask; }
 
 static inline void CopyFourBytes(u8 *dst, u8 *src) {
     u8 a;
@@ -12159,16 +12160,16 @@ void fn_80199D18(void *arg0) {
     void *obj;
     s8 a;
     s8 b;
-    f32 f18;
     f32 f24;
+    f32 f18;
 
     if (*(s16 *)((u8 *)arg0 + 0x48) >= *(s16 *)((u8 *)arg0 + 0x4A) - 4) {
         msg = Effect_Create(MapSelect_str + 0xCA, 0);
         a = *(s8 *)((u8 *)arg0 + 0x3C);
         b = *(s8 *)((u8 *)arg0 + 0x3D);
         Effect_SetPos(msg, lbl_8036AF00 + (f32)a, lbl_8036AF00 + (f32)b, *(f32 *)((u8 *)arg0 + 0x44));
-        f18 = lbl_8036AF00;
         f24 = lbl_8036AF04;
+        f18 = lbl_8036AF00;
         obj = *(void **)((u8 *)msg + 0x30);
         *(f32 *)((u8 *)obj + 0x18) = f18;
         obj = *(void **)((u8 *)msg + 0x30);
