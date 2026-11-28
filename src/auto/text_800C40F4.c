@@ -6680,7 +6680,6 @@ extern "C" void fn_800CFDDC(void *arg0) {
 #pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-#pragma opt_reorder off
 void fn_800D06BC(u8 *self) {
     void String_Init(void *, char *, void *);
     void String_Destroy(void *, s32);
@@ -6724,7 +6723,7 @@ void fn_800D06BC(u8 *self) {
     f32 yOff, z1, y1, x1;
     f32 x2, y2, z2;
     f32 half;
-    f32 maxFov, minFov;
+    f32 minFov, maxFov;
     u8 *game;
     s32 handle;
     s32 state;
@@ -6869,6 +6868,7 @@ void fn_800D06BC(u8 *self) {
         ((u32 *)tmp2)[2] = ((u32 *)mid)[2];
         fn_800E9020(handle, tmp2, 0);
         if (self[0x278] != 0) {
+            f32 cur;
             scaled = fn_80113658(*(s32 *)(self + 0x84), *(s32 *)(self + 0x88));
             game = gGame;
             scaled = lbl_80369E08 * scaled + *(f32 *)(game + 0x1BC);
@@ -6876,8 +6876,9 @@ void fn_800D06BC(u8 *self) {
             if (scaled < minFov) {
                 scaled = minFov;
             }
+            cur = scaled;
             maxFov = *(f32 *)(game + 0x1C4);
-            if (scaled > maxFov) {
+            if (cur > maxFov) {
                 scaled = maxFov;
             }
             {
