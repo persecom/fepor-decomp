@@ -18,7 +18,6 @@ static inline u8 *Battle_FindEligibleUnit(void) {
 }
 
 typedef struct StatDisplayTable { u8 pad[0x28]; s16 x[10]; s16 y[10]; u8 order[12]; } StatDisplayTable;
-static inline u32 Pad_ReadWord(void *pad, s32 off) { return *(u32 *)((u8 *)pad + off); }
 static inline s16 StatDisplay_CoordAt(s16 *coords, s32 index) { return coords[index]; }
 static inline u8 StatDisplay_OrderAt(u8 *order, s32 index) { return order[index]; }
 static inline s32 Ui_ScrollDirection(s16 value) {
