@@ -848,7 +848,8 @@ base=M2C_FIELD(arg0,void **,0x18C);
 person=M2C_FIELD(arg0,void **,0x188);
 cap=M2C_FIELD(base,u8 *,0x4C);
 current=M2C_FIELD(arg0,u8 *,0x1A8);
-hp=M2C_FIELD(person,u8 *,0x1D)+(M2C_FIELD(base,u8 *,0x44)+M2C_FIELD(arg0,u8 *,0x1AB));
+hp=M2C_FIELD(base,u8 *,0x44)+M2C_FIELD(arg0,u8 *,0x1AB);
+hp=M2C_FIELD(person,u8 *,0x1D)+hp;
 if(hp>(s8)cap)hp=(s8)cap;
 if(hp<0)hp=0;
 bonus=0;
@@ -1084,8 +1085,8 @@ s8 fn_800398B0(void *arg0, u8 arg1) {
     case 0: {
         base = M2C_FIELD(arg0, void **, 0x18C);
         person = M2C_FIELD(arg0, void **, 0x188);
-        cap = M2C_FIELD(base, u8 *, 0x4C);
         raw = M2C_FIELD(arg0, u8 *, 0x1AB) + M2C_FIELD(base, u8 *, 0x44);
+        cap = M2C_FIELD(base, u8 *, 0x4C);
         hp = M2C_FIELD(person, u8 *, 0x1D) + raw;
         if (hp > (s8)cap) hp = (s8)cap;
         if (hp < 0) hp = 0;
