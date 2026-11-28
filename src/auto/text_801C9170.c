@@ -839,6 +839,10 @@ static inline void fn_801C77D0_free(void *arg0, s32 zero) {
 
 #pragma push
 #pragma peephole on
+static inline u8 Cursor_ReadB0(void) {
+    extern s8 lbl_803682B0;
+    return lbl_803682B0;
+}
 void fn_801C9170(void *arg0) {
     void Process_ClearFunc(void *);
     void Ui_PlaySeCue(void *, s32);
@@ -861,7 +865,7 @@ void fn_801C9170(void *arg0) {
 
     self = arg0;
     b0 = lbl_803682B0;
-    held = Pad_Held((u8 *)gPadInput);
+    held = *(s32 *)((u8 *)gPadInput + 4);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
     trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
 
