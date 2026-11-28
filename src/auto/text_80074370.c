@@ -636,6 +636,7 @@ s32 fn_80075108(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma use_lmw_stmw on
+#pragma cplusplus on
 
 s32 fn_80075178(void *arg0, void *arg1, void *arg2) {
     s32 Msg_Expand(void *);
@@ -677,6 +678,7 @@ s32 fn_80075178(void *arg0, void *arg1, void *arg2) {
     return 5;
 }
 
+#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
@@ -2690,7 +2692,7 @@ s32 fn_80078224(void *arg0, void *arg1, void *arg2) {
         obj = *(Obj **)((u8 *)arg1 + 0x3C);
         y = *(s16 *)((u8 *)arg2 + 0x32);
         x = *(s16 *)((u8 *)arg2 + 0x30);
-        fn_80166AE8(x + obj->v21(), y + obj->v22(), Msg_Expand(lbl_8026C0B8 + 0x4C6), arg1);
+        fn_80166AE8(obj->v21() + x, obj->v22() + y, Msg_Expand(lbl_8026C0B8 + 0x4C6), arg1);
         return 0;
     }
 #pragma cplusplus reset
