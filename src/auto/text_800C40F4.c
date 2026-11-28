@@ -9494,6 +9494,7 @@ s32 fn_800D9804(void *arg0, s32 arg1, u32 arg2) {
 #pragma push
 #pragma opt_common_subs off
 #pragma cplusplus on
+#pragma optimization_level 3
 extern "C" void *fn_800D9B10(void *arg0) {
     struct Host {
         u8 pad[0x10];
@@ -12053,6 +12054,7 @@ return self;
 #pragma global_optimizer off
 #pragma opt_register_coloring off
 void *fn_800DDE28(void *arg0, void *unused, void *arg2) {
+#pragma opt_schedule off
     void DebugPrint(char *, char *, ...);
     u16 FileCache_Probe(void);
     s32 FileCache_Load(void);
@@ -12136,6 +12138,7 @@ void *fn_800DDE28(void *arg0, void *unused, void *arg2) {
     u8 ok;
     void *owner;
     char *resourceName;
+    u32 lenBase;
 
     self = arg0;
     iter = arg2;
@@ -12179,7 +12182,8 @@ void *fn_800DDE28(void *arg0, void *unused, void *arg2) {
     String_AssignCStr(&str138, pBuf, strlen(pBuf));
     String_Destroy(&strFC, -1);
 
-    if (String_Compare(&str138, 0, str138.size, lbl_80271860, strlen(lbl_80271860)) != 0) {
+    lenBase = strlen(lbl_80271860);
+    if (String_Compare(&str138, 0, str138.size, lbl_80271860, lenBase) != 0) {
         String_ConcatCStr(&strF0, &str138, lbl_80271860 + 0xC);
         fn_800C99A0(&str144, &strF0, 0, -1);
         String_Destroy(&strF0, -1);
