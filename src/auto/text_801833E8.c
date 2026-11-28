@@ -16,16 +16,6 @@ static inline void CopyFourBytes(u8 *dst, u8 *src) {
     dst[3] = b;
 }
 
-static inline void SetFxScaleX(void *obj, f32 v) { *(f32 *)((u8 *)obj + 0x18) = v; }
-static inline void SetFxScaleY(void *obj, f32 v) { *(f32 *)((u8 *)obj + 0x24) = v; }
-static inline void SetFxScales(void *msg, f32 x, f32 y) {
-    void *obj;
-    obj = *(void **)((u8 *)msg + 0x30);
-    *(f32 *)((u8 *)obj + 0x18) = x;
-    obj = *(void **)((u8 *)msg + 0x30);
-    *(f32 *)((u8 *)obj + 0x24) = y;
-}
-
 typedef struct MoveSoundButtons { u32 words[7]; } MoveSoundButtons;
 typedef struct MoveClassKind { u8 value; } MoveClassKind;
 typedef struct UiDrawRect { s32 v[4]; } UiDrawRect;
@@ -12155,7 +12145,8 @@ void fn_80199CEC(void *arg0) {
     fn_800498A4(M2C_FIELD(arg0, s32 *, 0x34), 0, 2);
 }
 
-#pragma optimization_level 3
+#pragma optimization_level 4
+#pragma opt_lifetimes off
 void fn_80199D18(void *arg0) {
     void *Effect_Create(void *, s32);
     void Effect_SetPos(void *, f32, f32, f32);
@@ -12184,6 +12175,7 @@ void fn_80199D18(void *arg0) {
         Process_ClearFunc(arg0);
     }
 }
+#pragma opt_lifetimes on
 #pragma optimization_level reset
 void MapSelect_StartMove(void *arg0) {
     /* Start a map-select cursor slide from (x0,y0) to (x1,y1): length, duration, actor, camera. */
