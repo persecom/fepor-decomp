@@ -44,6 +44,22 @@ static inline void Map_UpdateCursorMoveLimit(void) {
     }
 
 }
+static inline u8 ClearUnitSelections(void *cur)
+{
+    u8 changed = 0;
+    void *next;
+    u32 flags;
+    while (cur != NULL) {
+        flags = *(u32 *)((u8 *)cur + 0x1A0);
+        next = *(void **)((u8 *)cur + 0x184);
+        if (flags & 0x800) {
+            changed = 1;
+            *(u32 *)((u8 *)cur + 0x1A0) = flags & ~0x800;
+        }
+        cur = next;
+    }
+    return changed;
+}
 typedef struct AramSlot {
     u8 unk_00[0x20];
     void *cbArg;              /* 0x20 */
