@@ -9575,12 +9575,12 @@ void fn_801C5B80(void *arg0) {
     void *fn_8022C414(void *, void (*)(void *), void *, s32, s32);
     void DCFlushRange(void *, u32);
     void *GActor_Create(void);
-    void fn_8005F554(void *, void *);
-    void fn_80231D94(void *, void *, ...);
-    void fn_8005F4F4(void *, void *);
+    void GActor_LoadGs(void *, void *);
+    void sprintf(char *, ...);
+    void GActor_LoadG(void *, void *);
     void fn_8005F5B4(void *, void *);
+    void GActor_LoadTpl(void *, void *);
     void fn_80061824(void *);
-    void fn_8005F494(void *, void *);
     void GActor_Finalize(void *);
     void fn_801C7BF8(void *);
     extern u32 lbl_8036B3EC;
@@ -9708,17 +9708,17 @@ void fn_801C5B80(void *arg0) {
     *(void **)((u8 *)self + 0x40) = GActor_Create();
 
     tbl = (u8 *)lbl_8027D594;
-    fn_80231D94(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x194);
-    fn_8005F554(*(void **)((u8 *)self + 0x40), sp28);
+    sprintf(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x194);
+    GActor_LoadGs(*(void **)((u8 *)self + 0x40), sp28);
     tbl = (u8 *)lbl_8027D594;
-    fn_80231D94(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x198);
-    fn_8005F4F4(*(void **)((u8 *)self + 0x40), sp28);
+    sprintf(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x198);
+    GActor_LoadG(*(void **)((u8 *)self + 0x40), sp28);
     tbl = (u8 *)lbl_8027D594;
-    fn_80231D94(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x19B);
+    sprintf(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x19B);
     fn_8005F5B4(*(void **)((u8 *)self + 0x40), sp28);
     tbl = (u8 *)lbl_8027D594;
-    fn_80231D94(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x19F);
-    fn_8005F494(*(void **)((u8 *)self + 0x40), sp28);
+    sprintf(sp28, tbl + 0x17A, tbl + 0x18E, tbl + 0x19F);
+    GActor_LoadTpl(*(void **)((u8 *)self + 0x40), sp28);
     GActor_Finalize(*(void **)((u8 *)self + 0x40));
 
     j = 0;
