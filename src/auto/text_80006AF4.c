@@ -2,12 +2,6 @@
 #include "common.h"
 #include "process.h"
 
-static inline u8 *Prim2D_FindColors(void) {
-    extern void *gPrim2D;
-    u8 *root = (u8 *)gPrim2D;
-    u8 *mid = *(u8 **)(root + 0xC);
-    return *(u8 **)(mid + 4);
-}
 static inline u32 Process_CompareName(const s8 *a, const s8 *b)
 {
     while (*a | *b) {
