@@ -4,7 +4,7 @@
 
 #pragma push
 #pragma optimization_level 4
-static inline void Ui_DrawTiledBattleRow(u32 texture_arg, s32 count, s32 alpha, f32 x, f32 y) {
+static inline void Ui_DrawTiledBattleRow(s32 count, u32 texture_arg, s32 alpha, f32 x, f32 y) {
 
 void Prim2D_EmitQuad(void);
 void Prim2D_SetRectUv(f32,f32,f32,f32,f32,f32);
@@ -260,13 +260,13 @@ extern const f32 lbl_80369844;
         temp_f31 = *(f32 *)(arg0 + 0x30);
         temp_f29 = lbl_80369804 + *(f32 *)(arg0 + 0x34);
         temp_r26 = *(u32 *)(arg0 + 0x38);
-        Ui_DrawTiledBattleRow(temp_r25,temp_r26,var_r31,temp_f31,temp_f29);
+        Ui_DrawTiledBattleRow(temp_r26,temp_r25,var_r31,temp_f31,temp_f29);
         battle = gBattleState;
         if (*(s16 *)(battle + 0x12) != 0) {
             temp_f29 = *(f32 *)(arg0 + 0x30);
             temp_f31 = lbl_80369820 + *(f32 *)(arg0 + 0x34);
             temp_r26 = *(u32 *)(arg0 + 0x38);
-            Ui_DrawTiledBattleRow(14,temp_r26,var_r31,temp_f29,temp_f31);
+            Ui_DrawTiledBattleRow(temp_r26,14,var_r31,temp_f29,temp_f31);
             temp_f2 = *(f32 *)(arg0 + 0x34);
             temp_f30 = lbl_80369828 + temp_f2;
             var_r26 = *(s16 *)(battle + 0x12);
