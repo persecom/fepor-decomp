@@ -5141,6 +5141,8 @@ extern "C" void Ui_DrawMenuSlot(void *self, void *unused, void *slot) {
     Ui_DrawSlotFrame((s32)x, (s32)y, M2C_FIELD(item, u8 *, 0x38), 0x10);
 }
 #pragma cplusplus reset
+#pragma push
+#pragma opt_strength_reduction off
 s32 fn_8016B25C(void *arg0, void *arg1, void *arg2) {
     void fn_8000C070(void *, u8);
     void *fn_8000C0C0(void *);
@@ -5148,14 +5150,12 @@ s32 fn_8016B25C(void *arg0, void *arg1, void *arg2) {
     extern u8 lbl_80277BC0[];
     extern u8 lbl_80293D8C[];
     extern f64 lbl_8036A9B8;
-    s32 msg;
     s32 h;
 
     if (*(u8 *)((u8 *)arg2 + 0x39) == 2) {
-        msg = (s32)(lbl_80277BC0 + 0x225);
         h = *(s16 *)((u8 *)arg1 + 0x30);
         h += *(s16 *)((u8 *)arg2 + 0x30);
-        fn_80176888(msg, (s32)arg1, (f32)h,
+        fn_80176888((s32)(lbl_80277BC0 + 0x225), (s32)arg1, (f32)h,
                     (f32)(*(s16 *)((u8 *)arg1 + 0x32) + *(s16 *)((u8 *)arg2 + 0x32)));
         return 0;
     }
@@ -5166,7 +5166,8 @@ s32 fn_8016B25C(void *arg0, void *arg1, void *arg2) {
     }
     return 4;
 }
-
+#pragma pop
+#pragma cplusplus reset
 void fn_8016B30C(void) {
     extern u16 lbl_80277BC0[];
     Msg_Expand(&lbl_80277BC0[0x230 / sizeof(u16)]);
@@ -5271,12 +5272,12 @@ s32 fn_8016B538(void *arg0, void *arg1, void *arg2) {
     extern u8 lbl_80277BC0[];
     extern u8 lbl_80293D8C[];
     extern f64 lbl_8036A9B8;
-    s32 h;
+    s32 hh;
 
     if (*(u8 *)((u8 *)arg2 + 0x39) == 2) {
-        h = *(s16 *)((u8 *)arg1 + 0x30);
-        h += *(s16 *)((u8 *)arg2 + 0x30);
-        fn_80176888((s32)(lbl_80277BC0 + 0x242), (s32)arg1, (f32)h, (f32)(*(s16 *)((u8 *)arg1 + 0x32) + *(s16 *)((u8 *)arg2 + 0x32)));
+        hh = *(s16 *)((u8 *)arg1 + 0x30);
+        hh += *(s16 *)((u8 *)arg2 + 0x30);
+        fn_80176888((s32)(lbl_80277BC0 + 0x242), (s32)arg1, (f32)hh, (f32)(*(s16 *)((u8 *)arg1 + 0x32) + *(s16 *)((u8 *)arg2 + 0x32)));
         return 0;
     }
     {
@@ -5286,7 +5287,6 @@ s32 fn_8016B538(void *arg0, void *arg1, void *arg2) {
     }
     return 4;
 }
-
 #pragma cplusplus reset
 void fn_8016B5E8(void) {
     M2C_UNK Map_ClearDispCache();
@@ -16201,8 +16201,8 @@ void fn_8017C478(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 static inline s16 GoldCost_CalculateInline(s32 unit, s16 qty) {
-    f32 fn_80037818(s32, u8);
-    u8 fn_80105BC0(s32, s32);
+    f32 Unit_CalcBaseGoldCost(s32, u8);
+    u8 Status_Test(s32, s32);
     extern f32 lbl_8036ABD8;
     s16 cost;
     s32 unitTmp = unit;
@@ -16533,6 +16533,7 @@ extern "C" void fn_8017CE1C(void *self, void *arg1) {
     s16 t26;
     s32 t30;
     s32 t31;
+    u8 digFlag;
     s32 dig;
     u8 v;
     f32 f2;
@@ -16573,11 +16574,8 @@ extern "C" void fn_8017CE1C(void *self, void *arg1) {
     Text_Draw((s16)(t30 - 0x20), t29, 0x10, (u8 *)lbl_80278838 + 0x4B);
     fn_80154F1C((s16)(t30 + 0x20), (s16)(t26 + 2), 2, *(s16 *)((u8 *)self + 0x3E), 0x10);
     flag = 0;
-    dig = 0;
-    if (*(u8 *)((u8 *)a1 + 0x2D) == 0 && *(u8 *)((u8 *)a1 + 0x2E) == 0) {
-        dig = 1;
-    }
-    if (dig != 0) {
+    digFlag = (*(u8 *)((u8 *)a1 + 0x2D) == 0 && *(u8 *)((u8 *)a1 + 0x2E) == 0);
+    if (digFlag != 0) {
         if (*(u32 *)((u8 *)a1 + 0x34) != 0) {
             p = *(void **)((u8 *)(*(void **)((u8 *)a1 + 0x38)) + 8);
         } else {
@@ -16596,13 +16594,13 @@ extern "C" void fn_8017CE1C(void *self, void *arg1) {
     t26 = (s16)Text_MeasureWidth(str, -1, lbl_8036ABE0);
     fn_8001003C(halfW, t29, 0x10, 1, 0, str, lbl_8036ABE0, lbl_8036ABE8);
     halfW = (s16)(t26 + halfW + 4);
-    if (fn_800386B0(unit) != 0xFF && (s32)(fn_800386B0(unit) + *(s16 *)((u8 *)self + 0x3E)) >= 0x64) {
+    if (fn_800386B0(unit) != 0xFF && (s32)(*(s16 *)((u8 *)self + 0x3E) + fn_800386B0(unit)) >= 0x64) {
         v = *(u8 *)((u8 *)unit + 0x19A);
         dig = 1;
         if ((s8)v < 0x14) {
-            dig = (u8)((s8)v + 1);
+            dig = (s8)v + 1;
         }
-        fn_8001003C(halfW, t29, 6, 1, 0, (u8 *)lbl_80278838 + 0x54, dig, lbl_8036ABE0, lbl_8036ABE8);
+        fn_8001003C(halfW, t29, 6, 1, 0, (u8 *)lbl_80278838 + 0x54, (u8)dig, lbl_8036ABE0, lbl_8036ABE8);
         tick = OSGetTick();
         bus = *(u32 *)0x800000F8 >> 2;
         tpm = bus / 1000;
