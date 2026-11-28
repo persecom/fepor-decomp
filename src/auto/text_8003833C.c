@@ -1208,152 +1208,79 @@ s8 fn_8003A1E0(void *arg0)
   return (s8) value;
 }
 #pragma global_optimizer reset
-s8 Unit_GetMov(void *arg0) {
-    u8 Status_Test(void *, s32);
-    struct Slot {
-        s8 *item;
-        u8 pad;
-        u8 flags;
-        u8 pad2[2];
-    };
-    struct Unit {
-        u8 pad[0x18C];
-        u8 *job;
-        u8 pad1[0x1A4 - 0x190];
-        u8 flags1A4;
-        u8 pad2[0x1AA - 0x1A5];
-        s8 movBonus;
-        u8 pad3[0x1BC - 0x1AB];
-        u8 status[0x10];
-        struct Slot weapons[4];
-        struct Slot acc[4];
-    };
-    struct Unit *u = (struct Unit *)arg0;
-    s32 sum;
+typedef struct UnitItem_8003A { s8 f[0x30]; } UnitItem_8003A;
+typedef struct UnitSlot_8003A { UnitItem_8003A *p; u8 pad4; u8 flags; u8 pad6[2]; } UnitSlot_8003A;
+typedef struct UnitObj_8003A {
+    u8 pad0[0x188];
+    s8 *x188;
+    u8 *x18c;
+    u8 pad190[0x1a4 - 0x190];
+    u8 x1a4;
+    u8 pad1a5[4];
+    s8 x1a9;
+    s8 x1aa;
+    u8 x1ab;
+    u8 pad1ac[0x1b0 - 0x1ac];
+    u8 x1b0;
+    u8 pad1b1[0x1bc - 0x1b1];
+    u8 x1bc[0x10];
+    UnitSlot_8003A a[4];
+    UnitSlot_8003A b[4];
+} UnitObj_8003A;
+
+static inline s8 Unit_FindEquippedA_8003A(UnitObj_8003A *o) {
     s32 i;
-    s8 result;
-    s8 temp;
-    struct Slot *slot;
+    for (i = 0; i < 4; i++)
+        if (((o->a[i].flags >> 7) & 1) && o->a[i].p) return i;
+    return -1;
+}
+static inline UnitSlot_8003A *Unit_GetEquippedA_8003A(UnitObj_8003A *o) {
+    s8 i = Unit_FindEquippedA_8003A(o);
+    return i < 0 ? 0 : &o->a[i];
+}
+static inline s8 Unit_FindEquippedB_8003A(UnitObj_8003A *o) {
+    s32 i;
+    for (i = 0; i < 4; i++)
+        if (((o->b[i].flags >> 7) & 1) && o->b[i].p) return i;
+    return -1;
+}
+static inline UnitSlot_8003A *Unit_GetEquippedB_8003A(UnitObj_8003A *o) {
+    s8 i = Unit_FindEquippedB_8003A(o);
+    return i < 0 ? 0 : &o->b[i];
+}
+static inline s8 Unit_ItemBonus_8003A(UnitObj_8003A *o, s32 field) {
+    s8 bonus = 0;
+    UnitSlot_8003A *s = Unit_GetEquippedA_8003A(o);
+    if (s) bonus = (s8)s->p->f[field];
+    s = Unit_GetEquippedB_8003A(o);
+    if (s) bonus += s->p->f[field];
+    return bonus;
+}
 
-    if (((u->flags1A4 >> 2) & 7) != 0) {
-        return 0;
-    }
-    sum = u->job[0x3E];
-    sum += u->movBonus;
-    sum += Status_Test(u->status, 0xE) ? 2 : 0;
-
-    result = 0;
-    for (i = 0; i < 4; i++) {
-        if (((u->weapons[i].flags >> 7) & 1) && u->weapons[i].item != 0) {
-            temp = i;
-            goto found1;
-        }
-    }
-    temp = -1;
-found1:
-    if (temp < 0) {
-        slot = 0;
-    } else {
-        slot = &u->weapons[temp];
-    }
-    if (slot != 0) {
-        result += slot->item[0x27];
-    }
-    for (i = 0; i < 4; i++) {
-        if (((u->acc[i].flags >> 7) & 1) && u->acc[i].item != 0) {
-            temp = i;
-            goto found2;
-        }
-    }
-    temp = -1;
-found2:
-    if (temp < 0) {
-        slot = 0;
-    } else {
-        slot = &u->acc[temp];
-    }
-    if (slot != 0) {
-        result += slot->item[0x27];
-    }
-
-    sum += result;
-    if (sum > 0x14) {
-        sum = 0x14;
-    }
-    if (sum < 0) {
-        sum = 0;
-    }
+s8 Unit_GetMov(void *arg0) {
+    u8 fn_80105BC0(void *, s32);
+    UnitObj_8003A *o = (UnitObj_8003A *)arg0;
+    s32 sum;
+    if ((o->x1a4 >> 2) & 7) return 0;
+    sum = o->x18c[0x3e];
+    sum += o->x1aa;
+    sum += fn_80105BC0(o->x1bc, 0xe) ? 2 : 0;
+    sum += Unit_ItemBonus_8003A(o, 0x27);
+    if (sum > 20) sum = 20;
+    if (sum < 0) sum = 0;
     return sum;
 }
 #pragma opt_strength_reduction reset
 s8 Unit_GetCon(void *arg0) {
-    struct Slot {
-        s8 *item;
-        u8 pad;
-        u8 flags;
-        u8 pad2[2];
-    };
-    struct Unit {
-        u8 pad0[0x188];
-        s8 *p188;
-        u8 *p18C;
-        u8 pad1[0x19];
-        s8 f1A9;
-        u8 pad2[0x22];
-        struct Slot weapons[4];
-        struct Slot acc[4];
-    };
-    struct Unit *u = (struct Unit *)arg0;
-    s8 result;
+    UnitObj_8003A *o = (UnitObj_8003A *)arg0;
     s32 sum;
-    s8 temp;
-    s32 i;
-    struct Slot *slot;
-
-    sum = u->p188[0x1B];
-    sum += u->p18C[0x3C];
-    sum += u->f1A9;
-    result = 0;
-    for (i = 0; i < 4; i++) {
-        if (((u->weapons[i].flags >> 7) & 1) && u->weapons[i].item != 0) {
-            temp = i;
-            goto found1;
-        }
-    }
-    temp = -1;
-found1:
-    if (temp < 0) {
-        slot = 0;
-    } else {
-        slot = &u->weapons[temp];
-    }
-    if (slot != 0) {
-        result += slot->item[0x28];
-    }
-    for (i = 0; i < 4; i++) {
-        if (((u->acc[i].flags >> 7) & 1) && u->acc[i].item != 0) {
-            temp = i;
-            goto found2;
-        }
-    }
-    temp = -1;
-found2:
-    if (temp < 0) {
-        slot = 0;
-    } else {
-        slot = &u->acc[temp];
-    }
-    if (slot != 0) {
-        result += slot->item[0x28];
-    }
-    sum += result;
-    if (sum > 0x63) {
-        sum = 0x63;
-    }
-    if (sum < 0) {
-        sum = 0;
-    }
-    return (s8)sum;
+    sum = o->x188[0x1b];
+    sum += o->x18c[0x3c];
+    sum += o->x1a9;
+    sum += Unit_ItemBonus_8003A(o, 0x28);
+    if (sum > 99) sum = 99;
+    if (sum < 0) sum = 0;
+    return sum;
 }
 
 #pragma push
