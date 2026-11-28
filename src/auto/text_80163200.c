@@ -8839,7 +8839,7 @@ void fn_80171218(void *p, s32 x, s32 y, s32 w, s32 style)
 
 #pragma push
 #pragma cplusplus on
-#pragma optimization_level 4
+#pragma optimization_level 3
 extern "C" void fn_80171374(void *arg0) {
 #pragma opt_common_subs off
     void *Heap_Alloc(s32);
@@ -16264,7 +16264,6 @@ void fn_8017C4BC(void *arg0) {
     extern f32 lbl_8036ABD8;
 
     void *self = arg0;
-    s32 limit;
     s16 cost;
     u8 skip;
     u32 buttons;
@@ -16272,6 +16271,7 @@ void fn_8017C4BC(void *arg0) {
     s32 diff;
     s16 field;
     s16 next;
+    s32 limit;
     s32 unit;
 
     skip = 0;
