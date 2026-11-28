@@ -2,7 +2,6 @@
 #include "common.h"
 #include "structs.h"
 #pragma cplusplus on
-static inline s32 AddXY(s32 a, s32 b) { return a + b; }
 struct PopupDrawObj {
 u8 pad[4];
 virtual void v0() = 0;
