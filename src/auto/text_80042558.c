@@ -1938,7 +1938,6 @@ void fn_80044BE4(void *arg0) {
     fn_800C4588(buf);
     DebugPrint(lbl_8026A660 + 0x2BF, M2C_FIELD(arg0, s32 *, 0xA8));
 }
-#pragma pop
 
 #pragma push
 #pragma optimization_level 4
