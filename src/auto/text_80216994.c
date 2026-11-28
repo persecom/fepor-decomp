@@ -6,7 +6,6 @@
 #include <dolphin/os.h>
 #include "global.h"
 #include "ef.h"
-static inline u16 *Card_GetFat(u8 *card) { return *(u16 **)(card + 0x88); }
 static inline u32 Card_ReverseScramble(u32 count, u32 value) {
     u32 i;
     for (i = 0; i < count; ++i) {
