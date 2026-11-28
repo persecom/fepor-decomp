@@ -1374,6 +1374,8 @@ extern "C" void fn_801B0564(void *arg0) {
     extern u32 gUiInputFlags;
     extern void *gPadInput;
     extern s32 gUnitInfoPopupFlag;
+#pragma push
+#pragma optimization_level 2
 
     class Pair {
     public:
@@ -1489,6 +1491,7 @@ extern "C" void fn_801B0564(void *arg0) {
             Process_Goto(self, 0x10);
         }
     }
+#pragma pop
 }
 
 extern "C" void fn_801B0978(void *arg0) {
@@ -1889,7 +1892,7 @@ void fn_801B1480(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
-#pragma optimization_level 4
+#pragma optimization_level 2
 extern "C" void fn_801B14DC(void *arg0) {
     void Process_Goto(void *, s32);
     void Process_ClearFunc(void *);
@@ -1945,8 +1948,7 @@ extern "C" void fn_801B14DC(void *arg0) {
     void *self;
     Child *child;
     void *obj;
-    s32 saved;
-    s32 a;
+    s16 saved;
     s32 score;
     u16 addend;
     register int btn;
@@ -1963,8 +1965,7 @@ extern "C" void fn_801B14DC(void *arg0) {
     saved = *(s16 *)((u8 *)obj + 0x3E);
     *(u8 *)((u8 *)obj + 0x3C) = 1;
     Ui_UpdatePanelWidgets(arg0);
-    a = saved;
-    if ((s16)a != *(s16 *)((u8 *)*(void **)((u8 *)arg0 + 0x48) + 0x3E)) {
+    if (saved != *(s16 *)((u8 *)*(void **)((u8 *)arg0 + 0x48) + 0x3E)) {
         if (Ui_IsUnitInfoPopupOpen(gUnitInfoPopup) != 0) {
             *(Pair *)&pos1 = ((Obj *)*(void **)((u8 *)arg0 + 0x48))->v9();
             Ui_ShowUnitInfoText(gUnitInfoPopup, ((Obj *)*(void **)((u8 *)arg0 + 0x48))->v8(), (f32)*(s16 *)&pos1, (f32)*((s16 *)&pos1 + 1));
