@@ -1125,28 +1125,28 @@ extern volatile u32 __AIRegs_abs[4] : 0xCC006C00;
 #pragma opt_propagation off
 void fn_80213914(u32 arg0) {
     u32 fn_802139F4(void);
-    u8 fn_80213B08(void);
-    u8 fn_80213B34(void);
+    u32 fn_80213B08(void);
+    u32 fn_80213B34(void);
     u32 fn_80213ADC(void);
-    void fn_80213AEC(u8);
-    void fn_80213B18(u8);
+    void fn_80213AEC(u32);
+    void fn_80213B18(u32);
     u32 OSDisableInterrupts(void);
     void OSRestoreInterrupts(u32);
     void fn_80213E30(void);
 
-    u8 old0;
-    u8 old1;
-    u32 old2;
     u32 old3;
+    u32 old0;
+    u32 old2;
+    u32 old1;
     u32 interrupts;
 
     if (arg0 != fn_802139F4()) {
-        __AIRegs_abs[0] = __AIRegs_abs[0] & ~0x40;
+        *(volatile u32 *)0xCC006C00 = *(volatile u32 *)0xCC006C00 & ~0x40;
 
         if (arg0 == 0) {
             old0 = fn_80213B08();
             old1 = fn_80213B34();
-            old2 = __AIRegs_abs[0] & 1;
+            old2 = *(volatile u32 *)0xCC006C00 & 1;
             old3 = fn_80213ADC();
 
             fn_80213AEC(0);
@@ -1156,10 +1156,10 @@ void fn_80213914(u32 arg0) {
 
             fn_80213E30();
 
-            __AIRegs_abs[0] = (__AIRegs_abs[0] & ~0x20) | 0x20;
-            __AIRegs_abs[0] = (__AIRegs_abs[0] & ~2) | (old3 << 1);
-            __AIRegs_abs[0] = (__AIRegs_abs[0] & ~1) | old2;
-            __AIRegs_abs[0] = __AIRegs_abs[0] | 0x40;
+            *(volatile u32 *)0xCC006C00 = (*(volatile u32 *)0xCC006C00 & ~0x20) | 0x20;
+            *(volatile u32 *)0xCC006C00 = (*(volatile u32 *)0xCC006C00 & ~2) | (old3 << 1);
+            *(volatile u32 *)0xCC006C00 = (*(volatile u32 *)0xCC006C00 & ~1) | old2;
+            *(volatile u32 *)0xCC006C00 = *(volatile u32 *)0xCC006C00 | 0x40;
 
             OSRestoreInterrupts(interrupts);
 
