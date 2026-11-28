@@ -1342,7 +1342,8 @@ void fn_8024946C(s32 arg0)
         if (result < 0) {
             *(u32 *)(voice + 0x110) = 0;
         }
-        packed = (*(u32 *)(voice + 0x110) >> 15) | ((u32)voice[0x10C] << 24);
+        packed = (u32)voice[0x10C] << 24;
+        packed |= *(u32 *)(voice + 0x110) >> 15;
         fn_8026171C(arg0, packed);
     }
 
