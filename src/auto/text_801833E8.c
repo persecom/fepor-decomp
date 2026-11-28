@@ -16,6 +16,11 @@ static inline void CopyFourBytes(u8 *dst, u8 *src) {
     dst[3] = b;
 }
 
+static inline void Effect_SetFinalPos(void *msg, f32 x, f32 y) {
+    *(f32 *)((u8 *)*(void **)((u8 *)msg + 0x30) + 0x18) = x;
+    *(f32 *)((u8 *)*(void **)((u8 *)msg + 0x30) + 0x24) = y;
+}
+
 typedef struct MoveSoundButtons { u32 words[7]; } MoveSoundButtons;
 typedef struct MoveClassKind { u8 value; } MoveClassKind;
 typedef struct UiDrawRect { s32 v[4]; } UiDrawRect;
@@ -10387,16 +10392,16 @@ s32 fn_80196388(s32 arg0) {
     void fn_80094A08(s32, s32);
     extern u8 gUiContext[];
     void StatBonus_ShowHelp(void *, s32, void *);
-    s32 temp_r31;
     extern u8 gBattle[];
-    void *temp_r30;
+    void *unit;
+    void *item;
 
-    temp_r31 = *(s32 *)gUiContext;
-    temp_r30 = *UiCtx_GetItemSlot(gUiContext);
-    fn_80037040(temp_r31, ((u8 *)temp_r30)[0x28], ((u8 *)temp_r30)[0x27]);
-    fn_80094A08(temp_r31, *(s8 *)&gUiContext[0xA]);
+    unit = *(void **)gUiContext;
+    item = *UiCtx_GetItemSlot(gUiContext);
+    fn_80037040((s32)unit, ((u8 *)item)[0x28], ((u8 *)item)[0x27]);
+    fn_80094A08((s32)unit, *(s8 *)&gUiContext[0xA]);
     *(u32 *)((unsigned short)gBattle + 0xCAC) |= 0x2000;
-    StatBonus_ShowHelp(temp_r30, arg0, gBattle);
+    StatBonus_ShowHelp(item, arg0, gBattle);
     return 1;
 }
 
@@ -10424,7 +10429,8 @@ s32 fn_80196420(s32 arg0, void *arg1) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma optimization_level 3
 s32 fn_801964C8(s32 arg0) {
     s32 *UiCtx_GetItemSlot(void *);
     void fn_8003708C(s32, s32);
@@ -10437,14 +10443,11 @@ s32 fn_801964C8(s32 arg0) {
     temp = *UiCtx_GetItemSlot(gUiContext);
     fn_8003708C(*(s32 *)gUiContext, temp + 0x1F);
     fn_80094A08(*(s32 *)gUiContext, *(s8 *)&gUiContext[0xA]);
-    *(u32 *)(gBattle + 0xCAC) |= 0x2000;
+    *(u32 *)((unsigned short)gBattle + 0xCAC) |= 0x2000;
     StatBonus_ShowHelp(temp, arg0, gBattle);
     return 1;
 }
-#pragma global_optimizer on
-#pragma push
-#pragma optimization_level 1
-#pragma opt_lifetimes on
+#pragma pop
 s32 fn_80196558(void *arg0, void *arg1) {
     s32 Unit_GetCarryWtLimit(void *);
     s32 Unit_GetMagAtk(void *);
@@ -12147,7 +12150,8 @@ void fn_80199CEC(void *arg0) {
     fn_800498A4(M2C_FIELD(arg0, s32 *, 0x34), 0, 2);
 }
 
-#pragma fp_contract off
+#pragma push
+#pragma optimization_level 3
 void fn_80199D18(void *arg0) {
     void *Effect_Create(void *, s32);
     void Effect_SetPos(void *, f32, f32, f32);
@@ -12159,8 +12163,8 @@ void fn_80199D18(void *arg0) {
     void *obj;
     s8 a;
     s8 b;
-    f32 f24;
     f32 f18;
+    f32 f24;
 
     if (*(s16 *)((u8 *)arg0 + 0x48) >= *(s16 *)((u8 *)arg0 + 0x4A) - 4) {
         msg = Effect_Create(MapSelect_str + 0xCA, 0);
@@ -12176,7 +12180,7 @@ void fn_80199D18(void *arg0) {
         Process_ClearFunc(arg0);
     }
 }
-#pragma fp_contract reset
+#pragma pop
 void MapSelect_StartMove(void *arg0) {
     /* Start a map-select cursor slide from (x0,y0) to (x1,y1): length, duration, actor, camera. */
     void fn_80053658(void *, s32, void *);
