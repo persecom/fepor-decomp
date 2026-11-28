@@ -12481,57 +12481,31 @@ void *fn_8017761C(void) {
 
 #pragma push
 #pragma optimize_for_size on
-s32 fn_8017762C(void) {
+static inline u8 fn_8017762C_unavailable(u8 *unit, u64 a, u64 b) {
     u32 *Unit_GetItemSlot(u32, s32);
     u64 *Item_GetFlagsPtr(u32 *);
     u8 Status_Test(void *, u32);
-    extern u32 gUiContext[];
-    struct { s8 j; u32 z; u32 mask; } pair;
-    s8 i;
-    u8 unavailable;
-    u32 unit;
-    u32 *slot;
-    u64 *flags;
-    u32 t;
-    s32 result;
-
-    unavailable = 1;
-    unit = *(u32 *)gUiContext;
-    if (Status_Test((u8 *)unit + 0x1bc, 8)) {
+    u8 un = 1;
+    if (Status_Test(unit + 0x1bc, 8)) {
+        s8 i;
         for (i = 0; i < 8; i++) {
-            slot = Unit_GetItemSlot(unit, i);
-            if (*slot != 0) {
-                flags = Item_GetFlagsPtr(slot);
-                if ((*(u64 *)flags & 0x20000000000ULL) == 0) {
-                    flags = Item_GetFlagsPtr(slot);
-                    t = 0;
-                    if ((*(u64 *)flags & 0x200ULL) == 0) {
-                        unavailable = t;
-                        break;
-                    }
-                }
-            }
+            u32 *slot = Unit_GetItemSlot((u32)unit, i);
+            if (*slot != 0 && (*Item_GetFlagsPtr(slot) & a) == 0 && (*Item_GetFlagsPtr(slot) & b) == 0) { un = 0; break; }
         }
     } else {
-        pair.j = 0;
-        pair.mask = 0x200;
-        pair.z = pair.j;
-        for (; pair.j < 8; pair.j++) {
-            slot = Unit_GetItemSlot(unit, pair.j);
-            if (*slot != 0) {
-                flags = Item_GetFlagsPtr(slot);
-                if ((*(u64 *)flags & ((u64)pair.mask << 32)) == 0) {
-                    unavailable = pair.z;
-                    break;
-                }
-            }
+        s8 i;
+        for (i = 0; i < 8; i++) {
+            u32 *slot = Unit_GetItemSlot((u32)unit, i);
+            if (*slot != 0 && (*Item_GetFlagsPtr(slot) & a) == 0) { un = 0; break; }
         }
     }
-    result = 2;
-    if (!unavailable) {
-        result = 0;
-    }
-    return (u8)result;
+    return un;
+}
+
+s32 fn_8017762C(void) {
+    extern u32 gUiContext[];
+    enum { ITEM_AVAILABLE = 0, ITEM_UNAVAILABLE = 2 };
+    return (u8)(!fn_8017762C_unavailable((u8 *)gUiContext[0], 0x20000000000ULL, 0x200) ? ITEM_AVAILABLE : ITEM_UNAVAILABLE);
 }
 #pragma pop
 /* If entry type is 2, show a lock-message popup at parent+entry pos; else set UI command 0x87. */
@@ -12918,35 +12892,38 @@ void *fn_801780A8(void) {
 
 #pragma push
 #pragma opt_propagation off
-s32 fn_801780B8(void *arg0) {
-u8 fn_8014D8DC(void *);
-void *Item_GetFlagsPtr(void *);
-u32 *Unit_GetItemSlot(void *,s32);
-u8 fn_80093088(void *);
-s32 fn_800C3E54(void *);
-u8 Status_Test(void *,s32);
-extern u8 gConvoy[];
-s8 i;
-u8 flag;
-void *base;
-u32 z;
-if(fn_8014D8DC(gBattleState)==0) { M2C_FIELD(arg0,u8 *,4)=0; return 2; }
-flag=1;
-base=(void *)gUiContext[0];
-if(Status_Test((u8 *)base+0x1BC,8)) {
-i=0;
-z=i;
-for(;i<8;i++) {
-u32 *slot=Unit_GetItemSlot(base,i);
-if(*slot) {
-if((*(u64 *)Item_GetFlagsPtr(slot)&0x200ULL)==0) { flag=z; break; }
+#pragma push
+#pragma global_optimizer on
+#pragma opt_common_subs on
+#pragma use_lmw_stmw on
+static inline u8 Chk_801780B8(u8 *unit, u64 m) {
+    u32 *Unit_GetItemSlot(u8 *, s32);
+    u64 *Item_GetFlagsPtr(u32 *);
+    u8 Status_Test(void *, u32);
+    u8 fn_80093088(void *);
+    u8 un = 1;
+    if (Status_Test(unit + 0x1bc, 8)) {
+        s8 i;
+        for (i = 0; i < 8; i++) {
+            u32 *slot = Unit_GetItemSlot(unit, i);
+            if (*slot != 0 && (*Item_GetFlagsPtr(slot) & m) == 0) { un = 0; break; }
+        }
+    } else un = fn_80093088(unit);
+    return un;
 }
+s32 fn_801780B8(void *o_) {
+    u8 *o = (u8 *)o_;
+    u8 fn_8014D8DC(void *);
+    s32 fn_800C3E54(void *);
+    extern u8 gConvoy[];
+    extern u8 gBattleState[];
+    extern u32 gUiContext[];
+    if (!fn_8014D8DC(gBattleState)) { o[4] = 0; return 2; }
+    if (Chk_801780B8((u8 *)gUiContext[0], 0x200)) { o[4] = 1; return 2; }
+    if (200 - fn_800C3E54(gConvoy) <= 0) { o[4] = 2; return 2; }
+    return 0;
 }
-} else { flag=fn_80093088(base); }
-if(flag) { M2C_FIELD(arg0,u8 *,4)=1; return 2; }
-if(200-fn_800C3E54(gConvoy)<=0) { M2C_FIELD(arg0,u8 *,4)=2; return 2; }
-return 0;
-}
+#pragma pop
 #pragma pop
 /* If the list option is disabled (state 2), show a help popup for the selected submenu index; otherwise set UI command 0x83 and advance the list panel. */
 s32 Ui_ConfirmListCmd83(void *menu, void *parent, void *item) {
@@ -13814,17 +13791,35 @@ void *fn_801795C0(void) {
     return (char *)&gUiMsgStrings + 0x69A;
 }
 
-s32 fn_801795D0(void *arg0) {
-void *fn_8001CB64(void *); u32 *fn_80037BD0(void *, s32); u8 fn_80093088(void *); s32 fn_800C3D48(void *); u8 fn_80105BC0(void *, s32);
-extern u32 lbl_802EF4C8[]; extern u8 lbl_803200AC[];
-s8 i; u8 flag; void *base;
-flag=1; base=(void*)lbl_802EF4C8[0];
-if(fn_80105BC0((u8*)base+0x1BC,8)) {
-for(i=0;i<8;i++) { u32 *slot=fn_80037BD0(base,i); if(*slot) { if((*(unsigned long long*)fn_8001CB64(slot)&0x200ULL)==0) {flag=0; break;} } }
-} else flag=fn_80093088(base);
-if(flag) { *((u8*)arg0+4)=0; return 2; }
-if(fn_800C3D48(lbl_803200AC)<0) { *((u8*)arg0+4)=1; return 2; } return 0;
+#pragma push
+#pragma global_optimizer on
+#pragma opt_common_subs on
+#pragma use_lmw_stmw on
+static inline u8 Chk_801795D0(u8 *unit, u64 m) {
+    u32 *Unit_GetItemSlot(u8 *, s32);
+    u64 *Item_GetFlagsPtr(u32 *);
+    u8 Status_Test(void *, u32);
+    u8 fn_80093088(void *);
+    u8 un = 1;
+    if (Status_Test(unit + 0x1bc, 8)) {
+        s8 i;
+        for (i = 0; i < 8; i++) {
+            u32 *slot = Unit_GetItemSlot(unit, i);
+            if (*slot != 0 && (*Item_GetFlagsPtr(slot) & m) == 0) { un = 0; break; }
+        }
+    } else un = fn_80093088(unit);
+    return un;
 }
+s32 fn_801795D0(void *o_) {
+    u8 *o = (u8 *)o_;
+    s32 Convoy_FindEmpty(void *);
+    extern u8 gConvoy[];
+    extern u32 gUiContext[];
+    if (Chk_801795D0((u8 *)gUiContext[0], 0x200)) { o[4] = 0; return 2; }
+    if (Convoy_FindEmpty(gConvoy) < 0) { o[4] = 1; return 2; }
+    return 0;
+}
+#pragma pop
 
 s32 fn_801796CC(void *menu, void *parent, void *item) {
 void Process_DetachChild(void *);
