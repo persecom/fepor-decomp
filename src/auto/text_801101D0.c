@@ -27,6 +27,12 @@ static inline u8 Ui_IsTargetTile(s8 x, s8 y)
     return selected;
 }
 static inline u8 Ui_InputLocked(u32 flags) { u8 locked = 0; if ((flags & 0x10) && !(flags & 0x20)) locked = 1; return locked; }
+static inline void Actor_GetPosInline(void *actor, void *out)
+{
+    typedef void (*GetPosFn)(void *, void *, s32);
+    void **vt = *(void ***)((u8 *)actor + 0x40);
+    ((GetPosFn)vt[0xE])(out, actor, 0);
+}
 
 
 static inline u8 ClearUnitSelections(void *cur)
