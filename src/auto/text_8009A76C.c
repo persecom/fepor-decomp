@@ -42,8 +42,8 @@ extern f32 lbl_80369844;
 
 
 
- u32 texture;
  s32 i;
+ u32 texture;
  texture = texture_arg;
         Prim2D_Begin();
         Prim2D_SetTransform(x, y, lbl_80369808, lbl_8036980C);
