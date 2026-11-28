@@ -3371,7 +3371,7 @@ extern "C" void fn_80116944(void *arg0) {
 #pragma optimization_level 4
 #pragma global_optimizer on
 #pragma opt_common_subs off
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
     s32 strlen(char *);
     void String_AssignCStr(void *, char *, u32);
