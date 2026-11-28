@@ -6249,20 +6249,14 @@ s32 Ui_SkillCapacityMenuItem(s32 unused, void *parent, void *entry) {
     void Ui_CreateMsgPopup(void *, void *, f32, f32);
     extern u8 gUiUnitPanelStrings[];
     extern u32 gUiContext[];
-    s16 py, ey, px, ex;
+    extern f64 lbl_8036B2D0;
     f32 x;
     f32 y;
-    u8 *str;
 
     if (*(u8 *)((u8 *)entry + 0x39) == 2) {
-        str = gUiUnitPanelStrings + 0x2AB;
-        px = *(s16 *)((u8 *)parent + 0x30);
-        ex = *(s16 *)((u8 *)entry + 0x30);
-        py = *(s16 *)((u8 *)parent + 0x32);
-        ey = *(s16 *)((u8 *)entry + 0x32);
-        x = (f32)(px + ex);
-        y = (f32)(py + ey);
-        Ui_CreateMsgPopup(str, parent, x, y);
+        x = (f32)(*(s16 *)((u8 *)parent + 0x30) + *(s16 *)((u8 *)entry + 0x30));
+        y = (f32)(*(s16 *)((u8 *)parent + 0x32) + *(s16 *)((u8 *)entry + 0x32));
+        Ui_CreateMsgPopup(gUiUnitPanelStrings + 0x2AB, parent, x, y);
         return 0;
     }
     *((u8 *)gUiContext + 8) = 0x83;
@@ -10354,18 +10348,18 @@ void fn_801C6CBC(u32 *arg0, s32 arg1, s32 arg2, s32 arg3)
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_801C6DB8(u32 arg0)
 {
-    extern u8 LightFade_script[];
-    void *Process_Find(void *);
+    extern u8 lbl_802981D0[];
+    void *fn_8000C0C0(void *);
     void fn_8005F788(u32, s32, s32);
     s32 i;
     u8 *list;
-    s32 clear;
+    u32 clear;
     void *p;
 
-    p = Process_Find(LightFade_script);
+    p = fn_8000C0C0(lbl_802981D0);
     if (p == NULL) {
         list = NULL;
     } else {
@@ -10956,7 +10950,7 @@ void fn_801C7C18(u8 arg0,u8 arg1,u8 arg2) {
     extern s16 lbl_80366E9A;
     extern u8 lbl_80366E9C;
     extern s32 gGameFlags;
-    extern s8 lbl_803682B0;
+    extern s8 lbl_803682B0_swap_tmp;
     extern s8 lbl_803682B1;
     extern f32 lbl_8036B478;
     extern f32 lbl_8036B47C;
@@ -10991,10 +10985,10 @@ void fn_801C7C18(u8 arg0,u8 arg1,u8 arg2) {
     lbl_80366E98=*(u16 *)((u8 *)initial+0xA);
     lbl_80366E9A=*(u16 *)((u8 *)initial+0xC);
     }
-    lbl_803682B0=arg0; lbl_803682B1=arg1; lbl_80366E9C=arg2;
+    lbl_803682B0_swap_tmp=arg0; lbl_803682B1=arg1; lbl_80366E9C=arg2;
     fn_8009E574();
     temp_r3 = fn_8006E658();
-    *(s16 *)((u8 *)temp_r3 + 0xA) = (s16)(lbl_80366E98 + lbl_803682B0);
+    *(s16 *)((u8 *)temp_r3 + 0xA) = (s16)(lbl_80366E98 + lbl_803682B0_swap_tmp);
     *(s16 *)((u8 *)temp_r3 + 0xC) = (s16)(lbl_80366E9A + lbl_803682B1);
     VIConfigure(temp_r3);
     if (gGameFlags & 0x40) {
@@ -11374,7 +11368,7 @@ void fn_801C85E0(void *arg0) {
     extern void fn_801C8E84;
     extern u8 lbl_8027D740[];
     extern s8 lbl_80366E9C;
-    extern s8 lbl_803682B0;
+    extern s8 lbl_803682B0_swap_tmp;
     extern s8 lbl_803682B1;
     extern f32 lbl_8036B478;
     extern f32 lbl_8036B498;
@@ -11466,7 +11460,7 @@ void fn_801C85E0(void *arg0) {
 
     rect1.x0 = 1;
     rect1.y0 = 1;
-    v1 = (s8)lbl_803682B0;
+    v1 = (s8)lbl_803682B0_swap_tmp;
     rect1.x1 = 0x13;
     rect1.y1 = 0x1F;
     fn_80238ABC(fn_80230BBC(v1), buf1, 0xA);
@@ -11573,7 +11567,7 @@ void fn_801C8E84(void) {
     extern s16 lbl_80366E9A;
     extern u8 lbl_80366E9C;
     extern s32 lbl_803682A4;
-    extern s8 lbl_803682B0;
+    extern s8 lbl_803682B0_swap_tmp;
     extern s8 lbl_803682B1;
     extern f32 lbl_8036B478;
     extern f32 lbl_8036B47C;
@@ -11604,7 +11598,7 @@ void fn_801C8E84(void) {
     s32 var_r8;
 
     temp_r3 = fn_8006E658();
-    *(s16 *)((u8 *)temp_r3 + 0xA) = (s16)(lbl_80366E98 + lbl_803682B0);
+    *(s16 *)((u8 *)temp_r3 + 0xA) = (s16)(lbl_80366E98 + lbl_803682B0_swap_tmp);
     *(s16 *)((u8 *)temp_r3 + 0xC) = (s16)(lbl_80366E9A + lbl_803682B1);
     fn_80210C70(temp_r3);
     if (lbl_803682A4 & 0x40) {

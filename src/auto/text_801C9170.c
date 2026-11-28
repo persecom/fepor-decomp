@@ -850,7 +850,7 @@ void fn_801C9170(void *arg0) {
     extern char lbl_8027D740[];
     extern u8 gBattleState[];
     extern u8 gSystemSave[];
-    extern u8 lbl_803682B0;
+    extern u8 lbl_803682B0_swap_tmp;
     extern void *gPadInput;
     extern s8 lbl_80366E9C;
     extern s8 lbl_803682B1;
@@ -903,16 +903,16 @@ void fn_801C9170(void *arg0) {
         Ui_PlaySeCue(lbl_8027D740 + 0xF5, 0x64);
     }
 
-    b2 = lbl_803682B0;
+    b2 = lbl_803682B0_swap_tmp;
     if ((s8)b2 > 0xE && (buttons & 0x40000000)) {
-        lbl_803682B0 = b2 - 1;
+        lbl_803682B0_swap_tmp = b2 - 1;
         *(u8 *)((u8 *)self + 0x34) = 1;
         obj = *(void **)((u8 *)self + 0x4C);
         *(s16 *)((u8 *)obj + 0x16) = 1;
         *(u8 *)((u8 *)obj + 0xD) = 0;
         Ui_PlaySeCue(lbl_8027D740 + 0x10A, 0x64);
     } else if ((s8)b2 < 0x72 && (buttons & 0x80000000)) {
-        lbl_803682B0 += 1;
+        lbl_803682B0_swap_tmp += 1;
         *(u8 *)((u8 *)self + 0x34) = 1;
         obj = *(void **)((u8 *)self + 0x48);
         *(s16 *)((u8 *)obj + 0x16) = 1;
@@ -921,10 +921,10 @@ void fn_801C9170(void *arg0) {
     }
 
     if (trig & 0x100) {
-        fn_801E3560(gSystemSave, lbl_80366E9C, lbl_803682B1, lbl_803682B0);
+        fn_801E3560(gSystemSave, lbl_80366E9C, lbl_803682B1, lbl_803682B0_swap_tmp);
         b0 = lbl_80366E9C;
         b1 = lbl_803682B1;
-        b2 = lbl_803682B0;
+        b2 = lbl_803682B0_swap_tmp;
         gBattleState[0xA3] = b1;
         gBattleState[0xA2] = b2;
         gBattleState[0xA1] = b0;
@@ -936,7 +936,7 @@ void fn_801C9170(void *arg0) {
         b1 = gBattleState[0xA1];
         lbl_80366E9C = b0;
         lbl_803682B1 = b2;
-        lbl_803682B0 = b1;
+        lbl_803682B0_swap_tmp = b1;
         *(u8 *)((u8 *)self + 0x34) = 1;
         Ui_PlaySeCue(lbl_8027D740 + 0x131, 0x64);
         Process_ClearFunc(self);
