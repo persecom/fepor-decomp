@@ -2351,7 +2351,6 @@ found:
     fn_8001FC24(gBattleMap);
     return 0;
 }
-#pragma opt_lifetimes reset
 
 #pragma use_lmw_stmw reset
 
