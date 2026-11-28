@@ -2092,7 +2092,7 @@ void fn_801F5F58(void *arg0) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma push
 #pragma global_optimizer off
 void fn_801F5FE0(void *arg0) {
     void Process_Goto(void *, s32);
@@ -2101,8 +2101,8 @@ void fn_801F5FE0(void *arg0) {
     s32 fn_80266840(void *, void *, void *);
     void DebugPrint(const char *, ...);
     void Process_ClearFunc(void *);
-    u8 *self;
     u32 v;
+    u8 *self;
     s32 d0, d1, d2, d3;
     char *fmt;
 
@@ -2124,7 +2124,7 @@ void fn_801F5FE0(void *arg0) {
     if (fn_80266840(*(void **)(self + 0x38), self + 0x40, self + 0x4B) != 0) {
         return;
     }
-    v = CardLink_LoadKey(self);
+    v = *(u32 *)(self + 0x40);
     d0 = v >> 24;
     d1 = (v >> 16) & 0xFF;
     fmt = (char *)gCardLinkStr + 0x164;
@@ -2134,8 +2134,7 @@ void fn_801F5FE0(void *arg0) {
     *(s16 *)(self + 0x48) = 0;
     Process_ClearFunc(self);
 }
-#pragma global_optimizer on
-#pragma opt_common_subs on
+#pragma pop
 void fn_801F60B0(void *arg0) {
     void Process_Goto(void *, s32);
     void Process_ClearFunc(void *);
@@ -4142,7 +4141,7 @@ void fn_801F9D1C(s32 arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 void *fn_801F9D50(void *arg0)
 {
     extern u8 lbl_8029B32C[];
