@@ -4584,13 +4584,11 @@ static inline void Sound_ApplyVoiceParams_8025DBF4(u8 *voice, f32 fvol, f32 fpan
     if ((u8)ft <= 0x7F) v = (s32)ft;
     Sound_SetParamU8(handle, 0x83, v);
     ft = lbl_8036C31C * fvar;
-    v = ft > lbl_8036C310 ? 0x3FFF : (s32)ft;
-    Sound_SetParamU16(handle, 0x84, v);
+    Sound_SetParamU16(handle, 0x84, ft > lbl_8036C310 ? 0x3FFF : (s32)ft);
     if (*(u32 *)(voice + 0xC) & 0x180) {
         if (lbl_8036C2E0 != ftime) {
             ft = lbl_8036C310 * ftime;
-            v = ft > lbl_8036C310 ? 0x3FFF : (s32)ft;
-            Sound_SetParamU16(handle, 0x1F, v);
+            Sound_SetParamU16(handle, 0x1F, ft > lbl_8036C310 ? 0x3FFF : (s32)ft);
             Sound_SetParamU8(handle, 0x4F, 0x7F);
         } else {
             Sound_SetParamU8(handle, 0x4F, 0);
