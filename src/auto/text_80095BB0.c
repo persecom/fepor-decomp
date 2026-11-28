@@ -19,7 +19,7 @@ break;
 }
 }
 
-static inline u32 Event_ScanCommandFlagsInline(s16 *idx,s32 cur) {
+static inline u32 Event_ScanCommandFlagsInline(s16 *idx,s16 cur) {
 extern u8 gBattle[];
 void fn_800973F0(void *,s32);
 s16 saved=(s16)cur;
@@ -318,7 +318,7 @@ switch(kind) {case 1: case 2: case 3: GActor_RequestRes(fn_80055204(unit,0));bre
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-void fn_80096418(s32 arg0) {
+extern "C" void fn_80096418(s32 arg0) {
 void *Item_GetFlagsPtr(void *);
 void fn_8004FC70(s32,s32);
 void *fn_80055204(void *,s32);
@@ -329,21 +329,21 @@ void fn_800973F0(void *,s32);
 extern u8 gBattle[],gEventCmdStrings[];
 extern void **lbl_80367500,**lbl_80367504;
 s32 ents[40],buf[20];s32 flaga,flagb;
-u8 *battle;
 void **g0;
 s32 arg_save;
 u8 *ep;
 s32 i;
+u8 *battle;
 s32 count;
 s32 *p;
 s32 n;
 s32 cur;
-s16 saved;
-s16 *idx;
 s32 cursor,offset,c,kind;
 u8 ok;
 u32 flags;
 void *item,*str,*unit;
+s16 *idx;
+s16 saved;
 g0=lbl_80367500;
 if(!lbl_80367504)arg_save=0;
 else if(*lbl_80367504)arg_save=M2C_FIELD(*lbl_80367504,s32 *,0x280);
