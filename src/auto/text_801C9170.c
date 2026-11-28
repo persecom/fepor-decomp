@@ -1,5 +1,6 @@
 /* Functions from 0x801B3258 to 0x801E4380, found by decomp-toolkit. */
 #include "common.h"
+static inline u8 Ui_ReadScale(s8 *scale) { return (u8)*scale; }
 static inline u8 *Battle_FindEligibleUnit(void) {
     extern u8 gBattle[];
     u8 *unit;
@@ -864,7 +865,8 @@ void fn_801C9170(void *arg0) {
     void *obj;
 
     self = arg0;
-    b0 = Ui_ReadScale0();
+    held = 0;
+    b0 = lbl_803682B0;
     held = *(s32 *)((u8 *)gPadInput + 4);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
     trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
