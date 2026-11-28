@@ -3381,7 +3381,6 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
     s32 fn_800DDAA4(void *, void *);
     u32 fn_800DDC04(void *, void *);
     extern void *gGame;
-
     struct Actor {
         u8 pad0[0x40];
         virtual void v0() = 0;
@@ -3400,9 +3399,7 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
         virtual void v13() = 0;
         virtual void Adjust(Vec3f *, f32, f32) = 0;
     };
-
     typedef void (*GetPosFn)(Vec3f *, void *, s32);
-
     f32 f31;
     f32 f30;
     f32 f29;
@@ -3422,19 +3419,16 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
     Vec3f sp20;
     Vec3f sp14;
     Vec3f sp8;
-
     sp8C.size = 0;
     sp8C.cap = 0;
     sp8C.data = 0;
     sp8C.cap = 0;
-
     f30 = farg0;
     {
         void *oth = *(void **)((u8 *)arg0 + 0x118);
         Actor_GetPosInline(oth, &sp74);
     }
     f31 = *(f32 *)((u8 *)arg0 + 0x128) * f30 + sp74.x;
-
     if (*(s32 *)((u8 *)arg0 + 0x19C) == 0) {
         String_ConcatCStr(&sp68, (u8 *)arg0 + 0x154, (char *)&gActorXmlStrs + 0x53F);
         String_Assign(&sp8C, &sp68, 0, -1);
@@ -3516,7 +3510,6 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
         *(f32 *)((u8 *)arg0 + 0x50) = f26;
         *(f32 *)((u8 *)arg0 + 0x48) = f31 - tmp;
     }
-
     if ((u8)arg1 != 0) {
         void *oth;
         f32 dx;
@@ -3529,8 +3522,7 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
         sp80.x = dx;
         sp80.z = z;
         PSMTXRotRad(sp98, 0x59, gGame,
-                    lbl_8036A1D8 * (*(f32 *)((u8 *)gGame + 0x164) * f30),
-                    dx);
+                    lbl_8036A1D8 * (*(f32 *)((u8 *)gGame + 0x164) * f30), dx);
         fn_802029C4(sp98, &sp80, &sp80);
         *(f32 *)((u8 *)arg0 + 0x48) =
             *(f32 *)((u8 *)*(void **)((u8 *)arg0 + 0x118) + 0x48) + sp80.x;
@@ -3541,7 +3533,6 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
         *(f32 *)((u8 *)arg0 + 0x58) =
             *(f32 *)((u8 *)gGame + 0x164) * f30 + *(f32 *)((u8 *)arg0 + 0x58);
     }
-
     {
         f32 tmp;
         String_ConcatCStr(&sp44, (u8 *)arg0 + 0x154, (char *)&gActorXmlStrs + 0x535);
@@ -3578,7 +3569,6 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
         *(f32 *)((u8 *)arg0 + 0x1B0) = tmp;
         *(u8 *)((u8 *)arg0 + 0x1A4) = 0;
     }
-
     String_ConcatCStr(&sp38, (u8 *)arg0 + 0x154, (char *)&gActorXmlStrs + 0x53A);
     String_Assign(&sp8C, &sp38, 0, -1);
     String_Destroy(&sp38, -1);
@@ -3606,7 +3596,6 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
     *(f32 *)((u8 *)arg0 + 0x48) = f28;
     *(f32 *)((u8 *)arg0 + 0x4C) = f27;
     *(f32 *)((u8 *)arg0 + 0x50) = f26;
-
     String_AssignCStr((u8 *)arg0 + 0x160, (char *)&gActorXmlStrs + 0x1C,
                 strlen((char *)&gActorXmlStrs + 0x1C));
     String_Destroy(&sp8C, -1);
@@ -5098,6 +5087,7 @@ sound:
 #pragma push
 #pragma optimization_level 4
 #pragma opt_common_subs off
+#pragma scheduling off
 void fn_80119884(void *arg0)
 {
     void *Map_GetCursorUnit(void);
