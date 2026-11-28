@@ -16,6 +16,7 @@ static inline void Sound_InitDelayAt(u8 *record, s32 offset, s32 samples) {
         *(s32 *)(record + offset + 4) += *(s32 *)(record + offset + 8);
 }
 
+static inline u32 Sound_RestrictCheck(u32 limit, u32 current, u32 max) { return (current >= limit && max > limit); }
 static inline s32 Sound_ClampMix(s32 value) {
     if (value > 0x7FFFFF) return 0x7FFFFF;
     if (value < -0x7FFFFF) return -0x7FFFFF;
@@ -769,6 +770,7 @@ s32 fn_802562A0(u8 arg0, u8 arg1, s32 arg2, u8 arg3)
     s32 count;
     s32 index;
     u16 groupIndex;
+    u32 gi;
     u32 next;
     u32 restricted;
     u32 flag;
@@ -783,27 +785,15 @@ s32 fn_802562A0(u8 arg0, u8 arg1, s32 arg2, u8 arg3)
     }
 
     if (arg3 != 0) {
-        restricted = 0;
         limit = gSoundData[0x212];
-
-        if (lbl_80368A4F >= limit) {
-            if (gSoundData[0x210] > limit) {
-                restricted = 1;
-            }
-        }
+        restricted = (lbl_80368A4F >= limit && gSoundData[0x210] > limit);
 
         if (limit <= arg1) {
             goto fallback;
         }
     } else {
-        restricted = 0;
         limit = gSoundData[0x211];
-
-        if (lbl_80368A4E >= limit) {
-            if (gSoundData[0x210] > limit) {
-                restricted = 1;
-            }
-        }
+        restricted = (lbl_80368A4E >= limit && gSoundData[0x210] > limit);
 
         if (limit <= arg1) {
             goto fallback;
@@ -823,7 +813,8 @@ s32 fn_802562A0(u8 arg0, u8 arg1, s32 arg2, u8 arg3)
            arg0 >= groupIndex &&
            candidate == -1) {
 
-        index = group[groupIndex];
+        gi = groupIndex;
+        index = group[gi];
 
         while (index != 0xFF) {
             voice = voices + index * 0x458;
@@ -833,19 +824,9 @@ s32 fn_802562A0(u8 arg0, u8 arg1, s32 arg2, u8 arg3)
 
                 if (voice[0x11C] == 0) {
                     if ((!restricted || voice[0x11D] == arg3) && !(*(u64 *)(voice + 0x114) & 2ULL)) {
-                        if (candidate == -1) {
+                        if (candidate == -1 ||
+                            *(u32 *)(voice + 0x110) < *(u32 *)(voices + candidate * 0x458 + 0x110)) {
                             candidate = index;
-                        } else {
-                            selected = voices + candidate * 0x458;
-
-                            currentPriority =
-                                *(u32 *)(voice + 0x110);
-                            selectedPriority =
-                                *(u32 *)(selected + 0x110);
-
-                            if (currentPriority < selectedPriority) {
-                                candidate = index;
-                            }
                         }
                     }
                 }
@@ -854,19 +835,16 @@ s32 fn_802562A0(u8 arg0, u8 arg1, s32 arg2, u8 arg3)
             index = nextTable[index * 4 + 1];
         }
 
-        groupIndex = *(u16 *)(priorityTable + groupIndex * 4);
+        groupIndex = *(u16 *)(priorityTable + gi * 4);
     }
 
     if (count >= arg1) {
         return candidate;
     }
 
-    /*
-     * Count matching voices in the remaining groups.
-     * The replacement candidate is not changed here.
-     */
     while (groupIndex != 0xFFFF && count < arg1) {
-        index = group[groupIndex];
+        gi = groupIndex;
+        index = group[gi];
 
         while (index != 0xFF) {
             voice = voices + index * 0x458;
@@ -878,7 +856,7 @@ s32 fn_802562A0(u8 arg0, u8 arg1, s32 arg2, u8 arg3)
             index = nextTable[index * 4 + 1];
         }
 
-        groupIndex = *(u16 *)(priorityTable + groupIndex * 4);
+        groupIndex = *(u16 *)(priorityTable + gi * 4);
     }
 
     if (count >= arg1) {
@@ -891,7 +869,7 @@ fallback:
     }
 
     if (arg0 < lbl_80368A4C) {
-        goto not_found;
+        return -1;
     }
 
     voices = (u8 *)gSynthVoices;
@@ -903,26 +881,17 @@ fallback:
     candidate = -1;
 
     while (groupIndex != 0xFFFF) {
-        index = group[groupIndex];
+        gi = groupIndex;
+        index = group[gi];
 
         while (index != 0xFF) {
             voice = voices + index * 0x458;
 
             if (voice[0x11C] == 0) {
                 if ((!restricted || voice[0x11D] == arg3) && !(*(u64 *)(voice + 0x114) & 2ULL)) {
-                    if (candidate == -1) {
+                    if (candidate == -1 ||
+                        *(u32 *)(voice + 0x110) < *(u32 *)(voices + candidate * 0x458 + 0x110)) {
                         candidate = index;
-                    } else {
-                        selected = voices + candidate * 0x458;
-
-                        currentPriority =
-                            *(u32 *)(voice + 0x110);
-                        selectedPriority =
-                            *(u32 *)(selected + 0x110);
-
-                        if (currentPriority < selectedPriority) {
-                            candidate = index;
-                        }
                     }
                 }
             }
@@ -930,7 +899,7 @@ fallback:
             index = nextTable[index * 4 + 1];
         }
 
-        groupIndex = *(u16 *)(priorityTable + groupIndex * 4);
+        groupIndex = *(u16 *)(priorityTable + gi * 4);
 
         if (groupIndex == 0xFFFF) {
             break;
@@ -942,7 +911,7 @@ fallback:
     }
 
     if (candidate == -1) {
-        goto not_found;
+        return -1;
     }
 
     voice = voices + candidate * 0x458;
@@ -1702,7 +1671,9 @@ s32 fn_8025785C(u8 arg0, s32 arg1)
     f32 scale;
     f32 factor;
     f32 tval;
-    f32 frac;
+    f32 fracA;
+    f32 fracB;
+    f32 rate;
     u32 pitch;
     u32 hi;
 
@@ -1713,17 +1684,19 @@ s32 fn_8025785C(u8 arg0, s32 arg1)
     hi = pitch >> 24;
     factor = lbl_8036C278;
     if (arg0 != hi) {
-        frac = (f32)(pitch & 0xFFFFFF);
+        fracA = (f32)(pitch & 0xFFFFFF);
         if (hi < arg0) {
             tval = lbl_8029F5F8[arg0 - hi];
         } else {
             tval = lbl_8029F7F8[hi - arg0];
         }
-        scale = frac * tval;
+        scale = fracA * tval;
     } else {
-        scale = (f32)(pitch & 0xFFFFFF);
+        fracB = (f32)(pitch & 0xFFFFFF);
+        scale = fracB;
     }
-    return __cvt_fp2unsigned((factor * scale) / (f32)(*(u32 *)gSoundData));
+    rate = (f32)(*(u32 *)gSoundData);
+    return __cvt_fp2unsigned((factor * scale) / rate);
 }
 
 s32 fn_80257820(u16 arg0) {
@@ -2051,32 +2024,33 @@ return -1;
 #pragma optimization_level 3
 int fn_80258488(u32 arg0)
 {
-    extern u8 gSoundStreamCtrl[];
-    s32 offset;
-    u8 *slotMap;
-    u8 *ctrl;
-    u8 slot;
-    u16 *entry;
-    if (((u32) (arg0 + 0x10000)) != 0xFFFFU)
+  extern u8 gSoundStreamCtrl[];
+  s32 offset;
+  u8 *slotMap;
+  u8 *ctrl;
+  u8 slot;
+  u8 *entry;
+  if (((u32) (arg0 + 0x10000)) != 0xFFFFU)
+  {
+    ctrl = gSoundStreamCtrl;
+    slotMap = ctrl + 0xB08;
+    slot = slotMap[(u8) arg0];
+    if (slot != 0xFF)
     {
-        ctrl = gSoundStreamCtrl;
-        slotMap = ctrl + 0xB08;
-        slot = slotMap[(u8) arg0];
-        if (slot != 0xFF)
+      offset = slot * 0x2C;
+      entry = ctrl + offset;
+      if ((*((u16 *) (entry + 0x1A))) == ((u16) (arg0 >> 8)))
+      {
+        if ((*((u32 *) (ctrl + 0xB4C))) != 0)
         {
-            offset = slot * 0x2C;
-            entry = (u16 *)(ctrl + offset);
-            if (entry[0xD] == ((u16) (arg0 >> 8)))
-            {
-                if ((*((u32 *) (ctrl + 0xB4C))) != 0)
-                {
-                    (*((void (**)(s32, void *)) (ctrl + 0xB4C)))(2, entry + 0xC);
-                }
-                (gSoundStreamCtrl + offset)[8] = 0;
-                slotMap[(gSoundStreamCtrl + offset)[0xB]] = 0xFF;
-            }
+          (*((void (**)(s32, void *)) (ctrl + 0xB4C)))(2, entry + 0x18);
         }
+        ;
+        (gSoundStreamCtrl + offset)[8] = 0;
+        slotMap[(gSoundStreamCtrl + offset)[0xB]] = 0xFF;
+      }
     }
+  }
 }
 #pragma optimization_level reset
 void Sound_SeekStreamPos(void *arg0, u32 arg1) {
@@ -8000,12 +7974,17 @@ s32 fn_8026341C(void (*callback)(void), s32 unused, s32 *outSize) {
     void fn_80213760(void *, s32);
     void fn_802632DC(void);
     extern void *lbl_80368B1C;
+    extern s32 lbl_80368B14;
+    extern s32 lbl_80368B18;
     extern u8 lbl_80368B20;
+    extern s32 lbl_80368B10;
     extern void (*lbl_80368B24)(void);
     extern u8 gSoundData[];
     void *buf;
     void (*cb)(void);
     s32 *out;
+    s32 one;
+    s32 zero;
 
     cb = callback;
     out = outSize;
@@ -8014,7 +7993,13 @@ s32 fn_8026341C(void (*callback)(void), s32 unused, s32 *outSize) {
     if (buf != NULL) {
         memset(buf, 0, 0xA00);
         DCFlushRange(lbl_80368B1C, 0xA00);
-        Sound_SetInitFlags(1, 0);
+        one = 0;
+        one = 1;
+        zero = 0;
+        lbl_80368B14 = zero;
+        lbl_80368B18 = one;
+        lbl_80368B20 = one;
+        lbl_80368B10 = zero;
         lbl_80368B24 = cb;
         fn_8021371C(fn_802632DC);
         fn_80213760((void *)((u32)lbl_80368B1C + 0x80000000 + (u8)lbl_80368B20 * 0x280), 0x280);
