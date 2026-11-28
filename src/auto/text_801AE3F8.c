@@ -1892,7 +1892,7 @@ void fn_801B1480(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
-#pragma optimization_level 2
+#pragma optimization_level 4
 extern "C" void fn_801B14DC(void *arg0) {
     void Process_Goto(void *, s32);
     void Process_ClearFunc(void *);
