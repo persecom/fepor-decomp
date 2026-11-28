@@ -600,6 +600,8 @@ s32 fn_800C2D74(Unk800C2ACC *arr, s32 idx, u8 val) {
     return idx;
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 char *fn_800C2E3C(void *arg0, s32 index) {
     extern const f32 lbl_80369D58;
     extern const f32 lbl_80369D5C;
@@ -610,14 +612,14 @@ char *fn_800C2E3C(void *arg0, s32 index) {
     s32 sprintf(char *, const char *, ...);
     f32 scale;
     s32 offset;
+    s32 base;
     char *text;
     s16 width;
 
     scale = lbl_80369D58;
+    base = (s32)arg0;
     offset = (index - 1) * 0x18;
-    offset = offset + 1;
-    text = (char *)offset;
-    text += (u32)arg0;
+    text = (char *)(base + offset + 1);
     width = (s16)Text_MeasureWidth(text, -1, scale);
 
     if (width < 0x70) {
@@ -629,8 +631,7 @@ char *fn_800C2E3C(void *arg0, s32 index) {
             text);
     return lbl_80320B6C;
 }
-
-#pragma opt_common_subs off
+#pragma pop
 s32 fn_800C2EF8(u8 *slots, s32 index, u8 *str)
 {
   s32 fn_80010710(u8 *);
