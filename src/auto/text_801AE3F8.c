@@ -8,6 +8,7 @@ static inline u32 Fn_801AECF8_Trig(void *ptr) {
     u32 b = p->pressed;
     return a & (b ^ a);
 }
+static inline u32 Fn_801AECF8_Trig2(u32 a, u32 b) { return a & (b ^ a); }
 #pragma cplusplus on
 struct SetupMenuObj {
  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
