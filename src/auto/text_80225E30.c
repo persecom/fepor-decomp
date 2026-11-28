@@ -455,7 +455,7 @@ s32 fn_8022659C(void *buffer, u32 *words, s32 count) {
     u32 rev;
     u32 word;
     u8 *src;
-    u32 position;
+    s32 position;
     u32 remaining;
     s32 result;
 
@@ -477,7 +477,7 @@ s32 fn_8022659C(void *buffer, u32 *words, s32 count) {
             src = (u8 *)&rev;
         }
 
-        position = *(u32 *)((u8 *)base + 0xC);
+        position = *(s32 *)((u8 *)base + 0xC);
         size = 4;
         error = 0;
         remaining = 0x880U - position;
@@ -489,7 +489,7 @@ s32 fn_8022659C(void *buffer, u32 *words, s32 count) {
         if (size == 1) {
             *((u8 *)base + (position + 0x10)) = *src;
         } else {
-            fn_80003488((u8 *)((position + 0x10) + (u32)base), src, size);
+            fn_80003488((u8 *)((s32)base + position + 0x10), src, size);
         }
 
         *(u32 *)((u8 *)base + 0xC) = *(u32 *)((u8 *)base + 0xC) + size;
@@ -747,7 +747,7 @@ s32 TRKInitializeSerialHandler(void) {
     *(s32 *)(g + 0) = -1;
     *(s32 *)(g + 8) = 0;
     *(s32 *)(g + 0xc) = 0;
-    MWTRACE(1, msgs + 0, 0x40);
+    MWTRACE(1, msgs, 0x40);
     MWTRACE(1, msgs + 0x24, 0x40);
     MWTRACE(1, msgs + 0x48, 0x40);
     MWTRACE(1, msgs + 0x6c, 0x40);
@@ -890,21 +890,20 @@ s32 fn_80227024(void *arg0) {
     void fn_8022B4A0(u8);
     s32 TRK_cc_write(void *, s32);
     void *memset(void *, int, u32);
-    struct TRKStrings27024 { char a[0x20]; char b[8]; char c[4]; };
-    struct TRKStrings27024 *strings;
 
     u8 reply[0x40];
     u8 enabled;
+    char *strings;
 
     enabled = *((u8 *)arg0 + 0x1C);
-    strings = (struct TRKStrings27024 *)gTRK_str_SerialIO;
+    strings = gTRK_str_SerialIO;
 
     if (*((u8 *)arg0 + 0x18) == 1) {
-        fn_80226E24(strings->a);
+        Fn_80227024_PrintAt(strings, 0);
         if (enabled != 0) {
-            fn_80226E24(strings->b);
+            Fn_80227024_PrintAt(strings, 0x20);
         } else {
-            fn_80226E24(strings->c);
+            Fn_80227024_PrintAt(strings, 0x28);
         }
         fn_8022B4A0(enabled);
     }
@@ -2293,8 +2292,8 @@ s32 TRKTargetAccessExtended2(u32 first, u32 arg1, s32 arg2, s32 *arg3, s32 arg4)
 void fn_802264B4(s32, s32 *);
 s32 fn_80226700(s32, u64);
 void fn_80228858(u32 *, s32);
-extern const u32 lbl_80282760[];
-extern const u32 lbl_80282788[];
+extern u32 lbl_80282760[];
+extern u32 lbl_80282788[];
 extern u8 gTRKExceptionStatus_8029E574[];
 extern u8 lbl_8033CFB4[];
 
@@ -2316,7 +2315,7 @@ extern u8 lbl_8033CFB4[];
     s32 s3, s2, s1, s0;
     u32 op;
     s32 err;
-    const u32 *src;
+    u32 *src;
     u32 arg0;
 
     if (arg1 > 0x1F) {
@@ -2325,7 +2324,7 @@ extern u8 lbl_8033CFB4[];
 
     status = gTRKExceptionStatus_8029E574;
     {
-        const u32 *t = lbl_80282760;
+        u32 *t = lbl_80282760;
         st.buf0[0] = t[0];
         s0 = *(s32 *)status;
         s3 = *(s32 *)(status + 0xC);
@@ -2353,7 +2352,7 @@ extern u8 lbl_8033CFB4[];
     }
 
     {
-        const u32 *t = lbl_80282760;
+        u32 *t = lbl_80282760;
         st.buf1[0] = t[0];
         st.buf1[1] = t[1];
         st.buf1[9] = t[9];
@@ -2373,7 +2372,7 @@ extern u8 lbl_8033CFB4[];
     }
 
     {
-        const u32 *t = lbl_80282760;
+        u32 *t = lbl_80282760;
         st.buf2[0] = t[0];
         st.buf2[1] = t[1];
         st.buf2[9] = t[9];
@@ -2589,10 +2588,8 @@ return 0;
 s32 TRKTargetAccessFP(u32 arg0, u32 arg1, void *arg2, s32 *arg3, s32 arg4)
 {
     extern u8 gTRKExceptionStatus_8029E574[];
-    extern u32 lbl_802827B0[];
-    extern u32 lbl_80282760[];
+    extern u32 lbl_802827B0[], lbl_80282760[];
     extern u8 lbl_8033CFB4[];
-
     u32 fn_80228948(void);
     void fn_80228950(u32);
     void fn_80228858(void *, s32);
@@ -2600,226 +2597,80 @@ s32 TRKTargetAccessFP(u32 arg0, u32 arg1, void *arg2, s32 *arg3, s32 arg4)
     void fn_80228D00(f64 *);
     s32 fn_802264B4(void *, u8 *);
     s32 fn_80226700(void *, u64);
-
     typedef void (*Thunk)(void *, void *);
-
-    u64 value;
-    u32 saved[4];
-    u32 fprRead[10];
-    u32 fprWrite[10];
-    u32 specialRead[10];
-    u32 specialWrite[10];
-
-    s32 read; s32 *length; void *buffer;u32 last;
-    u32 *readCode,*readSpecial,*writeCode,*writeSpecial;
-    u32 *tmpl;
-    u32 *source;
-    u8 *status;
-    u32 opcode;
-    u32 regBits;
-    u32 msr;
-    u32 count;
-    s32 result;
-    s32 accessResult;
-    u32 index;
-
-    read=arg4;length=arg3;buffer=arg2;last=arg1;
-    if (last > 0x21) {
-        return 0x701;
-    }
-
+    u32 vals[2]; u32 saved[4]; u32 fprRead[10], fprWrite[10], specialRead[10], specialWrite[10];
+    s32 read; s32 *length; void *buffer; u32 last;
+    u32 *readCode,*readSpecial,*writeCode,*writeSpecial; u32 *tmpl; u32 *source; u8 *status;
+    u32 opcode, regBits, msr, count, index; s32 result, accessResult;
+    read=arg4; length=arg3; buffer=arg2; last=arg1;
+    if (last > 0x21) return 0x701;
     status = gTRKExceptionStatus_8029E574;
-
-    saved[0] = *(u32 *)(status + 0);
-    saved[1] = *(u32 *)(status + 4);
-    saved[2] = *(u32 *)(status + 8);
-    saved[3] = *(u32 *)(status + 12);
-
+    saved[0] = *(u32 *)(status + 0); saved[1] = *(u32 *)(status + 4);
+    saved[2] = *(u32 *)(status + 8); saved[3] = *(u32 *)(status + 12);
     status[13] = 0;
-
-    msr = fn_80228948();
-    fn_80228950(msr | 0x2000);
-
-    *length = 0;
-
-    index=arg0;
+    msr = fn_80228948(); fn_80228950(msr | 0x2000); *length = 0;
     regBits = (u32)arg0 << 21;
     readCode=fprRead;readSpecial=specialRead;writeCode=fprWrite;writeSpecial=specialWrite;
-    result = 0;
-
+    result = 0; index=arg0;
     while (index <= last && result == 0) {
         if (read != 0) {
             source = lbl_802827B0;
-
-            fprRead[0] = source[0];
-            fprRead[1] = source[1];
-            fprRead[2] = source[2];
-            fprRead[3] = source[3];
-            fprRead[4] = source[4];
-            fprRead[5] = source[5];
-            fprRead[6] = source[6];
-            fprRead[7] = source[7];
-            fprRead[8] = source[8];
-            fprRead[9] = source[9];
-
+            fprRead[0]=source[0]; fprRead[1]=source[1]; fprRead[2]=source[2]; fprRead[3]=source[3]; fprRead[4]=source[4];
+            fprRead[5]=source[5]; fprRead[6]=source[6]; fprRead[7]=source[7]; fprRead[8]=source[8]; fprRead[9]=source[9];
             if (index < 0x20) {
                 opcode = regBits | 0xC8030000;
-
-                if (read != 0) {
-                    opcode = regBits | 0xD8030000;
-                }
-
-                fprRead[0] = opcode;
-                fprRead[9] = 0x4E800020;
-
-                fn_80228858(readCode, 0x28);
-
-                ((Thunk)fprRead)(&value, lbl_8033CFB4);
+                if (read != 0) opcode = regBits | 0xD8030000;
+                fprRead[0] = opcode; fprRead[9] = 0x4E800020;
+                fn_80228858(readCode, 0x28); ((Thunk)fprRead)(vals, lbl_8033CFB4);
             } else if (index == 0x20) {
-                if (read != 0) {
-                    fn_80228CDC((f64 *)&value);
-                } else {
-                    fn_80228D00((f64 *)&value);
-                }
-
-                value &= 0xFFFFFFFFULL;
+                if (read != 0) fn_80228CDC((f64 *)vals); else fn_80228D00((f64 *)vals);
+                *(u64*)vals &= 0xFFFFFFFFULL;
             } else if (index == 0x21) {
-                if (read == 0) {
-                    ((u32*)&value)[0] = ((u32*)&value)[1];
-                }
-
+                if (read == 0) vals[0] = vals[1];
                 source = lbl_80282760;
-
-                specialRead[0] = source[0];
-                specialRead[1] = source[1];
-                specialRead[2] = source[2];
-                specialRead[3] = source[3];
-                specialRead[4] = source[4];
-                specialRead[5] = source[5];
-                specialRead[6] = source[6];
-                specialRead[7] = source[7];
-                specialRead[8] = source[8];
-                specialRead[9] = source[9];
-
-                if (read != 0) {
-                    specialRead[0] = 0x7C9EFAA6;
-                    specialRead[1] = 0x90830000;
-                } else {
-                    specialRead[0] = 0x80830000;
-                    specialRead[1] = 0x7C9EFBA6;
-                }
-
+                specialRead[0]=source[0]; specialRead[1]=source[1]; specialRead[2]=source[2]; specialRead[3]=source[3]; specialRead[4]=source[4];
+                specialRead[5]=source[5]; specialRead[6]=source[6]; specialRead[7]=source[7]; specialRead[8]=source[8]; specialRead[9]=source[9];
+                if (read != 0) { specialRead[0] = 0x7C9EFAA6; specialRead[1] = 0x90830000; }
+                else { specialRead[0] = 0x80830000; specialRead[1] = 0x7C9EFBA6; }
                 specialRead[9] = 0x4E800020;
-
-                fn_80228858(readSpecial, 0x28);
-
-                ((Thunk)specialRead)(&value, lbl_8033CFB4);
-
-                if (read != 0) {
-                    value = (u64)((u32*)&value)[0] & 0xFFFFFFFFULL;
-                }
+                fn_80228858(readSpecial, 0x28); ((Thunk)specialRead)(vals, lbl_8033CFB4);
+                if (read != 0) *(u64*)vals = (u64)vals[0] & 0xFFFFFFFFULL;
             }
-
-            result = fn_80226700(
-                buffer,
-                ((u64)((u32*)&value)[0] << 32) | ((u32*)&value)[1]
-            );
+            result = fn_80226700(buffer, ((u64)vals[0] << 32) | vals[1]);
         } else {
-            fn_802264B4(buffer, (u8 *)&value);
-            accessResult=0;
+            fn_802264B4(buffer, (u8 *)vals); accessResult=0;
             source = lbl_802827B0;
-
-            fprWrite[0] = source[0];
-            fprWrite[1] = source[1];
-            fprWrite[2] = source[2];
-            fprWrite[3] = source[3];
-            fprWrite[4] = source[4];
-            fprWrite[5] = source[5];
-            fprWrite[6] = source[6];
-            fprWrite[7] = source[7];
-            fprWrite[8] = source[8];
-            fprWrite[9] = source[9];
-
+            fprWrite[0]=source[0]; fprWrite[1]=source[1]; fprWrite[2]=source[2]; fprWrite[3]=source[3]; fprWrite[4]=source[4];
+            fprWrite[5]=source[5]; fprWrite[6]=source[6]; fprWrite[7]=source[7]; fprWrite[8]=source[8]; fprWrite[9]=source[9];
             if (index < 0x20) {
                 opcode = regBits | 0xC8030000;
-
-                if (read != 0) {
-                    opcode = regBits | 0xD8030000;
-                }
-
-                fprWrite[0] = opcode;
-                fprWrite[9] = 0x4E800020;
-
-                fn_80228858(writeCode, 0x28);
-
-                ((Thunk)fprWrite)(&value, lbl_8033CFB4);
-                accessResult=0;
+                if (read != 0) opcode = regBits | 0xD8030000;
+                fprWrite[0] = opcode; fprWrite[9] = 0x4E800020;
+                fn_80228858(writeCode, 0x28); ((Thunk)fprWrite)(vals, lbl_8033CFB4); accessResult=0;
             } else if (index == 0x20) {
-                if (read != 0) {
-                    fn_80228CDC((f64 *)&value);
-                } else {
-                    fn_80228D00((f64 *)&value);
-                }
-
-                value &= 0xFFFFFFFFULL;
+                if (read != 0) fn_80228CDC((f64 *)vals); else fn_80228D00((f64 *)vals);
+                *(u64*)vals &= 0xFFFFFFFFULL;
             } else if (index == 0x21) {
-                if (read == 0) {
-                    ((u32*)&value)[0] = ((u32*)&value)[1];
-                }
-
+                if (read == 0) vals[0] = vals[1];
                 source = lbl_80282760;
-
-                specialWrite[0] = source[0];
-                specialWrite[1] = source[1];
-                specialWrite[2] = source[2];
-                specialWrite[3] = source[3];
-                specialWrite[4] = source[4];
-                specialWrite[5] = source[5];
-                specialWrite[6] = source[6];
-                specialWrite[7] = source[7];
-                specialWrite[8] = source[8];
-                specialWrite[9] = source[9];
-
-                if (read != 0) {
-                    specialWrite[0] = 0x7C9EFAA6;
-                    specialWrite[1] = 0x90830000;
-                } else {
-                    specialWrite[0] = 0x80830000;
-                    specialWrite[1] = 0x7C9EFBA6;
-                }
-
+                specialWrite[0]=source[0]; specialWrite[1]=source[1]; specialWrite[2]=source[2]; specialWrite[3]=source[3]; specialWrite[4]=source[4];
+                specialWrite[5]=source[5]; specialWrite[6]=source[6]; specialWrite[7]=source[7]; specialWrite[8]=source[8]; specialWrite[9]=source[9];
+                if (read != 0) { specialWrite[0] = 0x7C9EFAA6; specialWrite[1] = 0x90830000; }
+                else { specialWrite[0] = 0x80830000; specialWrite[1] = 0x7C9EFBA6; }
                 specialWrite[9] = 0x4E800020;
-
-                fn_80228858(writeSpecial, 0x28);
-
-                ((Thunk)specialWrite)(&value, lbl_8033CFB4);
-                accessResult=0;
-
-                if (read != 0) {
-                    value = (u64)((u32*)&value)[0] & 0xFFFFFFFFULL;
-                }
+                fn_80228858(writeSpecial, 0x28); ((Thunk)specialWrite)(vals, lbl_8033CFB4); accessResult=0;
+                if (read != 0) *(u64*)vals = (u64)vals[0] & 0xFFFFFFFFULL;
             }
-
             result = accessResult;
         }
-
-        regBits += 0x200000;
-        index++;
-
-        count = *(u32 *)length;
-        *length = count + 8;
+        regBits += 0x200000; index++;
+        count = *(u32 *)length; *length = count + 8;
     }
-
-    if (status[13] != 0) {
-        *length = 0;
-        result = 0x702;
-    }
-
+    if (status[13] != 0) { *length = 0; result = 0x702; }
     *(u32 *)(gTRKExceptionStatus_8029E574 + 0) = saved[0];
     *(u32 *)(gTRKExceptionStatus_8029E574 + 4) = saved[1];
     *(u32 *)(gTRKExceptionStatus_8029E574 + 8) = saved[2];
     *(u32 *)(gTRKExceptionStatus_8029E574 + 12) = saved[3];
-
     return result;
 }
 
@@ -3552,7 +3403,8 @@ s32 ddh_cc_pre_continue(void) {
     return 0;
 }
 
-#pragma optimization_level 2
+#pragma push
+#pragma global_optimizer off
 s32 ddh_cc_write(void *arg0, s32 arg1) {
     void MWTRACE(u8, char *, ...);
     s32 fn_8023C554(void *, s32);
@@ -3579,7 +3431,7 @@ s32 ddh_cc_write(void *arg0, s32 arg1) {
     }
     return 0;
 }
-#pragma optimization_level reset
+#pragma pop
 u32 ddh_cc_read(void *arg0, u32 arg1) {
     extern s32 lbl_803687B8;
     extern u8 lbl_8028295C[], lbl_80282984[], lbl_8033D7E8[];
@@ -3590,7 +3442,7 @@ u32 ddh_cc_read(void *arg0, u32 arg1) {
     s32 fn_8023C544(void);
     u32 fn_8023C54C(void *, s32);
     u8 buffer[0x800];
-    s32 size = 0;
+    s32 size;
     u32 error = 0;
     if (!lbl_803687B8) return -0x2711;
     MWTRACE(1, (const char *)lbl_8028295C, arg1, arg1);
