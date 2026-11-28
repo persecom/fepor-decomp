@@ -4775,6 +4775,7 @@ Xml_Destroy(f, 1); String_Destroy(&sp60, -1); String_Destroy(&sp6C, -1);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
+#pragma peephole off
 extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
     void DebugPrint(const char *, ...);
     u16 FileCache_Probe(void);
@@ -4814,6 +4815,11 @@ extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
         virtual void *v2(char *, char *);
     };
 
+    char *p_path = path;
+    void *p_arg3 = arg3;
+    void *p_self = self;
+    char *p_name = name;
+
     String spDC;
     String spD0;
     String spC4;
@@ -4845,13 +4851,13 @@ extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
     spDC.data = 0;
     spDC.cap = 0;
 
-    if (path == 0) {
+    if (p_path == 0) {
         String_Destroy(&spDC, -1);
         return 0;
     }
 
     String_AssignCStr(&spDC, lbl_802704F8 + 0x36D, strlen(lbl_802704F8 + 0x36D));
-    String_Init(&spD0, path, &scratch18);
+    String_Init(&spD0, p_path, &scratch18);
     fn_800C99A0(&spDC, &spD0, 0, -1);
     String_Destroy(&spD0, -1);
     fn_800C992C(&spDC, lbl_802704F8 + 0x1D1, strlen(lbl_802704F8 + 0x1D1));
@@ -4862,14 +4868,14 @@ extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
         return 0;
     }
 
-    fn_800E8154(*(void **)((u8 *)self + 4), &spDC);
-    obj = ((Obj *)*(void **)((u8 *)self + 4))->v2(lbl_802704F8 + 0x399, path);
-    String_Init(&spC4, name, &scratch14);
+    fn_800E8154(*(void **)((u8 *)p_self + 4), &spDC);
+    obj = ((Obj *)*(void **)((u8 *)p_self + 4))->v2(lbl_802704F8 + 0x399, p_path);
+    String_Init(&spC4, p_name, &scratch14);
     fn_800DF67C(obj, &spC4);
     String_Destroy(&spC4, -1);
-    fn_801985F8(obj, *(void **)((u8 *)self + 0x228));
-    fn_801985F0(obj, arg3);
-    if (*(u8 *)((u8 *)self + 0x186) != 0) {
+    fn_801985F8(obj, *(void **)((u8 *)p_self + 0x228));
+    fn_801985F0(obj, p_arg3);
+    if (*(u8 *)((u8 *)p_self + 0x186) != 0) {
         fn_800E4E5C(obj);
     }
     fn_800E4D24(obj);
@@ -4878,7 +4884,7 @@ extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
     fn_800E4B44(obj);
 
     if (fn_80199310(obj) == 4) {
-        if (*(void **)((u8 *)self + 0x34C) == 0) {
+        if (*(void **)((u8 *)p_self + 0x34C) == 0) {
             String_Init(&spB8, lbl_802704F8 + 0x3A0, &scratch10);
             sp4C.cap = 0;
             sp4C.size = 0;
@@ -4898,7 +4904,7 @@ extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
                 String_Destroy(&sp4C, -1);
                 loaded = 0;
             }
-            *(void **)((u8 *)self + 0x34C) = loaded;
+            *(void **)((u8 *)p_self + 0x34C) = loaded;
             String_Destroy(&spB8, -1);
         }
 
@@ -4917,8 +4923,8 @@ extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
         }
         fn_800C99A0(&sp34, &spA0, 0, -1);
         fn_800C992C(&sp34, lbl_802704F8 + 0x1D1, strlen(lbl_802704F8 + 0x1D1));
-        fn_800E8154(*(void **)((u8 *)self + 4), &sp34);
-        vret = ((Obj *)*(void **)((u8 *)self + 4))->v2(lbl_802704F8 + 0x1DF, String_CStr(&spA0));
+        fn_800E8154(*(void **)((u8 *)p_self + 4), &sp34);
+        vret = ((Obj *)*(void **)((u8 *)p_self + 4))->v2(lbl_802704F8 + 0x1DF, String_CStr(&spA0));
         if (vret != 0) {
             fn_801CA1DC(gCameraWin, vret);
         }
@@ -4942,8 +4948,8 @@ extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
         }
         fn_800C99A0(&sp1C, &sp7C, 0, -1);
         fn_800C992C(&sp1C, lbl_802704F8 + 0x1D1, strlen(lbl_802704F8 + 0x1D1));
-        fn_800E8154(*(void **)((u8 *)self + 4), &sp1C);
-        vret = ((Obj *)*(void **)((u8 *)self + 4))->v2(lbl_802704F8 + 0x1DF, String_CStr(&sp7C));
+        fn_800E8154(*(void **)((u8 *)p_self + 4), &sp1C);
+        vret = ((Obj *)*(void **)((u8 *)p_self + 4))->v2(lbl_802704F8 + 0x1DF, String_CStr(&sp7C));
         if (vret != 0) {
             fn_801CA1DC(gCameraWin, vret);
         }
@@ -4953,8 +4959,8 @@ extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
         String_Destroy(&sp88, -1);
     }
 
-    if (arg3 != 0 && Unit_GetActor(obj) != 0) {
-        fn_8008CDE0(Unit_GetActor(obj), arg3);
+    if (p_arg3 != 0 && Unit_GetActor(obj) != 0) {
+        fn_8008CDE0(Unit_GetActor(obj), p_arg3);
     }
 
     String_Destroy(&spDC, -1);
