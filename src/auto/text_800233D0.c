@@ -1,9 +1,6 @@
 /* Functions from 0x8001EEEC to 0x80028864, found by decomp-toolkit. */
 #include "common.h"
 static inline void UiCtx_Put0(void **p, void *v) { *p = v; }
-#pragma opt_common_subs off
-static inline void UiCtx_Put0_NoCse(void **p, void *v) { *p = v; }
-#pragma opt_common_subs on
 #pragma cplusplus on
 struct MenuSelection24768 { u8 pad[0x40]; u8 index; };
 struct MenuController24768 { u32 pad;
@@ -3320,8 +3317,7 @@ void UiCtx_BeginMoveSelect(void **arg0, void *arg1) {
     u8 *map;
     u8 *dst;
 
-    dst = (u8 *)arg0;
-    *(void **)dst = arg1;
+    UiCtx_Put0_NoCse(arg0, arg1);
     *((u8 *)arg0 + 0xB) = *((u8 *)arg1 + 0x19E);
     *((u8 *)arg0 + 0xC) = *((u8 *)arg1 + 0x19F);
     *((s8 *)arg0 + 0x11) = Unit_GetMov(arg1);
