@@ -1,6 +1,5 @@
 /* Functions from 0x800AD24C to 0x800C3F18, found by decomp-toolkit. */
 #include "common.h"
-static inline s32 Sound_CopyIndex(s32 x) { return x; }
 static inline void Sound_InitReverbParams(u8 *p) {
 extern f32 lbl_80369CB0,lbl_80369CD8,lbl_80369CDC,lbl_80369CE0,lbl_80369CE4,lbl_80369CE8,lbl_80369CEC;
 void fn_80263CF0(void *);
