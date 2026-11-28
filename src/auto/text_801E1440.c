@@ -944,26 +944,26 @@ static inline u8 *Save_FindLinkedSlotAt(u8 *base, s32 id) {
     return 0;
 }
 
-static inline void Save_CopySystemFields(u8 *arg0, u8 *tmpl) {
+static inline void Save_CopySystemFields(u8 *arg0, u8 *src) {
  extern u8 gSystemSave[];
- u8 *src=tmpl; u8 *dst; u32 w8,wC; s32 j=0,ctr;
-    *(u32 *)((u8 *)arg0 + 0x70) = *(u32 *)(tmpl + 0);
-    *(u32 *)((u8 *)arg0 + 0x74) = *(u32 *)(tmpl + 4);
-    w8 = *(u32 *)(tmpl + 8);
-    wC = *(u32 *)(tmpl + 0xC);
+ u8 *tmpl=src; u8 *dst; u32 w8,wC; s32 j=0,ctr;
+    *(u32 *)((u8 *)arg0 + 0x70) = *(u32 *)(src + 0);
+    *(u32 *)((u8 *)arg0 + 0x74) = *(u32 *)(src + 4);
+    w8 = *(u32 *)(src + 8);
+    wC = *(u32 *)(src + 0xC);
     *(u32 *)((u8 *)arg0 + 0x7C) = wC;
     *(u32 *)((u8 *)arg0 + 0x78) = w8;
-    *(u16 *)((u8 *)arg0 + 0x80) = *(u16 *)(tmpl + 0x10);
-    ((u8 *)arg0)[0xB0] = tmpl[0x40];
-    ((u8 *)arg0)[0xB1] = tmpl[0x41];
-    ((u8 *)arg0)[0xB2] = tmpl[0x42];
-    ((u8 *)arg0)[0xB3] = tmpl[0x43];
-    ((u8 *)arg0)[0xB4] = tmpl[0x44];
-    ((u8 *)arg0)[0xB7] = tmpl[0x47];
+    *(u16 *)((u8 *)arg0 + 0x80) = *(u16 *)(src + 0x10);
+    ((u8 *)arg0)[0xB0] = src[0x40];
+    ((u8 *)arg0)[0xB1] = src[0x41];
+    ((u8 *)arg0)[0xB2] = src[0x42];
+    ((u8 *)arg0)[0xB3] = src[0x43];
+    ((u8 *)arg0)[0xB4] = src[0x44];
+    ((u8 *)arg0)[0xB7] = src[0x47];
     dst = (u8 *)arg0 + 0x70;
     for (ctr = 5; ctr != 0; ctr--) {
         u8 *p = dst + j + 0x12;
-        u8 *s = src + 0x12;
+        u8 *s = tmpl + 0x12;
         j += 6;
         p[0] = s[0];
         p[1] = s[1];
@@ -971,17 +971,17 @@ static inline void Save_CopySystemFields(u8 *arg0, u8 *tmpl) {
         p[3] = s[3];
         p[4] = s[4];
         p[5] = s[5];
-        src += 6;
+        tmpl += 6;
     }
     *(u32 *)(dst + 0x3C) = 0;
     *(u32 *)(dst + 0x38) = 0;
     *(u32 *)(dst + 0x34) = 0;
     *(u32 *)(dst + 0x30) = 0;
-    src = gSystemSave;
-    *(u32 *)(dst + 0x30) |= *(u32 *)(src + 0x30);
-    *(u32 *)(dst + 0x34) |= *(u32 *)(src + 0x34);
-    *(u32 *)(dst + 0x38) |= *(u32 *)(src + 0x38);
-    *(u32 *)(dst + 0x3C) |= *(u32 *)(src + 0x3C);
+    tmpl = gSystemSave;
+    *(u32 *)(dst + 0x30) |= *(u32 *)(tmpl + 0x30);
+    *(u32 *)(dst + 0x34) |= *(u32 *)(tmpl + 0x34);
+    *(u32 *)(dst + 0x38) |= *(u32 *)(tmpl + 0x38);
+    *(u32 *)(dst + 0x3C) |= *(u32 *)(tmpl + 0x3C);
 
 }
 static inline u32 Save_FindMaxSizeIn(u8 *base) {
