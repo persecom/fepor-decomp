@@ -3157,6 +3157,7 @@ void fn_8022A99C(register int c, register u32 p2, void *p3) {
     u32 fn_80214058();
     void fn_80214094(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
     u16 fn_80214358();
+    void fn_80214338(void);
     u8 buff[32] __attribute__((aligned(32)));
     u32 err;
     register int count = c;
@@ -3189,7 +3190,7 @@ void fn_8022A99C(register int c, register u32 p2, void *p3) {
         bf = (u32)buff;
         asm {dcbi r0, bf }
         ;
-        __ARClearInterrupt();
+        fn_80214338();
         fn_80214094(1, bf, uVar1, 0x20);
         while (!fn_80214358()) {
         }
@@ -3205,7 +3206,7 @@ void fn_8022A99C(register int c, register u32 p2, void *p3) {
             bf = (u32)buff;
             asm {dcbi r0, bf }
             ;
-            __ARClearInterrupt();
+            fn_80214338();
             fn_80214094(1, bf, val, 0x20);
             while (!fn_80214358()) {
             }
@@ -3216,12 +3217,12 @@ void fn_8022A99C(register int c, register u32 p2, void *p3) {
         ;
     }
     __sync();
-    __ARClearInterrupt();
+    fn_80214338();
     fn_80214094(0, c, uVar1, size);
     if (!r) {
         while (!fn_80214358()) {
         }
-        __ARClearInterrupt();
+        fn_80214338();
     }
 }
 typedef u32 size_t;
@@ -3253,12 +3254,12 @@ void fn_8022AB88(register int c, register u32 p2, void *p3) {
     } while (err);
     r = fn_80214358();
     g = 0x8000000;
-    __ARClearInterrupt();
+    fn_80214338();
     fn_80214094(1, c, x, size);
     while (!fn_80214358()) {
     }
     if (!r) {
-        __ARClearInterrupt();
+        fn_80214338();
     }
 }
 
