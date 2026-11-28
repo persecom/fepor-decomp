@@ -510,8 +510,8 @@ void fn_80060060(void *arg0) {
     s32 fn_80064FC4(void *, void *, void *);
     s32 fn_800651FC(void *, void *, f32, f32);
     s32 fn_8006555C(void *, s32, s32);
-    extern f64 lbl_803691D0;
-    extern f32 lbl_803691D8;
+    extern const f64 lbl_803691D0;
+    extern const f32 lbl_803691D8;
 
     u16 sp8[4];
     u8 *node;
@@ -561,8 +561,8 @@ void fn_80060060(void *arg0) {
 
     fn_800651FC(node, (u8 *)arg0 + 0x7C, lo, hi);
 
-    cur = *(f32 *)((u8 *)arg0 + 0x58);
     end = *(s32 *)((u8 *)node + 0x18);
+    cur = *(f32 *)((u8 *)arg0 + 0x58);
     if (cur >= (f32)end || cur <= (f32)*(s32 *)((u8 *)node + 0x14)) {
         flag = 0;
         switch (*(u32 *)arg0 & 0x300) {
@@ -603,11 +603,8 @@ void fn_80060060(void *arg0) {
         } else {
             if (cur >= (f32)end) {
                 *(f32 *)((u8 *)arg0 + 0x58) = (f32)end;
-            } else {
-                start = *(s32 *)((u8 *)node + 0x14);
-                if (cur <= (f32)start) {
-                    *(f32 *)((u8 *)arg0 + 0x58) = (f32)start;
-                }
+            } else if (cur <= (f32)*(s32 *)((u8 *)node + 0x14)) {
+                *(f32 *)((u8 *)arg0 + 0x58) = (f32)*(s32 *)((u8 *)node + 0x14);
             }
         }
         *(u32 *)arg0 |= 0x10;
