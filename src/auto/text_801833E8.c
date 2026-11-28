@@ -2,7 +2,6 @@
 #include "common.h"
 #include "global.h"
 
-static inline void Battle_SetFlag(u8 *battle, u32 mask) { *(u32 *)(battle + 0xCAC) |= mask; }
 
 static inline void CopyFourBytes(u8 *dst, u8 *src) {
     u8 a;
