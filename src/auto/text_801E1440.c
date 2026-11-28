@@ -986,13 +986,17 @@ static inline void Save_CopySystemFields(u8 *arg0, u8 *tmpl) {
 }
 static inline u32 Save_FindMaxSizeIn(u8 *base) {
     u32 best = 0;
+    u32 v;
     s32 off = 0x2000;
     s32 i;
     for (i = 0; i < 6; i++, off += 0x4000) {
-        if (best < save_slot_size(base + off)) best = save_slot_size(base + off);
+        v = save_slot_size(base + off);
+        if (best < v) best = v;
     }
-    if (best < save_slot_size(base + 0x1A000)) best = save_slot_size(base + 0x1A000);
-    if (best < save_slot_size(base + 0x20000)) best = save_slot_size(base + 0x20000);
+    v = save_slot_size(base + 0x1A000);
+    if (best < v) best = v;
+    v = save_slot_size(base + 0x20000);
+    if (best < v) best = v;
     return best;
 }
 static inline u8 *Save_FindSystemSlot(void **arg0) {
@@ -2364,20 +2368,8 @@ void fn_801E3CA8(void *arg0)
   void *memcpy(void *, void *, s32);
   extern void *gSaveDataBase;
   extern u8 gSaveStrings[];
+  s32 cal[10];
   u8 sp58[0x20];
-  struct 
-  {
-    s32 sec;
-    s32 min;
-    s32 hour;
-    s32 mday;
-    s32 mon;
-    s32 year;
-    s32 wday;
-    s32 yday;
-    s32 msec;
-    s32 usec;
-  } cal;
   int new_var;
   u8 sp10[0x20];
   s32 i;
@@ -2425,10 +2417,10 @@ void fn_801E3CA8(void *arg0)
     ++tmpl;
   }
 
-  fn_8020B294(OSGetTime(), &cal);
-  cal.mon += 1;
+  fn_8020B294(OSGetTime(), cal);
+  cal[4] += 1;
   sp10[0] = 0;
-  fn_80231E74(sp58, new_var, gSaveStrings + 0x1D0, cal.mon, cal.mday, cal.year % 100, cal.hour, cal.min, &sp10);
+  fn_80231E74(sp58, new_var, gSaveStrings + 0x1D0, cal[4], cal[3], cal[5] % 100, cal[2], cal[1], &sp10);
   memcpy(arg0, name, strlen(name));
   memcpy(((u8 *) arg0) + new_var, sp58, strlen(sp58));
   buf = fn_800C4638(0x400, gSaveStrings + 0x14E, 0);
