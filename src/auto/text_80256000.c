@@ -4222,9 +4222,9 @@ void fn_8025D328(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *ar
     f32 temp_f2;
     f32 temp_f3;
     f32 temp_f0;
-    f32 temp_f5;
-    f32 temp_f8;
     f32 temp_f6;
+    f32 temp_f8;
+    f32 temp_f5;
     f32 temp_f1;
     f32 var_f0;
     f32 var_f1;
