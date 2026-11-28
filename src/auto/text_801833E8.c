@@ -16,7 +16,7 @@ static inline void CopyFourBytes(u8 *dst, u8 *src) {
     dst[3] = b;
 }
 
-static inline void SetFxScales(void *msg, f32 scaleY, f32 scaleX) {
+static inline void SetFxScales(void *msg, f32 scaleX, f32 scaleY) {
     void *obj;
     obj = *(void **)((u8 *)msg + 0x30);
     *(f32 *)((u8 *)obj + 0x18) = scaleX;
@@ -12153,8 +12153,8 @@ void fn_80199CEC(void *arg0) {
     fn_800498A4(M2C_FIELD(arg0, s32 *, 0x34), 0, 2);
 }
 
-#pragma optimization_level 4
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
+#pragma optimization_level 3
 void fn_80199D18(void *arg0) {
     void *Effect_Create(void *, s32);
     void Effect_SetPos(void *, f32, f32, f32);
@@ -12163,27 +12163,18 @@ void fn_80199D18(void *arg0) {
     extern f32 lbl_8036AF00;
     extern f32 lbl_8036AF04;
     void *msg;
-    void *obj;
     s8 a;
     s8 b;
-    f32 f18;
-    f32 f24;
 
     if (*(s16 *)((u8 *)arg0 + 0x48) >= *(s16 *)((u8 *)arg0 + 0x4A) - 4) {
         msg = Effect_Create(MapSelect_str + 0xCA, 0);
         a = *(s8 *)((u8 *)arg0 + 0x3C);
         b = *(s8 *)((u8 *)arg0 + 0x3D);
         Effect_SetPos(msg, lbl_8036AF00 + (f32)a, lbl_8036AF00 + (f32)b, *(f32 *)((u8 *)arg0 + 0x44));
-        f18 = lbl_8036AF00;
-        f24 = lbl_8036AF04;
-        obj = *(void **)((u8 *)msg + 0x30);
-        *(f32 *)((u8 *)obj + 0x18) = f18;
-        obj = *(void **)((u8 *)msg + 0x30);
-        *(f32 *)((u8 *)obj + 0x24) = f24;
+        SetFxScales(msg, lbl_8036AF04, lbl_8036AF00);
         Process_ClearFunc(arg0);
     }
 }
-#pragma opt_lifetimes on
 #pragma optimization_level reset
 void MapSelect_StartMove(void *arg0) {
     /* Start a map-select cursor slide from (x0,y0) to (x1,y1): length, duration, actor, camera. */
