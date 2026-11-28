@@ -2047,6 +2047,7 @@ void Dispos_ParseEntry(u32 *cursor, u32 *out, u8 dispos_id) {
                 *(s8 *)((u8 *)parsed + 0xE));
 }
 
+#pragma opt_lifetimes off
 s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void *arg5) {
     void *Map_Get(void);
     u8 fn_8004434C(void *, s32, s32);
@@ -5171,7 +5172,7 @@ extern u8 gBattleMap[]; extern u16 gUnits[];
             if ((temp_r3 < (s8) *(s8 *)(gBattleMap+0x8)) || ((s32) ((s8) *(s8 *)(gBattleMap+0xA) - 1) < temp_r3) || (temp_r4 < (s8) *(s8 *)(gBattleMap+0x9)) || ((s32) ((s8) *(s8 *)(gBattleMap+0xB) - 1) < temp_r4)) {
                 var_r7 = 1;
             }
-            if ((var_r7 == 0) && !(*(u32 *)((u8 *)var_r27+0x1A0) & 0x010000DC) && ((u16)fn_800FCF48(temp_r3, temp_r4) > 0)) {
+            if ((var_r7 == 0) && !(*(u32 *)((u8 *)var_r27+0x1A0) & 0x010000DC) && ((u16)fn_800FCF48(temp_r3, temp_r4) > 0U)) {
                 var_r20 = var_r27;
             }
         }
@@ -5263,13 +5264,13 @@ void fn_8010D364(void) {
 #pragma push
 #pragma optimization_level 4
 s32 fn_8010D384(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
-    s32 fn_8001DD54(void *, void *);
-    void fn_80022DAC(void *, s32, s32);
-    void fn_80022FD8(void *, s32);
-    void **fn_80037BBC(void *, s32);
+    s32 Item_GetRangeForUnit(void *, void *);
+    void Map_FillLayer(void *, s32, s32);
+    void Map_SelectRangeBuffer(void *, s32);
+    void **Unit_GetHeldItemSlot(void *, s32);
     s8 fn_80037E00(void *);
     u8 fn_8003863C(void *);
-    s8 fn_8003A398(void *);
+    s8 Unit_GetMov(void *);
     s8 fn_8003CFF0(void *, void *);
     u8 fn_800934CC(void *, void *);
     s32 fn_800F7838(void *, s32, s32);
@@ -5277,19 +5278,20 @@ s32 fn_8010D384(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     void fn_800FB96C(s32, s8, s8, void *, u8, u8, s8, s32, s32);
     u32 fn_800FCF48(s8, s8);
     void fn_800FDDBC(s8, s8, u8, u8, s32);
-    void fn_800FE2A0(void *, s32, s32);
+    void Map_BuildUnitMoveRange(void *, s32, s32);
     u8 fn_800FE84C(s8, s8);
     void fn_80100D18(void *, void *, s32);
     u8 fn_801044FC(void *);
     void fn_801A49AC(void *, s8);
     void fn_801A7A68(void *, void *, void *);
-    extern u8 lbl_8032B3C0[];
-    extern u8 lbl_802CA518[];
-    extern u16 lbl_802B14E4[];
+    extern u8 gAiState[];
+    extern u8 gBattleMap[];
+    extern u16 gUnits[];
     extern AiParam lbl_80273BB8;
     extern AiParam lbl_80273BA8;
     extern u8 lbl_80330EAC[];
 
+    void *self;
     AiParam sp28;
     AiParam sp18;
     u8 *flags;
@@ -5306,7 +5308,6 @@ s32 fn_8010D384(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     s32 row;
     s32 minY;
     u8 *map9;
-    register void *self;
     long x;
     s32 y;
     u8 extra;
@@ -5324,19 +5325,19 @@ s32 fn_8010D384(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     s32 ix;
 
     self = arg0;
-    flags = lbl_8032B3C0;
-    map = lbl_802CA518;
+    flags = gAiState;
+    map = gBattleMap;
     slot = arg1;
 
     if ((flags[1] & 2) || (*(u32 *)((u8 *)self + 0x254) & 0x03000000)) {
-        fn_80022DAC(map, 5, -1);
-        fn_80022FD8(map, 5);
+        Map_FillLayer(map, 5, -1);
+        Map_SelectRangeBuffer(map, 5);
         (*(s16 **)(map + 0x14190))[(s8)*((u8 *)self + 0x19e) + ((s8)*((u8 *)self + 0x19f) << 6)] = 0;
     } else {
-        fn_800FE2A0(self, 5, -1);
+        Map_BuildUnitMoveRange(self, 5, -1);
     }
 
-    weapon = fn_80037BBC(self, slot);
+    weapon = Unit_GetHeldItemSlot(self, slot);
     fn_80100D18(self, weapon, -1);
     bestRank = 0;
     best = NULL;
@@ -5344,29 +5345,29 @@ s32 fn_8010D384(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     y = *(s8 *)((u8 *)self + 0x19f);
     item = *weapon;
     if (item) {
-        extra = fn_8001DD54(item, self);
+        extra = Item_GetRangeForUnit(item, self);
     } else {
         extra = 0;
     }
-    range = (s8)fn_8003A398(self);
+    range = (s8)Unit_GetMov(self);
     range += (u8)extra;
 
     minX = x - range;
-    if (minX < (s8)lbl_802CA518[8]) {
-        minX = (s8)lbl_802CA518[8];
+    if (minX < (s8)gBattleMap[8]) {
+        minX = (s8)gBattleMap[8];
     }
     minY = y - range;
-    map9 = lbl_802CA518;
+    map9 = gBattleMap;
     if (minY < (s8)map9[9]) {
         minY = (s8)map9[9];
     }
     maxX = x + range;
-    pMaxX = &lbl_802CA518[10];
+    pMaxX = &gBattleMap[10];
     if (maxX > (s8)*pMaxX - 1) {
         maxX = (s8)*pMaxX - 1;
     }
     maxY = y + range;
-    map11 = lbl_802CA518;
+    map11 = gBattleMap;
     if (maxY > (s8)map11[11] - 1) {
         maxY = (s8)map11[11] - 1;
     }
@@ -5382,7 +5383,7 @@ s32 fn_8010D384(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
                 continue;
             }
             if (id != 0) {
-                unit = (u8 *)lbl_802B14E4 + (id - 1) * 0x280;
+                unit = (u8 *)gUnits + (id - 1) * 0x280;
             } else {
                 unit = NULL;
             }
@@ -5394,7 +5395,7 @@ s32 fn_8010D384(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
             }
 
             for (i = 0; i < 4; i++) {
-                item = *fn_80037BBC(unit, i);
+                item = *Unit_GetHeldItemSlot(unit, i);
                 if (item == NULL) break;
                 {
                     if (fn_800934CC(unit, item) != 0) {
@@ -5411,7 +5412,7 @@ ok_done:
 
             item = *weapon;
             if (item != NULL) {
-                wextra = fn_8001DD54(item, self);
+                wextra = Item_GetRangeForUnit(item, self);
             } else {
                 wextra = 0;
             }
@@ -5424,14 +5425,14 @@ ok_done:
             fn_800FDDBC((s8)*((u8 *)unit + 0x19e), (s8)*((u8 *)unit + 0x19f), wrange, wextra, 6);
 
             {
-                u8 *grid = lbl_802CA518;
-                u8 *grid2 = lbl_802CA518;
+                u8 *grid = gBattleMap;
+                u8 *grid2 = gBattleMap;
                 bestScore = 0x80000000;
                 for (iy = (s8)map9[9]; iy <= (s8)map11[11] - 1; iy++) {
                     s32 yoff = (s8)iy << 6;
                     u8 *rowY = grid + yoff;
                     u8 *rowY2 = grid2 + yoff;
-                    for (ix = (s8)lbl_802CA518[8]; ix <= (s8)*pMaxX - 1; ix++) {
+                    for (ix = (s8)gBattleMap[8]; ix <= (s8)*pMaxX - 1; ix++) {
                         s32 t = (s8)ix + yoff;
                         s32 t2 = t * 2;
                         if (*(s16 *)(grid + t2 + 0x610e) >= 0
@@ -5536,7 +5537,6 @@ s32 fn_8010D984(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     s32 maxY;
     s32 row;
     s32 minY;
-    u8 *map8;
     u8 *map9;
     long x;
     s32 y;
@@ -5581,10 +5581,9 @@ s32 fn_8010D984(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     range = (s8)Unit_GetMov(arg0);
     range += (u8)extra;
 
-    map8 = gBattleMap;
     minX = x - range;
-    if (minX < (s8)map8[8]) {
-        minX = (s8)map8[8];
+    if (minX < (s8)gBattleMap[8]) {
+        minX = (s8)gBattleMap[8];
     }
     minY = y - range;
     map9 = gBattleMap;
@@ -5664,7 +5663,7 @@ ok_done:
                     s32 yoff = (s8)iy << 6;
                     u8 *rowY = grid + yoff;
                     u8 *rowY2 = grid2 + yoff;
-                    for (ix = (s8)map8[8]; ix <= (s8)*pMaxX - 1; ix++) {
+                    for (ix = (s8)gBattleMap[8]; ix <= (s8)*pMaxX - 1; ix++) {
                         s32 t = (s8)ix + yoff;
                         s32 t2 = t * 2;
                         if (*(s16 *)(grid + t2 + 0x610e) >= 0
@@ -5762,9 +5761,8 @@ s32 fn_8010DFC0(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
         (*(s16 **)(map+0x14190))[(s8)*((u8 *)arg0+0x19e)+((s8)*((u8 *)arg0+0x19f)<<6)]=0;
     } else fn_800FE2A0(arg0,5,-1);
     fn_80100D18(arg0,fn_80037BBC(arg0,slot),-1);
-    startX=*(s8 *)((u8 *)arg0+0x19e);
+    startX=*(s8 *)((u8 *)arg0+0x19e); startY=*(s8 *)((u8 *)arg0+0x19f);
     best=NULL; rank=0;
-    startY=*(s8 *)((u8 *)arg0+0x19f);
     item=*fn_80037BBC(arg0,slot);
     if(item) extra=fn_8001DD54(item,arg0); else extra=0;
     range=(s8)fn_8003A398(arg0); range+=(u8)extra;
