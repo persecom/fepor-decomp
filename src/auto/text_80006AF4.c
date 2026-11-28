@@ -2,6 +2,8 @@
 #include "common.h"
 #include "process.h"
 
+typedef struct { u8 pad[0xC]; u8 c0, c1, c2, c3; u8 pad2[0x44]; u8 d0, d1, d2, d3; } PrimColorBuf;
+
 static inline u32 Process_CompareName(const s8 *a, const s8 *b)
 {
     while (*a | *b) {
