@@ -274,8 +274,8 @@ void fn_8009F0BC(void) {
     extern void *lbl_80367790;
     extern s32 lbl_803679B0;
 
-    void *base18 = lbl_80367518;
     void *base28 = lbl_80367528;
+    void *base18 = lbl_80367518;
     *((void **)base28 + 1) = gUiMenuDrawVtbl;
     *((void **)base18 + 1) = gUiMenuDrawVtbl;
     *((void **)base28 + 1) = lbl_8028C2DC;
