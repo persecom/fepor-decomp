@@ -4775,6 +4775,7 @@ Xml_Destroy(f, 1); String_Destroy(&sp60, -1); String_Destroy(&sp6C, -1);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
+#pragma optimization_level 3
 extern "C" void *fn_800CCEBC(void *self, char *path, char *name, void *arg3) {
     void DebugPrint(const char *, ...);
     u16 FileCache_Probe(void);
@@ -19511,12 +19512,12 @@ void fn_800E9CE4(s32 arg0) {
             fn_80006298(buf + 0x1C00, (s32)(crc ^ ~0U), 8);
             fn_800C4588(table);
             {
-                u8 *b = gCardWork + 0x10000;
-                b[-0x5FE6] = 1;
-                *(s32 *)(base - 0x5FFC) = fn_8021CAB4(b - 0x5FE4, buf, 0x2000, 0, &Card_AsyncDone);
+                void *b = gCardWork + 0x10000;
+                ((u8 *)b)[-0x5FE6] = 1;
+                *(s32 *)(base - 0x5FFC) = fn_8021CAB4((u8 *)b - 0x5FE4, buf, 0x2000, 0, &Card_AsyncDone);
                 if (*(volatile s32 *)(base - 0x5FFC) < 0) {
                     Process_Goto(self, 0x63);
-                    b[-0x5FE6] = 0;
+                    ((u8 *)b)[-0x5FE6] = 0;
                 }
             }
         }
