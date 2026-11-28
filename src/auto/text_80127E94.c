@@ -53,8 +53,13 @@ static inline u8 Ai_TryMoveAndAttack(void *arg0, s32 arg1) {
 checked:
         if (found) {
             Ai_SetUnitMoveTo(arg0, x, y, 1, *(u16 *)(gAiState + 4), 0, 0, -1);
-            if (gAiState[0x21c] && fn_80100BA4(x, y, (s8)gUiContext[13], (s8)gUiContext[14]))
-                fn_800FB96C(11, gUiContext[13], gUiContext[14], *(s32 *)(gUiContext + 4), (s8)x, (s8)y, (s8)(arg1 < 0 ? arg1 : arg1 + 4), 0, 0);
+                         {
+                 s8 ux = (s8)gUiContext[13];
+                 s8 uy = (s8)gUiContext[14];
+                 if (gAiState[0x21c] && fn_80100BA4(x, y, ux, uy))
+                     fn_800FB96C(11, gUiContext[13], gUiContext[14], *(s32 *)(gUiContext + 4), (s8)x, (s8)y, (s8)(arg1 < 0 ? arg1 : arg1 + 4), 0, 0);
+             }
+
             return gAiState[0x21c];
         }
     } else if (!fn_80100130(arg0, 0, &x, &y)) return 0;
@@ -490,21 +495,23 @@ u8 fn_801287C0(void *arg0)
 
     u8 *self;
     u32 oldFlags;
+    volatile u32 *flags;
 
     self = (u8 *)arg0;
+    flags = (volatile u32 *)(self + 0x254);
 
     if (!Status_Test(self + 0x1BC, 0x5B)) {
         return 0;
     }
 
-    oldFlags = *(u32 *)(self + 0x254);
-    *(u32 *)(self + 0x254) |= 0x30000000;
+    oldFlags = *flags;
+    *flags |= 0x30000000;
 
     if (!Ai_TryMoveAndAttack(self, -1)) {
         Ai_TryFallbackMove(self);
     }
 
-    *(u32 *)(self + 0x254) = oldFlags;
+    *flags = oldFlags;
     return gAiState[0x21C];
 }
 #pragma pop
