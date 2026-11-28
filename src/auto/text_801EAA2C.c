@@ -609,16 +609,17 @@ void fn_801EB294(void *arg0)
     extern void *lbl_80368370;
     extern s8 lbl_80368374;
     void *unit;
+    void *self;
     void *unit2;
-    void *next;
     u8 flag;
     u8 skip;
+    u32 held;
     u32 buttons;
+    s32 inputFlags;
     void *iter;
+    void *next;
     u32 flags;
-    u32 gflags;
     u32 ret;
-    void *self;
 
     self = arg0;
     unit = Map_GetCursorUnit();
@@ -673,18 +674,17 @@ void fn_801EB294(void *arg0)
         Map_HideMoveLimitView();
     }
     skip = 0;
-    gflags = gUiInputFlags;
-    if ((gflags & 0x10) && !(gflags & 0x20)) {
+    if ((gUiInputFlags & 0x10) && !(gUiInputFlags & 0x20)) {
         skip = 1;
     }
     if ((skip != 0) ||
         ((!( *(u32 *)((u8 *)gPadInput + 4) & 0xF)) &&
          ((s8)(*(u8 **)gPadInput)[2] == 0) &&
          ((s8)(*(u8 **)gPadInput)[3] == 0))) {
-        if ((lbl_80368370 != unit2) || !(gflags & 0x400)) {
+        if ((lbl_80368370 != unit2) || !(gUiInputFlags & 0x400)) {
             lbl_80368370 = unit2;
             if ((unit2 == NULL) || (*(u8 *)(*(u8 **)((u8 *)unit2 + 0x190) + 8) == 0)) {
-                if (gflags & 0x400) {
+                if (gUiInputFlags & 0x400) {
                     Map_HideMoveLimitView();
                 }
             } else {
@@ -693,17 +693,14 @@ void fn_801EB294(void *arg0)
             }
         }
     }
+    inputFlags = gUiInputFlags;
     skip = 0;
-    gflags = gUiInputFlags;
-    if ((gflags & 0x10) && !(gflags & 0x20)) {
+    if ((inputFlags & 0x10) && !(inputFlags & 0x20)) {
         skip = 1;
     }
     if (skip == 0) {
-        buttons = (u32)gPadInput;
-        {
-            u32 a = *(u32 *)((u8 *)buttons + 4);
-            buttons = a & (*(u32 *)((u8 *)buttons + 8) ^ a);
-        }
+        held = *(u32 *)((u8 *)gPadInput + 4);
+        buttons = held & (*(u32 *)((u8 *)gPadInput + 8) ^ held);
         if ((unit != NULL) && (buttons & 0x800)) {
             fn_800A8400();
             if (gUiInputFlags & 0x400) {
@@ -737,17 +734,7 @@ void fn_801EB294(void *arg0)
                     Ui_PlaySeCue(lbl_8027EE08 + 0x1f4, 0x64);
                 }
             } else if (unit == NULL) {
-                flag = 0;
-                iter = *(void **)(gUnitLists + 0xC);
-                while (iter != NULL) {
-                    flags = *(u32 *)((u8 *)iter + 0x1A0);
-                    next = *(void **)((u8 *)iter + 0x184);
-                    if (flags & 0x800) {
-                        flag = 1;
-                        *(u32 *)((u8 *)iter + 0x1A0) = flags & ~0x800;
-                    }
-                    iter = next;
-                }
+                flag = ClearUnitSelections(*(void **)(gUnitLists + 0xC));
                 if (flag != 0) {
                     Ui_PlaySeCue(lbl_8027EE08 + 0x1f4, 0x64);
                     Map_RefreshUnitMap(gBattleMap);
@@ -764,7 +751,7 @@ void fn_801EB294(void *arg0)
                 return;
             }
             if (buttons & 0x1000) {
-                if (gflags & 0x400) {
+                if (gUiInputFlags & 0x400) {
                     Map_HideMoveLimitView();
                 }
                 *((u8 *)self + 0x54) = 2;
