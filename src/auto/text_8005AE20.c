@@ -389,10 +389,10 @@ static inline u32 HashString(u8 *s) {
     u8 b;
     u32 hash;
     hash = 0;
-    while ((b = *s, (s8)b != 0)) {
-        hash += b;
-        s++;
-        hash <<= 4;
+    b = *s;
+    while ((s8)b != 0) {
+        hash = (hash + b) << 4;
+        b = *(++s);
     }
     return hash;
 }
