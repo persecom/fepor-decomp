@@ -6587,7 +6587,6 @@ void MapOverlay_DrawMapUnits(void *arg0, f32 farg0, f32 farg1) {
     extern f64 lbl_8036AAF8;
     extern f32 lbl_8036AB1C;
     extern const f32 lbl_8036AB20;
-
     f32 sp2C[2][4];
     f32 sp20[3];
     u8 sp18[8];
@@ -6599,10 +6598,12 @@ void MapOverlay_DrawMapUnits(void *arg0, f32 farg0, f32 farg1) {
     f32 f25;
     f32 f24;
     f32 f31;
+    int new_var;
     f32 f30;
     f32 scale;
     void **tex;
     void *unit;
+    s32 kind;
     void *node;
     u32 mode;
     s32 i;
@@ -6641,7 +6642,7 @@ void MapOverlay_DrawMapUnits(void *arg0, f32 farg0, f32 farg1) {
             unit = NULL;
         }
         if (*(u32 *)((u8 *)unit + 0x188) != 0) {
-            s32 kind = *(u8 *)(*(u8 **)((u8 *)unit + 0x190) + 8);
+            kind = *(u8 *)(*(u8 **)((u8 *)unit + 0x190) + 8);
             if (sp18[kind] != 0) {
                 s32 fl = *(s32 *)((u8 *)arg0 + 0x30);
                 if ((((fl & 1) != 0 && (u32)kind == 0) || ((fl & 2) != 0 && (u32)kind == 3) ||
@@ -6649,8 +6650,9 @@ void MapOverlay_DrawMapUnits(void *arg0, f32 farg0, f32 farg1) {
                     (*(u32 *)((u8 *)unit + 0x1A0) & 0x010000DC) == 0 &&
                     fn_8004C0A0(unit) == 0) {
                     switch ((s32)kind) {
+                    new_var = 6;
                     case 0: mode = 7; break;
-                    case 3: mode = 6; break;
+                    case 3: mode = new_var; break;
                     case 1: mode = 3; break;
                     case 2: mode = 4; break;
                     }
@@ -10223,27 +10225,26 @@ obj = Process_CreateChild(gUiMsgPopupProc, self);
 } else {
 s32 *r27b;
 void *r26a;
-void *r28;
-r28 = *(void **)((u8 *)self + 0x54);
+btn = *(u32 *)((u8 *)self + 0x54);
 r26a = *(void **)((u8 *)self + 0x4C);
-r27b = ListWidget_GetSelected(r28);
+r27b = ListWidget_GetSelected((void *)btn);
 u32 *r26b = (u32 *)MapCursor_GetItem(r26a);
 if (r26b != 0 && r27b != 0) {
 register u32 r25;
 r25 = (u32)(-(s32)*r26b | *r26b) >> 31;
 Item_Clone(sp28, r26b, *r26b);
 Item_Copy(r26b, *r27b);
-fn_801436AC(r28, *r27b);
-fn_80143C9C(r28);
+fn_801436AC((void *)btn, *r27b);
+fn_80143C9C((void *)btn);
 Item_Clear(*r27b);
 if (r25) {
 s32 idx = Convoy_FindEmpty(gConvoy);
 fn_800C3C1C(gConvoy, sp28);
 void *slot = gConvoy + (idx << 3);
-fn_801439F0(r28, slot, 0);
-fn_80143570(r28);
-((Obj2 *)r28)->v11(((Obj2 *)r28)->v14(slot));
-fn_80143E0C(r28, (s16)fn_801435E0(r28, slot));
+fn_801439F0((void *)btn, slot, 0);
+fn_80143570((void *)btn);
+((Obj2 *)(void *)btn)->v11(((Obj2 *)(void *)btn)->v14(slot));
+fn_80143E0C((void *)btn, (s16)fn_801435E0((void *)btn, slot));
 }
 gUiContext[1] = 0;
 Process_CreateChild(lbl_80294B10, self);
