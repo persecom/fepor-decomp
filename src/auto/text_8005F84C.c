@@ -994,37 +994,13 @@ f32 fn_80060BA4(u8 *actor, s32 index)
     f32 vec[3];
     void *matrices;
     void *model;
-    u8 *p;
 
     if (actor == NULL) {
         Game_Assert(lbl_8026B590 + 0x28, 0x102, lbl_8026B590 + 0xab);
     }
 
-    p = actor;
-    while (p != NULL) {
-        matrices = *(void **)(p + 0x60);
-        switch ((unsigned long)matrices) {
-        case 0U:
-            p = *(u8 **)(p + 4);
-            break;
-        default:
-            goto got_matrices;
-        }
-    }
-    matrices = NULL;
-got_matrices:
-
-    p = actor;
-    while (p != NULL) {
-        model = *(void **)(p + 0x40);
-        if (model == NULL) {
-            p = *(u8 **)(p + 4);
-        } else {
-            goto got_model;
-        }
-    }
-    model = NULL;
-got_model:
+    matrices = GActor_FindInherited(actor, 0x60);
+    model = GActor_FindInherited(actor, 0x40);
 
     switch (*(u32 *)(actor + 0xc)) {
     case 1:
