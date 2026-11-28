@@ -16,14 +16,6 @@ static inline void CopyFourBytes(u8 *dst, u8 *src) {
     dst[3] = b;
 }
 
-static inline void SetFxFields(void *msg, f32 x, f32 y) {
-    void *obj;
-    obj = *(void **)((u8 *)msg + 0x30);
-    *(f32 *)((u8 *)obj + 0x18) = x;
-    obj = *(void **)((u8 *)msg + 0x30);
-    *(f32 *)((u8 *)obj + 0x24) = y;
-}
-
 typedef struct MoveSoundButtons { u32 words[7]; } MoveSoundButtons;
 typedef struct MoveClassKind { u8 value; } MoveClassKind;
 typedef struct UiDrawRect { s32 v[4]; } UiDrawRect;
@@ -12163,23 +12155,15 @@ void fn_80199D18(void *arg0) {
     extern f32 lbl_8036AF00;
     extern f32 lbl_8036AF04;
     void *msg;
-    void *obj;
     s8 a;
     s8 b;
-    f32 f18;
-    f32 f24;
 
     if (*(s16 *)((u8 *)arg0 + 0x48) >= *(s16 *)((u8 *)arg0 + 0x4A) - 4) {
         msg = Effect_Create(MapSelect_str + 0xCA, 0);
         a = *(s8 *)((u8 *)arg0 + 0x3C);
         b = *(s8 *)((u8 *)arg0 + 0x3D);
         Effect_SetPos(msg, lbl_8036AF00 + (f32)a, lbl_8036AF00 + (f32)b, *(f32 *)((u8 *)arg0 + 0x44));
-        f24 = lbl_8036AF04;
-        f18 = lbl_8036AF00;
-        obj = *(void **)((u8 *)msg + 0x30);
-        *(f32 *)((u8 *)obj + 0x18) = f18;
-        obj = *(void **)((u8 *)msg + 0x30);
-        *(f32 *)((u8 *)obj + 0x24) = f24;
+        SetFxFields(msg, lbl_8036AF00, lbl_8036AF04);
         Process_ClearFunc(arg0);
     }
 }
