@@ -1,5 +1,6 @@
 /* Functions from 0x801B3258 to 0x801E4380, found by decomp-toolkit. */
 #include "common.h"
+extern f64 lbl_8036B2D0;
 static inline u8 *Battle_FindEligibleUnit(void) {
     extern u8 gBattle[];
     u8 *unit;
@@ -6249,7 +6250,7 @@ s32 Ui_SkillCapacityMenuItem(s32 unused, void *parent, void *entry) {
     void Ui_CreateMsgPopup(void *, void *, f32, f32);
     extern u8 gUiUnitPanelStrings[];
     extern u32 gUiContext[];
-    extern const f64 lbl_8036B2D0;
+    extern f64 lbl_8036B2D0;
     s16 py, ey, px, ex;
     f32 x;
     f32 y;
