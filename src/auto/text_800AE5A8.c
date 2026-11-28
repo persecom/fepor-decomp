@@ -1,5 +1,6 @@
 /* Functions from 0x800AD24C to 0x800C3F18, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 Sound_CopyIndex(s32 x) { return x; }
 static inline void Sound_InitReverbParams(u8 *p) {
 extern f32 lbl_80369CB0,lbl_80369CD8,lbl_80369CDC,lbl_80369CE0,lbl_80369CE4,lbl_80369CE8,lbl_80369CEC;
 void fn_80263CF0(void *);
@@ -428,16 +429,16 @@ void fn_800AECC0(void) {
     void fn_800B49E0(void *,s32,s32,s32,void *);
     void DCInvalidateRange(void *,u32);
     void fn_80215D9C(void *,void *,s32,s32,u32,void *,u32,void *);
-    extern u8 lbl_80317338[];
+    extern u8 gSoundSys[];
     s32 i;
     u8 *entry;
     u8 *global;
     u8 *stream;
-    u32 size, aligned;
+    u32 aligned, size;
     s32 position;
     u32 base, offset, limit, n, step;
     u16 flags;
-    global = lbl_80317338;
+    global = gSoundSys;
     i = 0;
     position = 0;
     do {
@@ -454,7 +455,7 @@ void fn_800AECC0(void) {
         if (!(flags & 0x400)) {
             fn_800B49E0(*(void **)stream, *(s32 *)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), aligned, *(u16 *)(entry + 4) + offset, fn_800B1720);
         } else {
-            base = *(u32 *)((u8 *)lbl_80317338 + *(u16 *)(entry + 2)*4 + 0x134) + offset + *(u16 *)(entry + 4);
+            base = *(u32 *)(gSoundSys + *(u16 *)(entry + 2)*4 + 0x134) + offset + *(u16 *)(entry + 4);
             DCInvalidateRange(*(void **)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), 0x8000);
             fn_80215D9C(stream + 4, stream, 1, 0, base, *(void **)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), aligned, fn_800B16EC);
         }
@@ -475,7 +476,7 @@ void fn_800AECC0(void) {
             if (!(flags & 0x400)) {
                 fn_800B49E0(*(void **)stream, *(s32 *)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), aligned, *(u16 *)(entry + 4) + (offset + base), fn_800B1720);
             } else {
-                base = offset + base + *(u32 *)((u8 *)lbl_80317338 + *(u16 *)(entry + 2)*4 + 0x134) + *(u16 *)(entry + 4);
+                base = offset + base + *(u32 *)(gSoundSys + *(u16 *)(entry + 2)*4 + 0x134) + *(u16 *)(entry + 4);
                 DCInvalidateRange(*(void **)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), 0x8000);
                 fn_80215D9C(stream + 4, stream, 1, 0, base, *(void **)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), aligned, fn_800B16EC);
             }
@@ -7372,7 +7373,6 @@ s32 Battle_CheckEndFlags(void) {
 
 #pragma optimization_level 3
 s32 fn_800BE3CC(void *unitA, void *unitB, u8 mode, s32 parent) {
-#pragma optimization_level 3
     void *Event_NextEntry(void *);
     void *Event_GetString(void *, u32);
     void *Person_GetByPid(void);
@@ -7383,9 +7383,9 @@ s32 fn_800BE3CC(void *unitA, void *unitB, u8 mode, s32 parent) {
     void *Res_GetByName(void *);
     void fn_8011D908(void *, s32);
     extern s16 gTalkState[];
+    void *personA, *personB, *statePerson0, *statePerson1;
     void *entry;
     s16 *state;
-    void *personA, *personB, *statePerson0, *statePerson1;
     void *proc;
     void *msg;
     u8 found;
@@ -10943,9 +10943,9 @@ void fn_800B125C(s32 arg0, u32 arg1) {
         }
     }
 }
-#pragma push
-#pragma optimization_level 4
-#pragma opt_pointer_analysis off
+#pragma optimization_level 3
+#pragma opt_strength_reduction off
+#pragma opt_pointer_analysis on
 void fn_800B1368(void *arg0) {
     void fn_800B1720(void *);
     s32 fn_800B49C8(void *);
@@ -10953,11 +10953,12 @@ void fn_800B1368(void *arg0) {
     void DCInvalidateRange(void *, u32);
     void ARQPostRequest(void *, void *, s32, s32, u32, void *, u32, void *);
 
-    u32 base, offset, limit, n, step;
+    u32 base, offset, n, limit, step;
     u32 size;
     u32 aligned;
     u8 *entry;
     u8 *stream;
+    StreamB *slot;
 
     entry = *(u8 **)((u8 *)gSoundSys + 0xF8) + (u8)*(u32 *)((u8 *)arg0 + 4) * 0x13C;
     if (*(u32 *)(entry + 0x64) >= (u32)fn_800B49C8(*(void **)(entry + 0x2C))) {
@@ -10967,8 +10968,8 @@ void fn_800B1368(void *arg0) {
         *(u32 *)(entry + 0xEC) = 0;
         *(u16 *)(entry + 0x78) = 1;
         stream = entry + 0x2C;
-        size = 0x8000;
         step = 0x10000;
+        size = step - 0x8000;
         offset = *(u32 *)(entry + 0x60);
         limit = *(u32 *)(entry + 0x8C);
         if (offset + 0x8000 > limit) size = limit - offset;
@@ -10984,18 +10985,21 @@ void fn_800B1368(void *arg0) {
         }
         aligned = (size + 0x1F) & ~0x1F;
         if (!(*(u16 *)entry & 0x400)) {
-            fn_800B49E0(*(void **)stream, *(s32 *)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), aligned, *(u16 *)(entry + 4) + offset, fn_800B1720);
+            slot = (StreamB *)(stream + (1 - *(u16 *)(stream + 0x4C)) * 4);
+            fn_800B49E0(*(void **)stream, slot->buffers[0], aligned, *(u16 *)(entry + 4) + offset, fn_800B1720);
         } else {
             base = *(u32 *)((u8 *)gSoundSys + *(u16 *)(entry + 2)*4 + 0x134) + offset + *(u16 *)(entry + 4);
-            DCInvalidateRange(*(void **)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), 0x8000);
-            ARQPostRequest(stream + 4, stream, 1, 0, base, *(void **)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), aligned, fn_800B16EC);
+            slot = (StreamB *)(stream + (1 - *(u16 *)(stream + 0x4C)) * 4);
+            DCInvalidateRange((void *)slot->buffers[0], 0x8000);
+            slot = (StreamB *)(stream + (1 - *(u16 *)(stream + 0x4C)) * 4);
+            ARQPostRequest(stream + 4, stream, 1, 0, base, (void *)slot->buffers[0], aligned, fn_800B16EC);
         }
         *(u32 *)(stream + 0x48) = size;
         if (*(u16 *)(entry + 0x1E) == 2) {
             *(u16 *)(entry + 0x100) = 1;
             stream = entry + 0xB4;
-            size = 0x8000;
             step = 0x10000;
+            size = step - 0x8000;
             offset = *(u32 *)(entry + 0xE8);
             limit = *(u32 *)(entry + 0x114);
             base = limit + (0x20 - (limit & 0x1F));
@@ -11012,11 +11016,14 @@ void fn_800B1368(void *arg0) {
             }
             aligned = (size + 0x1F) & ~0x1F;
             if (!(*(u16 *)entry & 0x400)) {
-                fn_800B49E0(*(void **)stream, *(s32 *)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), aligned, *(u16 *)(entry + 4) + (offset + base), fn_800B1720);
+                slot = (StreamB *)(stream + (1 - *(u16 *)(stream + 0x4C)) * 4);
+                fn_800B49E0(*(void **)stream, slot->buffers[0], aligned, *(u16 *)(entry + 4) + (offset + base), fn_800B1720);
             } else {
                 base = offset + base + *(u32 *)((u8 *)gSoundSys + *(u16 *)(entry + 2)*4 + 0x134) + *(u16 *)(entry + 4);
-                DCInvalidateRange(*(void **)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), 0x8000);
-                ARQPostRequest(stream + 4, stream, 1, 0, base, *(void **)(stream + (1 - *(u16 *)(stream + 0x4C))*4 + 0x2C), aligned, fn_800B16EC);
+                slot = (StreamB *)(stream + (1 - *(u16 *)(stream + 0x4C)) * 4);
+                DCInvalidateRange((void *)slot->buffers[0], 0x8000);
+                slot = (StreamB *)(stream + (1 - *(u16 *)(stream + 0x4C)) * 4);
+                ARQPostRequest(stream + 4, stream, 1, 0, base, (void *)slot->buffers[0], aligned, fn_800B16EC);
             }
             *(u32 *)(stream + 0x48) = size;
         }
@@ -11024,10 +11031,8 @@ void fn_800B1368(void *arg0) {
         limit = fn_800B49C8(*(void **)(entry + 0x2C));
         offset = *(u32 *)(entry + 0x60);
         size = 0x8000;
-        step = 0x10000;
         if (offset + 0x8000 >= limit) size = limit - offset;
         fn_800B49E0(*(void **)(entry + 0x2C), *(s32 *)(entry + 0x58), (size + 0x1F) & ~0x1F, offset, fn_800B125C);
         *(u32 *)(entry + 0x74) = size;
     }
 }
-#pragma pop
