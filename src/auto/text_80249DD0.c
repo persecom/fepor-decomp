@@ -1,6 +1,5 @@
 /* Functions from 0x8022CD68 to 0x80267A7C, found by decomp-toolkit. */
 #include "common.h"
-static inline u8 *Sound_SlotsBase(void) { extern u8 gSoundSlots[]; return gSoundSlots; }
 static inline s32 Sound_FindSlotIn(u32 id, u8 *slot) {
  s32 i;
  for(i=0;i<64;i++,slot+=0x68) {
@@ -1797,7 +1796,7 @@ void fn_8024C5CC(u32 arg0) {
     s32 i;
     u32 id;
 
-    slot = &gSoundSlots[0];
+    slot = gSoundSlots;
     for (i = 0x40; i != 0; i--) {
         if (slot[0xC] == 1 || slot[0xC] == 2) {
             id = *(u32 *)(slot + 0x4C);
