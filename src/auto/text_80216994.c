@@ -6,6 +6,7 @@
 #include <dolphin/os.h>
 #include "global.h"
 #include "ef.h"
+static inline u16 *Card_FatOf(u8 *card) { return *(u16 **)(card + 0x88); }
 static inline u32 Card_ReverseScramble(u32 count, u32 value) {
     u32 i;
     for (i = 0; i < count; ++i) {
@@ -1288,8 +1289,7 @@ s32 fn_802193FC(s32 arg0, u32 arg1, void *arg2) {
     *(u16 *)(entry + 0xBE) = first;
     return fn_802195B0(arg0, data, arg2);
 }
-#pragma push
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 s32 fn_80219514(s32 chan, u16 block, void *callback) {
     s32 fn_802195B0(s32, void *, void *);
     u8 *card;
@@ -1307,7 +1307,6 @@ s32 fn_80219514(s32 chan, u16 block, void *callback) {
     }
     return fn_802195B0(chan,fat,callback);
 }
-#pragma pop
 s32 fn_802195B0(s32 arg0, u16 *fat, void *arg2) {
     void fn_802198C0(void *, u32, void *, void *);
     void fn_80205110(void *, u32);
