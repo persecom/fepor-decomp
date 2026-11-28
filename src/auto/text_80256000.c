@@ -16,7 +16,6 @@ static inline void Sound_InitDelayAt(u8 *record, s32 offset, s32 samples) {
         *(s32 *)(record + offset + 4) += *(s32 *)(record + offset + 8);
 }
 
-static inline u32 Sound_RestrictCheck(u32 limit, u32 current, u32 max) { return (current >= limit && max > limit); }
 static inline s32 Sound_ClampMix(s32 value) {
     if (value > 0x7FFFFF) return 0x7FFFFF;
     if (value < -0x7FFFFF) return -0x7FFFFF;
