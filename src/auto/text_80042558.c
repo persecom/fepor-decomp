@@ -1722,8 +1722,6 @@ fn_80224A68(M2C_FIELD(arg0,s32 *,0xa4),M2C_FIELD(arg0,s32 *,0xa8));
 fn_80066D00(-1);
 }
 
-#pragma push
-#pragma opt_lifetimes off
 void fn_80044BE4(void *arg0) {
     f32 Map_GetTileCornerHeight(void *, s8, s8, u8);
     void *fn_800C45B8(s32, void *, s32);
