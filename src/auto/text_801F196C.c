@@ -4141,7 +4141,7 @@ void fn_801F9D1C(s32 arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void *fn_801F9D50(void *arg0)
 {
     extern u8 lbl_8029B32C[];
