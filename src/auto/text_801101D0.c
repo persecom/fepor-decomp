@@ -2088,13 +2088,15 @@ extern "C" void fn_80114124(void *arg0, s32 arg1) {
     void *scratch1;
     void *scratch0;
     void *scratch2;
+    GetPosFn getPos;
 
     sp104.size = 0;
     sp104.cap = 0;
     sp104.data = 0;
     sp104.cap = 0;
 
-    ((GetPosFn)((void **)*(void **)((u8 *)arg0 + 0x40))[0xE])(&spEC, arg0, 0);
+    getPos = ((GetPosFn *)*(void **)((u8 *)arg0 + 0x40))[0xE];
+    getPos(&spEC, arg0, 0);
     fx = spEC.x;
     fy = spEC.y;
     fz = spEC.z;
@@ -2181,10 +2183,12 @@ do_dist:
         sp50.z = d;
         sp50.y = d;
         sp50.x = d;
-        ((GetPosFn)((void **)*(void **)((u8 *)arg0 + 0x40))[0xE])(&sp74, arg0, 0);
+        getPos = ((GetPosFn *)*(void **)((u8 *)arg0 + 0x40))[0xE];
+        getPos(&sp74, arg0, 0);
         sp5C = sp74;
         sp44 = sp74;
-        ((GetPosFn)((void **)*(void **)((u8 *)other + 0x40))[0xE])(&sp80, other, 0);
+        getPos = ((GetPosFn *)*(void **)((u8 *)other + 0x40))[0xE];
+        getPos(&sp80, other, 0);
         sp50 = sp80;
         sp68 = sp80;
         d = fn_802032CC(sp5C, sp68);
@@ -2198,10 +2202,11 @@ after_dist:
                 a1 = lbl_8036A184;
                 a2 = *(f32 *)((u8 *)arg0 + 0x50);
             } else {
-                ((GetPosFn)((void **)*(void **)((u8 *)arg0 + 0x40))[0xE])(&sp2C, arg0, 0);
+                getPos = ((GetPosFn *)*(void **)((u8 *)arg0 + 0x40))[0xE];
+                getPos(&sp2C, arg0, 0);
                 adj_x = sp2C.x;
-                ((GetPosFn)((void **)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x118) + 0x40))[0xE])(
-                    &sp38, *(void **)((u8 *)arg0 + 0x118), 0);
+                getPos = ((GetPosFn *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x118) + 0x40))[0xE];
+                getPos(&sp38, *(void **)((u8 *)arg0 + 0x118), 0);
                 z = lbl_8036A184;
                 dx = adj_x - *(f32 *)((u8 *)arg0 + 0x48);
                 sp14.x = sp38.x - dx;
@@ -3392,8 +3397,8 @@ extern "C" void fn_80116988(void *arg0, s32 arg1, f32 farg0) {
 
     typedef void (*GetPosFn)(Vec3f *, void *, s32);
 
-    f32 f31;
     f32 f30;
+    f32 f31;
     f32 f29;
     f32 f28;
     f32 f27;
