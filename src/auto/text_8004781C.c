@@ -217,7 +217,7 @@ static inline void *get_4F128_resource(void *arg0,s32 value) {
 
 
 static inline void *Unit_ResolveDisplayResource(s32 value,void *arg0) {
-  void fn_800056A0(s32);
+   void fn_800056A0(s32);
  void DebugPrint(void *, ...);
  void *Res_GetByName(void *);
  void *Unit_GetActiveItemPtr(void *);
@@ -234,8 +234,8 @@ static inline void *Unit_ResolveDisplayResource(s32 value,void *arg0) {
  extern void *lbl_80366DC8;
 
  char buf[0x20];
- void *base;
  s32 idx;
+ void *base;
  void *name;
  void *resolved;
  
@@ -4479,13 +4479,13 @@ void fn_8004F5EC(void *arg0,u32 arg1) {
  arg1=(u16)arg1|8;
  fn_8005C870(name,arg1);
  if(!fn_8004AF74(res,M2C_FIELD(M2C_FIELD(arg0,void **,0x190),u8 *,8))) {
- void *r2 = get_4F5EC_resource2(arg0);
+ res=get_4F5EC_resource2(arg0);
  switch(M2C_FIELD(M2C_FIELD(arg0,void **,0x190),u8 *,8)) {
- case 0: res=fn_8004B078(r2,0);break;
- case 1: res=fn_8004B078(r2,1);break;
- case 2: res=fn_8004B078(r2,2);break;
- case 3: res=fn_8004B078(r2,3);break;
- default: res=fn_8004B078(r2,0);break;
+ case 0: res=fn_8004B078(res,0);break;
+ case 1: res=fn_8004B078(res,1);break;
+ case 2: res=fn_8004B078(res,2);break;
+ case 3: res=fn_8004B078(res,3);break;
+ default: res=fn_8004B078(res,0);break;
  }
  if(!res||FileCache_Probe(res)==0x8000U) res=lbl_80366DC8;
  if(res!=lbl_80366DC8) fn_8005C870(res,arg1);
