@@ -3309,12 +3309,18 @@ void UiCtx_BindUnit(void *arg0, void *arg1) {
 }
 
 #pragma push
+#pragma peephole on
+static inline void UiCtx_StoreUnitPtr(void **slot, void *unit) {
+    *slot = unit;
+}
 #pragma peephole off
 void UiCtx_BeginMoveSelect(void *arg0, void *arg1) {
     s8 Unit_GetMov(void *);
     u8 *map;
+    void **slot;
 
-    M2C_FIELD(arg0, void **, 0) = arg1;
+    slot = (void **)arg0;
+    *slot = arg1;
     M2C_FIELD(arg0, u8 *, 0xB) = (u8) M2C_FIELD(arg1, u8 *, 0x19E);
     M2C_FIELD(arg0, u8 *, 0xC) = (u8) M2C_FIELD(arg1, u8 *, 0x19F);
     M2C_FIELD(arg0, s8 *, 0x11) = Unit_GetMov(arg1);
