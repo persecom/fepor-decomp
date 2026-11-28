@@ -1409,182 +1409,223 @@ return 0;
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 #pragma global_optimizer off
-void fn_80044450(void *arg0, s32 arg1) {
-void *Hash_Lookup(void *);
-u32 Res_GetByName(void *);
-void fn_80015DEC(void);
-void fn_80023A4C(void *);
-void fn_80023B80(void *);
-void fn_80045604(void *);
-u8 fn_8005B7A4(void *);
-extern u8 lbl_8026A660[];
-extern u8 gBattleMap[];
-
-    void *tblA;
-    u16 *idxA;
-    void *tblB;
-    u16 *idxB;
-    u8 *ca;
-    s32 rowSl;
-    u8 *rowPtr;
-    u8 *tileA;
-    u8 *tileB;
-    s32 t;
-    s32 c;
-    s32 off;
-    u8 ok;
-    s16 v;
-    u8 *p;
-    s32 q;
-    s32 sh;
-    s32 q1;
-    u16 ia;
-    u16 ib;
-    void *node;
-    s32 i;
-    u32 flags;
-    s32 x0;
-    s32 y0;
-    s32 x1;
-    s32 y1;
-    s32 lim;
-    s32 yy;
-    s32 xx;
-    u16 *src;
-    u8 *tile;
-    s32 row;
-    s32 col;
-    s32 k;
-    MapHeightCell444 *cell;
-
-    tblA = Hash_Lookup(lbl_8026A660 + 0x289);
-    idxA = Hash_Lookup(lbl_8026A660 + 0x295);
-    tblB = tblA;
-    idxB = idxA;
-    if (Res_GetByName(lbl_8026A660 + 0x2A0) != 0) {
-        tblB = Hash_Lookup(lbl_8026A660 + 0x2A0);
-        idxB = Hash_Lookup(lbl_8026A660 + 0x2B0);
+void fn_80044450(void *arg0, s32 arg1)
+{
+  void *Hash_Lookup(void *);
+  u32 Res_GetByName(void *);
+  void fn_80015DEC(void);
+  void fn_80023A4C(void *);
+  void fn_80023B80(void *);
+  void fn_80045604(void *);
+  u8 fn_8005B7A4(void *);
+  extern u8 lbl_8026A660[];
+  extern u8 gBattleMap[];
+  void *tblA;
+  u16 *idxA;
+  void *tblB;
+  u16 *idxB;
+  u8 *ca;
+  s32 rowSl;
+  u8 *rowPtr;
+  u8 *tileA;
+  u8 *tileB;
+  s32 t;
+  s32 c;
+  s32 off;
+  u8 ok;
+  s16 v;
+  u8 *p;
+  s32 q;
+  s32 sh;
+  s32 q1;
+  u16 ia;
+  u16 ib;
+  void *node;
+  s32 i;
+  u32 flags;
+  s32 x0;
+  s32 y0;
+  int new_var;
+  s32 x1;
+  s32 y1;
+  s32 lim;
+  s32 yy;
+  s32 xx;
+  u16 *src;
+  u8 *tile;
+  s32 row;
+  s32 col;
+  s32 k;
+  MapHeightCell444 *cell;
+  tblA = Hash_Lookup(lbl_8026A660 + 0x289);
+  idxA = Hash_Lookup(lbl_8026A660 + 0x295);
+  tblB = tblA;
+  idxB = idxA;
+  if (Res_GetByName(lbl_8026A660 + 0x2A0) != 0)
+  {
+    tblB = Hash_Lookup(lbl_8026A660 + 0x2A0);
+    idxB = Hash_Lookup(lbl_8026A660 + 0x2B0);
+  }
+  ca = gBattleMap;
+  for (row = 0; row < (*((s16 *) (((u8 *) arg0) + 2))); row++)
+  {
+    rowSl = ((s8) row) << 6;
+    rowPtr = ca + rowSl;
+    for (col = 0; col < (*((s16 *) (((u8 *) arg0) + 0)));)
+    {
+      tileA = ((u8 *) tblA) + ((*(idxA++)) * 0xC);
+      tileB = ((u8 *) tblB) + ((*(idxB++)) * 0xC);
+      ok = fn_8005B7A4(*((void **) (tileA + 8)));
+      c = (s8) col;
+      col += 1;
+      off = c + 0x100D;
+      rowPtr[off] = ok;
+      t = c + rowSl;
+      Map_CopyHeights444(ca, t, (s16 *) tileA, (s16 *) tileB);
     }
-    ca = gBattleMap;
-    for (row = 0; row < *(s16 *)((u8 *)arg0 + 2); row++) {
-        rowSl = (s8)row << 6;
-        rowPtr = ca + rowSl;
-        for (col = 0; col < *(s16 *)((u8 *)arg0 + 0); col++) {
-            tileA = (u8 *)tblA + *idxA++ * 0xC;
-            tileB = (u8 *)tblB + *idxB++ * 0xC;
-            ok = fn_8005B7A4(*(void **)(tileA + 8));
-            c = (s8)col;
+
+  }
+
+  if ((*((u32 *) (((u8 *) arg0) + 0x64))) & 0x10000000)
+  {
+    node = *((void **) (((u8 *) arg0) + 0x14));
+    for (i = 0; i < (*((s16 *) (((u8 *) arg0) + 6))); i++, node = ((u8 *) node) + 0xB4)
+    {
+      flags = *((u32 *) ((*((u8 **) (((u8 *) node) + 0x10))) + 0xBC));
+      if (flags & 0x10)
+      {
+        ok = 0;
+      }
+      else
+        if (flags & 0x800)
+      {
+        ok = 1;
+      }
+      else
+        if (flags & 0x1000)
+      {
+        ok = 1;
+      }
+      else
+      {
+        ok = 0;
+      }
+      if (((u8) ok) == 0)
+      {
+        continue;
+      }
+      new_var = 2;
+      ok = (u8) (((*((u8 *) (((u8 *) node) + new_var))) & 3) == 0);
+      if (ok == 0)
+      {
+        continue;
+      }
+      x0 = *((s8 *) (((u8 *) node) + 4));
+      y0 = *((s8 *) (((u8 *) node) + 5));
+      x1 = *((s8 *) (((u8 *) node) + 6));
+      y1 = *((s8 *) (((u8 *) node) + 7));
+      if (x0 < 0)
+      {
+        x0 = 0;
+      }
+      if (y0 < 0)
+      {
+        y0 = 0;
+      }
+      lim = (*((s16 *) (((u8 *) arg0) + 0))) - 1;
+      if (x1 >= lim)
+      {
+        x1 = lim;
+      }
+      lim = (*((s16 *) (((u8 *) arg0) + 2))) - 1;
+      if (y1 >= lim)
+      {
+        y1 = lim;
+      }
+      if (flags & 2)
+      {
+        if (Res_GetByName(lbl_8026A660 + 0x26A) == 0)
+        {
+          continue;
+        }
+        tblA = Hash_Lookup(lbl_8026A660 + 0x26A);
+        idxA = Hash_Lookup(lbl_8026A660 + 0x27A);
+        ca = gBattleMap;
+        for (yy = y0; yy <= y1; yy++)
+        {
+          src = idxA + (x0 + (yy * (*((s16 *) (((u8 *) arg0) + 0)))));
+          rowSl = ((s8) yy) << 6;
+          rowPtr = ca + rowSl;
+          xx = x0;
+          for (; xx <= x1;)
+          {
+            ia = *src;
+            src += 1;
+            tile = ((u8 *) tblA) + (ia * 0xC);
+            ok = fn_8005B7A4(*((void **) (tile + 8)));
+            c = (s8) xx;
+            xx += 1;
             off = c + 0x100D;
             rowPtr[off] = ok;
             t = c + rowSl;
-            Map_CopyHeights444(ca, t, (s16*)tileA, (s16*)tileB);
+            Map_SetHeights444(ca, t, (s16 *) tile);
+          }
+
         }
-    }
-    if (*(u32 *)((u8 *)arg0 + 0x64) & 0x10000000) {
-        node = *(void **)((u8 *)arg0 + 0x14);
-        for (i = 0; i < *(s16 *)((u8 *)arg0 + 6); i++, node = (u8 *)node + 0xB4) {
-            flags = *(u32 *)(*(u8 **)((u8 *)node + 0x10) + 0xBC);
-            if (flags & 0x10) {
-                ok = 0;
-            } else if (flags & 0x800) {
-                ok = 1;
-            } else if (flags & 0x1000) {
-                ok = 1;
-            } else {
-                ok = 0;
-            }
-            if ((u8)ok == 0) {
-                continue;
-            }
-            ok = (u8)((*(u8 *)((u8 *)node + 2) & 3) == 0);
-            if (ok == 0) {
-                continue;
-            }
-            x0 = *(s8 *)((u8 *)node + 4);
-            y0 = *(s8 *)((u8 *)node + 5);
-            x1 = *(s8 *)((u8 *)node + 6);
-            y1 = *(s8 *)((u8 *)node + 7);
-            if (x0 < 0) {
-                x0 = 0;
-            }
-            if (y0 < 0) {
-                y0 = 0;
-            }
-            lim = *(s16 *)((u8 *)arg0 + 0) - 1;
-            if (x1 >= lim) {
-                x1 = lim;
-            }
-            lim = *(s16 *)((u8 *)arg0 + 2) - 1;
-            if (y1 >= lim) {
-                y1 = lim;
-            }
-            if (flags & 2) {
-                if (Res_GetByName(lbl_8026A660 + 0x26A) == 0) {
-                    continue;
-                }
-                tblA = Hash_Lookup(lbl_8026A660 + 0x26A);
-                idxA = Hash_Lookup(lbl_8026A660 + 0x27A);
-                ca = gBattleMap;
-                for (yy = y0; yy <= y1; yy++) {
-                    src = idxA + (x0 + yy * *(s16 *)((u8 *)arg0 + 0));
-                    rowSl = (s8)yy << 6;
-                    rowPtr = ca + rowSl;
-                    xx = x0;
-                    for (; xx <= x1; xx++) {
-                        ia = *src;
-                        src += 1;
-                        tile = (u8 *)tblA + ia * 0xC;
-                        ok = fn_8005B7A4(*(void **)(tile + 8));
-                        c = (s8)xx;
-                        off = c + 0x100D;
-                        rowPtr[off] = ok;
-                        t = c + rowSl;
-                        Map_SetHeights444(ca, t, (s16*)tile);
-                    }
-                }
-            } else {
-                if (Res_GetByName(lbl_8026A660 + 0x26A) == 0) {
-                    continue;
-                }
-                tblA = Hash_Lookup(lbl_8026A660 + 0x26A);
-                idxA = Hash_Lookup(lbl_8026A660 + 0x27A);
-                ca = gBattleMap;
-                for (yy = y0; yy <= y1; yy++) {
-                    src = idxA + (x0 + yy * *(s16 *)((u8 *)arg0 + 0));
-                    rowSl = (s8)yy << 6;
-                    rowPtr = ca + rowSl;
-                    xx = x0;
-                    for (; xx <= x1; xx++) {
-                        ia = *src;
-                        src += 1;
-                        tile = (u8 *)tblA + ia * 0xC;
-                        ok = fn_8005B7A4(*(void **)(tile + 8));
-                        c = (s8)xx;
-                        off = c + 0x100D;
-                        rowPtr[off] = ok;
-                        t = c + rowSl;
-                        sh = t << 3;
-                        p = ca + sh;
-                        *(s16 *)(p + 0x142D4) = *(s16 *)tile;
-                        q = t << 2;
-                        p = ca + ((q + 1) << 1);
-                        *(s16 *)(p + 0x142D4) = *(s16 *)(tile + 2);
-                        p = ca + ((q + 2) << 1);
-                        *(s16 *)(p + 0x142D4) = *(s16 *)(tile + 4);
-                        p = ca + ((q + 3) << 1);
-                        *(s16 *)(p + 0x142D4) = *(s16 *)(tile + 6);
-                    }
-                }
-            }
+
+      }
+      else
+      {
+        if (Res_GetByName(lbl_8026A660 + 0x26A) == 0)
+        {
+          continue;
         }
+        tblA = Hash_Lookup(lbl_8026A660 + 0x26A);
+        idxA = Hash_Lookup(lbl_8026A660 + 0x27A);
+        ca = gBattleMap;
+        for (yy = y0; yy <= y1; yy++)
+        {
+          src = idxA + (x0 + (yy * (*((s16 *) (((u8 *) arg0) + 0)))));
+          rowSl = ((s8) yy) << 6;
+          rowPtr = ca + rowSl;
+          xx = x0;
+          for (; xx <= x1;)
+          {
+            ia = *src;
+            src += 1;
+            tile = ((u8 *) tblA) + (ia * 0xC);
+            ok = fn_8005B7A4(*((void **) (tile + 8)));
+            c = (s8) xx;
+            xx += 1;
+            off = c + 0x100D;
+            rowPtr[off] = ok;
+            t = c + rowSl;
+            sh = t << 3;
+            p = ca + sh;
+            *((s16 *) (p + 0x142D4)) = *((s16 *) tile);
+            q = t << new_var;
+            p = ca + ((q + 1) << 1);
+            *((s16 *) (p + 0x142D4)) = *((s16 *) (tile + 2));
+            p = ca + ((q + 2) << 1);
+            *((s16 *) (p + 0x142D4)) = *((s16 *) (tile + 4));
+            p = ca + ((q + 3) << 1);
+            *((s16 *) (p + 0x142D4)) = *((s16 *) (tile + 6));
+          }
+
+        }
+
+      }
     }
-    fn_80023B80(gBattleMap);
-    fn_80045604(arg0);
-    fn_80023A4C(gBattleMap);
-    if ((u8)arg1 != 0) {
-        fn_80015DEC();
-        *(u32 *)((u8 *)arg0 + 0x64) |= 1;
-    }
+
+  }
+  fn_80023B80(gBattleMap);
+  fn_80045604(arg0);
+  fn_80023A4C(gBattleMap);
+  if (((u8) arg1) != 0)
+  {
+    fn_80015DEC();
+    *((u32 *) (((u8 *) arg0) + 0x64)) |= 1;
+  }
 }
 #pragma pop
 
@@ -1681,6 +1722,8 @@ fn_80224A68(M2C_FIELD(arg0,s32 *,0xa4),M2C_FIELD(arg0,s32 *,0xa8));
 fn_80066D00(-1);
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_80044BE4(void *arg0) {
     f32 Map_GetTileCornerHeight(void *, s8, s8, u8);
     void *fn_800C45B8(s32, void *, s32);
@@ -1900,73 +1943,82 @@ void fn_80044BE4(void *arg0) {
 #pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void fn_80045604(s32 unused) {
-    void *fn_8000D2BC(void *);
-    u32 fn_8000D354(void *);
-    extern u8 lbl_8026A660[];
-    extern u8 lbl_802CA518[];
+void fn_80045604(s32 unused)
+{
+  void *Hash_Lookup(void *);
+  u32 Res_GetByName(void *);
+  extern u8 lbl_8026A660[];
+  extern u8 gBattleMap[];
+  typedef struct 
+  {
+    u8 pad[0x408E];
+    u16 flags;
+  } FlagTile;
+  s16 *data;
+  s16 count;
+  unsigned short n;
+  u8 *p;
+  s32 i;
+  s32 x;
+  s32 y;
+  u8 v;
+  FlagTile *fp;
+  u32 pairs;
+  u8 *base;
+  if (Res_GetByName(lbl_8026A660 + 0x2D3) != 0)
+  {
+    data = Hash_Lookup(lbl_8026A660 + 0x2D3);
+    count = (n = *data);
+    p = ((u8 *) data) + 2;
+    i = 0;
+    {
+      for (i = 0; i < n; i++)
+      {
+        x = (s8) p[0];
+        y = (s8) p[1];
+        v = p[2];
+        p += 3;
+        ((FlagTile *) (gBattleMap + ((x + (y << 6)) * 2)))->flags = v;
+      }
 
-    typedef struct { u8 pad[0x408E]; u16 flags; } FlagTile;
-
-    s16 *data;
-    s16 count;
-    register s32 n;
-    register u8 *p;
-    s32 i;
-    s32 x;
-    s32 y;
-    u8 v;
-    FlagTile *fp;
-    u32 pairs;
-    u8 *base;
-
-    if (fn_8000D354(lbl_8026A660 + 0x2D3) != 0) {
-        data = fn_8000D2BC(lbl_8026A660 + 0x2D3);
-        count = *data;
-        p = (u8 *)data + 2;
-        i = 0;
-        n = count;
-        {
-            for (i = 0; i < n; i++) {
-                x = (s8)p[0];
-                y = (s8)p[1];
-                v = p[2];
-                p += 3;
-                ((FlagTile *)(lbl_802CA518 + ((x + (y << 6)) * 2)))->flags = v;
-            }
-        }
+    }
+  }
+  if (Res_GetByName(lbl_8026A660 + 0x2DB) != 0)
+  {
+    data = Hash_Lookup(lbl_8026A660 + 0x2DB);
+    count = *data;
+    p = ((u8 *) data) + 2;
+    base = gBattleMap;
+    n = count;
+    for (i = 0; i <= (n - 1); i++, p += 3)
+    {
+      x = (s8) p[0];
+      y = (s8) p[1];
+      v = p[2];
+      fp = (FlagTile *) (base + ((x + (y << 6)) * 2));
+      fp->flags = (fp->flags & (~0x0F00)) | (v << 8);
     }
 
-    if (fn_8000D354(lbl_8026A660 + 0x2DB) != 0) {
-        data = fn_8000D2BC(lbl_8026A660 + 0x2DB);
-        count = *data;
-        p = (u8 *)data + 2;
-        base = lbl_802CA518;
-        n = count;
-        for (i = 0; i < n; i++, p += 3) {
-            x = (s8)p[0]; y = (s8)p[1]; v = p[2];
-            fp = (FlagTile *)(base + ((x + (y << 6)) * 2));
-            fp->flags = (fp->flags & ~0x0F00) | (v << 8);
-        }
-    }
+  }
+  if (Res_GetByName(lbl_8026A660 + 0x2E5) != 0)
+  {
+    data = Hash_Lookup(lbl_8026A660 + 0x2E5);
+    count = *data;
+    p = ((u8 *) data) + 2;
+    i = 0;
+    n = count;
+    {
+      for (i = 0; i < n; i++)
+      {
+        x = (s8) p[0];
+        y = (s8) p[1];
+        v = p[2];
+        p += 3;
+        ((FlagTile *) (gBattleMap + ((x + (y << 6)) * 2)))->flags = (u16) (v + (((~v) << 4) & 0xF0));
+      }
 
-    if (fn_8000D354(lbl_8026A660 + 0x2E5) != 0) {
-        data = fn_8000D2BC(lbl_8026A660 + 0x2E5);
-        count = *data;
-        p = (u8 *)data + 2;
-        i = 0;
-        n = count;
-        {
-            for (i = 0; i < n; i++) {
-                x = (s8)p[0];
-                y = (s8)p[1];
-                v = p[2];
-                p += 3;
-                ((FlagTile *)(lbl_802CA518 + ((x + (y << 6)) * 2)))->flags =
-                    (u16)(v + (((~v) << 4) & 0xF0));
-            }
-        }
     }
+  }
 }
 #pragma pop
 void fn_80045B9C(void *arg0) {
@@ -2055,6 +2107,7 @@ void fn_80045D50(void *arg0, void *arg1) {
     f32 f29v;
     f32 f28v;
     f32 f27v, f26v, f25v, f24v;
+    f32 tSum;
     u8 *sub;
     s32 r29v;
     s32 i;
@@ -2112,7 +2165,8 @@ loop1_body:
     *(void **)(ent + 0x10) = (u8 *)*(void **)((u8 *)self + 0x10) + r29v;
     *(f32 *)(ent + 8) = (f32)(0x168 - ((s32)(r26v * 0x168) >> 8));
     ent[2] = 0;
-    f25v = -(*(f32 *)(ent + 0xC) + f28v);
+    tSum = *(f32 *)(ent + 0xC) + f28v;
+    f25v = -tSum;
     f27v = *(f32 *)(ent + 8) + f28v;
     f24v = (f32)(s8)ent[0] + f28v;
     f26v = (f32)(s8)ent[1] + f28v;
