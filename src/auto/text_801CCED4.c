@@ -1271,11 +1271,18 @@ static inline void NameEntry_CopyPair(u8 *dst, u8 *src) {
     dst[1] = c1;
     dst[0] = c0;
 }
+static inline void NameEntry_CopyPairFwd(u8 *dst, u8 *src) {
+    u8 c0 = src[0];
+    u8 c1 = src[1];
+    dst[0] = c0;
+    dst[1] = c1;
+}
 static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[0] = c0;
     dst[1] = c1;
 }
-#pragma opt_lifetimes on
+#pragma push
+#pragma opt_common_subs off
 void *NameEntry_InsertChar(void *a, u8 *b)
 {
   u8 *self;
@@ -1317,6 +1324,7 @@ void *NameEntry_InsertChar(void *a, u8 *b)
   }
   return (self + ((*((s16 *) (self + 0x70))) * 4)) + 0x3c;
 }
+#pragma pop
 void *fn_801CDB74(void *arg0) {
     s32 i;
     u32 *p;
