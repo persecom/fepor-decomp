@@ -16,14 +16,6 @@ static inline void CopyFourBytes(u8 *dst, u8 *src) {
     dst[3] = b;
 }
 
-static inline void SetFxScales(void *msg, f32 scaleX, f32 scaleY) {
-    void *obj;
-    obj = *(void **)((u8 *)msg + 0x30);
-    *(f32 *)((u8 *)obj + 0x18) = scaleX;
-    obj = *(void **)((u8 *)msg + 0x30);
-    *(f32 *)((u8 *)obj + 0x24) = scaleY;
-}
-
 typedef struct MoveSoundButtons { u32 words[7]; } MoveSoundButtons;
 typedef struct MoveClassKind { u8 value; } MoveClassKind;
 typedef struct UiDrawRect { s32 v[4]; } UiDrawRect;
@@ -12171,7 +12163,7 @@ void fn_80199D18(void *arg0) {
         a = *(s8 *)((u8 *)arg0 + 0x3C);
         b = *(s8 *)((u8 *)arg0 + 0x3D);
         Effect_SetPos(msg, lbl_8036AF00 + (f32)a, lbl_8036AF00 + (f32)b, *(f32 *)((u8 *)arg0 + 0x44));
-        SetFxScales(msg, lbl_8036AF04, lbl_8036AF00);
+        SetFxScales(msg, lbl_8036AF00, lbl_8036AF04);
         Process_ClearFunc(arg0);
     }
 }
