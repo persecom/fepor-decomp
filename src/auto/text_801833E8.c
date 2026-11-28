@@ -2,6 +2,14 @@
 #include "common.h"
 #include "global.h"
 
+static inline void StoreFxPair_80199D18(void *msg, f32 lo, f32 hi) {
+    void *obj;
+    obj = *(void **)((u8 *)msg + 0x30);
+    *(f32 *)((u8 *)obj + 0x18) = lo;
+    obj = *(void **)((u8 *)msg + 0x30);
+    *(f32 *)((u8 *)obj + 0x24) = hi;
+}
+
 
 static inline void CopyFourBytes(u8 *dst, u8 *src) {
     u8 a;
