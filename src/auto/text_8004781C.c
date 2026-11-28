@@ -4419,8 +4419,8 @@ static inline void *get_4F5EC_resource(void *arg0) {
   extern void *lbl_80366DC8;
 
   char buf[0x20];
-  s32 value;
   void *resolved;
+  s32 value;
   s32 idx;
   void *base;
   void *name;
@@ -4453,7 +4453,7 @@ static inline void *get_4F5EC_resource(void *arg0) {
  #pragma optimization_level 4
  #pragma opt_common_subs off
  #pragma opt_propagation off
- void fn_8004F5EC(void *arg0,u32 arg1) {
+void fn_8004F5EC(void *arg0,u32 arg1) {
  void fn_800056A0(s32);
  void DebugPrint(void *, ...);
  void *Res_GetByName(void *);
@@ -4470,8 +4470,8 @@ static inline void *get_4F5EC_resource(void *arg0) {
  extern u8 lbl_8026AB18[];
  extern void *lbl_80366DC8;
 
- void *res;
  void *name;
+ void *res;
  u8 flags=M2C_FIELD(arg0,u8 *,3);
  if(!(flags&3)||(flags&4)) {
  res=get_4F5EC_resource(arg0);
@@ -4479,7 +4479,7 @@ static inline void *get_4F5EC_resource(void *arg0) {
  arg1=(u16)arg1|8;
  fn_8005C870(name,arg1);
  if(!fn_8004AF74(res,M2C_FIELD(M2C_FIELD(arg0,void **,0x190),u8 *,8))) {
- void *r2 = get_4F5EC_resource(arg0);
+ void *r2 = get_4F5EC_resource2(arg0);
  switch(M2C_FIELD(M2C_FIELD(arg0,void **,0x190),u8 *,8)) {
  case 0: res=fn_8004B078(r2,0);break;
  case 1: res=fn_8004B078(r2,1);break;
