@@ -677,7 +677,6 @@ s32 fn_80075178(void *arg0, void *arg1, void *arg2) {
     return 5;
 }
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
