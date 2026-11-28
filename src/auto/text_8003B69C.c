@@ -1821,7 +1821,6 @@ void fn_800227F8(void *, void *);
 void fn_80022748(void *, s32);
 void Map_FloodMoveRange(void *, u8,u8,s32,s32,s32);
 s16 fn_8002134C(u8 *,s8,s8);
-s32 rowOff;
 u8 *map,*row,*mapHi,*layer;
 u16 bestCost;
 s32 y,x;
@@ -1840,13 +1839,12 @@ fn_800227F8(gBattleMap,*(void **)(map+0x18C));
 fn_80022748(gBattleMap,*(s32 *)(map+0x190));
 *outX=-1;map=gBattleMap;bestCost=0x7FFF;*outY=-1;mapHi=map+0x10000;
 for(y=((s8 *)map)[9];y<=((s8 *)map)[11]-1;y++){
-rowOff=(s8)y<<6;
 x=((s8 *)map)[8];
-row=map+rowOff;
+row=map+((s8)y<<6);
 for(;x<=((s8 *)map)[10]-1;x++){
 if(fn_8002134C(map,(s8)x,(s8)y)<=30000){
 if(row[(s8)x+13]==0 && row[(s8)x+0x100D]!=0x37){
-cost=(*(s16 **)(mapHi+0x4190))[(s8)x+rowOff];
+cost=(*(s16 **)(mapHi+0x4190))[(s8)x+((s8)y<<6)];
 if(bestCost>(u16)cost){*outX=x;bestCost=(u16)cost;*outY=y;}
 }}}}
 layer[(s8)*((u8 *)unit+0x19E)+((s8)*((u8 *)unit+0x19F)<<6)]=*((u8 *)unit+0x198);
@@ -2160,306 +2158,59 @@ void Unit_Rescue(void *arg0, void *arg1) {
 #pragma push
 #pragma cplusplus on
 #pragma optimization_level 4
-void Unit_InitFromDispos(void *arg0, void *arg1) {
-    void *Res_GetByName(void *);
-    void fn_80104410(void *);
-    void Unit_SetMapPos(void *, u8, u8);
-    void Status_OrByName(void *, void *);
-    s32 Str_Cmp(void *, void *);
-    u8 Status_Test(void *, s32);
-    void *fn_80028854(void);
-    void fn_8003C1B4(void *);
-    void fn_8003D70C(void *);
-    void fn_8001753C(void *);
-    void fn_8003708C(void *, u8 *);
-    void fn_80094A54(void *);
-    void fn_800946F0(void *);
-    void *Unit_GetItemSlot(void *, s32);
-    u8 fn_80094768(void *);
-    void Unit_ResetHeldFromClass(void *);
-    void Unit_ApplyStatusWpnExp(void *);
-    u8 Unit_GetWpnExp(void *, u8);
-    void *Unit_GetHeldItemSlot(void *, s32);
-    u8 fn_80093DA8(void *);
-    void fn_800056A0(s32);
-    void fn_80036834(void *);
-    void fn_800951D0(void *, s32);
-    void fn_80095070(void *, s32);
-    s32 Unit_GetMaxHp(void *);
-    void Unit_SetHp(void *, s8);
-    u8 fn_80091D74(void *);
-    void Unit_ApplyTransform(void *);
-    void fn_8004FE58(void *);
-    void fn_8003C67C(void *);
-    void fn_8003C4B0(void *, void *);
-    void fn_801E35EC(void *, void *);
-    extern u8 gBattleState[];
-    extern u8 gSystemSave[];
-
-    struct Self {
-        u8 pad[0x188];
-        void *unk188;
-        void *unk18C;
-        u8 pad190[4];
-        s32 unk194;
-        u8 pad198;
-        u8 unk199;
-        u8 unk19A;
-        u8 unk19B;
-        u8 unk19C;
-        u8 pad19D[3];
-        s32 unk1A0;
-        u8 pad1A4[5];
-        u8 unk1A9;
-        u8 unk1AA;
-        u8 pad1AB[9];
-        u8 unk1B4;
-        u8 unk1B5;
-        u8 unk1B6;
-        u8 unk1B7;
-        u8 unk1B8;
-        u8 unk1B9;
-        u8 unk1BA;
-        u8 unk1BB;
-        u32 unk1BC;
-        u32 unk1C0;
-        u32 unk1C4;
-        u32 unk1C8;
-        u8 pad1CC[0x40];
-        u8 unk20C[8];
-        u8 pad214[0x14];
-        s16 unk228;
-        s16 unk22A;
-        s16 unk22C;
-        s16 unk22E;
-        s16 unk230;
-        s16 unk232;
-        u8 unk234;
-        u8 unk235;
-        u8 pad236[0x12];
-        u8 unk248;
-        u8 pad249[0xB];
-        u32 unk254;
-    };
-    struct Src {
-        void *unk0;
-        void *unk4;
-        u8 unk8;
-        u8 pad9;
-        u8 unkA;
-        u8 unkB;
-        u8 unkC;
-        u8 padD[3];
-        void *unk10[8];
-        u8 flags[8];
-        u8 pad38[0x10];
-        void *unk48[5];
-        u8 unk5C[8];
-        u8 unk64;
-        u8 pad65;
-        u8 unk66;
-        u8 unk67;
-    };
-    struct ItemFlag { u8 pad : 1; u8 flag : 1; u8 rest : 6; };
-
-    u8 sp8[8];
-    struct Src *src = (struct Src *)arg1;
-    struct Self *self = (struct Self *)arg0;
-    s32 i;
-    struct Src *walk;
-    u8 t;
-    void *item;
-    void *p;
-    u8 a, b;
-    u8 j;
-    void *c;
-
-    self->unk188 = Res_GetByName(src->unk0);
-    self->unk19B = 0;
-    self->unk1A9 = 0;
-    self->unk1AA = 0;
-    self->unk1A0 = 0;
-    fn_80104410((u8 *)self + 0x1A4);
-    self->unk194 = 0;
-    self->unk1C8 = 0;
-    self->unk1C4 = 0;
-    self->unk1C0 = 0;
-    self->unk1BC = 0;
-    self->unk228 = 0;
-    self->unk22A = 0;
-    self->unk22C = 0;
-    self->unk22E = 0;
-    self->unk230 = 0;
-    self->unk232 = 0;
-    self->unk234 = 0;
-    self->unk235 = 0;
-    if (src->unk4 == 0) {
-        self->unk18C = Res_GetByName(*(void **)((u8 *)self->unk188 + 0x10));
-    } else {
-        self->unk18C = Res_GetByName(src->unk4);
-    }
-    Unit_SetMapPos(self, src->unkB, src->unkC);
-    c = self->unk188;
-    self->unk1BC |= *(u32 *)((u8 *)c + 0x40);
-    self->unk1C0 |= *(u32 *)((u8 *)c + 0x44);
-    self->unk1C4 |= *(u32 *)((u8 *)c + 0x48);
-    self->unk1C8 |= *(u32 *)((u8 *)c + 0x4C);
-    c = self->unk18C;
-    self->unk1BC |= *(u32 *)((u8 *)c + 0x1C);
-    self->unk1C0 |= *(u32 *)((u8 *)c + 0x20);
-    self->unk1C4 |= *(u32 *)((u8 *)c + 0x24);
-    self->unk1C8 |= *(u32 *)((u8 *)c + 0x28);
-    walk = src;
-    for (i = 0; i < 5; i++) {
-        if (walk->unk48[0] != 0) {
-            Status_OrByName(&self->unk1BC, walk->unk48[0]);
-        }
-        walk = (struct Src *)((u8 *)walk + 4);
-    }
-    if (Str_Cmp(src->unk4, *(void **)((u8 *)self->unk188 + 0x10)) != 0 ||
-        src->unkA > (s8)*(u8 *)((u8 *)self->unk188 + 0x1A)) {
-        self->unk19A = src->unkA;
-    } else {
-        self->unk19A = *(u8 *)((u8 *)self->unk188 + 0x1A);
-    }
-    if (Status_Test(&self->unk1BC, 0x4E) != 0) {
-        if (fn_80028854() != 0) {
-            fn_80028854();
-        }
-        if (Status_Test(&self->unk1BC, 2) != 0) {
-            self->unk19A = 1;
-        } else {
-            self->unk19A = 0xA;
-        }
-    }
-    fn_8003C1B4(self);
-    t = src->unk64;
-    if (t != 0 && t < 0x14) {
-        self->unk19C = t;
-    }
-    if (src->unk8 & 1) {
-        fn_8003D70C(self);
-        fn_8001753C(&self->unk228);
-    }
-    sp8[0] = src->unk5C[0];
-    sp8[1] = src->unk5C[1];
-    sp8[2] = src->unk5C[2];
-    sp8[3] = src->unk5C[3];
-    sp8[4] = src->unk5C[4];
-    sp8[5] = src->unk5C[5];
-    sp8[6] = src->unk5C[6];
-    sp8[7] = src->unk5C[7];
-    fn_8003708C(self, sp8);
-    walk = src;
-    self->unk1B4 = *((u8 *)self->unk188 + 0x2D);
-    self->unk1B5 = *((u8 *)self->unk188 + 0x2E);
-    self->unk1B6 = *((u8 *)self->unk188 + 0x2F);
-    self->unk1B7 = *((u8 *)self->unk188 + 0x30);
-    self->unk1B8 = *((u8 *)self->unk188 + 0x31);
-    self->unk1B9 = *((u8 *)self->unk188 + 0x32);
-    self->unk1BA = *((u8 *)self->unk188 + 0x33);
-    self->unk1BB = *((u8 *)self->unk188 + 0x34);
-    for (i = 0; i < 8; i++) {
-        if (walk->unk10[0] != 0) {
-            t = src->flags[i];
-            if ((t & 2) == 0 || gBattleState[0x57] != 1) {
-                fn_80094A54(self);
-                t = src->flags[i];
-                if (t & 1) {
-                    if (t & 2) {
-                        fn_800946F0(self);
-                        p = Unit_GetItemSlot(self, i);
-                        ((struct ItemFlag *)((u8 *)p + 5))->flag = 1;
-                    } else if (fn_80094768(self) == 0) {
-                        p = Unit_GetItemSlot(self, i);
-                        ((struct ItemFlag *)((u8 *)p + 5))->flag = 1;
-                    }
-                }
-            }
-        }
-        walk = (struct Src *)((u8 *)walk + 4);
-    }
-    Unit_ResetHeldFromClass(self);
-    self->unk20C[0] = *((u8 *)self->unk18C + 0x2C);
-    self->unk20C[1] = *((u8 *)self->unk18C + 0x2D);
-    self->unk20C[2] = *((u8 *)self->unk18C + 0x2E);
-    self->unk20C[3] = *((u8 *)self->unk18C + 0x2F);
-    self->unk20C[4] = *((u8 *)self->unk18C + 0x30);
-    self->unk20C[5] = *((u8 *)self->unk18C + 0x31);
-    self->unk20C[6] = *((u8 *)self->unk18C + 0x32);
-    self->unk20C[7] = *((u8 *)self->unk18C + 0x33);
-    Unit_ApplyStatusWpnExp(self);
-    for (j = 0; j < 8; j++) {
-        if (Unit_GetWpnExp(self, j) != 0) {
-            t = *((u8 *)self->unk188 + 0x35 + j);
-            if (t != 0) {
-                self->unk20C[j] = t;
-            }
-        }
-    }
-    if (src->unk8 & 1) {
-        for (i = 0; i < 4; i++) {
-            item = Unit_GetHeldItemSlot(self, i);
-            if (item != 0 && *(s32 *)item != 0 && fn_80093DA8(self) == 0) {
-                p = *(void **)item;
-                a = p ? *(u8 *)((u8 *)p + 0x12) : 0xC;
-                if (a < 8) {
-                    p = *(void **)item;
-                    a = p ? *(u8 *)((u8 *)p + 0x12) : 0xC;
-                    if (Unit_GetWpnExp(self, a) == 0) {
-                        if (((*(u8 *)((u8 *)item + 5) >> 6) & 1) == 0) {
-                            fn_800056A0(0);
-                        }
-                    } else {
-                        p = *(void **)item;
-                        b = p ? *(u8 *)((u8 *)p + 0x16) : 0;
-                        p = *(void **)item;
-                        a = p ? *(u8 *)((u8 *)p + 0x12) : 0xC;
-                        if ((u8)Unit_GetWpnExp(self, a) < b) {
-                            p = *(void **)item;
-                            b = p ? *(u8 *)((u8 *)p + 0x16) : 0;
-                            p = *(void **)item;
-                            a = p ? *(u8 *)((u8 *)p + 0x12) : 0xC;
-                            self->unk20C[a] = b;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    fn_80036834(self);
-    fn_800951D0(self, -1);
-    fn_80095070(self, -1);
-    Unit_SetHp(self, (s8)Unit_GetMaxHp(self));
-    if (fn_80091D74(self) != 0 && Status_Test(&self->unk1BC, 9) == 0) {
-        Unit_ApplyTransform(self);
-    }
-    fn_8004FE58(self);
-    t = src->unk67;
-    if (t != 0) {
-        self->unk199 = t;
-    }
-    if (src->unk8 & 4) {
-        self->unk1A0 |= 0x100;
-    }
-    fn_8003C67C(self);
-    fn_8003C4B0(self, src);
-    self->unk248 = src->unk66;
-    if (src->unk8 & 2) {
-        self->unk254 |= 0x02000000;
-    }
-    if (src->unk8 & 0x10) {
-        self->unk254 |= 0x10000000;
-    }
-    if (src->unk8 & 0x20) {
-        self->unk254 |= 0x20000000;
-    }
-    if (src->unk8 & 0x40) {
-        self->unk254 |= 0x20000;
-    }
-    fn_801E35EC(gSystemSave, self->unk188);
-    self->unk1A0 |= 0x80000;
-}
+extern "C" void Unit_InitFromDispos(void *arg0, void *arg1) {
+void *Res_GetByName(void*);void fn_80104410(void*);void Unit_SetMapPos(void*,u8,u8);void Status_OrByName(void*,void*);
+s32 Str_Cmp(void*,void*);u8 Status_Test(void*,s32);void*fn_80028854(void);void fn_8003C1B4(void*);void fn_8003D70C(void*);
+void fn_8001753C(void*);void fn_8003708C(void*,u8*);void fn_80094A54(void*);void fn_800946F0(void*);
+void*Unit_GetItemSlot(void*,s32);u8 fn_80094768(void*);void Unit_ResetHeldFromClass(void*);void Unit_ApplyStatusWpnExp(void*);
+u8 Unit_GetWpnExp(void*,u8);void*Unit_GetHeldItemSlot(void*,s32);u8 fn_80093DA8(void*);void fn_800056A0(s32);
+void fn_80036834(void*);void fn_800951D0(void*,s32);void fn_80095070(void*,s32);s32 Unit_GetMaxHp(void*);
+void Unit_SetHp(void*,s8);u8 fn_80091D74(void*);void Unit_ApplyTransform(void*);void fn_8004FE58(void*);
+void fn_8003C67C(void*);void fn_8003C4B0(void*,void*);void fn_801E35EC(void*,void*);
+extern u8 gBattleState[];extern u8 gSystemSave[];
+struct Self{u8 pad[0x188];void*unk188;void*unk18C;u8 pad190[4];s32 unk194;u8 pad198;u8 unk199;u8 unk19A;u8 unk19B;u8 unk19C;u8 pad19D[3];s32 unk1A0;u8 pad1A4[5];u8 unk1A9;u8 unk1AA;u8 pad1AB[9];u8 unk1B4;u8 unk1B5;u8 unk1B6;u8 unk1B7;u8 unk1B8;u8 unk1B9;u8 unk1BA;u8 unk1BB;u32 unk1BC;u32 unk1C0;u32 unk1C4;u32 unk1C8;u8 pad1CC[0x40];u8 unk20C[8];u8 pad214[0x14];s16 unk228; s16 unk22A; s16 unk22C; s16 unk22E; s16 unk230; s16 unk232; u8 unk234; u8 unk235; u8 pad236[0x12]; u8 unk248; u8 pad249[0xB]; s32 unk254;};
+struct Src{void*unk0;void*unk4;u8 unk8;u8 pad9;u8 unkA;u8 unkB;u8 unkC;u8 padD[3];void*unk10[8];u8 flags[8];u8 pad38[0x10];void*unk48[5];u8 unk5C[8];u8 unk64;u8 pad65;u8 unk66;u8 unk67;};
+struct ItemFlag{u8 pad:1;u8 flag:1;u8 rest:6;};
+u8 sp8[8];struct Src*src=(struct Src*)arg1;struct Self*self=(struct Self*)arg0;
+s32 i;struct Src*walk;u8 t;void*item;void*p;u8 a,b;u8 j;void*c;
+self->unk188=Res_GetByName(src->unk0);self->unk19B=0;self->unk1A9=0;self->unk1AA=0;self->unk1A0=0;
+fn_80104410((u8*)self+0x1A4);self->unk194=0;self->unk1C8=0;self->unk1C4=0;self->unk1C0=0;self->unk1BC=0;
+self->unk228=0;self->unk22A=0;self->unk22C=0;self->unk22E=0;self->unk230=0;self->unk232=0;self->unk234=0;self->unk235=0;
+if(src->unk4==0)self->unk18C=Res_GetByName(*(void**)((u8*)self->unk188+0x10));else self->unk18C=Res_GetByName(src->unk4);
+Unit_SetMapPos(self,src->unkB,src->unkC);c=self->unk188;
+self->unk1BC|=*(u32*)((u8*)c+0x40);self->unk1C0|=*(u32*)((u8*)c+0x44);self->unk1C4|=*(u32*)((u8*)c+0x48);self->unk1C8|=*(u32*)((u8*)c+0x4C);
+c=self->unk18C;self->unk1BC|=*(u32*)((u8*)c+0x1C);self->unk1C0|=*(u32*)((u8*)c+0x20);self->unk1C4|=*(u32*)((u8*)c+0x24);self->unk1C8|=*(u32*)((u8*)c+0x28);
+walk=src;for(i=0;i<5;i++){if(walk->unk48[0]!=0)Status_OrByName(&self->unk1BC,walk->unk48[0]);walk=(struct Src*)((u8*)walk+4);}
+if(Str_Cmp(src->unk4,*(void**)((u8*)self->unk188+0x10))!=0||src->unkA>(s8)*(u8*)((u8*)self->unk188+0x1A))self->unk19A=src->unkA;
+else self->unk19A=*(u8*)((u8*)self->unk188+0x1A);
+if(Status_Test(&self->unk1BC,0x4E)!=0){if(fn_80028854()!=0)fn_80028854();if(Status_Test(&self->unk1BC,2)!=0)self->unk19A=1;else self->unk19A=0xA;}
+fn_8003C1B4(self);t=src->unk64;if(t!=0&&t<0x14)self->unk19C=t;
+if(src->unk8&1){fn_8003D70C(self);fn_8001753C(&self->unk228);}
+sp8[0]=src->unk5C[0];sp8[1]=src->unk5C[1];sp8[2]=src->unk5C[2];sp8[3]=src->unk5C[3];sp8[4]=src->unk5C[4];sp8[5]=src->unk5C[5];sp8[6]=src->unk5C[6];sp8[7]=src->unk5C[7];
+fn_8003708C(self,sp8);walk=src;
+self->unk1B4=*((u8*)self->unk188+0x2D);self->unk1B5=*((u8*)self->unk188+0x2E);self->unk1B6=*((u8*)self->unk188+0x2F);self->unk1B7=*((u8*)self->unk188+0x30);
+self->unk1B8=*((u8*)self->unk188+0x31);self->unk1B9=*((u8*)self->unk188+0x32);self->unk1BA=*((u8*)self->unk188+0x33);self->unk1BB=*((u8*)self->unk188+0x34);
+for(i=0;i<8;i++){
+if(walk->unk10[0]!=0){t=src->flags[i];if((t&2)==0||gBattleState[0x57]!=1){fn_80094A54(self);t=src->flags[i];if(t&1){if(t&2){fn_800946F0(self);p=Unit_GetItemSlot(self,i);((struct ItemFlag*)((u8*)p+5))->flag=1;}
+else if(fn_80094768(self)==0){p=Unit_GetItemSlot(self,i);((struct ItemFlag*)((u8*)p+5))->flag=1;}}}}
+walk=(struct Src*)((u8*)walk+4);}
+Unit_ResetHeldFromClass(self);
+self->unk20C[0]=*((u8*)self->unk18C+0x2C);self->unk20C[1]=*((u8*)self->unk18C+0x2D);self->unk20C[2]=*((u8*)self->unk18C+0x2E);self->unk20C[3]=*((u8*)self->unk18C+0x2F);
+self->unk20C[4]=*((u8*)self->unk18C+0x30);self->unk20C[5]=*((u8*)self->unk18C+0x31);self->unk20C[6]=*((u8*)self->unk18C+0x32);self->unk20C[7]=*((u8*)self->unk18C+0x33);
+Unit_ApplyStatusWpnExp(self);
+for(j=0;j<8;j++){if(Unit_GetWpnExp(self,j)!=0){t=*((u8*)self->unk188+0x35+j);if(t!=0)self->unk20C[j]=t;}}
+if(src->unk8&1){for(i=0;i<4;i++){item=Unit_GetHeldItemSlot(self,i);
+if(item!=0&&*(s32*)item!=0&&fn_80093DA8(self)==0){p=*(void**)item;a=p?*(u8*)((u8*)p+0x12):0xC;if(a<8){
+p=*(void**)item;a=p?*(u8*)((u8*)p+0x12):0xC;if(Unit_GetWpnExp(self,a)==0){if((( *(u8*)((u8*)item+5)>>6)&1)==0)fn_800056A0(0);}
+else{p=*(void**)item;b=p?*(u8*)((u8*)p+0x16):0;p=*(void**)item;a=p?*(u8*)((u8*)p+0x12):0xC;
+if((u8)Unit_GetWpnExp(self,a)<b){p=*(void**)item;b=p?*(u8*)((u8*)p+0x16):0;p=*(void**)item;a=p?*(u8*)((u8*)p+0x12):0xC;self->unk20C[a]=b;}}}}}}
+fn_80036834(self);fn_800951D0(self,-1);fn_80095070(self,-1);Unit_SetHp(self,(s8)Unit_GetMaxHp(self));
+if(fn_80091D74(self)!=0&&Status_Test(&self->unk1BC,9)==0)Unit_ApplyTransform(self);fn_8004FE58(self);
+t=src->unk67;if(t!=0)self->unk199=t;if(src->unk8&4)self->unk1A0|=0x100;
+fn_8003C67C(self);fn_8003C4B0(self,src);self->unk248=src->unk66;
+if(src->unk8&2)self->unk254|=0x02000000;if(src->unk8&0x10)self->unk254|=0x10000000;
+if(src->unk8&0x20)self->unk254|=0x20000000;if(src->unk8&0x40)self->unk254|=0x20000;
+fn_801E35EC(gSystemSave,self->unk188);self->unk1A0|=0x80000;}
 #pragma pop
 #pragma cplusplus off
 
