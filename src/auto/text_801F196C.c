@@ -1,6 +1,9 @@
 /* Functions from 0x801F196C to 0x801FC620, found by decomp-toolkit. */
 #include "common.h"
 
+static inline u32 CardLink_LoadKey(u8 *proc) {
+    return *(u32 *)(proc + 0x40);
+}
 
 typedef struct {
     u8 pad[0xB0];
@@ -2101,37 +2104,38 @@ void fn_801F5FE0(void *arg0) {
     s32 fn_80266840(void *, void *, void *);
     void DebugPrint(const char *, ...);
     void Process_ClearFunc(void *);
-    u8 *self;
-    void *v;
+    struct LinkProc { u8 pad[0x40]; u32 key; };
+    struct LinkProc *self;
+    u32 v;
     s32 d0, d1, d2, d3;
     char *fmt;
 
-    self = (u8 *)arg0;
-    *(s16 *)(self + 0x48) = *(s16 *)(self + 0x48) + 1;
-    if (*(s16 *)(self + 0x48) > 0xF0) {
+    self = (struct LinkProc *)arg0;
+    *(s16 *)((u8 *)self + 0x48) = *(s16 *)((u8 *)self + 0x48) + 1;
+    if (*(s16 *)((u8 *)self + 0x48) > 0xF0) {
         Process_Goto(self, 2);
         return;
     }
-    if (fn_8026569C(*(void **)(self + 0x38), self + 0x4B) != 0) {
+    if (fn_8026569C(*(void **)((u8 *)self + 0x38), (u8 *)self + 0x4B) != 0) {
         return;
     }
-    if (GBAGetStatus(*(void **)(self + 0x38), self + 0x4B) != 0) {
+    if (GBAGetStatus(*(void **)((u8 *)self + 0x38), (u8 *)self + 0x4B) != 0) {
         return;
     }
-    if (*(u8 *)(self + 0x4B) != 0x28) {
+    if (*(u8 *)((u8 *)self + 0x4B) != 0x28) {
         return;
     }
-    if (fn_80266840(*(void **)(self + 0x38), self + 0x40, self + 0x4B) != 0) {
+    if (fn_80266840(*(void **)((u8 *)self + 0x38), (u8 *)self + 0x40, (u8 *)self + 0x4B) != 0) {
         return;
     }
-    v = *(void **)(self + 0x40);
-    d0 = (u32)v >> 24;
-    d1 = ((u32)v >> 16) & 0xFF;
+    v = self->key;
+    d0 = v >> 24;
+    d1 = (v >> 16) & 0xFF;
     fmt = (char *)gCardLinkStr + 0x164;
-    d2 = ((u32)v >> 8) & 0xFF;
-    d3 = (u32)v & 0xFF;
+    d2 = (v >> 8) & 0xFF;
+    d3 = v & 0xFF;
     DebugPrint(fmt, d0, d1, d2, d3);
-    *(s16 *)(self + 0x48) = 0;
+    *(s16 *)((u8 *)self + 0x48) = 0;
     Process_ClearFunc(self);
 }
 #pragma global_optimizer on
