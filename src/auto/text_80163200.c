@@ -123,7 +123,7 @@ M2C_FIELD(p,s16 *,28)=0;M2C_FIELD(p,u8 *,30)=0xFF;
 M2C_FIELD(p,u8 *,31)=0xFF;
 M2C_FIELD(p,u8 *,32)=0xFF;
 M2C_FIELD(p,u8 *,33)=0xFF;M2C_FIELD(p,s16 *,0x22)=style; M2C_FIELD(p,s16 *,0x24)=0;
- zero=gF32_1; M2C_FIELD(p,f32 *,0x28)=zero; M2C_FIELD(p,f32 *,0x2C)=zero; M2C_FIELD(p,f32 *,0x30)=zero;
+ M2C_FIELD(p,f32 *,0x28)=gF32_1; M2C_FIELD(p,f32 *,0x2C)=gF32_1; M2C_FIELD(p,f32 *,0x30)=gF32_1;
  M2C_FIELD(p,s32 *,0x34)=0; M2C_FIELD(p,s32 *,0x38)=0;
  
 }
@@ -794,7 +794,7 @@ extern "C" void fn_80163E70(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_80163E9C(void *arg0) {
+void fn_80163E9C(void *arg0) {
     void Ui_PlaySeCue(void *, s32);
     extern s32 gUiInputFlags;
     extern void *gPadInput;
@@ -2729,7 +2729,7 @@ void Ui_ShowUnitInfoPopup(void *arg0, void **arg1, f32 farg0, f32 farg1) {
         var_r27 = 0;
         var_r4 = var_r29;
         ((u8 *)arg0)[0x44] = var_r28;
-        var_r26 = Ui_CopyCount(var_r27);
+        var_r26 = var_r27;
         var_r25 = (u8 *)arg0 + (var_r28 << 6);
         ((u8 *)arg0)[0x84] = var_r28;
 loop_3:
