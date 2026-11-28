@@ -438,7 +438,7 @@ void fn_801FCCA0(void *self) {
 #pragma pop
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -468,8 +468,8 @@ void fn_801FD3B4(void *arg0) {
     extern const f32 lbl_8036BB1C, lbl_8036BB20, lbl_8036BB24, lbl_8036BB28;
     extern const f32 lbl_8036BB2C, lbl_8036BB30, lbl_8036BB34, lbl_8036BB38;
     extern const f64 lbl_8036BAF8, lbl_8036BB40;
-    Part *p;
-    s32 i, k;
+    s32 i, k, off;
+    Part *p, *q;
     u32 r;
     f32 f23, f22, dx, dy, t;
     s16 life;
@@ -519,8 +519,8 @@ void fn_801FD3B4(void *arg0) {
         Prim2D_SetColor(0xFF, 0xFF, 0, 0xFF);
         Prim2D_EndPrim();
     }
-    for (i = 0; i < 0x400; i++) {
-        p = &(*(Part **)(b + 0x30))[i];
+    for (i = 0, off = 0; i < 0x400; i++, off += 0x10) {
+        p = (Part *)((u8 *)*(void **)(b + 0x30) + off);
         if (p->life != 0) {
             if (p->life != 0) {
                 p->age++;
@@ -535,8 +535,8 @@ void fn_801FD3B4(void *arg0) {
                 if (p->x < lbl_8036BB38 || p->x > lbl_8036BAE4) p->life = 0;
                 if (p->y < lbl_8036BB38 || p->y > lbl_8036BB04) p->life = 0;
             }
-            p = &(*(Part **)(b + 0x30))[i];
-            if (p->life != 0) {
+            q = (Part *)((u8 *)*(void **)(b + 0x30) + off);
+            if (q->life != 0) {
                 f32 sz;
                 s32 rad;
                 s16 a;
@@ -545,12 +545,12 @@ void fn_801FD3B4(void *arg0) {
                 Prim2D_BindTexture(gFallingParticleTex, 0xA, 0x20);
                 Prim2D_PrepareTex();
                 Prim2D_AddPrim(1);
-                rad = p->life;
-                if ((s32)p->spd < rad) rad = p->spd;
+                rad = q->life;
+                if ((s32)q->spd < rad) rad = q->spd;
                 sz = (f32)rad * lbl_8036BB08 + gFloatTwo;
-                Prim2D_SetPosCorners(p->x - sz, p->y - sz, p->x + sz, p->y + sz);
+                Prim2D_SetPosCorners(q->x - sz, q->y - sz, q->x + sz, q->y + sz);
                 Prim2D_SetUvRect(gFloatZero, gFloatZero, gFloatOne, gFloatOne);
-                a = p->age - 0x3C;
+                a = q->age - 0x3C;
                 if (a > 0xFF) a = 0xFF;
                 if (a < 0) a = 0;
                 Prim2D_SetAlpha((u8)a);
@@ -1157,8 +1157,7 @@ void fn_801FE84C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4) {
     Prim2D_AddPrim(1);
     edge = t6.w;
     right = ww - edge;
-    right += 4;
-    Prim2D_SetRect((f32)(x + right), (f32)(y + t9.h), (f32)edge, (f32)(hh - (t9.h + tA.h)));
+    Prim2D_SetRect((f32)(x + (right + 4)), (f32)(y + t9.h), (f32)edge, (f32)(hh - (t9.h + tA.h)));
     Prim2D_EndPrim();
 
     Prim2D_Begin();
