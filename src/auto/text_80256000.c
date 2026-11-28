@@ -4207,8 +4207,8 @@ void fn_8025D328(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *ar
     f32 sp18;
     f32 sp14;
     volatile f32 sp10;
-    f32 spC;
-    f32 sp8;
+    volatile f32 spC;
+    volatile f32 sp8;
     f32 temp_f31;
     f32 var_f30;
     f32 var_f29;
