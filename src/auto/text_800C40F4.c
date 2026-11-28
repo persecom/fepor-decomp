@@ -1439,8 +1439,8 @@ void fn_800C6E44(void *arg0) {
     w = GXGetTexObjWidth(sp20);
     h = GXGetTexObjHeight(sp20);
     GXSetNumChans(1);
-    sx = GXScaleFromDim(lbl_80369D9C, w);
-    sy = GXScaleFromDim(lbl_80369D9C, h);
+    sx = lbl_80369D9C / (f32)(u16)w;
+    sy = lbl_80369D9C / (f32)(u16)h;
     PSMTXScale(sp70, sx, sy);
     fn_80224E50(sp70, 0x1E, 1);
     fn_802201A8(0, 1, 4, 0x1E, 0, 0x7D);
@@ -1488,8 +1488,8 @@ void fn_800C6E44(void *arg0) {
         w = GXGetTexObjWidth(sp20);
         h = GXGetTexObjHeight(sp20);
         GXSetNumChans(1);
-        sx = GXScaleFromDim(lbl_80369D9C, w);
-        sy = GXScaleFromDim(lbl_80369D9C, h);
+        sx = lbl_80369D9C / (f32)(u16)w;
+        sy = lbl_80369D9C / (f32)(u16)h;
         PSMTXScale(sp40, sx, sy);
         fn_80224E50(sp40, 0x1E, 1);
         fn_802201A8(0, 1, 4, 0x1E, 0, 0x7D);
@@ -19376,6 +19376,7 @@ DebugPrint(msg,gCardWork.tick/conv);
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+#pragma scheduling off
 void fn_800E9CE4(s32 arg0) {
     void Process_Goto(s32, s32);
     void fn_8006EEFC(void *, void *);
@@ -19512,9 +19513,10 @@ void fn_800E9CE4(s32 arg0) {
             fn_800C4588(table);
             {
                 u8 *b = gCardWork + 0x10000;
+                s32 addr = (s32)b;
                 b[-0x5FE6] = 1;
-                *(s32 *)(base - 0x5FFC) = fn_8021CAB4(b - 0x5FE4, buf, 0x2000, 0, &Card_AsyncDone);
-                if (*(s32 *)(base - 0x5FFC) < 0) {
+                *(s32 *)(base - 0x5FFC) = fn_8021CAB4((void *)(addr - 0x5FE4), buf, 0x2000, 0, &Card_AsyncDone);
+                if (*(volatile s32 *)(base - 0x5FFC) < 0) {
                     Process_Goto(self, 0x63);
                     b[-0x5FE6] = 0;
                 }
