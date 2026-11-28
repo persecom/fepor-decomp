@@ -1,6 +1,5 @@
 /* Functions from 0x801B3258 to 0x801E4380, found by decomp-toolkit. */
 #include "common.h"
-static inline s32 Cursor_ComputeTrig(s32 held, s32 current) { return held & (current ^ held); }
 static inline u8 *Battle_FindEligibleUnit(void) {
     extern u8 gBattle[];
     u8 *unit;
@@ -864,7 +863,7 @@ void fn_801C9170(void *arg0) {
     b0 = lbl_803682B0;
     held = *(s32 *)((u8 *)gPadInput + 4);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
-    trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
+    trig = Cursor_ComputeTrig(held, *(s32 *)((u8 *)gPadInput + 8));
 
     if ((s8)b0 > -0x14 && (buttons & 0x01000001)) {
         lbl_803682B0 = b0 - 1;
