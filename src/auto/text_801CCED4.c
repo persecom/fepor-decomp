@@ -1275,6 +1275,7 @@ static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[0] = c0;
     dst[1] = c1;
 }
+typedef struct NameEntryPair { u8 first; u8 second; } NameEntryPair;
 #pragma push
 #pragma opt_common_subs off
 void *NameEntry_InsertChar(void *a, u8 *b)
@@ -1284,6 +1285,8 @@ void *NameEntry_InsertChar(void *a, u8 *b)
   u8 *p;
   u8 is_double;
   u8 d;
+  u8 t0;
+  u8 t1;
   s32 n;
   self = a;
   c = b[0];
@@ -1310,7 +1313,10 @@ void *NameEntry_InsertChar(void *a, u8 *b)
   }
   if (is_double != 0)
   {
-    NameEntry_CopyPairFwd(p, b);
+    t0 = b[0];
+    t1 = b[1] & 0xFFFFFFFF;
+    p[0] = t0;
+    p[1] = t1;
   }
   else
   {
