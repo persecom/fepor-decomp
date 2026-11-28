@@ -3228,20 +3228,18 @@ extern "C" void *fn_80136AC4(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4,
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" s32 fn_80136CD4(void *arg0) {
- s32 kind = *(s32 *)((u8 *)arg0 + 8);
- struct Obj {
- virtual void v0()=0; virtual void v1()=0; virtual void v2()=0; virtual void v3()=0;
- virtual s16 v4()=0; virtual s16 v5()=0;
- u8 pad[4]; s32 kind; u8 pad2[0xC]; f32 scale;
- };
- Obj *self=(Obj *)arg0;
- s16 v;
- switch(kind) {
- case 0: case 1: v=self->v5(); break;
- case 2: case 3: v=self->v4(); break;
- }
- return (s32)(self->scale * (f32)v);
+struct Obj_80136CD4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual s16 v4() const; virtual s16 v5() const;
+    u8 pad[4]; s32 kind; u8 pad2[0xC]; f32 scale;
+};
+extern "C" s32 fn_80136CD4(const Obj_80136CD4 *self) {
+    s16 v;
+    switch (self->kind) {
+    case 0: case 1: v = self->v5(); break;
+    case 2: case 3: v = self->v4(); break;
+    }
+    return (s32)(self->scale * (f32)v);
 }
 #pragma cplusplus reset
 s32 fn_80136D78(void) {
@@ -3309,37 +3307,18 @@ s32 fn_80136E78(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80136E80(void *arg0) {
-    struct Obj {
-        virtual void v0() = 0;
-        virtual void v1() = 0;
-        virtual void v2() = 0;
-        virtual void v3() = 0;
-        virtual s32 v4() = 0;
-        virtual s32 v5() = 0;
-        u8 pad[4];
-        s32 kind;
-        u8 pad2[0xC];
-        f32 scale;
-    };
-    s32 kind;
-    s32 result;
-
-    kind = *(s32 *)((u8 *)arg0 + 8);
-
-    switch (kind) {
-    case 0:
-    case 1:
-        result = ((Obj *)arg0)->v4();
-        break;
-    case 2:
-    case 3:
-        result = ((Obj *)arg0)->v5();
-        break;
-    default:
-        break;
+struct Obj_80136E80 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual s16 v4() const; virtual s16 v5() const;
+    u8 pad[4]; s32 kind; u8 pad2[0xC]; f32 scale;
+};
+extern "C" s32 fn_80136E80(const Obj_80136E80 *self) {
+    s16 v;
+    switch (self->kind) {
+    case 0: case 1: v = self->v4(); break;
+    case 2: case 3: v = self->v5(); break;
     }
-    return (s32)(((Obj *)arg0)->scale * (f32)(s16)result);
+    return (s32)(self->scale * (f32)v);
 }
 #pragma cplusplus reset
 
