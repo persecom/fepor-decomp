@@ -2,6 +2,12 @@
 #include "common.h"
 extern u8 gBattleMap[];
 
+static inline void DrawTextCall_80048518(void *view, f32 x, f32 y) {
+    extern f32 lbl_80368F00, lbl_80368EE4;
+    void fn_80051328(s32, void *, f32, f32, f32, f32, f32);
+    fn_80051328(0, view, x, y, lbl_80368F00, lbl_80368F00, lbl_80368EE4);
+}
+
 static inline void CopyFourBytes(u8 *dst, u8 *src) {
     u8 a, b;
     a = src[0];
@@ -910,8 +916,7 @@ void fn_80048478(void *arg0, void *arg1, u32 arg2, u32 arg3) {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 3
 void fn_80048518(void *arg0) {
     void Ui_LoadAtlasTex(s32, void *, s32);
     void fn_80222C50(void *, s32);
@@ -949,8 +954,6 @@ void fn_80048518(void *arg0) {
     extern u32 lbl_80368EDC;
     extern u8 lbl_8026A660[];
     extern u32 lbl_8026A600[3];
-    f32 fx;
-    f32 fy;
     u8 *self;
     f32 view[3][4];
     f32 tmp[3][4];
@@ -965,6 +968,7 @@ void fn_80048518(void *arg0) {
     u32 color_tmp;
     u32 color;
     u8 alpha;
+    f32 fx, fy;
 
     self = arg0;
     Ui_LoadAtlasTex(*(s32 *)((u8 *)gMap + 0x38), tex, 0);
@@ -1049,16 +1053,16 @@ draw:
     fx = *(f32 *)&pt[0];
     fy = *(f32 *)&pt[1];
     alpha = self[0x1F];
-    fn_80051328(0, view, fx, fy, lbl_80368F00, lbl_80368F00, lbl_80368EE4);
+    fn_80051328(0, view, *(f32 *)&pt[0], *(f32 *)&pt[1], lbl_80368F00, lbl_80368F00, lbl_80368EE4);
     fn_80224E50(view, 0x1E, 0);
     fn_802201A8(0, 0, 0, 0x1E, 0, 0x7D);
     color_tmp = lbl_80368EDC;
-    *((u8 *)&color_tmp + 3) = alpha;
+    ((u8 *)&color_tmp)[3] = alpha;
     color = color_tmp;
     fn_80051538(&color, 1, fx, fy);
     fn_80066D00(-1);
 }
-#pragma pop
+#pragma optimization_level reset
 
 #pragma opt_peephole reset
 #pragma opt_loop_invariants reset
