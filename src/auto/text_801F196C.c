@@ -3876,8 +3876,7 @@ void fn_801F9498(void *arg0) {
 }
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_propagation off
+#pragma optimization_level 3
 void fn_801F94D8(void *arg0) {
     struct Slot {
         void *entry;
@@ -3930,9 +3929,9 @@ void fn_801F94D8(void *arg0) {
     u16 val22a;
     s8 val19a;
     s8 var_r26;
-    void *entry;
     void *str;
     void *temp_r27;
+    void *entry;
     s8 nextSel;
 
     temp_r29 = (struct Panel *)arg0;
@@ -3951,8 +3950,8 @@ void fn_801F94D8(void *arg0) {
     var_r30 = var_r26;
     Prim2D_AddZ((f32)(var_r30 * 2));
     Prim2D_PrepareTex();
-    var_r3 = -var_r30;
     var_r31 = temp_r29->list;
+    var_r3 = -var_r30;
     if (var_r3 >= 0) {
         while (var_r3 > 0) {
             var_r31 = (void **)var_r31[1];
@@ -4149,21 +4148,19 @@ void *fn_801F9D50(void *arg0)
     void StaffRoll_VecReserve(void *, u32);
     u8 *entry;
     u8 *tmp;
-    u8 *alias;
     u32 *vec;
     f32 zero;
 
     entry = Process_CreateChild(lbl_8029B32C, arg0);
     tmp = entry;
-    alias = tmp;
-    if (alias != NULL) {
+    if (entry != NULL) {
         vec = (u32 *)(tmp + 0x30);
         *(u32 *)(tmp + 0x30) = 0;
         zero = lbl_8036BA00;
         *(u32 *)(tmp + 0x34) = 0;
         vec[2] = 0;
-        *(f32 *)(alias + 0x3C) = zero;
-        *(u32 *)(alias + 0x4C) = 0;
+        *(f32 *)(tmp + 0x3C) = zero;
+        *(u32 *)(tmp + 0x4C) = 0;
         StaffRoll_VecReserve(vec, 0x28);
     }
     return entry;
@@ -4344,7 +4341,7 @@ fn_8001003C((s32)x,(s32)y,1,1,0,lbl_80281028+0x350,lbl_8036BA20,lbl_8036BA18,*(u
 fn_8001003C((s32)(lbl_8036BAA4+x),(s32)y,32,1,0,lbl_80281028+0x354,lbl_8036BA20,lbl_8036BA18,fn_8000E0E4(lbl_80281028+0x357));
 tx=lbl_8036BAA8+lbl_8036BA98;scale=lbl_8036BA20;zero=lbl_8036BA18;
 time=*(u32*)(ent+4);
-elapsed.hours=time/3600;time%=3600;elapsed.minutes=time/60;seconds=time%60;
+elapsed.hours=time/3600;time%=3600;elapsed.minutes=time/60;seconds=time-elapsed.minutes*60;
 fn_8001003C((s32)tx,(s32)y,33,1,0,lbl_80281028+0x364,scale,zero,elapsed.hours,elapsed.minutes,seconds);
 }
 }
@@ -4597,174 +4594,103 @@ void fn_801FA8B4(void *arg0, u8 (*compare)(void *, void *)) {
 #pragma push
 #pragma peephole on
 #pragma opt_propagation off
-void fn_801FAA9C(void *arg0, void *arg1, u32 arg2, void *arg3) {
-    typedef struct {
-        u8 a;
-        u16 b;
-        u32 c;
-    } Elem;
-    typedef struct {
-        u32 w0;
-        u32 w1;
-    } ElemRaw;
-    typedef struct {
-        u32 cap;
-        u32 size;
-        Elem *data;
-    } Vec;
-    void Heap_Free(void *);
-    void *Heap_Alloc(u32);
-    void StaffRoll_VecClear(Vec *);
-    void abort(void);
-    void fprintf(void *, const char *, ...);
-    extern char __files[];
-    extern char StaffRoll_str[];
-
-    Vec tmp;
-
-    if (arg2 == 0) {
-        return;
+void fn_801FAA9C(void *arg0, void *arg1, u32 arg2, void *arg3)
+{
+  void *new_var;
+  typedef struct { u8 a; u16 b; u32 c; } Elem;
+  typedef struct { u32 w0; u32 w1; } ElemRaw;
+  typedef struct { u32 cap; u32 size; Elem *data; } Vec;
+  void Heap_Free(void *);
+  void *Heap_Alloc(u32);
+  void StaffRoll_VecClear(Vec *);
+  void abort(void);
+  void fprintf(void *, const char *, ...);
+  extern char __files[];
+  extern char StaffRoll_str[];
+  u32 new_size;
+  Vec tmp;
+  if (arg2 == 0) { return; }
+  if ((arg2 > 0x1FFFFFFFU) || (((Vec *) arg0)->size > (0x1FFFFFFFU - arg2))) {
+    char *files = __files; char *msg = StaffRoll_str;
+    fprintf(files + 0xA0, msg + 0x3A1); abort();
+  }
+  new_size = ((Vec *) arg0)->size + arg2;
+  new_var = arg0;
+  if (new_size <= ((Vec *) new_var)->cap) {
+    Elem *dst = ((Vec *) new_var)->data + ((Vec *) new_var)->size;
+    Elem *fill_out = (Elem *) arg3;
+    s32 n = dst - ((Elem *) arg1);
+    if (arg2 > ((u32) n)) {
+      Elem *p = dst; Elem *src;
+      while (arg2 > ((u32) n)) {
+        if (p != NULL) { *((ElemRaw *) p) = *((ElemRaw *) arg3); }
+        p++; arg2--; ((Vec *) new_var)->size++;
+      }
+      for (src = (Elem *) arg1; src < dst; src++, p++) {
+        if (p != NULL) { *((ElemRaw *) p) = *((ElemRaw *) src); }
+        ((Vec *) arg0)->size++;
+      }
+    } else {
+      Elem *src = dst - arg2; Elem *p = dst; Elem *from; Elem *to; s32 off;
+      for (; src < dst; src++, p++) {
+        if (p != NULL) { *((ElemRaw *) p) = *((ElemRaw *) src); }
+        ((Vec *) arg0)->size++;
+      }
+      off = n - ((s32) arg2);
+      if (((dst - off) <= ((Elem *) arg3)) && (((Elem *) arg3) < dst)) { fill_out = fill_out + arg2; }
+      from = ((Elem *) arg1) + off; to = dst;
+      while (from > ((Elem *) arg1)) {
+        --from; --to;
+        to->a = from->a; to->b = from->b; to->c = from->c;
+      }
     }
-    if (arg2 > 0x1FFFFFFFU || ((Vec *)arg0)->size > 0x1FFFFFFFU - arg2) {
-        char *files = __files;
-        char *msg = StaffRoll_str;
-        fprintf(files + 0xA0, msg + 0x3A1);
-        abort();
+    { Elem *out = (Elem *) arg1; u32 left = arg2;
+      while (left != 0) {
+        out->a = fill_out->a; out->b = fill_out->b; out->c = fill_out->c;
+        out++; left--;
+      }
     }
-    if (((Vec *)arg0)->size + arg2 <= ((Vec *)arg0)->cap) {
-        Elem *dst = ((Vec *)arg0)->data + ((Vec *)arg0)->size;
-        Elem *fill_out = (Elem *)arg3;
-        s32 n = dst - (Elem *)arg1;
-        if (arg2 > (u32)n) {
-            Elem *p = dst;
-            Elem *src;
-            while (arg2 > (u32)n) {
-                if (p != NULL) {
-                    *(ElemRaw *)p = *(ElemRaw *)arg3;
-                }
-                p++;
-                arg2--;
-                ((Vec *)arg0)->size++;
-            }
-            for (src = (Elem *)arg1; src < dst; src++, p++) {
-                if (p != NULL) {
-                    *(ElemRaw *)p = *(ElemRaw *)src;
-                }
-                ((Vec *)arg0)->size++;
-            }
-        } else {
-            Elem *src = dst - arg2;
-            Elem *p = dst;
-            Elem *from;
-            Elem *to;
-            s32 off;
-
-            for (; src < dst; src++, p++) {
-                if (p != NULL) {
-                    *(ElemRaw *)p = *(ElemRaw *)src;
-                }
-                ((Vec *)arg0)->size++;
-            }
-            off = n - (s32)arg2;
-            if (dst - off <= (Elem *)arg3 && (Elem *)arg3 < dst) {
-                fill_out = fill_out + arg2;
-            }
-            from = (Elem *)arg1 + off;
-            to = dst;
-            while (from > (Elem *)arg1) {
-                --from;
-                --to;
-                to->a = from->a;
-                to->b = from->b;
-                to->c = from->c;
-            }
-        }
-        {
-            Elem *out = (Elem *)arg1;
-            u32 left = arg2;
-            while (left != 0) {
-                out->a = fill_out->a;
-                out->b = fill_out->b;
-                out->c = fill_out->c;
-                out++;
-                left--;
-            }
-        }
-        return;
+    return;
+  }
+  {
+    Elem *p; u32 cap; Elem *end; Elem *src; Elem *dst;
+    u32 t; Elem *tp; u32 ts; u32 c;
+    tmp.cap = 0; tmp.size = 0; tmp.data = NULL;
+    c = *(volatile u32 *)((u8 *)new_var + 0);
+    cap = c != 0 ? c : 1;
+    while (new_size > cap) {
+      if (cap < 0x0FFFFFFFU) { cap *= 2; } else { cap = 0x1FFFFFFFU; }
     }
-
-    {
-        Elem *p;
-        u32 cap;
-        Elem *end;
-        Elem *src;
-        Elem *dst;
-        u32 t;
-        Elem *tp;
-        u32 ts;
-        u32 new_size = ((Vec *)arg0)->size + arg2;
-
-        tmp.cap = 0;
-        tmp.size = 0;
-        tmp.data = NULL;
-        cap = ((Vec *)arg0)->cap != 0 ? ((Vec *)arg0)->cap : 1;
-        while (new_size > cap) {
-            if (cap < 0x0FFFFFFFU) {
-                cap *= 2;
-            } else {
-                cap = 0x1FFFFFFFU;
-            }
-        }
-        p = (Elem *)Heap_Alloc(cap * 8);
-        if (p == NULL) {
-            char *files = __files;
-            char *msg = StaffRoll_str;
-            fprintf(files + 0xA0, msg + 0x3BE);
-            abort();
-        }
-        tmp.data = p;
-        tmp.cap = cap;
-        dst = p;
-        end = ((Vec *)arg0)->data + ((Vec *)arg0)->size;
-        src = ((Vec *)arg0)->data;
-        for (; src < (Elem *)arg1; src++, dst++) {
-            if (dst != NULL) {
-                *(ElemRaw *)dst = *(ElemRaw *)src;
-            }
-            tmp.size++;
-        }
-        {
-            u32 ctr;
-            for (ctr = arg2; ctr != 0; ctr--) {
-                if (dst != NULL) {
-                    *(ElemRaw *)dst = *(ElemRaw *)arg3;
-                }
-                dst++;
-                tmp.size++;
-            }
-        }
-        for (; src < end; src++, dst++) {
-            if (dst != NULL) {
-                *(ElemRaw *)dst = *(ElemRaw *)src;
-            }
-            tmp.size++;
-        }
-        if (&tmp != (Vec *)arg0) {
-            t = tmp.cap;
-            tmp.cap = ((Vec *)arg0)->cap;
-            ((Vec *)arg0)->cap = t;
-            tp = tmp.data;
-            tmp.data = ((Vec *)arg0)->data;
-            ((Vec *)arg0)->data = tp;
-            ts = tmp.size;
-            tmp.size = ((Vec *)arg0)->size;
-            ((Vec *)arg0)->size = ts;
-        }
-        StaffRoll_VecClear(&tmp);
-        if (tmp.data != NULL) {
-            Heap_Free(tmp.data);
-        }
+    p = (Elem *) Heap_Alloc(cap * 8);
+    if (p == NULL) {
+      char *files = __files; char *msg = StaffRoll_str;
+      fprintf(files + 0xA0, msg + 0x3BE); abort();
     }
+    tmp.data = p; tmp.cap = cap; dst = p;
+    src = ((Vec *) arg0)->data;
+    end = ((Vec *) new_var)->data + ((Vec *) new_var)->size;
+    for (; src < ((Elem *) arg1); src++, dst++) {
+      if (dst != NULL) { *((ElemRaw *) dst) = *((ElemRaw *) src); }
+      tmp.size++;
+    }
+    { u32 ctr;
+      for (ctr = arg2; ctr != 0; ctr--) {
+        if (dst != NULL) { *((ElemRaw *) dst) = *((ElemRaw *) arg3); }
+        dst++; tmp.size++;
+      }
+    }
+    for (; src < end; src++, dst++) {
+      if (dst != NULL) { *((ElemRaw *) dst) = *((ElemRaw *) src); }
+      tmp.size++;
+    }
+    if ((&tmp) != ((Vec *) arg0)) {
+      t = tmp.cap; tmp.cap = ((Vec *) arg0)->cap; ((Vec *) new_var)->cap = t;
+      tp = tmp.data; tmp.data = ((Vec *) arg0)->data; ((Vec *) arg0)->data = tp;
+      ts = tmp.size; tmp.size = ((Vec *) new_var)->size; ((Vec *) arg0)->size = ts;
+    }
+    StaffRoll_VecClear(&tmp);
+    if (tmp.data != NULL) { Heap_Free(tmp.data); }
+  }
 }
 #pragma pop
 /* Grow the staff-roll vector so it can hold at least newCap elements. */
