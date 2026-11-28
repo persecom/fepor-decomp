@@ -67,6 +67,10 @@ static inline u8 GActor_HasFrameEvent2(u8 *actor) {
     return 0;
 }
 
+static inline f32 GActor_IntToF(s32 v) {
+    return (f32)v;
+}
+
 
 static inline u8 *GActor_FindAnimation(u8 *p) {
     while (p) {
@@ -543,7 +547,7 @@ void fn_80060060(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x58) = hi;
 
     if (*(u32 *)arg0 & 0x80) {
-        found = GActor_HasFrameEvent((u8 *)arg0);
+        found = GActor_HasFrameEvent2((u8 *)arg0);
         if (found) {
             *(f32 *)((u8 *)arg0 + 0x58) = (f32)fn_8006555C(GActor_FindAnimation((u8 *)arg0), (s32)hi, 3);
         }
@@ -557,8 +561,8 @@ void fn_80060060(void *arg0) {
 
     fn_800651FC(node, (u8 *)arg0 + 0x7C, lo, hi);
 
-    end = *(s32 *)((u8 *)node + 0x18);
     cur = *(f32 *)((u8 *)arg0 + 0x58);
+    end = *(s32 *)((u8 *)node + 0x18);
     if (cur >= (f32)end || cur <= (f32)*(s32 *)((u8 *)node + 0x14)) {
         flag = 0;
         switch (*(u32 *)arg0 & 0x300) {
