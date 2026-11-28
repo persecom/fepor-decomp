@@ -234,8 +234,8 @@ static inline void *Unit_ResolveDisplayResource(s32 value,void *arg0) {
  extern void *lbl_80366DC8;
 
  char buf[0x20];
- s32 idx;
  void *base;
+ s32 idx;
  void *name;
  void *resolved;
  
