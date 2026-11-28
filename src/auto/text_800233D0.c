@@ -1,6 +1,9 @@
 /* Functions from 0x8001EEEC to 0x80028864, found by decomp-toolkit. */
 #include "common.h"
 static inline void UiCtx_Put0(void **p, void *v) { *p = v; }
+#pragma opt_common_subs off
+static inline void UiCtx_Put0_NoCse(void **p, void *v) { *p = v; }
+#pragma opt_common_subs on
 #pragma cplusplus on
 struct MenuSelection24768 { u8 pad[0x40]; u8 index; };
 struct MenuController24768 { u32 pad;
@@ -3201,7 +3204,7 @@ void UiCtx_EndMoveSelect(void *arg0, u8 arg1) {
     Map_RefreshUnitMap(&gBattleMap);
     f = 1;
     t = (u8)(gMapBlendMode - 1);
-    if (((u32)(( ~(t) | f) - ((u32)(f - t) >> 1)) >> 31) == 0) {
+    if (((u32)((f | ~t) - ((u32)(f - t) >> 1)) >> 31) == 0) {
         f = 0;
     }
     if (f != 0) {
@@ -3309,6 +3312,7 @@ void UiCtx_BindUnit(void *arg0, void *arg1) {
 }
 
 #pragma push
+#pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma peephole off
 void UiCtx_BeginMoveSelect(void **arg0, void *arg1) {
