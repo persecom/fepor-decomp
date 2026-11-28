@@ -2047,7 +2047,6 @@ void Dispos_ParseEntry(u32 *cursor, u32 *out, u8 dispos_id) {
                 *(s8 *)((u8 *)parsed + 0xE));
 }
 
-#pragma opt_lifetimes off
 s32 Unit_ResolveWarpPos(void *arg0, s8 *arg1, s8 *arg2, u8 arg3, s32 arg4, void *arg5) {
     void *Map_Get(void);
     u8 fn_8004434C(void *, s32, s32);
