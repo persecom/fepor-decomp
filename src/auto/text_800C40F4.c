@@ -26921,42 +26921,40 @@ void fn_800F9950(void *arg0) {
         ((u8 *)arg0)[0x251]++;
     }
 }
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_800F9A54(void *arg0) {
     extern u8 gAiState[];
     extern void *gAiCmd;
     extern s32 gAiCmdIsAlt;
-
-    void Ai_UnitIsHostileToActive(void *);
-    void Ai_UnitNameInCmdList(void *);
-    void Ai_UnitHostileNotInCmdList(void *);
-    u8 Ai_FindLowestCostUnitTile(void (*)(void *), void *, s16 *, s16 *);
-    void Ai_SetUnitMoveTo(void *, s16, s16, s32, u16, s32, s32, s32);
-
-    u8 *work = gAiCmd;
-    s32 flag;
+    s32 Ai_UnitIsHostileToActive(void *);
+    s32 Ai_UnitNameInCmdList(void *);
+    s32 Ai_UnitHostileNotInCmdList(void *);
+    s32 Ai_FindLowestCostUnitTile(u8 (*)(void *), void *, s16 *, s16 *);
+    void Ai_SetUnitMoveTo(s32, s32, s32, s32, s32, s32, s32, s32);
+    u8 *cmd;
+    s32 (*filter)(void *);
     s16 x;
     s16 y;
 
-    if (!(gAiState[1] & 2) && !(M2C_FIELD(arg0, u32 *, 0x254) & 0x03000000) &&
-        Ai_FindLowestCostUnitTile(
-            *(u32 *)((u8 *)work + 0x14) == 0
-                ? Ai_UnitIsHostileToActive
-                : (*(s32 *)((u8 *)work + 0x10) != 0
-                       ? Ai_UnitHostileNotInCmdList
-                       : Ai_UnitNameInCmdList),
-            arg0, &x, &y) == 1) {
-        flag = *(s32 *)((u8 *)work + 0xC) != 0;
-        Ai_SetUnitMoveTo(arg0, x, y, 1, *(u16 *)(gAiState + 4), 1,
-                         flag, -1);
+    cmd = (u8 *)gAiCmd;
+    if (!(gAiState[1] & 2) && !(*(u32 *)((u8 *)arg0 + 0x254) & 0x03000000)) {
+        if ((u8)Ai_FindLowestCostUnitTile((u8 (*)(void *))(*(u32 *)(cmd + 0x14) == 0 ? Ai_UnitIsHostileToActive : (*(s32 *)(cmd + 0x10) != 0 ? Ai_UnitHostileNotInCmdList : Ai_UnitNameInCmdList)), arg0, &x, &y) == 1) {
+            u8 *state;
+            s32 flag;
+            u16 mode;
+            state = gAiState;
+            mode = *(u16 *)(state + 4);
+            flag = *(s32 *)(cmd + 0xC) != 0;
+            Ai_SetUnitMoveTo((s32)arg0, x, y, 1, mode, 1, flag, -1);
+        }
     }
     if (gAiCmdIsAlt == 0) {
-        M2C_FIELD(arg0, u8 *, 0x250) = (u8)(M2C_FIELD(arg0, u8 *, 0x250) + 1);
-        return;
+        ((u8 *)arg0)[0x250]++;
+    } else {
+        ((u8 *)arg0)[0x251]++;
     }
-    M2C_FIELD(arg0, u8 *, 0x251) = (u8)(M2C_FIELD(arg0, u8 *, 0x251) + 1);
 }
-
+#pragma global_optimizer on
 void fn_800F9B58(void *arg0) {
     void fn_800FB96C(s32, s8, s8, s32, s8, s8, s32, s32, s32);
     u8 fn_801025BC(void *, s16 *, s16 *);
