@@ -274,9 +274,11 @@ void fn_8009F0BC(void) {
     extern void *lbl_80367790;
     extern s32 lbl_803679B0;
 
-    *((void **)lbl_80367528 + 1) = gUiMenuDrawVtbl;
-    *((void **)lbl_80367518 + 1) = gUiMenuDrawVtbl;
-    *((void **)lbl_80367528 + 1) = lbl_8028C2DC;
+    void *base18 = lbl_80367518;
+    void *base28 = lbl_80367528;
+    *((void **)base28 + 1) = gUiMenuDrawVtbl;
+    *((void **)base18 + 1) = gUiMenuDrawVtbl;
+    *((void **)base28 + 1) = lbl_8028C2DC;
     *((void **)lbl_80367550 + 1) = gUiMenuDrawVtbl;
     lbl_80367508 = lbl_8028C43C;
     lbl_8036750C = lbl_8028C3F0;
