@@ -2,19 +2,6 @@
 #include "common.h"
 #include "process.h"
 
-static inline void CopyColor4(u8 *dst, u8 *src) {
-    u8 a;
-    u8 b;
-    a = src[0];
-    b = src[1];
-    dst[0] = a;
-    a = src[2];
-    dst[1] = b;
-    b = src[3];
-    dst[2] = a;
-    dst[3] = b;
-}
-
 static inline u32 Process_CompareName(const s8 *a, const s8 *b)
 {
     while (*a | *b) {
