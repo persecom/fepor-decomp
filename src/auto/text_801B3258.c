@@ -578,31 +578,25 @@ void fn_801B3D68(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-#pragma opt_reorder off
 void fn_801B3DC8(void *proc) {
 extern u32 *gPadInput;
 extern u8 lbl_80297928[], gUnitStatusStr[];
 extern f32 lbl_8036B0C0,lbl_8036B0C4,lbl_8036B0C8,lbl_8036B0CC,lbl_8036B0D0,lbl_8036B0D4,lbl_8036B0E0,lbl_8036B0E4,lbl_8036B0E8,lbl_8036B0EC,lbl_8036B0F0,lbl_8036B0F4,lbl_8036B0F8,lbl_8036B0FC,lbl_8036B100,lbl_8036B104,lbl_8036B108,lbl_8036B10C,lbl_8036B110,lbl_8036B114,lbl_8036B118,lbl_8036B138,lbl_8036B13C,lbl_8036B140,lbl_8036B144;
 f32 Math_Ease(s32,f32,f32,f32,f32);
-void fn_8014876C(void *,s32,s32);
-void Ui_PlaySeCue(void *,s32);
-void *fn_8005397C(void *,void *);
-void Effect_SetPos(void *,f32,f32,f32);
-void Process_ClearFunc(void *);
-void Prim2D_Begin(void); void Prim2D_PrepareTex(void);
-void Prim2D_SetTransform(f32,f32,f32,f32);
-void Prim2D_SetColorByte(s32);
+void fn_8014876C(void *,s32,s32); void Ui_PlaySeCue(void *,s32);
+void *fn_8005397C(void *,void *); void Effect_SetPos(void *,f32,f32,f32);
+void Process_ClearFunc(void *); void Prim2D_Begin(void); void Prim2D_PrepareTex(void);
+void Prim2D_SetTransform(f32,f32,f32,f32); void Prim2D_SetColorByte(s32);
 void Prim2D_SetTex(s32,s32); void Prim2D_AddPrim(s32);
 void Prim2D_SetQuadMin(f32,f32,f32,f32); void Prim2D_SetQuadMax(f32,f32,f32,f32);
-void Prim2D_SetColor(s32,s32,s32,s32);
-void Prim2D_EmitQuad(void); void Prim2D_EndPrim(void); void Prim2D_AddZ(f32);
+void Prim2D_SetColor(s32,s32,s32,s32); void Prim2D_EmitQuad(void);
+void Prim2D_EndPrim(void); void Prim2D_AddZ(f32);
 void *Face_Create(void *,s32); void fn_8007B4D8(s32,s32,s32,void *); void fn_8007AD6C(void *);
 u32 *Ui_GetColor(s32); void *fn_8006EDD8(void *,s32); void Prim2D_BindTexture(void *,s32,s32);
 extern f32 lbl_8036B11C,lbl_8036B120,lbl_8036B124;
 void *Msg_ResolveName(void *); s16 Text_MeasureWidth(void *,s32,f32); void fn_8001003C(s32,s32,s32,s32,s32,void *,f32,f32,...); void fn_801B484C(void *,f32,f32,f32,f32);
-u32 color; void *name; s16 width; s32 timer;
-f32 y,x,w,h,faceX; u8 *p; s32 alpha,backAlpha,skipped,stat;
-u8 *table=lbl_80297928;
+u32 color; void *name; s16 width; s32 timer; f32 y,x,w,h,faceX; u8 *p;
+s32 alpha,backAlpha,skipped,stat; u8 *table=lbl_80297928;
 u32 pressed=gPadInput[1] & (gPadInput[2]^gPadInput[1]);
 void *effect,*face; u16 *tex;
 p=*(u8 **)((u8 *)proc+0x30);alpha=255;backAlpha=255;skipped=0;faceX=445.0f;
@@ -633,13 +627,11 @@ case 9:
 if(*(s32 *)(p+12)>=35) {*(s32 *)(p+4)=10;*(s32 *)(p+12)=0;} break;
 case 10:
 scan:
-for(;;) {
-stat=(table+0x50)[*(s32 *)(p+8)];
+for(;;) { stat=(table+0x50)[*(s32 *)(p+8)];
 if(*(s32 *)(p+8)>=10) {*(s32 *)(p+4)=19; goto draw;}
 if(stat<8 && *(s8 *)(p+0x27+stat)) {
 *(s32 *)(p+4)=15;*(s32 *)(p+12)=0;
-if(*(u32 *)p&1) goto animate;
-goto draw; }
+if(*(u32 *)p&1) goto animate; goto draw; }
 ++*(s32 *)(p+8); }
 case 15:
 animate:
@@ -666,8 +658,7 @@ if(*(s32 *)(p+12)>=10) {*(s32 *)(p+4)=25;*(s32 *)(p+12)=0;} break;
 case 25:
 ++*(s32 *)(p+12); alpha=0; timer=15; if(*(s32 *)(p+12)<=15)timer=*(s32 *)(p+12);
 backAlpha=(s32)Math_Ease(0,lbl_8036B0C8,lbl_8036B0C4,(f32)timer,lbl_8036B0CC);
-if(*(s32 *)(p+12)>=20) Process_ClearFunc(proc);
-break; }
+if(*(s32 *)(p+12)>=20) Process_ClearFunc(proc); break; }
 draw:
 Prim2D_Begin(); Prim2D_SetTransform(lbl_8036B0C4,lbl_8036B0C4,lbl_8036B0F8,lbl_8036B0E0);
 Prim2D_SetColorByte(backAlpha);Prim2D_PrepareTex();Prim2D_Begin();Prim2D_SetTex(0,18);Prim2D_PrepareTex();Prim2D_AddPrim(1);
@@ -678,8 +669,7 @@ Prim2D_Begin();Prim2D_SetColorByte(alpha);Prim2D_PrepareTex();Prim2D_Begin();Pri
 face=Face_Create(*(void **)(p+0x110),0);
 fn_8007B4D8((s32)faceX,(s32)lbl_8036B108,255,face);fn_8007AD6C(face);
 Prim2D_Begin();Prim2D_AddZ(lbl_8036B10C);Prim2D_PrepareTex();color=*Ui_GetColor(1);
-tex=*(u16 **)fn_8006EDD8(*(void **)(p+0x18),7);
-h=tex[1];w=tex[0];
+tex=*(u16 **)fn_8006EDD8(*(void **)(p+0x18),7); h=tex[1];w=tex[0];
 Prim2D_Begin();Prim2D_BindTexture(*(void **)(p+0x18),7,17);Prim2D_PrepareTex();
 x=lbl_8036B0C4*(lbl_8036B114*h)+(faceX-lbl_8036B110);
 y=lbl_8036B0C4*(lbl_8036B114*w)+lbl_8036B118;
