@@ -2,12 +2,6 @@
 #include "common.h"
 extern u8 gBattleMap[];
 
-static inline void DrawTextCall_80048518(void *view, f32 x, f32 y) {
-    extern f32 lbl_80368F00, lbl_80368EE4;
-    void fn_80051328(s32, void *, f32, f32, f32, f32, f32);
-    fn_80051328(0, view, x, y, lbl_80368F00, lbl_80368F00, lbl_80368EE4);
-}
-
 static inline void CopyFourBytes(u8 *dst, u8 *src) {
     u8 a, b;
     a = src[0];
