@@ -8304,7 +8304,7 @@ void MsgBox_Layout(MsgBox *arg0) {
         M2C_FIELD(arg0, s16 *, 0x16) = 3.0f * gap + (width1 + (M2C_FIELD(arg0, s16 *, 6) + width0));
         y = arg0->numLines * 0x14 + M2C_FIELD(arg0, s16 *, 8);
         M2C_FIELD(arg0, s16 *, 0x18) = y + 0x12;
-        M2C_FIELD(arg0, s16 *, 0x1A) = 4.0f * gap + ((width1 + (M2C_FIELD(arg0, s16 *, 6) + width0)) + width2);
+        M2C_FIELD(arg0, s16 *, 0x1A) = lbl_8036B668 * gap + ((width1 + (M2C_FIELD(arg0, s16 *, 6) + width0)) + width2);
         y = M2C_FIELD(arg0, s16 *, 8) + arg0->numLines * 0x14;
         M2C_FIELD(arg0, s16 *, 0x1C) = y + 0x12;
         return;
