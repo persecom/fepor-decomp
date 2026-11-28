@@ -6492,6 +6492,7 @@ static inline s32 SplitNewline2_8016D5A8C(const char *src, char *buf, char *line
     return hasSecond;
 }
 
+#pragma optimization_level 2
 void fn_8016D5A8(void *arg0, f32 farg0, f32 farg1) {
     void fn_800075D8(void);
     void fn_800076AC(u8, u8, u8, s32);
