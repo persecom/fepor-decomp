@@ -7537,8 +7537,8 @@ void DEMOInitGX(void *rmode)
     void *GXInit(s32, s32);
     void GXSetViewport(f32, f32, f32, f32, f32, f32);
     void GXSetScissor(s32, s32, u16, u16);
-    void fn_802214A8(u16, u16);
-    s32 fn_802216E0(void);
+    f32 fn_802214A8(u16, u16);
+    u32 fn_802216E0(f32);
     void fn_802211D0(s32, s32, u16, u16);
     void fn_802212C8(u16, u16);
     void fn_80221824(u8, void *, s32, void *);
@@ -7633,9 +7633,9 @@ void DEMOInitGX(void *rmode)
     }
     {
         void *rm = DEMORmode;
-        fn_802214A8(*(u16 *)((u8 *)rm + 6), *(u16 *)((u8 *)rm + 8));
+        xfbHeight = (u16)fn_802216E0(
+            fn_802214A8(*(u16 *)((u8 *)rm + 6), *(u16 *)((u8 *)rm + 8)));
     }
-    xfbHeight = (u16)fn_802216E0();
     {
         void *rm = DEMORmode;
         fn_802211D0(0, 0, *(u16 *)((u8 *)rm + 4), *(u16 *)((u8 *)rm + 6));
@@ -7732,8 +7732,8 @@ void fn_8006DFD8(void) {
     void *GXInit(s32, s32);
     void fn_80224FEC(f32, f32, f32, f32, f32, f32);
     void fn_80225058(s32, s32, u16, u16);
-    void fn_802214A8(u16, u16);
-    s32 fn_802216E0(void);
+    f32 fn_802214A8(u16, u16);
+    u32 fn_802216E0(f32);
     void fn_802211D0(s32, s32, u16, u16);
     void fn_802212C8(u16, u16);
     void fn_802246EC(s32, s32);
@@ -7861,9 +7861,9 @@ body:
     }
     {
         void *rm = lbl_80367324;
-        fn_802214A8(*(u16 *)((u8 *)rm + 6), *(u16 *)((u8 *)rm + 8));
+        xfbHeight = (u16)fn_802216E0(
+            fn_802214A8(*(u16 *)((u8 *)rm + 6), *(u16 *)((u8 *)rm + 8)));
     }
-    xfbHeight = (u16)fn_802216E0();
     {
         void *rm = lbl_80367324;
         fn_802211D0(0, 0, *(u16 *)((u8 *)rm + 4), *(u16 *)((u8 *)rm + 6));
@@ -8106,8 +8106,8 @@ void DEMOInit(void *arg0)
     void *GXInit(void *, s32);
     void GXSetViewport(f32, f32, f32, f32, f32, f32);
     void GXSetScissor(s32, s32, u16, u16);
-    void fn_802214A8(u16, u16);
-    s32 fn_802216E0(void);
+    f32 fn_802214A8(u16, u16);
+    u32 fn_802216E0(f32);
     void fn_802211D0(s32, s32, u16, u16);
     void fn_802212C8(u16, u16);
     void fn_80221824(u8, void *, s32, void *);
@@ -8213,9 +8213,9 @@ void DEMOInit(void *arg0)
     }
     {
         void *rm2 = DEMORmode;
-        fn_802214A8(*(u16 *)((u8 *)rm2 + 6), *(u16 *)((u8 *)rm2 + 8));
+        xfbHeight = (u16)fn_802216E0(
+            fn_802214A8(*(u16 *)((u8 *)rm2 + 6), *(u16 *)((u8 *)rm2 + 8)));
     }
-    xfbHeight = (u16)fn_802216E0();
     {
         void *rm2 = DEMORmode;
         fn_802211D0(0, 0, *(u16 *)((u8 *)rm2 + 4), *(u16 *)((u8 *)rm2 + 6));
