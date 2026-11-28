@@ -1154,6 +1154,7 @@ void fn_801FE84C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4) {
     Prim2D_SetTex(&t6, 0x10);
     Prim2D_PrepareTex();
     Prim2D_AddPrim(1);
+    x = arg0;
     edge = t6.w;
     right = ww - edge;
     right += 4;
