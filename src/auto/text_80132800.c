@@ -1,6 +1,6 @@
 /* Functions from 0x80132800 to 0x80149F38, found by decomp-toolkit. */
 #include "common.h"
-static inline void Increment16(s16 *p) { *p = (s16)(*p + 8); }
+static inline void Increment16(void *base) { *(s16 *)((s8 *)base + 0x64) += 8; }
 #pragma cplusplus on
     struct PortraitPanelObject {
         virtual void v0() = 0;
@@ -6014,8 +6014,12 @@ void fn_8013B254(void *arg0)
   s16 new_a;
   void *q;
   void *p;
+  s32 scratch;
+  s16 v64;
   zero = 0;
-  *((s16 *) (((s8 *) arg0) + 0x64)) = *((s16 *) (((s8 *) arg0) + 0x64)) + 8;
+  scratch = 0;
+  v64 = *((s16 *) (((s8 *) arg0) + 0x64));
+  *((s16 *) (((s8 *) arg0) + 0x64)) = (s16) (v64 + 8);
   new_var4 = *((s16 *) (((s8 *) arg0) + 0x12));
   x0 = new_var4;
   x1 = *((s16 *) (((s8 *) arg0) + 0x16));
