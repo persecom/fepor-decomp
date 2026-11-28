@@ -578,7 +578,6 @@ void fn_801B3D68(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-#pragma opt_propagation off
 void fn_801B3DC8(void *proc) {
 extern u32 *gPadInput;
 extern u8 lbl_80297928[], gUnitStatusStr[];
@@ -634,7 +633,7 @@ if(*(s32 *)(p+12)>=35) {*(s32 *)(p+4)=10;*(s32 *)(p+12)=0;} break;
 case 10:
 scan:
 for(;;) {
-stat=table[0x50 + *(s32 *)(p+8)];
+stat=(table+0x50)[*(s32 *)(p+8)];
 if(*(s32 *)(p+8)>=10) {*(s32 *)(p+4)=19; goto draw;}
 if(stat<8 && *(s8 *)(p+0x27+stat)) {
 *(s32 *)(p+4)=15;*(s32 *)(p+12)=0;
@@ -643,11 +642,11 @@ goto draw; }
 ++*(s32 *)(p+8); }
 case 15:
 animate:
-stat=table[0x50 + *(s32 *)(p+8)];
+stat=(table+0x50)[*(s32 *)(p+8)];
 if(!skipped) Ui_PlaySeCue(gUnitStatusStr+0x7F,100);
 if(*(u32 *)p&1) skipped=1;
 effect=fn_8005397C(gUnitStatusStr+0x95,proc);
-Effect_SetPos(effect,lbl_8036B0E4+(lbl_8036B0E8+(f32)((s16 *)table)[0x14+stat]),lbl_8036B0EC+(lbl_8036B0F0+(f32)((s16 *)table)[0x1E+stat]),lbl_8036B0C4);
+Effect_SetPos(effect,lbl_8036B0E4+(lbl_8036B0E8+(f32)((s16 *)(table+0x28))[stat]),lbl_8036B0EC+(lbl_8036B0F0+(f32)((s16 *)(table+0x3C))[stat]),lbl_8036B0C4);
 *(s32 *)(p+stat*16+0x64)=5;
 *(s32 *)(p+4)=16; *(s32 *)(p+12)=0; *(f32 *)(p+stat*4+0x38)=2.0f;
 if(*(u32 *)p&1) {*(s32 *)(p+4)=10;++*(s32 *)(p+8);*(s32 *)(p+12)=0;goto scan;} break;
