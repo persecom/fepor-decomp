@@ -6248,7 +6248,7 @@ void fn_8016CD1C(void *arg0, f32 fx, f32 fy) {
     extern const f32 lbl_8036AAEC,lbl_8036AAF0;
     s32 colors[16]; u8 buf[0x20]; s32 c0,c1,c2,c3; u32 color; s32 *src;
     void *unit; void *name; s32 pal; u16 th,tw; u8 rank; u8 *cls; void **tex;
-    Item8016CD1C *o; void *node; void *self; f32 f30; f32 f31; f32 right,bottom; f32 left;
+    void *o; void *node; void *self; f32 f30; f32 f31; f32 right,bottom; f32 left;
     self=arg0; src=lbl_80277E60;
     colors[0]=src[0];colors[1]=src[1];colors[2]=src[2];colors[3]=src[3];
     colors[4]=src[4];colors[5]=src[5];colors[6]=src[6];colors[7]=src[7];
