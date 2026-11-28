@@ -578,7 +578,6 @@ void fn_801B3D68(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-#pragma opt_common_subs off
 void fn_801B3DC8(void *proc) {
 extern u32 *gPadInput;
 extern u8 lbl_80297928[], gUnitStatusStr[];
