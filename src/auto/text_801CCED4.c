@@ -1275,7 +1275,6 @@ static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[0] = c0;
     dst[1] = c1;
 }
-typedef struct NameEntryPair { u8 first; u8 second; } NameEntryPair;
 #pragma push
 #pragma opt_common_subs off
 void *NameEntry_InsertChar(void *a, u8 *b)
