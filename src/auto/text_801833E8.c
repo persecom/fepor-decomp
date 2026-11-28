@@ -2292,7 +2292,10 @@ void fn_80187344(void *arg0) {
     }
     *((u8 *)arg0 + 0x48) = 1;
 }
-#pragma pop
+#pragma push
+#pragma optimization_level 4
+#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_801877C4(void *arg0) {
     void fn_800056A0(s32);
     void GfxEnt_ForEachKey(void *, void *, void *);
@@ -2348,6 +2351,7 @@ void fn_801877C4(void *arg0) {
     s32 count;
     void *tmp;
     u8 *base;
+    s32 dist;
 
     base = E_MuBlend_script;
     z = 0x40;
@@ -2370,7 +2374,7 @@ void fn_801877C4(void *arg0) {
                     u8 lvl = *(u8 *)((u8 *)fn_800508C4(obj) + 9);
                     if ((s32)lvl > 0x14) {
                         if ((s32)lvl > 0x28) {
-                            count *= 2;
+                            count <<= 1;
                         } else {
                             count = (s32)((f32)count + Math_Lerp(lbl_8036ACEC, lbl_8036AD08, lbl_8036ACF0, (f32)((s32)lvl - 0x14)));
                         }
@@ -2416,10 +2420,10 @@ void fn_801877C4(void *arg0) {
             t8 = *(f32 *)((u8 *)tmp + 8);
             f28 = Math_Angle2D(tmp, *(f32 *)((u8 *)tmp + 4), t8, f31, f30);
         }
-        count = Abs((s32)*(s8 *)((u8 *)arg0 + 0x3A) - (s32)*(s8 *)((u8 *)arg0 + 0x38));
-        count = Abs((s32)*(s8 *)((u8 *)arg0 + 0x3B) - (s32)*(s8 *)((u8 *)arg0 + 0x39)) + count;
+        dist = Abs((s32)*(s8 *)((u8 *)arg0 + 0x3A) - (s32)*(s8 *)((u8 *)arg0 + 0x38));
+        dist += Abs((s32)*(s8 *)((u8 *)arg0 + 0x3B) - (s32)*(s8 *)((u8 *)arg0 + 0x39));
         msg = MoveAnim_str + 0x371;
-        if (count >= 2) {
+        if (dist >= 2) {
             msg = MoveAnim_str + 0x360;
         }
         base = Effect_Create(msg, arg0);
@@ -7921,7 +7925,6 @@ extern "C" void Ui_LayoutUnitList(void *arg0) {
     }
 }
 
-#pragma push
 #pragma optimization_level 4
 extern "C" void fn_801927DC(void *arg0) {
     void **ListWidget_GetSelected(void *);
@@ -7954,7 +7957,7 @@ extern "C" void fn_801927DC(void *arg0) {
     };
 
     s16 sp1c[2], sp18[2], sp14[2], sp10[2], spc[2], sp8[2];
-    void *list; void *unit; void *panel; void *p; void *q; void *res; void *self;
+    void *self; void *list; void *unit; void *panel; void *p; void *q; void *walk; void *res;
     s16 x, y;
 
     self = arg0;
@@ -8032,10 +8035,10 @@ extern "C" void fn_801927DC(void *arg0) {
         *(s16 *)((u8 *)list + 0x64) = 2;
         ((Obj *)list)->v12(4);
         *(s16 *)((u8 *)list + 0x58) = 2;
-        for (panel = *(void **)gUnitLists; panel; panel = *(void **)((u8 *)panel + 0x184))
-            fn_8013B064(list, panel);
-        for (panel = *(void **)(gUnitLists + 0x3C); panel; panel = *(void **)((u8 *)panel + 0x184))
-            fn_8013B064(list, panel);
+        for (walk = *(void **)gUnitLists; walk; walk = *(void **)((u8 *)walk + 0x184))
+            fn_8013B064(list, walk);
+        for (walk = *(void **)(gUnitLists + 0x3C); walk; walk = *(void **)((u8 *)walk + 0x184))
+            fn_8013B064(list, walk);
         q = *(void **)gUiContext;
         if (q != NULL)
             fn_8013AD70(list, q);
@@ -8133,7 +8136,6 @@ extern "C" void fn_801927DC(void *arg0) {
     if (res != NULL)
         Ui_SetWidgetText(res, list);
 }
-#pragma pop
 
 #pragma cplusplus reset
 
@@ -8786,6 +8788,8 @@ void *fn_80193BB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
+#pragma push
+#pragma optimization_level 3
 void ItemList_EraseRange(void **out, s32 *count, void **p_cur, void **p_end) {
     void Item_Destroy(void *, s32);
     void Heap_Free(void *);
@@ -8818,7 +8822,7 @@ void ItemList_EraseRange(void **out, s32 *count, void **p_cur, void **p_end) {
     } while (cur != end);
     *out = end;
 }
-
+#pragma pop
 #pragma cplusplus on
 /* Clone item into a new node and insert it before pos in the item list. */
 extern "C" void ItemList_Insert(void *outNode, void *list, void *posRef, void *item) {
@@ -10127,8 +10131,8 @@ void fn_801959FC(u8 *self) {
     u8 alphaByte;
     s32 i;
     s32 alpha;
-    f32 *nrm;
     f32 *pos;
+    f32 *nrm;
     void *view;
     f32 f29;
     u8 *tip;
@@ -10648,150 +10652,153 @@ void Ui_Meter_Init(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-void fn_80196AD0(void *arg0, s32 arg1) {
-    void Prim2D_SetColor(u8, u8, u8, u8);
-    void Prim2D_SetRect(f32, f32, f32, f32);
-    void Prim2D_EndPrim(void);
-    void Prim2D_AddPrim(s32);
-    void Prim2D_SetTransform(f32, f32, f32, f32);
-    void Prim2D_SetTex(s32, s32);
-    void Prim2D_PrepareTex(void);
-    void Prim2D_Begin(void);
-    s32 fn_800E2E50(void *);
-    s32 fn_800E2E58(void *);
-    s32 fn_800E2E60(void *);
-    s32 fn_800E2E68(void *);
-    void SpriteSheet_DrawUvRect(void *, s32, s32 *, s32 *, s32, s32, s32, s32, s32, s32);
-    extern const f32 lbl_8036AE88;
-    extern const f32 lbl_8036AE8C;
-    extern f64 lbl_8036AE90;
-    extern f64 lbl_8036AE98;
-
-    s32 uv[4];
-    s32 rect[4];
-    s32 copy[4];
-    s32 copyb[4];
-    s32 w;
-    s32 h;
-    s32 a;
-    s32 sum;
-    s32 pad;
-    s32 half;
-    s32 diff;
-    s32 x0;
-    s32 ySave;
-    s32 dh;
-    s32 alpha;
-    s32 sp8;
-    s32 spC;
-    void *obj38;
-    u8 r;
-    u8 g;
-    u8 bl;
-    void *self;
-    s32 layer;
-
+void fn_80196AD0(void *arg0, s32 arg1)
+{
+  void Prim2D_SetColor(u8, u8, u8, u8);
+  void Prim2D_SetRect(f32, f32, f32, f32);
+  void Prim2D_EndPrim(void);
+  void Prim2D_AddPrim(s32);
+  void Prim2D_SetTransform(f32, f32, f32, f32);
+  void Prim2D_SetTex(s32, s32);
+  void Prim2D_PrepareTex(void);
+  void Prim2D_Begin(void);
+  s32 fn_800E2E50(void *);
+  s32 fn_800E2E58(void *);
+  s32 fn_800E2E60(void *);
+  s32 fn_800E2E68(void *);
+  void SpriteSheet_DrawUvRect(void *, s32, s32 *, s32 *, s32, s32, s32, s32, s32, s32);
+  extern f64 lbl_8036AE90;
+  extern f64 lbl_8036AE98;
+  s32 uv[4];
+  s32 rect[4];
+  s32 copy[4];
+  s32 copyb[4];
+  s32 w;
+  s32 h;
+  s32 a;
+  s32 sum;
+  s32 pad;
+  s32 half;
+  s32 diff;
+  s32 x0;
+  s32 ySave;
+  u8 *new_var;
+  s32 dh;
+  s32 alpha;
+  s32 sp8;
+  s32 spC;
+  void *obj38;
+  u8 r;
+  u8 g;
+  u8 bl;
+  void *self;
+  s32 layer;
+  self = arg0;
+  layer = arg1;
+  uv[3] = 0;
+  uv[2] = 0;
+  uv[1] = 0;
+  uv[0] = 0;
+  rect[3] = 0;
+  rect[2] = 0;
+  rect[1] = 0;
+  rect[0] = 0;
+  w = fn_800E2E68(*((void **) (((u8 *) self) + 0x60)));
+  h = fn_800E2E60(*((void **) (((u8 *) self) + 0x60)));
+  a = fn_800E2E58(*((void **) (((u8 *) self) + 0x60)));
+  sum = h + fn_800E2E50(*((void **) (((u8 *) self) + 0x60)));
+  diff = (*((s32 *) (((u8 *) self) + 0x78))) - 0x28;
+  if (diff >= 0)
+  {
+    pad = (diff * 5) + 1;
+    half = h / 2;
+    uv[1] = sum;
+    uv[2] = a;
+    uv[0] = pad + a;
+    uv[3] = half + sum;
+    sp8 = 0xFF;
+    spC = 0;
+    obj38 = *((void **) (((u8 *) self) + 0x38));
+    x0 = w - pad;
+    x0 = (*((s32 *) (((u8 *) obj38) + 0x60))) + x0;
+    x0 = (*((s32 *) (((u8 *) self) + 0x48))) + x0;
+    rect[0] = x0;
+    ySave = half + (*((s32 *) (((u8 *) obj38) + 0x64)));
+    ySave = (*((s32 *) (((u8 *) self) + 0x4C))) + ySave;
+    rect[2] = x0 + pad;
+    rect[1] = ySave;
+    rect[3] = ySave + half;
     self = arg0;
-    layer = arg1;
-
-    uv[3] = 0; uv[2] = 0; uv[1] = 0; uv[0] = 0;
-    rect[3] = 0; rect[2] = 0; rect[1] = 0; rect[0] = 0;
-
-    w = fn_800E2E68(*(void **)((u8 *)self + 0x60));
-    h = fn_800E2E60(*(void **)((u8 *)self + 0x60));
-    a = fn_800E2E58(*(void **)((u8 *)self + 0x60));
-    sum = h + fn_800E2E50(*(void **)((u8 *)self + 0x60));
-
-    diff = *(s32 *)((u8 *)self + 0x78) - 0x28;
-    if (diff >= 0) {
-        pad = diff * 5 + 1;
-        half = h / 2;
-        uv[1] = sum;
-        uv[2] = a;
-        uv[0] = pad + a;
-        uv[3] = half + sum;
-        sp8 = 0xFF;
-        spC = 0;
-        obj38 = *(void **)((u8 *)self + 0x38);
-        x0 = w - pad;
-        x0 = *(s32 *)((u8 *)obj38 + 0x60) + x0;
-        x0 = *(s32 *)((u8 *)self + 0x48) + x0;
-        rect[0] = x0;
-        ySave = half + *(s32 *)((u8 *)obj38 + 0x64);
-        ySave = *(s32 *)((u8 *)self + 0x4C) + ySave;
-        rect[2] = x0 + pad;
-        rect[1] = ySave;
-        rect[3] = ySave + half;
-        SpriteSheet_DrawUvRect(*(void **)((u8 *)self + 0x60), layer, uv, rect,
-                               *(s32 *)((u8 *)self + 0x44), 0xFF, 0xFF, 0xFF, sp8, spC);
-        copy[0] = rect[0];
-        bl = *(u8 *)((u8 *)self + 0x52);
-        ySave = rect[1];
-        dh = rect[3] - ySave;
-        copy[2] = rect[2];
-        g = *(u8 *)((u8 *)self + 0x51);
-        r = *(u8 *)((u8 *)self + 0x50);
-        copy[3] = rect[3];
-        copy[1] = ySave;
-        obj38 = *(void **)((u8 *)self + 0x38);
-        alpha = (s32)(*(f32 *)((u8 *)obj38 + 0x6C) * (f32)*(u8 *)((u8 *)self + 0x53));
-        Prim2D_Begin();
-        {
-            s32 t = *(s32 *)((u8 *)self + 0x44) - 1;
-            Prim2D_SetTransform(lbl_8036AE88, lbl_8036AE88, (f32)t, lbl_8036AE8C);
-        }
-        Prim2D_SetTex(0, 0x20);
-        Prim2D_PrepareTex();
-        Prim2D_AddPrim(1);
-        Prim2D_SetRect((f32)copy[0], (f32)ySave, (f32)(copy[2] - copy[0]), (f32)dh);
-        Prim2D_SetColor(r, g, bl, (u8)alpha);
-        Prim2D_EndPrim();
+    SpriteSheet_DrawUvRect(*((void **) (((u8 *) self) + 0x60)), layer, uv, rect, *((s32 *) (((u8 *) self) + 0x44)), 0xFF, 0xFF, 0xFF, sp8, spC);
+    copy[0] = rect[0];
+    bl = *((u8 *) (((u8 *) self) + 0x52));
+    ySave = rect[1];
+    dh = rect[3] - ySave;
+    copy[2] = rect[2];
+    r = *((u8 *) (((u8 *) self) + 0x50));
+    copy[3] = rect[3];
+    copy[1] = ySave;
+    g = *((u8 *) (((u8 *) self) + 0x51));
+    obj38 = *((void **) (((u8 *) self) + 0x38));
+    alpha = (s32) ((*((f32 *) (((u8 *) obj38) + 0x6C))) * ((f32) (*((u8 *) (((u8 *) self) + 0x53)))));
+    Prim2D_Begin();
+    {
+      s32 t = (*((s32 *) (((u8 *) self) + 0x44))) - 1;
+      Prim2D_SetTransform(lbl_8036AE88, lbl_8036AE88, (f32) t, lbl_8036AE8C);
     }
-
-    if (*(s32 *)((u8 *)self + 0x78) > 0x28) {
-        diff = 0x28;
-        pad = diff * 5 + 1;
-        half = h / 2;
-        uv[1] = sum;
-        uv[2] = a;
-        uv[0] = pad + a;
-        uv[3] = half + sum;
-        sp8 = 0xFF;
-        spC = 0;
-        obj38 = *(void **)((u8 *)self + 0x38);
-        x0 = w - pad;
-        x0 = *(s32 *)((u8 *)obj38 + 0x60) + x0;
-        x0 = *(s32 *)((u8 *)self + 0x48) + x0;
-        rect[0] = x0;
-        ySave = *(s32 *)((u8 *)self + 0x4C) + *(s32 *)((u8 *)obj38 + 0x64);
-        rect[2] = x0 + pad;
-        rect[1] = ySave;
-        rect[3] = ySave + half;
-        SpriteSheet_DrawUvRect(*(void **)((u8 *)self + 0x60), layer, uv, rect,
-                               *(s32 *)((u8 *)self + 0x44), 0xFF, 0xFF, 0xFF, sp8, spC);
-        copyb[0] = rect[0];
-        bl = *(u8 *)((u8 *)self + 0x52);
-        ySave = rect[1];
-        dh = rect[3] - ySave;
-        copyb[2] = rect[2];
-        g = *(u8 *)((u8 *)self + 0x51);
-        r = *(u8 *)((u8 *)self + 0x50);
-        copyb[3] = rect[3];
-        copyb[1] = ySave;
-        obj38 = *(void **)((u8 *)self + 0x38);
-        alpha = (s32)(*(f32 *)((u8 *)obj38 + 0x6C) * (f32)*(u8 *)((u8 *)self + 0x53));
-        Prim2D_Begin();
-        {
-            s32 t = *(s32 *)((u8 *)self + 0x44) - 1;
-            Prim2D_SetTransform(lbl_8036AE88, lbl_8036AE88, (f32)t, lbl_8036AE8C);
-        }
-        Prim2D_SetTex(0, 0x20);
-        Prim2D_PrepareTex();
-        Prim2D_AddPrim(1);
-        Prim2D_SetRect((f32)copyb[0], (f32)ySave, (f32)(copyb[2] - copyb[0]), (f32)dh);
-        Prim2D_SetColor(r, g, bl, (u8)alpha);
-        Prim2D_EndPrim();
+    Prim2D_SetTex(0, 0x20);
+    Prim2D_PrepareTex();
+    Prim2D_AddPrim(1);
+    Prim2D_SetRect((f32) copy[0], (f32) ySave, (f32) (copy[2] - copy[0]), (f32) dh);
+    Prim2D_SetColor(r, g, bl, (u8) alpha);
+    Prim2D_EndPrim();
+  }
+  if ((*((s32 *) (((u8 *) self) + 0x78))) > 0x28)
+  {
+    uv[1] = sum;
+    diff = 0x28;
+    pad = (diff * 5) + 1;
+    half = h / 2;
+    uv[1] = sum;
+    uv[2] = a;
+    uv[0] = pad + a;
+    uv[3] = half + sum;
+    sp8 = 0xFF;
+    spC = 0;
+    obj38 = *((void **) (((u8 *) self) + 0x38));
+    x0 = w - pad;
+    x0 = (*((s32 *) (((u8 *) obj38) + 0x60))) + x0;
+    x0 = (*((s32 *) (((u8 *) self) + 0x48))) + x0;
+    rect[0] = x0;
+    ySave = (rect[1] = (*((s32 *) (((u8 *) self) + 0x4C))) + (*((s32 *) (((u8 *) obj38) + 0x64))));
+    rect[2] = x0 + pad;
+    new_var = (u8 *) (((u8 *) self) + 0x50);
+    rect[3] = ySave + half;
+    SpriteSheet_DrawUvRect(*((void **) (((u8 *) self) + 0x60)), layer, uv, rect, *((s32 *) (((u8 *) self) + 0x44)), 0xFF, 0xFF, 0xFF, sp8, spC);
+    copyb[0] = rect[0];
+    bl = *((u8 *) (((u8 *) self) + 0x52));
+    ySave = rect[1];
+    dh = rect[3] - ySave;
+    copyb[2] = rect[2];
+    g = *((u8 *) (((u8 *) self) + 0x51));
+    r = *new_var;
+    copyb[3] = rect[3];
+    copyb[1] = ySave;
+    obj38 = *((void **) (((u8 *) self) + 0x38));
+    self = self;
+    alpha = (s32) ((*((f32 *) (((u8 *) obj38) + 0x6C))) * ((f32) (*((u8 *) (((u8 *) self) + 0x53)))));
+    Prim2D_Begin();
+    {
+      s32 t = (*((s32 *) (((u8 *) self) + 0x44))) - 1;
+      Prim2D_SetTransform(lbl_8036AE88, lbl_8036AE88, (f32) t, lbl_8036AE8C);
     }
+    Prim2D_SetTex(0, 0x20);
+    Prim2D_PrepareTex();
+    Prim2D_AddPrim(1);
+    Prim2D_SetRect((f32) copyb[0], (f32) ySave, (f32) (copyb[2] - copyb[0]), (f32) dh);
+    Prim2D_SetColor(r, g, bl, (u8) alpha);
+    Prim2D_EndPrim();
+  }
 }
 
 void fn_80196F10(void *self, s32 arg) {
@@ -10998,112 +11005,136 @@ void fn_80196F10(void *self, s32 arg) {
 #pragma optimization_level 4
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
-void fn_801976A4(void *self, s32 arg) {
-    void Prim2D_SetColor(u8, u8, u8, u8);
-    void Prim2D_SetRect(f32, f32, f32, f32);
-    void Prim2D_EndPrim(void);
-    void Prim2D_AddPrim(s32);
-    void Prim2D_SetTransform(f32, f32, f32, f32);
-    void Prim2D_SetTex(s32, s32);
-    void Prim2D_PrepareTex(void);
-    void Prim2D_Begin(void);
-    s32 fn_800E2E50(void *);
-    s32 fn_800E2E58(void *);
-    s32 fn_800E2E60(void *);
-    s32 fn_800E2E68(void *);
-    void SpriteSheet_DrawUvRect(void *, s32, s32 *, s32 *, s32, s32, s32, s32, s32, s32);
-    extern const f32 lbl_8036AE88;
-    extern const f32 lbl_8036AE8C;
-    extern const f32 lbl_8036AEA0;
-    extern f64 lbl_8036AE90;
-    extern f64 lbl_8036AE98;
-
-    UiDrawRect copy, copyb, rect2, rect1, rect2b, rect1b;
-    s32 b;
-    s32 pad;
-    s32 d;
-    s32 a;
-    void *obj38;
-    u8 r, g, bl;
-    s32 sp8, spC, h, alpha;
-
-
-    copy.v[3]=0;copy.v[2]=0;copy.v[1]=0;copy.v[0]=0;
-    pad = *(s32 *)((u8 *)self + 0x70);
-    rect1.v[3] = 0; rect1.v[2] = 0; rect1.v[1] = 0; rect1.v[0] = 0;
-    rect2.v[3] = 0; rect2.v[2] = 0; rect2.v[1] = 0; rect2.v[0] = 0;
-    a = fn_800E2E58(*(void **)((u8 *)self + 0x60));
-    b = fn_800E2E50(*(void **)((u8 *)self + 0x60));
-    fn_800E2E68(*(void **)((u8 *)self + 0x60));
-    d = fn_800E2E60(*(void **)((u8 *)self + 0x60));
-    pad = pad * 5 + 1;
-    rect1.v[0] = a;
-    rect1.v[1] = b;
-    rect1.v[2] = pad + a;
-    rect1.v[3] = d + b;
-    obj38 = *(void **)((u8 *)self + 0x38);
-    b = (s32)((f32)(*(s32 *)((u8 *)self + 0x48) + *(s32 *)((u8 *)obj38 + 0x60)) + *(f32 *)((u8 *)obj38 + 0x68));
-    rect2.v[0] = b;
-    b = *(s32 *)((u8 *)self + 0x4C) + *(s32 *)((u8 *)obj38 + 0x64);
-    rect2.v[2] = rect2.v[0] + pad;
-    rect2.v[1] = b;
-    rect2.v[1] -= 1;
-    rect2.v[3] = rect2.v[1] + d;
-    sp8 = (s32)(lbl_8036AEA0 * *(f32 *)((u8 *)obj38 + 0x6C));
-    spC = 0;
-    SpriteSheet_DrawUvRect(*(void **)((u8 *)self + 0x60), arg, rect1.v, rect2.v,
-                *(s32 *)((u8 *)self + 0x44), 0x5A, 0x5A, 0x5A, sp8, 0);
-
-    *(s32 *)((u8 *)self + 0x44) = *(s32 *)((u8 *)self + 0x44) - 1;
-
-    pad = *(s32 *)((u8 *)self + 0x78);
-    rect1b.v[3] = 0; rect1b.v[2] = 0; rect1b.v[1] = 0; rect1b.v[0] = 0;
-    rect2b.v[3] = 0; rect2b.v[2] = 0; rect2b.v[1] = 0; rect2b.v[0] = 0;
-    a = fn_800E2E58(*(void **)((u8 *)self + 0x60));
-    b = fn_800E2E50(*(void **)((u8 *)self + 0x60));
-    fn_800E2E68(*(void **)((u8 *)self + 0x60));
-    d = fn_800E2E60(*(void **)((u8 *)self + 0x60));
-    pad = pad * 5 + 1;
-    rect1b.v[0] = a;
-    rect1b.v[1] = b;
-    rect1b.v[2] = pad + a;
-    rect1b.v[3] = d + b;
-    obj38 = *(void **)((u8 *)self + 0x38);
-    b = (s32)((f32)(*(s32 *)((u8 *)self + 0x48) + *(s32 *)((u8 *)obj38 + 0x60)) + *(f32 *)((u8 *)obj38 + 0x68));
-    rect2b.v[0] = b;
-    b = *(s32 *)((u8 *)self + 0x4C) + *(s32 *)((u8 *)obj38 + 0x64);
-    rect2b.v[2] = rect2b.v[0] + pad;
-    rect2b.v[1] = b;
-    rect2b.v[1] -= 1;
-    rect2b.v[3] = rect2b.v[1] + d;
-    sp8 = (s32)(lbl_8036AEA0 * *(f32 *)((u8 *)obj38 + 0x6C));
-    spC = 0;
-    SpriteSheet_DrawUvRect(*(void **)((u8 *)self + 0x60), arg, rect1b.v, rect2b.v,
-                *(s32 *)((u8 *)self + 0x44), 0xFF, 0xFF, 0xFF, sp8, 0);
-
-    copy.v[0]=rect2b.v[0]; copy.v[1]=rect2b.v[1]; copy.v[2]=rect2b.v[2]; copy.v[3]=rect2b.v[3];
-    alpha = (s32)(*(f32 *)(*(u8 **)((u8 *)self + 0x38) + 0x6C) * (f32)*(u8 *)((u8 *)self + 0x53));
-    bl = *(u8 *)((u8 *)self + 0x52);
-    g = *(u8 *)((u8 *)self + 0x51);
-    r = *(u8 *)((u8 *)self + 0x50);
-    copyb = copy;
-    h = copyb.v[3] - copyb.v[1];
-    Prim2D_Begin();
-    {
-        s32 t = *(s32 *)((u8 *)self + 0x44) - 1;
-        Prim2D_SetTransform(lbl_8036AE88, lbl_8036AE88, (f32)t, lbl_8036AE8C);
-    }
-    Prim2D_SetTex(0, 0x20);
-    Prim2D_PrepareTex();
-    Prim2D_AddPrim(1);
-    Prim2D_SetRect((f32)copyb.v[0], (f32)copyb.v[1], (f32)(copyb.v[2] - copyb.v[0]), (f32)h);
-    Prim2D_SetColor(r, g, bl, (u8)alpha);
-    Prim2D_EndPrim();
+void fn_801976A4(void *self, s32 arg)
+{
+  void Prim2D_SetColor(u8, u8, u8, u8);
+  void Prim2D_SetRect(f32, f32, f32, f32);
+  void Prim2D_EndPrim(void);
+  void Prim2D_AddPrim(s32);
+  void Prim2D_SetTransform(f32, f32, f32, f32);
+  void Prim2D_SetTex(s32, s32);
+  void Prim2D_PrepareTex(void);
+  void Prim2D_Begin(void);
+  s32 fn_800E2E50(void *);
+  s32 fn_800E2E58(void *);
+  s32 fn_800E2E60(void *);
+  s32 fn_800E2E68(void *);
+  void SpriteSheet_DrawUvRect(void *, s32, s32 *, s32 *, s32, s32, s32, s32, s32, s32);
+  extern const f32 lbl_8036AE88;
+  extern const f32 lbl_8036AE8C;
+  extern const f32 lbl_8036AEA0;
+  extern f64 lbl_8036AE90;
+  extern f64 lbl_8036AE98;
+  UiDrawRect copy;
+  UiDrawRect copyb;
+  UiDrawRect rect2;
+  UiDrawRect rect1;
+  UiDrawRect rect2b;
+  UiDrawRect rect1b;
+  s32 a;
+  s32 b;
+  s32 d;
+  s32 pad;
+  void *obj38;
+  u8 r;
+  u8 g;
+  u8 bl;
+  s32 sp8;
+  s32 spC;
+  s32 h;
+  s32 alpha;
+  b = 0;
+  copy.v[3] = 0;
+  copy.v[2] = 0;
+  copy.v[1] = 0;
+  copy.v[0] = 0;
+  pad = *((s32 *) (((u8 *) self) + 0x70));
+  rect1.v[3] = 0;
+  rect1.v[2] = 0;
+  rect1.v[1] = 0;
+  rect1.v[0] = 0;
+  rect2.v[3] = 0;
+  rect2.v[2] = 0;
+  rect2.v[1] = 0;
+  rect2.v[0] = 0;
+  a = fn_800E2E58(*((void **) (((u8 *) self) + 0x60)));
+  b = fn_800E2E50(*((void **) (((u8 *) self) + 0x60)));
+  fn_800E2E68(*((void **) (((u8 *) self) + 0x60)));
+  d = fn_800E2E60(*((void **) (((u8 *) self) + 0x60)));
+  pad = (pad * 5) + 1;
+  rect1.v[0] = a;
+  rect1.v[1] = b;
+  rect1.v[2] = pad + a;
+  rect1.v[3] = d + b;
+  obj38 = *((void **) (((u8 *) self) + 0x38));
+  b = (s32) (((f32) ((*((s32 *) (((u8 *) self) + 0x48))) + (*((s32 *) (((u8 *) obj38) + 0x60))))) + (*((f32 *) (((u8 *) obj38) + 0x68))));
+  rect2.v[0] = b;
+  b = (*((s32 *) (((u8 *) self) + 0x4C))) + (*((s32 *) (((u8 *) obj38) + 0x64)));
+  rect2.v[2] = rect2.v[0] + pad;
+  rect2.v[1] = b;
+  rect2.v[1] -= 1;
+  rect2.v[3] = rect2.v[1] + d;
+  sp8 = (s32) (lbl_8036AEA0 * (*((f32 *) (((u8 *) obj38) + 0x6C))));
+  spC = 0;
+  SpriteSheet_DrawUvRect(*((void **) (((u8 *) self) + 0x60)), arg, rect1.v, rect2.v, *((s32 *) (((u8 *) self) + 0x44)), 0x5A, 0x5A, 0x5A, sp8, 0);
+  *((s32 *) (((u8 *) self) + 0x44)) = (*((s32 *) (((u8 *) self) + 0x44))) - 1;
+  pad = *((s32 *) (((u8 *) self) + 0x78));
+  rect1b.v[3] = 0;
+  rect1b.v[2] = 0;
+  rect1b.v[1] = 0;
+  rect1b.v[0] = 0;
+  rect2b.v[3] = 0;
+  rect2b.v[2] = 0;
+  rect2b.v[1] = 0;
+  rect2b.v[0] = 0;
+  a = fn_800E2E58(*((void **) (((u8 *) self) + 0x60)));
+  b = fn_800E2E50(*((void **) (((u8 *) self) + 0x60)));
+  fn_800E2E68(*((void **) (((u8 *) self) + 0x60)));
+  d = fn_800E2E60(*((void **) (((u8 *) self) + 0x60)));
+  pad = (pad * 5) + 1;
+  rect1b.v[0] = a;
+  rect1b.v[1] = b;
+  rect1b.v[2] = pad + a;
+  rect1b.v[3] = d + b;
+  obj38 = *((void **) (((u8 *) self) + 0x38));
+  b = (s32) (((f32) ((*((s32 *) (((u8 *) self) + 0x48))) + (*((s32 *) (((u8 *) obj38) + 0x60))))) + (*((f32 *) (((u8 *) obj38) + 0x68))));
+  rect2b.v[0] = b;
+  h = d;
+  b = (*((s32 *) (((u8 *) self) + 0x4C))) + (*((s32 *) (((u8 *) obj38) + 0x64)));
+  rect2b.v[2] = rect2b.v[0] + pad;
+  rect2b.v[1] = b;
+  rect2b.v[1] -= 1;
+  rect2b.v[3] = rect2b.v[1] + h;
+  sp8 = (s32) (lbl_8036AEA0 * (*((f32 *) (((u8 *) obj38) + 0x6C))));
+  spC = 0;
+  SpriteSheet_DrawUvRect(*((void **) (((u8 *) self) + 0x60)), arg, rect1b.v, rect2b.v, *((s32 *) (((u8 *) self) + 0x44)), 0xFF, 0xFF, 0xFF, sp8, 0);
+  copy.v[0] = rect2b.v[0];
+  copy.v[1] = rect2b.v[1];
+  copy.v[2] = rect2b.v[2];
+  copy.v[3] = rect2b.v[3];
+  alpha = (s32) ((*((f32 *) ((*((u8 **) (((u8 *) self) + 0x38))) + 0x6C))) * ((f32) (*((u8 *) (((u8 *) self) + 0x53)))));
+  bl = *((u8 *) (((u8 *) self) + 0x52));
+  g = *((u8 *) (((u8 *) self) + 0x51));
+  r = *((u8 *) (((u8 *) self) + 0x50));
+  copyb = copy;
+  h = copyb.v[3] - copyb.v[1];
+  Prim2D_Begin();
+  {
+    s32 t = (*((s32 *) (((u8 *) self) + 0x44))) - 1;
+    Prim2D_SetTransform(lbl_8036AE88, lbl_8036AE88, (f32) t, lbl_8036AE8C);
+  }
+  Prim2D_SetTex(0, 0x20);
+  Prim2D_PrepareTex();
+  Prim2D_AddPrim(1);
+  Prim2D_SetRect((f32) copyb.v[0], (f32) copyb.v[1], (f32) (copyb.v[2] - copyb.v[0]), (f32) h);
+  Prim2D_SetColor(r, g, bl, (u8) alpha);
+  Prim2D_EndPrim();
 }
 #pragma pop
 #pragma cplusplus on
 extern "C" void fn_80197A78(void *arg0, s32 arg1)
 {
+#pragma use_lmw_stmw on
     extern void Prim2D_SetColor(u8, u8, u8, u8);
     extern void Prim2D_SetRect(f32, f32, f32, f32);
     extern void Prim2D_EndPrim(void);
@@ -12155,15 +12186,23 @@ void fn_80199D18(void *arg0) {
     extern f32 lbl_8036AF00;
     extern f32 lbl_8036AF04;
     void *msg;
+    void *obj;
     s8 a;
     s8 b;
+    f32 f18;
+    f32 f24;
 
     if (*(s16 *)((u8 *)arg0 + 0x48) >= *(s16 *)((u8 *)arg0 + 0x4A) - 4) {
         msg = Effect_Create(MapSelect_str + 0xCA, 0);
         a = *(s8 *)((u8 *)arg0 + 0x3C);
         b = *(s8 *)((u8 *)arg0 + 0x3D);
         Effect_SetPos(msg, lbl_8036AF00 + (f32)a, lbl_8036AF00 + (f32)b, *(f32 *)((u8 *)arg0 + 0x44));
-        SetFxScales(msg, lbl_8036AF00, lbl_8036AF04);
+        f18 = lbl_8036AF00;
+        f24 = lbl_8036AF04;
+        obj = *(void **)((u8 *)msg + 0x30);
+        *(f32 *)((u8 *)obj + 0x18) = f18;
+        obj = *(void **)((u8 *)msg + 0x30);
+        *(f32 *)((u8 *)obj + 0x24) = f24;
         Process_ClearFunc(arg0);
     }
 }
@@ -12593,11 +12632,13 @@ void fn_8019ABF0(void *arg0) {
 #pragma opt_lifetimes off
 s32 fn_8019ADD8(void *arg0)
 {
-    f32 fn_80023068(void *, f32, f32);
-    void fn_800536B0(void *, f32, f32, f32);
-    f32 fn_80059F64(f32, f32, f32, f32);
-    f32 fn_80059F78(s32, f32, f32, f32, f32);
-    f32 fn_8005A028(s32, f32, f32, f32, f32);
+#pragma peephole off
+    f32 Map_SampleHeight(void *, f32, f32);
+    void Effect_SetPos(void *, f32, f32, f32);
+    f32 Math_Lerp(f32, f32, f32, f32);
+    f32 Math_EaseInPow(s32, f32, f32, f32, f32);
+    f32 Math_EaseOutPow(s32, f32, f32, f32, f32);
+    void PSMTXRotRad(void *, s32, f32);
     void fn_80202300(void *, s32, f32);
     void fn_802029C4(void *, void *, void *);
     extern u32 lbl_8027AA08[3];
@@ -12623,8 +12664,9 @@ s32 fn_8019ADD8(void *arg0)
     f32 f30;
     f32 f29;
     f32 f27;
-    f32 f26;
     f32 f28;
+    f32 f26;
+    f32 scaled;
 
     self = arg0;
     obj = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x30) + 0x4C);
@@ -12635,16 +12677,16 @@ s32 fn_8019ADD8(void *arg0)
 
     f28 = lbl_8036AF00 + (f32)(s8)obj[0x64];
     f29 = lbl_8036AF00 + (f32)(s8)obj[0x65];
-    f31 = fn_80023068(lbl_802CA518, f28, f29);
+    f31 = Map_SampleHeight(lbl_802CA518, f28, f29);
     f30 = lbl_8036AF00 + (f32)(s8)obj[0x66];
     f27 = lbl_8036AF00 + (f32)(s8)obj[0x67];
-    f26 = fn_80023068(lbl_802CA518, f30, f27);
-    f30 = fn_80059F64(f28, f30,
-                      (f32)*(s16 *)(obj + 0x6A), (f32)*(s16 *)(obj + 0x68));
-    f29 = fn_80059F64(f29, f27,
-                      (f32)*(s16 *)(obj + 0x6A), (f32)*(s16 *)(obj + 0x68));
-    f28 = fn_80059F64(f31, f26,
-                      (f32)*(s16 *)(obj + 0x6A), (f32)*(s16 *)(obj + 0x68));
+    f26 = Map_SampleHeight(lbl_802CA518, f30, f27);
+    f30 = Math_Lerp(f28, f30,
+                    (f32)*(s16 *)(obj + 0x6A), (f32)*(s16 *)(obj + 0x68));
+    f29 = Math_Lerp(f29, f27,
+                    (f32)*(s16 *)(obj + 0x6A), (f32)*(s16 *)(obj + 0x68));
+    f28 = Math_Lerp(f31, f26,
+                    (f32)*(s16 *)(obj + 0x6A), (f32)*(s16 *)(obj + 0x68));
 
     alpha = 0xFF;
     *(u32 *)&vec[0] = lbl_8027AA08[0];
@@ -12654,21 +12696,18 @@ s32 fn_8019ADD8(void *arg0)
     fn_80202300(mtx, 0x58, lbl_8036AF34);
     fn_802029C4(mtx, vec, vec);
 
-    f31 = lbl_8036AF00 * (f32)*(s16 *)(obj + 0x6A);
-    {
-        f32 scaled;
-        scaled = lbl_8036AF1C * vec[2];
-        if ((f32)*(s16 *)(obj + 0x68) < f31) {
-            f26 = f28 + fn_8005A028(2, lbl_8036AF24, -scaled, f31, (f32)*(s16 *)(obj + 0x68));
-            f27 = fn_8005A028(2, lbl_8036AF38, lbl_8036AF20, f31, (f32)*(s16 *)(obj + 0x68));
-            alpha = (s32)fn_8005A028(2, lbl_8036AF20, lbl_8036AF28, f31, (f32)*(s16 *)(obj + 0x68));
-        } else {
-            f26 = f28 + fn_80059F78(2, -scaled, lbl_8036AF20, f31, (f32)*(s16 *)(obj + 0x68) - f31);
-            f27 = fn_80059F78(2, lbl_8036AF20, lbl_8036AF3C, f31, (f32)*(s16 *)(obj + 0x68) - f31);
-        }
+    scaled = lbl_8036AF1C * vec[2];
+    f31 = (f32)*(s16 *)(obj + 0x6A) * lbl_8036AF00;
+    if ((f32)*(s16 *)(obj + 0x68) < f31) {
+        f26 = f28 + Math_EaseOutPow(2, lbl_8036AF24, -scaled, f31, (f32)*(s16 *)(obj + 0x68));
+        f27 = Math_EaseOutPow(2, lbl_8036AF38, lbl_8036AF20, f31, (f32)*(s16 *)(obj + 0x68));
+        alpha = (s32)Math_EaseOutPow(2, lbl_8036AF20, lbl_8036AF28, f31, (f32)*(s16 *)(obj + 0x68));
+    } else {
+        f26 = f28 + Math_EaseInPow(2, -scaled, lbl_8036AF20, f31, (f32)*(s16 *)(obj + 0x68) - f31);
+        f27 = Math_EaseInPow(2, lbl_8036AF20, lbl_8036AF3C, f31, (f32)*(s16 *)(obj + 0x68) - f31);
     }
 
-    fn_800536B0(self, f30, f29, f26);
+    Effect_SetPos(self, f30, f29, f26);
     {
         u8 *p = *(u8 **)((u8 *)self + 0x30);
         sp8 = lbl_8036AEF4;
@@ -12685,6 +12724,7 @@ s32 fn_8019ADD8(void *arg0)
         void *p = *(void **)((u8 *)self + 0x30);
         *(u32 *)((u8 *)p + 8) &= ~0x800;
     }
+#pragma peephole on
     return 0;
 }
 #pragma pop
