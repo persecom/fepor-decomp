@@ -26298,13 +26298,13 @@ void fn_800F8780(void *arg0) {
     extern s32 gAiCmdIsAlt;
     extern u8 gAiState[];
     extern f32 lbl_8036A0A0;
-    s32 fn_800FFC58(void (*)(void *), void *, s32, f32);
-    void Ai_UnitIsHostileToActive(void *);
-    void Ai_UnitNameInCmdList(void *);
-    void Ai_UnitHostileNotInCmdList(void *);
+    s32 fn_800FFC58(u8 (*)(void *), void *, u8, f32);
+    s32 Ai_UnitIsHostileToActive(void *);
+    s32 Ai_UnitNameInCmdList(void *);
+    s32 Ai_UnitHostileNotInCmdList(void *);
     u8 *state;
     u8 *obj;
-    void (*cb)(void *);
+    s32 (*cb)(void *);
     s32 index;
     s32 ret;
     s32 bool_arg;
@@ -26315,11 +26315,16 @@ void fn_800F8780(void *arg0) {
 
     cb = *(u32 *)(state + 0x14) == 0 ? Ai_UnitIsHostileToActive
         : (*(s32 *)(state + 0x10) != 0 ? Ai_UnitHostileNotInCmdList : Ai_UnitNameInCmdList);
-    float_arg = (f32)*(s32 *)(state + 8) / lbl_8036A0A0;
+    float_arg = (f32)*(s32 *)(state + 8);
     bool_arg = *(s32 *)(state + 0xC) != 0;
-    ret = fn_800FFC58(cb, obj, bool_arg, float_arg);
-    index = *(s32 *)(state + 4);
-    *(s32 *)&gAiState[(index << 2) + 8] = ret;
+    float_arg /= lbl_8036A0A0;
+    ret = fn_800FFC58((u8 (*)(void *))cb, obj, bool_arg, float_arg);
+    {
+        s32 *entry = (s32 *)gAiState;
+        index = *(s32 *)(state + 4);
+        entry += index;
+        entry[2] = ret;
+    }
     if (gAiCmdIsAlt == 0) {
         obj[0x250]++;
     } else {
