@@ -1197,227 +1197,106 @@ extern "C" void fn_8002A784(void *arg0, u8 *arg1) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
-extern "C" void fn_8002A8CC(void *arg0, void *arg1) {
-    extern u8 lbl_80284E20[], lbl_80284DA0[], lbl_80284D90[], gTargetList[], gBattleMap[], gUnits[];
-    void fn_8002F728(void *);
-    void Map_SelectRangeBuffer(void *, s32);
-    s32 Item_GetRangeForUnit(void *, void *);
-    void Map_FillAttackRange(void *, s32, s32, s32, s32);
-    struct Visitor { virtual void visit(void *) = 0; };
-    struct { void *vtbl; void *unit; } obj;
-    s8 range;
-    s32 x;
-    s32 y;
-    s32 index;
-    u8 *cell;
-    s32 rowOffset;
-    u8 *row;
-    u8 *mapHi;
-    u8 ir, iy, ix;
+#pragma push
+extern "C" void fn_8002F728(void *);
+extern "C" void Map_SelectRangeBuffer(void *, s32);
+extern "C" s32 Item_GetRangeForUnit(void *, void *);
+extern "C" void Map_FillAttackRange(void *, s32, s32, s32, s32);
+struct MapUnit_8002A8CC;
+struct MapVisitor_8002A8CC { virtual void Visit(MapUnit_8002A8CC *u); };
+struct MapVisitorPod_8002A8CC { void *vt; u8 *unit; };
+struct MapGrid_8002A8CC {
+    s32 w, h;
+    u8 pad8[5];
+    u8 cells[0x14190 - 0xd];
+    s16 *dist;
+};
 
-    obj.vtbl = lbl_80284E20;
-    obj.vtbl = lbl_80284DA0;
-    obj.unit = arg0;
-    obj.vtbl = lbl_80284D90;
-    fn_8002F728(gTargetList);
-    Map_SelectRangeBuffer(gBattleMap, 6);
-    ir = ((u8 *)arg1)[0x1D];
-    iy = ((u8 *)obj.unit)[0x19F];
-    ix = ((u8 *)obj.unit)[0x19E];
-    Map_FillAttackRange(gBattleMap, ix, iy, ir, Item_GetRangeForUnit(arg1, obj.unit));
-    range = ((s8 *)arg1)[0x1D];
-    mapHi = gBattleMap + 0x10000;
-    for (y = 0, rowOffset = 0, row = gBattleMap; (s8)y < *(s32 *)(gBattleMap + 4); rowOffset += 64, row += 64, y++) {
-        for (x = 0, index = rowOffset, cell = row; (s8)x < *(s32 *)gBattleMap; index++, cell++, x++) {
-            if ((*(s16 **)(mapHi + 0x4190))[index] >= range) {
-                u8 id = cell[13];
-                if (id) {
-                    void *unit;
-                    if (id) {
-                        unit = gUnits + (id - 1) * 0x280;
-                    } else {
-                        unit = 0;
-                    }
-                    ((Visitor *)&obj)->visit(unit);
-                }
+static inline MapUnit_8002A8CC *MapGrid_GetUnit_8002A8CC(u8 id) {
+    extern u8 gUnits[];
+    return id ? (MapUnit_8002A8CC *)&gUnits[(id - 1) * 0x280] : 0;
+}
+
+static inline void MapGrid_ForEachInRange_8002A8CC(MapGrid_8002A8CC *m, s8 range, MapVisitor_8002A8CC *v) {
+    s8 y, x;
+    for (y = 0; y < m->h; y++) {
+        for (x = 0; x < m->w; x++) {
+            if (m->dist[y * 64 + x] >= range) {
+                u8 id = m->cells[y * 64 + x];
+                if (id) v->Visit(MapGrid_GetUnit_8002A8CC(id));
             }
         }
     }
 }
 #pragma pop
-extern "C" void fn_8002AA34(void *arg0, void *arg1)
-{
+
+#pragma push
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
-    extern u8 lbl_80284E20[];
-    extern u8 lbl_80284DA0[];
-    extern u8 lbl_80284D80[];
-    extern u8 gTargetList[];
-    extern u8 gBattleMap[];
-    extern u8 gUnits[];
-
-    void fn_8002F728(void *);
-    void Map_SelectRangeBuffer(void *, s32);
-    s32 Item_GetRangeForUnit(void *, void *);
-    void Map_FillAttackRange(void *, s32, s32, s32, s32);
-
-    struct { void *vtable; void *unit; } visitor;
-    u8 *map;
-    u8 *row;
-    u8 *cell;
-    u8 *item;
-    u8 range;
-    u8 y;
-    u8 x;
-    u8 id;
-    void *target;
-    s32 rowOffset;
-    s32 bufferOffset;
-    s32 rowIndex;
-    s32 colIndex;
-
-    visitor.vtable = lbl_80284E20;
-    visitor.vtable = lbl_80284DA0;
-    visitor.unit = arg0;
-    visitor.vtable = lbl_80284D80;
-
+#pragma global_optimizer on
+extern "C" void fn_8002A8CC(void *arg0, u8 *item) {
+    extern u8 lbl_80284E20[], lbl_80284DA0[], gTargetList[], gBattleMap[], lbl_80284D90[];
+    MapVisitorPod_8002A8CC v;
+    v.vt = lbl_80284E20;
+    v.vt = lbl_80284DA0;
+    v.unit = (u8 *)arg0;
+    v.vt = lbl_80284D90;
     fn_8002F728(gTargetList);
     Map_SelectRangeBuffer(gBattleMap, 6);
-
-    item = (u8 *)arg1;
-    range = item[0x1D];
-    y = ((u8 *)visitor.unit)[0x19F];
-    x = ((u8 *)visitor.unit)[0x19E];
-
-    Map_FillAttackRange(
-        gBattleMap,
-        x,
-        y,
-        range,
-        Item_GetRangeForUnit(arg1, visitor.unit)
-    );
-
-    map = gBattleMap;
-    range = (s8)item[0x1D];
-
-    rowOffset = rowIndex = 0;
-    row = map;
-
-    while ((s8)rowIndex < *(s32 *)(map + 4)) {
-        bufferOffset = rowOffset;
-        cell = row;
-        colIndex = 0;
-
-        while ((s8)colIndex < *(s32 *)map) {
-            if (*(s16 *)((u8 *)*(void **)(map + 0x14190)
-                        + bufferOffset * 2) >= (s8)range) {
-                id = cell[0xD];
-
-                if (id != 0) {
-                    if (id != 0) {
-                        target = gUnits + (id - 1) * 0x280;
-                    } else {
-                        target = 0;
-                    }
-
-                    ((void (*)(void *, void *))
-                        ((void **)visitor.vtable)[2])(
-                            (void *)&visitor.vtable,
-                            target
-                        );
-                }
-            }
-
-            bufferOffset++;
-            cell++;
-            colIndex++;
-        }
-
-        rowOffset += 0x40;
-        row += 0x40;
-        rowIndex++;
-    }
-}
-
-extern "C" void fn_8002AB9C(void *arg0, void *arg1)
-{
-  extern u8 lbl_80284E20[];
-  extern u8 lbl_80284DA0[];
-  extern u8 lbl_80284D70[];
-  extern u8 gTargetList[];
-  extern u8 gBattleMap[];
-  extern u8 gUnits[];
-  void fn_8002F728(void *);
-  void Map_SelectRangeBuffer(void *, s32);
-  s32 Item_GetRangeForUnit(void *, void *);
-  void Map_FillAttackRange(void *, s32, s32, s32, s32);
-  struct
-  {
-    void *vtable;
-    void *unit;
-  } visitor;
-  u8 *map;
-  s32 colIndex;
-  s32 rowIndex;
-  s32 bufferOffset;
-  u8 *cell;
-  s32 rowOffset;
-  u8 *row;
-  u8 *mapHi;
-  u8 range;
-  u8 y;
-  u8 x;
-  u8 id;
-  void *target;
-  visitor.vtable = lbl_80284E20;
-  visitor.vtable = lbl_80284DA0;
-  visitor.unit = arg0;
-  visitor.vtable = lbl_80284D70;
-  fn_8002F728(gTargetList);
-  Map_SelectRangeBuffer(gBattleMap, 6);
-  range = ((u8 *) arg1)[0x1D];
-  y = ((u8 *) visitor.unit)[0x19F];
-  x = ((u8 *) visitor.unit)[0x19E];
-  Map_FillAttackRange(gBattleMap, x, y, range, Item_GetRangeForUnit(arg1, visitor.unit));
-  map = gBattleMap;
-  range = (s8) ((u8 *) arg1)[0x1D];
-  rowOffset = (rowIndex = 0);
-  row = map;
-  mapHi = map + 0x10000;
-  while (((s8) rowIndex) < (*((s32 *) (map + 4))))
-  {
-    bufferOffset = rowOffset;
-    cell = row;
-    colIndex = 0;
-    while (((s8) colIndex) < (*((s32 *) map)))
     {
-      if ((*((s16 *) (((u8 *) (*((void **) (mapHi + 0x4190)))) + (bufferOffset * 2)))) >= ((s8) range))
-      {
-        id = cell[0xD];
-        if (id != 0)
-        {
-          if (id != 0)
-          {
-            target = gUnits + ((id - 1) * 0x280);
-          }
-          else
-          {
-            target = 0;
-          }
-          ((void (*)(void *, void *)) ((void **) visitor.vtable)[2])((void *) (&visitor.vtable), target);
-        }
-      }
-      bufferOffset++;
-      cell++;
-      colIndex++;
+        u8 r = item[0x1d];
+        u8 y = v.unit[0x19f];
+        u8 x = v.unit[0x19e];
+        Map_FillAttackRange(gBattleMap, x, y, r, Item_GetRangeForUnit(item, v.unit));
     }
-
-    rowOffset += 0x40;
-    row += 0x40;
-    rowIndex++;
-  }
-
+    MapGrid_ForEachInRange_8002A8CC((MapGrid_8002A8CC *)gBattleMap, item[0x1d], (MapVisitor_8002A8CC *)&v);
 }
+#pragma pop
+#pragma pop
+#pragma push
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+extern "C" void fn_8002AA34(void *arg0, u8 *item) {
+    extern u8 lbl_80284E20[], lbl_80284DA0[], gTargetList[], gBattleMap[], lbl_80284D80[];
+    MapVisitorPod_8002A8CC v;
+    v.vt = lbl_80284E20;
+    v.vt = lbl_80284DA0;
+    v.unit = (u8 *)arg0;
+    v.vt = lbl_80284D80;
+    fn_8002F728(gTargetList);
+    Map_SelectRangeBuffer(gBattleMap, 6);
+    {
+        u8 r = item[0x1d];
+        u8 y = v.unit[0x19f];
+        u8 x = v.unit[0x19e];
+        Map_FillAttackRange(gBattleMap, x, y, r, Item_GetRangeForUnit(item, v.unit));
+    }
+    MapGrid_ForEachInRange_8002A8CC((MapGrid_8002A8CC *)gBattleMap, item[0x1d], (MapVisitor_8002A8CC *)&v);
+}
+#pragma pop
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+extern "C" void fn_8002AB9C(void *arg0, u8 *item) {
+    extern u8 lbl_80284E20[], lbl_80284DA0[], gTargetList[], gBattleMap[], lbl_80284D70[];
+    MapVisitorPod_8002A8CC v;
+    v.vt = lbl_80284E20;
+    v.vt = lbl_80284DA0;
+    v.unit = (u8 *)arg0;
+    v.vt = lbl_80284D70;
+    fn_8002F728(gTargetList);
+    Map_SelectRangeBuffer(gBattleMap, 6);
+    {
+        u8 r = item[0x1d];
+        u8 y = v.unit[0x19f];
+        u8 x = v.unit[0x19e];
+        Map_FillAttackRange(gBattleMap, x, y, r, Item_GetRangeForUnit(item, v.unit));
+    }
+    MapGrid_ForEachInRange_8002A8CC((MapGrid_8002A8CC *)gBattleMap, item[0x1d], (MapVisitor_8002A8CC *)&v);
+}
+#pragma pop
 
 #pragma cplusplus reset
 
@@ -1426,85 +1305,27 @@ extern "C" void fn_8002AB9C(void *arg0, void *arg1)
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-extern "C" void fn_8002AD04(void *arg0, void *arg1)
-{
-  extern u8 lbl_80284E20[];
-  extern u8 lbl_80284DA0[];
-  extern u8 lbl_80284D60[];
-  extern u8 gTargetList[];
-  extern u8 gBattleMap[];
-  extern u8 gUnits[];
-  void fn_8002F728(void *);
-  void Map_SelectRangeBuffer(void *, s32);
-  s32 Item_GetRangeForUnit(void *, void *);
-  void Map_FillAttackRange(void *, s32, s32, s32, s32);
-  struct
-  {
-    void *vtable;
-    void *unit;
-  } visitor;
-  u8 *map;
-  s32 colIndex;
-  s32 rowIndex;
-  s32 bufferOffset;
-  u8 *cell;
-  s32 rowOffset;
-  u8 *row;
-  u8 *mapHi;
-  u8 *item;
-  u8 range;
-  u8 y;
-  u8 x;
-  u8 id;
-  void *target;
-  visitor.vtable = lbl_80284E20;
-  visitor.vtable = lbl_80284DA0;
-  visitor.unit = arg0;
-  visitor.vtable = lbl_80284D60;
-  fn_8002F728(gTargetList);
-  Map_SelectRangeBuffer(gBattleMap, 6);
-  item = (u8 *) arg1;
-  range = item[0x1D];
-  y = ((u8 *) visitor.unit)[0x19F];
-  x = ((u8 *) visitor.unit)[0x19E];
-  Map_FillAttackRange(gBattleMap, x, y, range, Item_GetRangeForUnit(arg1, visitor.unit));
-  map = gBattleMap;
-  range = (s8) item[0x1D];
-  row = map;
-  mapHi = map + 0x14190;
-  for (rowOffset = rowIndex = 0; (s8) rowIndex < *((s32 *) (map + 4)); rowIndex++)
-  {
-    bufferOffset = rowOffset;
-    cell = row;
-    colIndex = 0;
-    while (((s8) colIndex) < (*((s32 *) map)))
+#pragma push
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+extern "C" void fn_8002AD04(void *arg0, u8 *item) {
+    extern u8 lbl_80284E20[], lbl_80284DA0[], gTargetList[], gBattleMap[], lbl_80284D60[];
+    MapVisitorPod_8002A8CC v;
+    v.vt = lbl_80284E20;
+    v.vt = lbl_80284DA0;
+    v.unit = (u8 *)arg0;
+    v.vt = lbl_80284D60;
+    fn_8002F728(gTargetList);
+    Map_SelectRangeBuffer(gBattleMap, 6);
     {
-      if ((*((s16 *) (((u8 *) (*((void **) mapHi))) + (bufferOffset * 2)))) >= ((s8) range))
-      {
-        id = cell[0xD];
-        if (id != 0)
-        {
-          if (id != 0)
-          {
-            target = gUnits + ((id - 1) * 0x280);
-          }
-          else
-          {
-            target = 0;
-          }
-          ((void (*)(void *, void *)) ((void **) visitor.vtable)[2])((void *) (&visitor.vtable), target);
-        }
-      }
-      bufferOffset++;
-      cell++;
-      colIndex++;
+        u8 r = item[0x1d];
+        u8 y = v.unit[0x19f];
+        u8 x = v.unit[0x19e];
+        Map_FillAttackRange(gBattleMap, x, y, r, Item_GetRangeForUnit(item, v.unit));
     }
-
-    rowOffset += 0x40;
-    row += 0x40;
-  }
-
+    MapGrid_ForEachInRange_8002A8CC((MapGrid_8002A8CC *)gBattleMap, item[0x1d], (MapVisitor_8002A8CC *)&v);
 }
+#pragma pop
 #pragma global_optimizer reset
 extern "C" void fn_8002AE6C(void *arg0) {
     extern u8 lbl_80284D50[];
