@@ -1268,8 +1268,8 @@ extern "C" void fn_801CD940(void *arg0, void *arg1)
 static inline void NameEntry_CopyPair(u8 *dst, u8 *src) {
     u8 c0 = src[0];
     u8 c1 = src[1];
-    dst[1] = c1;
     dst[0] = c0;
+    dst[1] = c1;
 }
 static inline void NameEntry_StorePair(u8 c0, u8 c1, u8 *dst) {
     dst[0] = c0;
@@ -1284,8 +1284,8 @@ void *NameEntry_InsertChar(void *a, u8 *b)
   u8 *p;
   u8 is_double;
   u8 d;
-  u8 t0;
   u8 t1;
+  u8 t0;
   s32 n;
   self = a;
   c = b[0];
@@ -2249,7 +2249,8 @@ void *fn_801CF6F4(void *arg0, s16 arg1) {
     return arg0;
 }
 
-#pragma optimization_level 4
+#pragma push
+#pragma optimization_level 3
 void *ScriptObj_FindByName(void *arg0) {
     s32 Str_Cmp(void *, void *);
     extern u16 gScriptObjSlots[];
@@ -2267,7 +2268,7 @@ void *ScriptObj_FindByName(void *arg0) {
     } while (i < 2);
     return NULL;
 }
-#pragma optimization_level reset
+#pragma pop
 void ScriptObj_Start(void *name, void *parent) {
     s32 Str_Cmp(void *, void *);
     void fn_801CFAB8(void *, u8, void *);
