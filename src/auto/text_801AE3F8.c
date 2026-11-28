@@ -1,12 +1,6 @@
 /* Functions from 0x801AE3F8 to 0x801B3220, found by decomp-toolkit. */
 #include "common.h"
 #include "global.h"
-static inline unsigned int Face_ReadTrigMask(void) {
-    extern void *gPadInput;
-    unsigned int a = *(unsigned int *)((char *)gPadInput + 4);
-    unsigned int b = *(unsigned int *)((char *)gPadInput + 8);
-    return a & (b ^ a);
-}
 #pragma cplusplus on
 struct SetupMenuObj {
  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
