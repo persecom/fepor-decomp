@@ -22618,6 +22618,7 @@ s32 fn_800EFC2C(void *arg0, s32 arg1) {
 }
 #pragma global_optimizer reset
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
 s32 fn_800EFEE0(void *arg0, s32 arg1) {
     typedef struct {
         f32 x;
