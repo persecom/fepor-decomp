@@ -266,7 +266,7 @@ extern const f32 lbl_80369844;
             temp_f29 = *(f32 *)(arg0 + 0x30);
             temp_f31 = lbl_80369820 + *(f32 *)(arg0 + 0x34);
             temp_r26 = *(u32 *)(arg0 + 0x38);
-            Ui_DrawTiledBattleRow(temp_r26,14,var_r31,temp_f29,temp_f31);
+            Ui_DrawTiledBattleRow(14,temp_r26,var_r31,temp_f29,temp_f31);
             temp_f2 = *(f32 *)(arg0 + 0x34);
             temp_f30 = lbl_80369828 + temp_f2;
             var_r26 = *(s16 *)(battle + 0x12);
