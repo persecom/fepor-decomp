@@ -852,7 +852,7 @@ void fn_801C9170(void *arg0) {
     extern u8 gSystemSave[];
     extern u8 lbl_803682B0_swap_tmp;
     extern void *gPadInput;
-    extern s8 lbl_80366E9C;
+    extern s8 lbl_803682B0;
     extern s8 lbl_803682B1;
     void *self;
     register s32 held asm("r5");
@@ -865,20 +865,20 @@ void fn_801C9170(void *arg0) {
     void *obj;
 
     self = arg0;
-    b0sel = lbl_80366E9C;
+    b0sel = lbl_803682B0;
     held = *(s32 *)((u8 *)gPadInput + 4);
     buttons = *(s32 *)((u8 *)gPadInput + 0xC);
     trig = held & (*(s32 *)((u8 *)gPadInput + 8) ^ held);
 
     if ((s8)b0sel > -0x14 && (buttons & 0x01000001)) {
-        lbl_80366E9C = b0sel - 1;
+        lbl_803682B0 = b0sel - 1;
         *(u8 *)((u8 *)self + 0x34) = 1;
         obj = *(void **)((u8 *)self + 0x40);
         *(s16 *)((u8 *)obj + 0x16) = 1;
         *(u8 *)((u8 *)obj + 0xD) = 0;
         Ui_PlaySeCue(lbl_8027D740 + 0xE0, 0x64);
     } else if ((s8)b0sel < 0x14 && (buttons & 0x02000002)) {
-        lbl_80366E9C += 1;
+        lbl_803682B0 += 1;
         *(u8 *)((u8 *)self + 0x34) = 1;
         obj = *(void **)((u8 *)self + 0x44);
         *(s16 *)((u8 *)obj + 0x16) = 1;
@@ -921,8 +921,8 @@ void fn_801C9170(void *arg0) {
     }
 
     if (trig & 0x100) {
-        fn_801E3560(gSystemSave, lbl_80366E9C, lbl_803682B1, lbl_803682B0_swap_tmp);
-        b0 = lbl_80366E9C;
+        fn_801E3560(gSystemSave, lbl_803682B0, lbl_803682B1, lbl_803682B0_swap_tmp);
+        b0 = lbl_803682B0;
         b1 = lbl_803682B1;
         b2 = lbl_803682B0_swap_tmp;
         gBattleState[0xA3] = b1;
@@ -934,7 +934,7 @@ void fn_801C9170(void *arg0) {
         b0 = gBattleState[0xA2];
         b2 = gBattleState[0xA3];
         b1 = gBattleState[0xA1];
-        lbl_80366E9C = b0;
+        lbl_803682B0 = b0;
         lbl_803682B1 = b2;
         lbl_803682B0_swap_tmp = b1;
         *(u8 *)((u8 *)self + 0x34) = 1;
