@@ -1,5 +1,9 @@
 /* Functions from 0x8010554C to 0x80110128, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 Ai_CostOk(u8 *grid, s16 nx, s16 ny) {
+    s32 index = (s8)nx + ((s8)ny << 6);
+    return (s16)(*(s16 **)(grid + 0x14190))[index] >= 0;
+}
 
 
 typedef struct SoundTweenProc {
@@ -4591,24 +4595,24 @@ u8 Ai_TryEscapeMove(s32 unit) {
 #pragma opt_lifetimes off
 u8 Ai_TrySeekHealer(void *arg0) {
     u8 fn_80092F38(void *);
-    void fn_80022DAC(void *, s32, s32);
-    void fn_80022FD8(void *, s32);
-    void fn_800FE2A0(void *, s32, s32);
+    void Map_FillLayer(void *, s32, s32);
+    void Map_SelectRangeBuffer(void *, s32);
+    void Map_BuildUnitMoveRange(void *, s32, s32);
     void fn_8018D7A4(void *, void *);
-    void fn_8002F658(void *, s32);
-    void *fn_8002F740(void);
-    void **fn_80037BD0(void *, s32);
-    void *fn_80019E04(void *);
-    s8 fn_8003B2D0(void *);
-    s32 fn_80230BCC(s32);
+    void TargetList_GetAt(void *, s32);
+    void *UnitRef_GetUnit(void);
+    void **Unit_GetItemSlot(void *, s32);
+    void *Item_GetByIid(void *);
+    s8 Unit_GetMaxHp(void *);
+    s32 Abs(s32);
     void fn_8010F3F4(void *, s8, s8, s16 *, s16 *);
     void fn_80094ABC(void *, void *);
     s32 fn_80093010(void *, void *);
     void fn_800FB96C(s32, s8, s8, void *, s8, s8, s8, s32, s32);
-    void fn_800949A4(void *, s8);
-    extern u8 lbl_802CA518[];
-    extern u8 lbl_8032B3C0[];
-    extern u8 lbl_802EF4E0[];
+    void Unit_RemoveItem(void *, s8);
+    extern u8 gBattleMap[];
+    extern u8 gAiState[];
+    extern u8 gTargetList[];
     extern u8 lbl_80273B40[];
     extern void fn_800FB60C(void);
 
@@ -4637,27 +4641,26 @@ u8 Ai_TrySeekHealer(void *arg0) {
     void *p;
     void **cand;
 
-    map = lbl_802CA518;
+    map = gBattleMap;
     if ((u8)fn_80092F38(arg0) >= 4U) {
         return 0U;
     }
-    if ((lbl_8032B3C0[1] & 2) || (*(u32 *)((u8 *)arg0 + 0x254) & 0x03000000)) {
-        fn_80022DAC(map, 5, -1);
-        fn_80022FD8(map, 5);
+    if ((gAiState[1] & 2) || (*(u32 *)((u8 *)arg0 + 0x254) & 0x03000000)) {
+        Map_FillLayer(map, 5, -1);
+        Map_SelectRangeBuffer(map, 5);
         (*(s16 **)(map + 0x14190))[(s8)((u8 *)arg0)[0x19E] + ((s8)((u8 *)arg0)[0x19F] << 6)] = 0;
     } else {
-        fn_800FE2A0(arg0, 5, -1);
+        Map_BuildUnitMoveRange(arg0, 5, -1);
     }
     fn_8018D7A4(arg0, fn_800FB60C);
     bestUnit = NULL;
-    tbl = lbl_802EF4E0;
+    tbl = gTargetList;
     bestItem = NULL;
-    i = 0;
-    while (i < *(s32 *)tbl) {
-        fn_8002F658(tbl, i);
-        grp = fn_8002F740();
+    for (i = 0; i < *(s32 *)tbl; i++) {
+        TargetList_GetAt(tbl, i);
+        grp = UnitRef_GetUnit();
         for (slot = 4; slot < 8; slot++) {
-            p = *fn_80037BD0(grp, slot);
+            p = *Unit_GetItemSlot(grp, slot);
             if (p != NULL) {
                 if (p != NULL) {
                     t = *(u8 *)((u8 *)p + 0x12);
@@ -4671,7 +4674,7 @@ u8 Ai_TrySeekHealer(void *arg0) {
                         t = 0xC;
                     }
                     if (t == 0x81) {
-                        cand = fn_80037BD0(grp, slot);
+                        cand = Unit_GetItemSlot(grp, slot);
                         if (bestItem == NULL) {
                             bestUnit = grp;
                             bestSlot = slot;
@@ -4680,19 +4683,19 @@ u8 Ai_TrySeekHealer(void *arg0) {
                             key = *(void **)cand;
                             other = bestItem;
                             pick = cand;
-                            if (key == fn_80019E04(&lbl_80273B40[0x1D])) {
+                            if (key == Item_GetByIid(&lbl_80273B40[0x1D])) {
                                 priA = 0xA;
-                            } else if (key == fn_80019E04(&lbl_80273B40[0x2B])) {
-                                priA = fn_8003B2D0(arg0);
+                            } else if (key == Item_GetByIid(&lbl_80273B40[0x2B])) {
+                                priA = Unit_GetMaxHp(arg0);
                             } else {
                                 priA = 0;
                             }
                             lo = priA;
                             key = *(void **)bestItem;
-                            if (key == fn_80019E04((u8 *)lbl_80273B40 + 0x1D)) {
+                            if (key == Item_GetByIid((u8 *)lbl_80273B40 + 0x1D)) {
                                 cur = 0xA;
-                            } else if (key == fn_80019E04((u8 *)lbl_80273B40 + 0x2B)) {
-                                cur = fn_8003B2D0(arg0);
+                            } else if (key == Item_GetByIid((u8 *)lbl_80273B40 + 0x2B)) {
+                                cur = Unit_GetMaxHp(arg0);
                             } else {
                                 cur = 0;
                             }
@@ -4704,11 +4707,12 @@ u8 Ai_TrySeekHealer(void *arg0) {
                                     pick = bestItem;
                                     other = cand;
                                 }
-                                rem = (s8)(fn_8003B2D0(arg0) - ((u8 *)arg0)[0x1A8]);
-                                distA = fn_80230BCC(rem - hi);
-                                distB = fn_80230BCC(rem - lo);
-                                if (distB <= distA) goto selected;
-                                pick = other;
+                                rem = (s8)(Unit_GetMaxHp(arg0) - ((u8 *)arg0)[0x1A8]);
+                                distA = Abs(rem - hi);
+                                distB = Abs(rem - lo);
+                                if (distB > distA) {
+                                    pick = other;
+                                }
                             } else {
                                 t = *(u8 *)((u8 *)bestItem + 4);
                                 if (*(u8 *)((u8 *)cand + 4) < t) {
@@ -4719,7 +4723,6 @@ u8 Ai_TrySeekHealer(void *arg0) {
                                     pick = cand;
                                 }
                             }
-selected:
                             if (pick != bestItem) {
                                 bestUnit = grp;
                                 bestSlot = slot;
@@ -4732,17 +4735,16 @@ selected:
                 break;
             }
         }
-        i += 1;
     }
     if (bestUnit != NULL) {
         fn_8010F3F4(arg0, (s8)((u8 *)bestUnit)[0x19E], (s8)((u8 *)bestUnit)[0x19F], &sp12, &sp10);
         fn_80094ABC(arg0, bestItem);
         rem = (s8)fn_80093010(arg0, *bestItem);
         sp8 = 0;
-        fn_800949A4(bestUnit, bestSlot);
+        Unit_RemoveItem(bestUnit, bestSlot);
         fn_800FB96C(0x34, (s8)sp12, (s8)sp10, arg0, (s8)sp12, (s8)sp10, rem, 0, 0);
     }
-    return lbl_8032B3C0[0x21C];
+    return gAiState[0x21C];
 }
 #pragma pop
 
@@ -5023,8 +5025,7 @@ void fn_8010CAAC(void) {
     fn_8010EA20();
 }
 
-#pragma push
-#pragma optimization_level 3
+#pragma opt_lifetimes on
 s32 fn_8010CACC(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     s32 fn_8001DD54(void *,void *);
     void fn_80022DAC(void *,s32,s32); void fn_80022FD8(void *,s32);
@@ -5116,10 +5117,6 @@ s32 fn_8010CACC(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     }
     return best!=NULL;
 }
-#pragma pop
-
-#pragma use_lmw_stmw on
-#pragma opt_strength_reduction off
 s32 fn_8010CF28(s32 arg0, void *arg1, s16 *arg2, s16 *arg3) {
 void Allegiance_FillMask(s32,void *);
 u8 Allegiance_Compare(void *,void *); u8 fn_8001DD04(s32);
@@ -5769,8 +5766,9 @@ s32 fn_8010DFC0(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
         (*(s16 **)(map+0x14190))[(s8)*((u8 *)arg0+0x19e)+((s8)*((u8 *)arg0+0x19f)<<6)]=0;
     } else fn_800FE2A0(arg0,5,-1);
     fn_80100D18(arg0,fn_80037BBC(arg0,slot),-1);
-    startX=*(s8 *)((u8 *)arg0+0x19e); startY=*(s8 *)((u8 *)arg0+0x19f);
+    startX=*(s8 *)((u8 *)arg0+0x19e);
     best=NULL; rank=0;
+    startY=*(s8 *)((u8 *)arg0+0x19f);
     item=*fn_80037BBC(arg0,slot);
     if(item) extra=fn_8001DD54(item,arg0); else extra=0;
     range=(s8)fn_8003A398(arg0); range+=(u8)extra;
@@ -5820,166 +5818,137 @@ s32 fn_8010DFC0(void *arg0, s32 arg1, u8 (*arg2)(void *)) {
     return best!=NULL;
 }
 #pragma pop
-u32 fn_8010E3F0(void *self, s32 arg1) {
-    u8 Allegiance_Compare(s32, s32);
-    u32 Item_GetRangeForUnit(void *, void *);
-    void Map_FillLayer(void *, s32, s32);
-    void Map_SelectRangeBuffer(void *, s32);
-    void *Unit_GetHeldItemSlot(void *, s32);
-    s8 Unit_GetMov(void *);
-    s32 fn_800F7838(void *, s32, s32);
-    s32 fn_800F7994(void *, s32, s32);
-    void fn_800FB96C(s32, s8, s8, s32, s8, s8, s8, s32, s32);
-    u32 fn_800FCF48(s8, s8);
-    void Map_BuildUnitMoveRange(void *, s32, s32);
-    u8 Map_IsAiTerrainBlocked(s8, s8);
-    s32 fn_8010E804(void *, s16, s16, s32, u8);
-    extern u8 gAiState[];
-    extern u8 gBattleMap[151280];
-    extern u16 gUnits[];
-
-    struct { s32 slot, xMin; } bounds;
-    s32 sp8;
-    s16 bestY;
-    s16 bestX;
-    s32 bestScore;
-    void *list;
-    s8 range;
-    s32 yMax;
-    s32 xMax;
-    s32 yCur;
-    s32 xCur;
-    s32 rowOff;
-    s32 x;
-    s32 yMin;
-u8 *occupancyRow;
-u8 *terrainRow;
-    u8 id;
-    u32 ok;
-    s32 score;
-    s32 sx, sy;
-s16 currentY;
-    s32 a;
-    s32 b;
-    s32 y;
-    u8 *row;
-    s32 count;
-    void *other;
-    u8 *mapBase;
-    u8 *map;
-    u8 *flags;
-
-    map = gBattleMap;
-    flags = gAiState;
-    bounds.slot = arg1;
-    mapBase = map;
-    if ((flags[1] & 4) != 0) {
-        return 0;
+u32 fn_8010E3F0(void *self, s32 arg1)
+{
+  u8 Allegiance_Compare(s32, s32);
+  u32 Item_GetRangeForUnit(void *, void *);
+  void Map_FillLayer(void *, s32, s32);
+  void Map_SelectRangeBuffer(void *, s32);
+  void *Unit_GetHeldItemSlot(void *, s32);
+  s8 Unit_GetMov(void *);
+  s32 fn_800F7838(void *, s32, s32);
+  s32 fn_800F7994(void *, s32, s32);
+  char new_var;
+  void fn_800FB96C(s32, s8, s8, s32, s8, s8, s8, s32, s32);
+  u32 fn_800FCF48(s8, s8);
+  void Map_BuildUnitMoveRange(void *, s32, s32);
+  u8 Map_IsAiTerrainBlocked(s8, s8);
+  s32 fn_8010E804(void *, s16, s16, s32, u8);
+  extern u8 gAiState[];
+  extern u8 gBattleMap[151280];
+  extern u16 gUnits[];
+  struct { s32 slot; s32 xMin; } bounds;
+  s32 sp8;
+  s16 bestY;
+  s16 bestX;
+  s32 bestScore;
+  void *list;
+  s8 range;
+  s32 yMax;
+  s32 xMax;
+  s32 yCur;
+  s32 xCur;
+  s32 rowOff;
+  s32 x;
+  s32 yMin;
+  u8 *occupancyRow;
+  u8 *terrainRow;
+  u8 id;
+  u32 ok;
+  s32 score;
+  s32 sx;
+  s32 sy;
+  s16 currentY;
+  s32 a;
+  s32 b;
+  s32 y;
+  u8 *row;
+  s32 count;
+  void *other;
+  u8 *mapBase;
+  u8 *new_var2;
+  u8 *map;
+  u8 *flags;
+  map = gBattleMap;
+  flags = gAiState;
+  bounds.slot = arg1;
+  mapBase = map;
+  if ((flags[1] & 4) != 0) return 0;
+  count = 0;
+  new_var2 = &map[0xA];
+  for (y = *((s8 *)(map + 9)); y <= (((s8) map[0xB]) - 1); y++) {
+    new_var = ((s8) y) << 6;
+    row = map + new_var;
+    for (x = *((s8 *)(map + 8)); x <= (((s8) (*new_var2)) - 1); x++) {
+      id = row[((s8) x) + 0xD];
+      if (id != 0) {
+        if (id != 0) other = ((u8 *) gUnits) + ((id - 1) * 0x280); else other = NULL;
+        if ((Allegiance_Compare(*((s32 *) (((u8 *) self) + 0x190)), *((s32 *) (((u8 *) other) + 0x190))) != 1) && (((*((u32 *) (((u8 *) other) + 0x254))) & 1) != 0)) count += 1;
+      }
     }
-    count = 0;
-    for (y = *(s8 *)(map+9); y <= (s8)map[0xB] - 1; y++) {
-        row = map + ((s8)y << 6);
-        for (x = *(s8 *)(map+8); x <= (s8)map[0xA] - 1; x++) {
-            id = row[(s8)x + 0xD];
-            if (id != 0) {
-                if (id != 0) {
-                    other = (u8 *)gUnits + (id - 1) * 0x280;
-                } else {
-                    other = NULL;
-                }
-                if ((Allegiance_Compare(*(s32 *)((u8 *)self + 0x190), *(s32 *)((u8 *)other + 0x190)) != 1)
-                    && ((*(u32 *)((u8 *)other + 0x254) & 1) != 0)) {
-                    count += 1;
-                }
-            }
-        }
-    }
-    if (count < 3) {
-        return 0;
-    }
-    if (((flags[1] & 2) != 0) || ((*(u32 *)((u8 *)self + 0x254) & 0x03000000) != 0)) {
-        Map_FillLayer(mapBase, 5, -1);
-        Map_SelectRangeBuffer(mapBase, 5);
-        {
-            s32 uy = *(s8 *)((u8 *)self+0x19F);
-            s32 ux = *(s8 *)((u8 *)self+0x19E);
-            s16 *tbl = *(s16 **)(mapBase + 0x14190);
-            tbl[(s8)ux + ((s8)uy << 6)] = 0;
-        }
-    } else {
-        Map_BuildUnitMoveRange(self, 5, -1);
-    }
-    bestScore = -1;
-    bestX = -1;
-    list = Unit_GetHeldItemSlot(self, bounds.slot);
+  }
+  if (count < 3) return 0;
+  if (((flags[1] & 2) != 0) || (((*((u32 *) (((u8 *) self) + 0x254))) & 0x03000000) != 0)) {
+    Map_FillLayer(mapBase, 5, -1);
+    Map_SelectRangeBuffer(mapBase, 5);
     {
-        s32 ux = *(s8 *)((u8 *)self+0x19E);
-        s32 uy = *(s8 *)((u8 *)self+0x19F);
-        range = Unit_GetMov(self);
-        bounds.xMin = ux - range;
-        if (bounds.xMin < *(s8 *)(map+8)) {
-            bounds.xMin = *(s8 *)(map+8);
-        }
-        yMin = uy - range;
-        if (yMin < *(s8 *)(map+9)) {
-            yMin = *(s8 *)(map+9);
-        }
-        xMax = ux + range;
-        if (xMax > (s8)map[0xA] - 1) {
-            xMax = (s8)map[0xA] - 1;
-        }
-        yMax = uy + range;
-        if (yMax > (s8)map[0xB] - 1) {
-            yMax = (s8)map[0xB] - 1;
-        }
+      s32 uy = *((s8 *) (((u8 *) self) + 0x19F));
+      s32 ux = *((s8 *) (((u8 *) self) + 0x19E));
+      s16 *tbl = *((s16 **) (mapBase + 0x14190));
+      tbl[((s8) ux) + (((s8) uy) << 6)] = 0;
     }
-    yCur = yMin;
-    map = gBattleMap;
-    for (; yCur <= yMax; yCur++) {
-        xCur = bounds.xMin;
-        rowOff = (s8)yCur << 6;
-        currentY = (s16)yCur;
-        terrainRow = map + rowOff;
-        occupancyRow = mapBase + rowOff;
-        for (; xCur <= xMax; xCur++) {
-            if (((s16 *)(map + 0x610E))[(s8)xCur + rowOff] >= 0
-                && (s8)terrainRow[(s8)xCur + 0xE18E] == 0
-                && Map_IsAiTerrainBlocked((s8)xCur, (s8)yCur) == 0) {
-                id = occupancyRow[(s8)xCur + 0xD];
-                if (id == 0 || id == ((u8 *)self)[0x198]) {
-                    if (*(u32 *)list != 0) {
-                        ok = (u8)Item_GetRangeForUnit(*(void **)list, self);
-                    } else {
-                        ok = 0;
-                    }
-                    score = fn_8010E804(self, (s16)xCur, currentY, 1, (u8)ok);
-                    if (score != 0 && score > bestScore) {
-                        bestScore = score;
-                        bestX = (s16)xCur;
-                        bestY = (s16)yCur;
-                    } else if (score == bestScore) {
-                        sx=(s16)bestX; sy=(s16)bestY;
-                        a = fn_800F7994(self, sx, sy);
-                        a += fn_800F7838(self, sx, sy);
-                        a -= (fn_800FCF48((s8)bestX, (s8)bestY) >> 4) & 0xFFF;
-                        sx=(s16)xCur;
-                        b = fn_800F7994(self, sx, currentY);
-                        b += fn_800F7838(self, sx, currentY);
-                        b -= (fn_800FCF48((s8)(s16)xCur, (s8)currentY) >> 4) & 0xFFF;
-                        if (a < b) {
-                            bestX = (s16)xCur;
-                            bestY = (s16)yCur;
-                        }
-                    }
-                }
-            }
+  } else Map_BuildUnitMoveRange(self, 5, -1);
+  bestScore = -1;
+  bestX = -1;
+  list = Unit_GetHeldItemSlot(self, bounds.slot);
+  {
+    s32 ux = *((s8 *) (((u8 *) self) + 0x19E));
+    s32 uy = *((s8 *) (((u8 *) self) + 0x19F));
+    range = Unit_GetMov(self);
+    bounds.xMin = ux - range;
+    if (bounds.xMin < (*((s8 *) (map + 8)))) bounds.xMin = (*((s8 *) (map + 8)));
+    yMin = uy - range;
+    if (yMin < (*((s8 *) (map + 9)))) yMin = (*((s8 *) (map + 9)));
+    xMax = ux + range;
+    if (xMax > (((s8) map[0xA]) - 1)) xMax = ((s8) map[0xA]) - 1;
+    yMax = uy + range;
+    if (yMax > (((s8) map[0xB]) - 1)) yMax = ((s8) map[0xB]) - 1;
+  }
+  yCur = yMin;
+  map = gBattleMap;
+  for (; yCur <= yMax; yCur++) {
+    xCur = bounds.xMin;
+    rowOff = ((s8) yCur) << 6;
+    currentY = (s16) yCur;
+    terrainRow = map + rowOff;
+    occupancyRow = mapBase + rowOff;
+    for (; xCur <= xMax; xCur++) {
+      if (((((s16 *) (map + 0x610E))[((s8) xCur) + rowOff] >= 0) && (((s8) terrainRow[((s8) xCur) + 0xE18E]) == 0)) && (Map_IsAiTerrainBlocked((s8) xCur, (s8) yCur) == 0)) {
+        id = occupancyRow[((s8) xCur) + 0xD];
+        if ((id == 0) || (id == ((u8 *) self)[0x198])) {
+          if ((*((u32 *) list)) != 0) ok = (u8) Item_GetRangeForUnit(*((void **) list), self); else ok = 0;
+          score = fn_8010E804(self, (s16) xCur, currentY, 1, (u8) ok);
+          if ((score != 0) && (score > bestScore)) { bestScore = score; bestX = (s16) xCur; bestY = (s16) yCur; }
+          else if (score == bestScore) {
+            sx = (s16) bestX; sy = (s16) bestY;
+            a = fn_800F7994(self, sx, sy);
+            a += fn_800F7838(self, sx, sy);
+            a -= (fn_800FCF48((s8) bestX, (s8) bestY) >> 4) & 0xFFF;
+            sx = (s16) xCur;
+            b = fn_800F7994(self, sx, currentY);
+            b += fn_800F7838(self, sx, currentY);
+            b -= (fn_800FCF48((s8) ((s16) xCur), (s8) currentY) >> 4) & 0xFFF;
+            if (a < b) { bestX = (s16) xCur; bestY = (s16) yCur; }
+          }
         }
+      }
     }
-    if (bestScore != -1) {
-        sp8 = 0;
-        fn_800FB96C(0x10, (s8)bestX, (s8)bestY, 0, (s8)bestX, (s8)bestY, (s8)bounds.slot, 0, 0);
-    }
-    return (u32)((-1 - bestScore) | (bestScore + 1)) >> 31;
+  }
+  if (bestScore != (-1)) {
+    sp8 = 0;
+    fn_800FB96C(0x10, (s8) bestX, (s8) bestY, 0, (s8) bestX, (s8) bestY, (s8) bounds.slot, 0, 0);
+  }
+  return ((u32) (((-1) - bestScore) | (bestScore + 1))) >> 31;
 }
 #pragma optimization_level 3
 s32 fn_8010E804(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
