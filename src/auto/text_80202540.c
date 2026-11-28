@@ -292,19 +292,25 @@ void fn_80202A6C(f32 *m, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
  m[1]=z; m[2]=z; m[3]=z; m[4]=z; m[5]=t; m[6]=z; m[7]=z; m[8]=z; m[9]=z;
  m[10]=-farg2*r; m[11]=r*-(farg3*farg2); m[12]=z; m[13]=z; m[14]=lbl_8036BC64; m[15]=z;
 }
+#pragma push
 #pragma scheduling on
+#pragma optimization_level 3
 void C_MTXOrtho(f32 *m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f)
 {
-  extern f32 lbl_8036BC58;
-  extern f32 lbl_8036BC5C;
-  extern f32 lbl_8036BC60;
-  extern f32 lbl_8036BC64;
-  f32 one = lbl_8036BC58;
-  f32 two = lbl_8036BC5C;
-  f32 rw = one / (r - l);
-  f32 rh = one / (t - b);
-  f32 rd;
+  extern const f32 lbl_8036BC58;
+  extern const f32 lbl_8036BC5C;
+  extern const f32 lbl_8036BC60;
+  extern const f32 lbl_8036BC64;
+  f32 one;
+  f32 two;
   f32 zero;
+  f32 rw;
+  f32 rh;
+  f32 rd;
+  one = lbl_8036BC58;
+  two = lbl_8036BC5C;
+  rw = one / (r - l);
+  rh = one / (t - b);
   m[0] = rw * two;
   zero = lbl_8036BC60;
   m[1] = zero;
