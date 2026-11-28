@@ -28,7 +28,7 @@ static inline u32 FileCache_AllocFromHeap(u32 size, s32 drive, char *name) {
 }
 
 static inline void FileCache_CopyName(u8 *arg0, char *arg1) {
-    char *src; u8 *dst; s32 i; u8 c;
+    char *src; s32 i; u8 c; u8 *dst;
     src = arg1;
     if (*arg1 == '/') {
         src++;
