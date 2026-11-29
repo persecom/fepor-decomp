@@ -12482,21 +12482,21 @@ void *fn_8017761C(void) {
 #pragma push
 #pragma optimize_for_size on
 static inline u8 fn_8017762C_unavailable(u8 *unit, u64 a, u64 b) {
-    u32 *Unit_GetItemSlot(u32, s32);
-    u64 *Item_GetFlagsPtr(u32 *);
-    u8 Status_Test(void *, u32);
+    s32 Unit_GetItemSlot(s32, s32);
+    void *Item_GetFlagsPtr(void *);
+    s32 Status_Test(void *, u8);
     u8 un = 1;
-    if (Status_Test(unit + 0x1bc, 8)) {
+    if ((u8)Status_Test(unit + 0x1bc, 8)) {
         s8 i;
         for (i = 0; i < 8; i++) {
-            u32 *slot = Unit_GetItemSlot((u32)unit, i);
-            if (*slot != 0 && (*Item_GetFlagsPtr(slot) & a) == 0 && (*Item_GetFlagsPtr(slot) & b) == 0) { un = 0; break; }
+            u32 *slot = (u32 *)Unit_GetItemSlot((s32)unit, i);
+            if (*slot != 0 && (*(u64 *)Item_GetFlagsPtr(slot) & a) == 0 && (*(u64 *)Item_GetFlagsPtr(slot) & b) == 0) { un = 0; break; }
         }
     } else {
         s8 i;
         for (i = 0; i < 8; i++) {
-            u32 *slot = Unit_GetItemSlot((u32)unit, i);
-            if (*slot != 0 && (*Item_GetFlagsPtr(slot) & a) == 0) { un = 0; break; }
+            u32 *slot = (u32 *)Unit_GetItemSlot((s32)unit, i);
+            if (*slot != 0 && (*(u64 *)Item_GetFlagsPtr(slot) & a) == 0) { un = 0; break; }
         }
     }
     return un;

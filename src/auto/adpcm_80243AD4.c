@@ -402,7 +402,7 @@ typedef struct THPAudioDecodeInfo_80243AD4 {
     s16 yn2;
 } THPAudioDecodeInfo_80243AD4;
 s32 fn_80243E84(void *arg0);
-void fn_80243F14(THPAudioDecodeInfo_80243AD4 *info, u8 *ptr);
+void fn_80243F14(void *info, u8 *ptr);
 u32 fn_80243AD4(s16 * audioBuffer, void *audioFrame_, s32 flag) {
     u8 *audioFrame = (u8 *)audioFrame_;
     THPAudioRecordHeader *header;

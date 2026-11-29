@@ -1293,7 +1293,7 @@ static inline void __rounddec(decimal *d, int digits) {
     }
 }
 void fn_8022E660(const decform *form, decimal *d, f64 x) {
-    void fn_8022E804(decimal *, f64);
+    void fn_8022E804(void *, f64);
     s16 digits = form->digits;
     int i;
     fn_8022E804(d, x);

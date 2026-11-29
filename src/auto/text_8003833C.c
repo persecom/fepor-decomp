@@ -1258,13 +1258,13 @@ static inline s8 Unit_ItemBonus_8003A(UnitObj_8003A *o, s32 field) {
 }
 
 s8 Unit_GetMov(void *arg0) {
-    u8 Status_Test(void *, s32);
+    s32 Status_Test(void *, u8);
     UnitObj_8003A *o = (UnitObj_8003A *)arg0;
     s32 sum;
     if ((o->x1a4 >> 2) & 7) return 0;
     sum = o->x18c[0x3e];
     sum += o->x1aa;
-    sum += Status_Test(o->x1bc, 0xe) ? 2 : 0;
+    sum += (u8)Status_Test(o->x1bc, 0xe) ? 2 : 0;
     sum += Unit_ItemBonus_8003A(o, 0x27);
     if (sum > 20) sum = 20;
     if (sum < 0) sum = 0;

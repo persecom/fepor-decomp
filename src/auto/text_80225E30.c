@@ -2218,8 +2218,8 @@ blr
 
 s32 fn_80228D24(s32 arg0, u32 arg1, s32 *arg2, s32 arg3) {
     extern u8 gTRKExceptionStatus_8029E574[];
-    void fn_8022AB88(s32, u32, s32 *);
-    void fn_8022A99C(s32, u32, s32 *);
+    void fn_8022AB88(s32, u32, void *);
+    void fn_8022A99C(s32, u32, void *);
     typedef struct { u32 words[4]; } ExceptionStatus;
     ExceptionStatus saved;
     s32 result = 0;
