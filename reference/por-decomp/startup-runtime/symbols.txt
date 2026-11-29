@@ -1,0 +1,52 @@
+# dolphin/os/__start.c .init 0x80003100-0x80003400
+__check_pad3 = .init:0x80003100; // type:function size:0x40 scope:local
+__set_debug_bba = .init:0x80003140; // type:function size:0xC scope:local
+__get_debug_bba = .init:0x8000314C; // type:function size:0x8 scope:local
+__start = .init:0x80003154; // type:function size:0x15C scope:weak
+__init_registers = .init:0x800032B0; // type:function size:0x90 scope:local
+__init_data = .init:0x80003340; // type:function size:0xC0 scope:local
+# dolphin/os/__start.c .sbss 0x80368528-0x80368530
+Debug_BBA = .sbss:0x80368528; // type:object size:0x1 scope:local data:byte
+# dolphin/os/__ppc_eabi_init.c .init 0x80003400-0x80003458
+__init_hardware = .init:0x80003400; // type:function size:0x24 scope:global
+__flush_cache = .init:0x80003424; // type:function size:0x34 scope:global
+# dolphin/os/__ppc_eabi_init.c .text 0x8020B498-0x8020B52C
+__init_user = .text:0x8020B498; // type:function size:0x20 scope:global
+__init_cpp = .text:0x8020B4B8; // type:function size:0x54 scope:local
+_ExitProcess = .text:0x8020B50C; // type:function size:0x20 scope:global
+# TRK_MINNOW_DOLPHIN/mem_TRK.c .init 0x80003458-0x800034AC
+TRK_memset = .init:0x80003458; // type:function size:0x30 scope:global
+TRK_memcpy = .init:0x80003488; // type:function size:0x24 scope:global
+# TRK_MINNOW_DOLPHIN/mem_TRK.c .text 0x80228890-0x80228948
+TRK_fill_mem = .text:0x80228890; // type:function size:0xB8 scope:global
+# TRK_MINNOW_DOLPHIN/dolphin_trk.c .init 0x800053E0-0x8000540C
+__TRK_reset = .init:0x800053E0; // type:function size:0x2C scope:global
+gTRKInterruptVectorTableEnd = .init:0x800053E0; // type:label scope:global
+# TRK_MINNOW_DOLPHIN/dolphin_trk.c .text 0x8022A870-0x8022AE8C
+InitMetroTRK = .text:0x8022A870; // type:function size:0x94 scope:global
+InitMetroTRK_BBA = .text:0x8022A908; // type:function size:0x94 scope:weak
+TRK__write_aram = .text:0x8022A99C; // type:function size:0x1EC scope:global
+TRK__read_aram = .text:0x8022AB88; // type:function size:0x134 scope:global
+TRKInitializeTarget = .text:0x8022ACBC; // type:function size:0x4C scope:global
+__TRK_copy_vectors = .text:0x8022AD08; // type:function size:0x12C scope:global
+TRKTargetTranslate = .text:0x8022AE34; // type:function size:0x58 scope:global
+# TRK_MINNOW_DOLPHIN/dolphin_trk.c .data 0x8029E598-0x8029E5D8
+TRK_ISR_OFFSETS = .data:0x8029E598; // type:object size:0x40 scope:local data:4byte
+# TRK_MINNOW_DOLPHIN/dolphin_trk.c .bss 0x8033CFC8-0x8033CFD0
+lc_base = .bss:0x8033CFC8; // type:object size:0x8 scope:local data:4byte
+# Runtime/__mem.c .init 0x8000540C-0x80005544
+memset = .init:0x8000540C; // type:function size:0x30 scope:global
+__fill_mem = .init:0x8000543C; // type:function size:0xB8 scope:global
+memcpy = .init:0x800054F4; // type:function size:0x50 scope:global
+# Runtime/__init_cpp_exceptions.cpp .text 0x8022CCF8-0x8022CD68
+__fini_cpp_exceptions = .text:0x8022CCF8; // type:function size:0x34 scope:global
+__init_cpp_exceptions = .text:0x8022CD2C; // type:function size:0x3C scope:global
+# Runtime/__init_cpp_exceptions.cpp .ctors 0x80267A80-0x80267A84
+_ctors = .ctors:0x80267A80; // type:label scope:global data:4byte
+__init_cpp_exceptions_reference = .ctors:0x80267A80; // type:object size:0x4 scope:global
+# Runtime/__init_cpp_exceptions.cpp .dtors 0x80267B40-0x80267B48
+_dtors = .dtors:0x80267B40; // type:label scope:global data:4byte
+__destroy_global_chain_reference = .dtors:0x80267B40; // type:object size:0x4 scope:global
+__fini_cpp_exceptions_reference = .dtors:0x80267B44; // type:object size:0x4 scope:global
+# Runtime/__init_cpp_exceptions.cpp .sdata 0x80367058-0x80367060
+fragmentID = .sdata:0x80367058; // type:object size:0x4 scope:local data:4byte

@@ -1,0 +1,39 @@
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/e_rem_pio2.c .text 0x802368F4-0x80236C94
+__ieee754_rem_pio2 = .text:0x802368F4; // type:function size:0x3A0 scope:global
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/e_rem_pio2.c .rodata 0x80282D00-0x80282E88
+two_over_pi = .rodata:0x80282D00; // type:object size:0x108 scope:local
+npio2_hw = .rodata:0x80282E08; // type:object size:0x80 scope:local
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/e_rem_pio2.c .sdata2 0x8036BFB8-0x8036C010
+lbl_8036BFB8 = .sdata2:0x8036BFB8; // type:object size:0x8 align:8 data:double
+lbl_8036BFC0 = .sdata2:0x8036BFC0; // type:object size:0x8 align:8 data:double
+lbl_8036BFC8 = .sdata2:0x8036BFC8; // type:object size:0x8 align:8 data:double
+lbl_8036BFD0 = .sdata2:0x8036BFD0; // type:object size:0x8 align:8 data:double
+lbl_8036BFD8 = .sdata2:0x8036BFD8; // type:object size:0x8 align:8 data:double
+lbl_8036BFE0 = .sdata2:0x8036BFE0; // type:object size:0x8 align:8 data:double
+lbl_8036BFE8 = .sdata2:0x8036BFE8; // type:object size:0x8 align:8 data:double
+lbl_8036BFF0 = .sdata2:0x8036BFF0; // type:object size:0x8 align:8 data:double
+lbl_8036BFF8 = .sdata2:0x8036BFF8; // type:object size:0x8 align:8 data:double
+lbl_8036C000 = .sdata2:0x8036C000; // type:object size:0x8 align:8 data:double
+lbl_8036C008 = .sdata2:0x8036C008; // type:object size:0x8 align:8 data:double
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/k_tan.c .text 0x80237C7C-0x80237E90
+__kernel_tan = .text:0x80237C7C; // type:function size:0x214 scope:global
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/k_tan.c .rodata 0x80282ED8-0x80282F40
+T = .rodata:0x80282ED8; // type:object size:0x68 scope:local align:8 data:double
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/k_tan.c .sdata2 0x8036C0D0-0x8036C108
+lbl_8036C0D0 = .sdata2:0x8036C0D0; // type:object size:0x8 align:8 data:double
+lbl_8036C0D8 = .sdata2:0x8036C0D8; // type:object size:0x8 align:8 data:double
+lbl_8036C0E0 = .sdata2:0x8036C0E0; // type:object size:0x8 align:8 data:double
+lbl_8036C0E8 = .sdata2:0x8036C0E8; // type:object size:0x8 align:8 data:double
+lbl_8036C0F0 = .sdata2:0x8036C0F0; // type:object size:0x8 align:8 data:double
+lbl_8036C0F8 = .sdata2:0x8036C0F8; // type:object size:0x8 align:8 data:double
+lbl_8036C100 = .sdata2:0x8036C100; // type:object size:0x8 align:8 data:double
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/s_atan.c .text 0x80237E90-0x802380A8
+atan = .text:0x80237E90; // type:function size:0x218 scope:global
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/s_atan.c .rodata 0x80282F40-0x80282FD8
+atanhi = .rodata:0x80282F40; // type:object size:0x98 scope:local
+# MSL_C/MSL_Common_Embedded/Math/Double_precision/s_atan.c .sdata2 0x8036C108-0x8036C130
+lbl_8036C108 = .sdata2:0x8036C108; // type:object size:0x8 align:8 data:double
+lbl_8036C110 = .sdata2:0x8036C110; // type:object size:0x8 align:8 data:double
+lbl_8036C118 = .sdata2:0x8036C118; // type:object size:0x8 align:8 data:double
+lbl_8036C120 = .sdata2:0x8036C120; // type:object size:0x8 align:8 data:double
+lbl_8036C128 = .sdata2:0x8036C128; // type:object size:0x8 align:8 data:double

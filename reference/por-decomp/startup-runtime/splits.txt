@@ -1,0 +1,26 @@
+dolphin/os/__start.c:
+	.init       start:0x80003100 end:0x80003400
+	.sbss       start:0x80368528 end:0x80368530
+
+dolphin/os/__ppc_eabi_init.c:
+	.init       start:0x80003400 end:0x80003458
+	.text       start:0x8020B498 end:0x8020B52C
+
+TRK_MINNOW_DOLPHIN/mem_TRK.c:
+	.init       start:0x80003458 end:0x800034AC
+	.text       start:0x80228890 end:0x80228948
+
+TRK_MINNOW_DOLPHIN/dolphin_trk.c:
+	.init       start:0x800053E0 end:0x8000540C
+	.text       start:0x8022A870 end:0x8022AE8C
+	.data       start:0x8029E598 end:0x8029E5D8
+	.bss        start:0x8033CFC8 end:0x8033CFD0
+
+Runtime/__mem.c:
+	.init       start:0x8000540C end:0x80005544
+
+Runtime/__init_cpp_exceptions.cpp:
+	.text       start:0x8022CCF8 end:0x8022CD68
+	.ctors      start:0x80267A80 end:0x80267A84
+	.dtors      start:0x80267B40 end:0x80267B48
+	.sdata      start:0x80367058 end:0x80367060
