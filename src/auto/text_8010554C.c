@@ -2814,16 +2814,12 @@ void *Sound_Create(s32 arg0, u32 arg1) {
     void *Process_Create(void *, u32);
     void fn_80109F88(void *, s32);
     extern u8 lbl_8028F390[];
+    void *kind = (void *)arg1;
     void *tbl;
     void *result;
 
     tbl = lbl_8028F390;
-    switch (arg1) {
-    case 0:
-        arg1 = 3U;
-        break;
-    }
-    result = Process_Create(tbl, arg1);
+    result = Process_Create(tbl, (u32)(kind ? kind : (void *)3));
     fn_80109F88(result, arg0);
     return result;
 }

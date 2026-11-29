@@ -1231,98 +1231,85 @@ finish:
 
 #pragma push
 #pragma opt_propagation off
-void fn_8022E660(void *format, RuntimeDecimal *arg1, f64 x)
-{
-  u8 *new_var;
-  void fn_8022E804(void *, f64);
-  RuntimeDecimal *d = arg1;
-  s16 requested = *((s16 *) (((u8 *) format) + 2));
-  s32 precision;
-  s32 i;
-  fn_8022E804(d, x);
-  if (d->digits[0] <= 9)
-  {
-    if ((requested - 1) >= 36)
-    {
-      requested = 36;
+typedef struct decimal {
+    char sign;
+    char unk1;
+    s16 exp;
+    struct {
+        u8 length;
+        u8 text[36];
+        u8 unk41;
+    } sig;
+} decimal;
+typedef struct decform {
+    char style;
+    char unk1;
+    s16 digits;
+} decform;
+static inline int __must_round(const decimal *d, int digits) {
+    u8 const *i = d->sig.text + digits;
+    if (*i > 5) {
+        return 1;
     }
-    precision = requested;
-    if ((precision > 0) && (precision < d->length))
+    if (*i < 5) {
+        return -1;
+    }
     {
-      s32 round;
-      u8 *p;
-      u8 *q = ((u8 *) d) + precision;
-      if (q[5] > 5)
-      {
-        round = 1;
-      }
-      else
-        if (q[5] < 5)
-      {
-        round = -1;
-      }
-      else
-      {
-        u8 *end;
-        p = q + 6;
-        new_var = d->digits + d->length;
-        end = new_var;
-        while (p < end)
-        {
-          if ((*p) != 0)
-          {
-            round = 1;
-            goto rounded;
-          }
-          ++p;
+        u8 const *e = d->sig.text + d->sig.length;
+        for (i++; i < e; i++) {
+            if (*i != 0) {
+                return 1;
+            }
         }
-
-        if (q[4] & 1)
-        {
-          round = 1;
-        }
-        else
-        {
-          round = -1;
-        }
-      }
-      rounded:
-      d->length = precision;
-
-      if (round >= 0)
-      {
-        u8 *first = d->digits;
-        s32 k = precision - 1;
-        p = first + k;
-        for (;;)
-        {
-          if ((*p) < 9)
-          {
-            ++(*p);
+    }
+    if (d->sig.text[digits - 1] & 1) {
+        return 1;
+    }
+    return -1;
+}
+static inline void __dorounddecup(decimal *d, int digits) {
+    u8 *b = d->sig.text;
+    u8 *i = b + digits - 1;
+    while (1) {
+        if (*i < 9) {
+            *i += 1;
             break;
-          }
-          if (p == first)
-          {
-            *p = 1;
-            ++d->exponent;
-            break;
-          }
-          *(p--) = 0;
         }
-
-      }
+        if (i == b) {
+            *i = 1;
+            d->exp++;
+            break;
+        }
+        *i-- = 0;
     }
-    while (d->length < precision)
-    {
-      d->digits[d->length++] = 0;
+}
+static inline void __rounddec(decimal *d, int digits) {
+    if (digits > 0 && digits < d->sig.length) {
+        int unkBool = __must_round(d, digits);
+        d->sig.length = digits;
+        if (unkBool >= 0) {
+            __dorounddecup(d, digits);
+        }
     }
-
-    d->exponent -= d->length - 1;
-    for (i = 0; i < d->length; i++)
-    {
-      d->digits[i] += '0';
+}
+void fn_8022E660(const decform *form, decimal *d, f64 x) {
+    void fn_8022E804(decimal *, f64);
+    s16 digits = form->digits;
+    int i;
+    fn_8022E804(d, x);
+    if (d->sig.text[0] > 9) {
+        return;
     }
-
-  }
+    if (digits > 36) {
+        digits = 36;
+    }
+    __rounddec(d, digits);
+    while (d->sig.length < digits) {
+        d->sig.text[d->sig.length++] = 0;
+    }
+    d->exp -= d->sig.length - 1;
+    for (i = 0; i < d->sig.length; i++) {
+        d->sig.text[i] += '0';
+    }
 }
 #pragma pop

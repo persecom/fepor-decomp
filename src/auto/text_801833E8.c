@@ -12350,26 +12350,16 @@ void fn_80199D18(void *arg0) {
     void Effect_SetPos(void *, f32, f32, f32);
     void Process_ClearFunc(void *);
     extern u8 MapSelect_str[];
-    extern f32 lbl_8036AF00;
-    extern f32 lbl_8036AF04;
-    void *msg;
-    void *obj;
-    s8 a;
-    s8 b;
-    f32 f18;
-    f32 f24;
+    extern const f32 lbl_8036AF00;
+    extern const f32 lbl_8036AF04;
+    u8 *o = (u8 *)arg0;
+    u8 *msg;
 
-    if (*(s16 *)((u8 *)arg0 + 0x48) >= *(s16 *)((u8 *)arg0 + 0x4A) - 4) {
+    if (*(s16 *)(o + 0x48) >= *(s16 *)(o + 0x4A) - 4) {
         msg = Effect_Create(MapSelect_str + 0xCA, 0);
-        a = *(s8 *)((u8 *)arg0 + 0x3C);
-        b = *(s8 *)((u8 *)arg0 + 0x3D);
-        Effect_SetPos(msg, lbl_8036AF00 + (f32)a, lbl_8036AF00 + (f32)b, *(f32 *)((u8 *)arg0 + 0x44));
-        f18 = lbl_8036AF00;
-        f24 = lbl_8036AF04;
-        obj = *(void **)((u8 *)msg + 0x30);
-        *(f32 *)((u8 *)obj + 0x18) = f18;
-        obj = *(void **)((u8 *)msg + 0x30);
-        *(f32 *)((u8 *)obj + 0x24) = f24;
+        Effect_SetPos(msg, lbl_8036AF00 + (f32)*(s8 *)(o + 0x3C), lbl_8036AF00 + (f32)*(s8 *)(o + 0x3D), *(f32 *)(o + 0x44));
+        *(f32 *)(*(u8 **)(msg + 0x30) + 0x18) = lbl_8036AF00;
+        *(f32 *)(*(u8 **)(msg + 0x30) + 0x24) = lbl_8036AF04;
         Process_ClearFunc(arg0);
     }
 }

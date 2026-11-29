@@ -380,136 +380,154 @@ extern f64 lbl_8036C148;
 #pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-u32 fn_80243AD4(s16 *out, void *src, s32 stereo) {
-    s32 fn_80243E84(void *);
-    void fn_80243F14(void *, u8 *);
-    s64 __shl2i(s64, int);
-    s64 __shr2i(s64, int);
-
-    u8 sp[0x1C];
-    s16 *dstR;
-    s16 *dstL;
+#pragma push
+#pragma opt_strength_reduction on
+#pragma opt_common_subs on
+typedef struct THPAudioRecordHeader {
+    u32 offsetNextChannel;
+    u32 sampleSize;
+    s16 lCoef[8][2];
+    s16 rCoef[8][2];
+    s16 lYn1;
+    s16 lYn2;
+    s16 rYn1;
+    s16 rYn2;
+} THPAudioRecordHeader;
+typedef struct THPAudioDecodeInfo_80243AD4 {
+    u8 *encodeData;
+    u32 offsetNibbles;
+    u8 predictor;
+    u8 scale;
     s16 yn1;
     s16 yn2;
-    s32 stride;
-    s32 byteStride;
-    u32 i;
-    u8 *hdr;
-    u8 *base;
-
-    if (out == 0 || src == 0) {
+} THPAudioDecodeInfo_80243AD4;
+s32 fn_80243E84(void *arg0);
+void fn_80243F14(THPAudioDecodeInfo_80243AD4 *info, u8 *ptr);
+u32 fn_80243AD4(s16 * audioBuffer, void *audioFrame_, s32 flag) {
+    u8 *audioFrame = (u8 *)audioFrame_;
+    THPAudioRecordHeader *header;
+    THPAudioDecodeInfo_80243AD4 decInfo;
+    u8 *left, *right;
+    s16 *decLeftPtr, *decRightPtr;
+    s16 yn1, yn2;
+    s32 i;
+    s32 step;
+    s32 sample;
+    s64 yn;
+    if (audioBuffer == ((void *)0) || audioFrame == ((void *)0)) {
         return 0;
     }
-
-    base = (u8 *)src + 0x50;
-    hdr = (u8 *)src + *(s32 *)src;
-    hdr += 0x50;
-
-    if (stereo == 1) {
-        dstL = out;
-        stride = 1;
-        dstR = out + *(s32 *)((u8 *)src + 4);
+    header = (THPAudioRecordHeader *)audioFrame;
+    left = audioFrame + sizeof(THPAudioRecordHeader);
+    right = left + header->offsetNextChannel;
+    if (flag == 1) {
+        decRightPtr = audioBuffer;
+        decLeftPtr = audioBuffer + header->sampleSize;
+        step = 1;
     } else {
-        dstL = out;
-        dstR = out + 1;
-        stride = 2;
+        decRightPtr = audioBuffer;
+        decLeftPtr = audioBuffer + 1;
+        step = 2;
     }
-
-    if (*(u32 *)src == 0) {
-        fn_80243F14(sp + 0xC, base);
-        yn1 = *(s16 *)((u8 *)src + 0x48);
-        yn2 = *(s16 *)((u8 *)src + 0x4A);
-        byteStride = stride * 2;
-        for (i = 0; i < *(u32 *)((u8 *)src + 4); i++) {
-            s32 ni = fn_80243E84(sp + 0xC);
-            u8 *coef = (u8 *)src + (sp[0x14] << 2);
-            s32 t1 = *(s16 *)(coef + 0xA) * yn2;
-            s32 t0 = *(s16 *)(coef + 8) * yn1;
-            s32 t2 = (ni << sp[0x15]) << 11;
-            s64 acc = (s64)t1 + (s64)t0 + (s64)t2;
-            s16 samp;
-            acc = __shl2i(acc, 5);
-            acc += 0x8000;
-            if (acc > 0x7FFFFFFFLL) acc = 0x7FFFFFFFLL;
-            if (acc < -0x80000000LL) acc = -0x80000000LL;
-            samp = (s16)__shr2i(acc, 0x10);
-            *dstR = samp;
+    if (header->offsetNextChannel == 0) {
+        fn_80243F14(&decInfo, left);
+        yn1 = header->lYn1;
+        yn2 = header->lYn2;
+        for (i = 0; i < header->sampleSize; i++) {
+            sample = fn_80243E84(&decInfo);
+            yn = header->lCoef[decInfo.predictor][1] * yn2;
+            yn += header->lCoef[decInfo.predictor][0] * yn1;
+            yn += (sample << decInfo.scale) << 11;
+            yn <<= 5;
+            yn += 0x8000;
+            if (yn > 0x7FFFFFFF) {
+                yn = 0x7FFFFFFF;
+            }
+            if (yn < (-0x7FFFFFFF - 1)) {
+                yn = (-0x7FFFFFFF - 1);
+            }
+            *decLeftPtr = (s16)(yn >> 16);
+            decLeftPtr += step;
+            *decRightPtr = (s16)(yn >> 16);
+            decRightPtr += step;
             yn2 = yn1;
-            yn1 = samp;
-            *dstL = samp;
-            dstR = (s16 *)((u8 *)dstR + byteStride);
-            dstL = (s16 *)((u8 *)dstL + byteStride);
+            yn1 = (s16)(yn >> 16);
         }
     } else {
-        fn_80243F14(sp + 0xC, base);
-        yn1 = *(s16 *)((u8 *)src + 0x48);
-        yn2 = *(s16 *)((u8 *)src + 0x4A);
-        byteStride = stride * 2;
-        for (i = 0; i < *(u32 *)((u8 *)src + 4); i++) {
-            s32 ni = fn_80243E84(sp + 0xC);
-            u8 *coef = (u8 *)src + (sp[0x14] << 2);
-            s32 t1 = *(s16 *)(coef + 0xA) * yn2;
-            s32 t0 = *(s16 *)(coef + 8) * yn1;
-            s32 t2 = (ni << sp[0x15]) << 11;
-            s64 acc = (s64)t1 + (s64)t0 + (s64)t2;
-            s16 samp;
-            acc = __shl2i(acc, 5);
-            acc += 0x8000;
-            if (acc > 0x7FFFFFFFLL) acc = 0x7FFFFFFFLL;
-            if (acc < -0x80000000LL) acc = -0x80000000LL;
-            samp = (s16)__shr2i(acc, 0x10);
-            *dstR = samp;
+        fn_80243F14(&decInfo, left);
+        yn1 = header->lYn1;
+        yn2 = header->lYn2;
+        for (i = 0; i < header->sampleSize; i++) {
+            sample = fn_80243E84(&decInfo);
+            yn = header->lCoef[decInfo.predictor][1] * yn2;
+            yn += header->lCoef[decInfo.predictor][0] * yn1;
+            yn += (sample << decInfo.scale) << 11;
+            yn <<= 5;
+            yn += 0x8000;
+            if (yn > 0x7FFFFFFF) {
+                yn = 0x7FFFFFFF;
+            }
+            if (yn < (-0x7FFFFFFF - 1)) {
+                yn = (-0x7FFFFFFF - 1);
+            }
+            *decLeftPtr = (s16)(yn >> 16);
+            decLeftPtr += step;
             yn2 = yn1;
-            yn1 = samp;
-            dstR = (s16 *)((u8 *)dstR + byteStride);
+            yn1 = (s16)(yn >> 16);
         }
-        fn_80243F14(sp + 0xC, hdr);
-        yn1 = *(s16 *)((u8 *)src + 0x4C);
-        yn2 = *(s16 *)((u8 *)src + 0x4E);
-        for (i = 0; i < *(u32 *)((u8 *)src + 4); i++) {
-            s32 ni = fn_80243E84(sp + 0xC);
-            u8 *coef = (u8 *)src + (sp[0x14] << 2);
-            s32 t1 = *(s16 *)(coef + 0x2A) * yn2;
-            s32 t0 = *(s16 *)(coef + 0x28) * yn1;
-            s32 t2 = (ni << sp[0x15]) << 11;
-            s64 acc = (s64)t1 + (s64)t0 + (s64)t2;
-            s16 samp;
-            acc = __shl2i(acc, 5);
-            acc += 0x8000;
-            if (acc > 0x7FFFFFFFLL) acc = 0x7FFFFFFFLL;
-            if (acc < -0x80000000LL) acc = -0x80000000LL;
-            samp = (s16)__shr2i(acc, 0x10);
-            *dstL = samp;
+        fn_80243F14(&decInfo, right);
+        yn1 = header->rYn1;
+        yn2 = header->rYn2;
+        for (i = 0; i < header->sampleSize; i++) {
+            sample = fn_80243E84(&decInfo);
+            yn = header->rCoef[decInfo.predictor][1] * yn2;
+            yn += header->rCoef[decInfo.predictor][0] * yn1;
+            yn += (sample << decInfo.scale) << 11;
+            yn <<= 5;
+            yn += 0x8000;
+            if (yn > 0x7FFFFFFF) {
+                yn = 0x7FFFFFFF;
+            }
+            if (yn < (-0x7FFFFFFF - 1)) {
+                yn = (-0x7FFFFFFF - 1);
+            }
+            *decRightPtr = (s16)(yn >> 16);
+            decRightPtr += step;
             yn2 = yn1;
-            yn1 = samp;
-            dstL = (s16 *)((u8 *)dstL + byteStride);
+            yn1 = (s16)(yn >> 16);
         }
     }
-    return *(u32 *)((u8 *)src + 4);
+    return header->sampleSize;
 }
+#pragma pop
 #pragma pop
 
 #pragma optimization_level 3
 s32 fn_80243E84(void *arg0) {
-    register u8 *temp_r5;
-    s32 var_r5;
-    u32 tmp;
+    typedef struct {
+        u8 *encodeData;
+        u32 offsetNibbles;
+        u8 predictor;
+        u8 scale;
+    } THPAudioDecodeInfo;
+    THPAudioDecodeInfo *info = (THPAudioDecodeInfo *)arg0;
+    s32 sample;
 
-    if (!(M2C_FIELD(arg0, s32 *, 4) & 0xF)) {
-        M2C_FIELD(arg0, s8 *, 8) = (s8) (((u8) *M2C_FIELD(arg0, u8 **, 0) >> 4U) & 7);
-        M2C_FIELD(arg0, s8 *, 9) = (s8) (*M2C_FIELD(arg0, u8 **, 0) & 0xF);
-        M2C_FIELD(arg0, u8 **, 0) = (u8 *) (M2C_FIELD(arg0, u8 **, 0) + 1);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 2);
+    if (!(info->offsetNibbles & 0x0f)) {
+        info->predictor = (u8)((*(info->encodeData) & 0x70) >> 4);
+        info->scale = (u8)((*(info->encodeData) & 0xF));
+        info->encodeData++;
+        info->offsetNibbles += 2;
     }
-    if (M2C_FIELD(arg0, s32 *, 4) & 1) {
-        temp_r5 = M2C_FIELD(arg0, u8 **, 0);
-        tmp = (u32)*temp_r5 << 0x1C;
-        M2C_FIELD(arg0, u8 **, 0) = (u8 *) (temp_r5 + 1);
-        var_r5 = (s32)tmp >> 0x1C;
+
+    if (info->offsetNibbles & 0x1) {
+        sample = (s32)((*(info->encodeData) & 0xF) << 28) >> 28;
+        info->encodeData++;
     } else {
-        var_r5 = (s32) ((*M2C_FIELD(arg0, u8 **, 0) << 0x18) & 0xF0000000) >> 0x1C;
+        sample = (s32)((*(info->encodeData) & 0xF0) << 24) >> 28;
     }
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
-    return var_r5;
+
+    info->offsetNibbles++;
+    return sample;
 }
 #pragma optimization_level reset

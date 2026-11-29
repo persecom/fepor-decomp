@@ -358,52 +358,63 @@ extern f64 lbl_8036C148;
 
 #pragma pop
 
-s32 fn_8023C7F4(void)
-{
-  extern u8 *lbl_80368950;
-  s32 off;
-  u8 **new_var;
-  u8 i;
-  u32 value;
-  *((u8 **) (lbl_80368950 + 0x69C)) += 2;
-  if ((*((*((u8 **) (lbl_80368950 - -0x69C)))++)) != 8)
-  {
-    return 10;
-  }
-  *((u16 *) (lbl_80368950 + 0x694)) = ((*((u8 **) (lbl_80368950 + 0x69C)))[0] << 8) | (*((u8 **) (lbl_80368950 + 0x69C)))[1];
-  *((u8 **) (lbl_80368950 + 0x69C)) += 2;
-  *((u16 *) (lbl_80368950 + 0x692)) = ((*((u8 **) (lbl_80368950 + 0x69C)))[0] << (i = 8)) | (*(new_var = (u8 **) (lbl_80368950 + 0x69C)))[1];
-  *((u8 **) (lbl_80368950 + 0x69C)) += 2;
-  if ((*((*((u8 **) (lbl_80368950 + 0x69C)))++)) != 3)
-  {
-    return 12;
-  }
-  for (i = 0, off = 0; i < 3; off += 6, i++)
-  {
-    *((u8 **) (lbl_80368950 + 0x69C)) += 1;
-    value = *((*((u8 **) (lbl_80368950 + 0x69C)))++);
-    if (i == 0)
-    {
-      if (value != 0x22)
-      {
-        goto fail;
-      }
+typedef s16 THPCoeff;
+typedef f32 THPQuantTab[64];
+typedef struct _THPHuffmanTab {
+    u8 quick[32];
+    u8 increment[32];
+    u8 *Vij;
+    s32 maxCode[18];
+    s32 valPtr[18];
+    u8 Vij1;
+    u8 pad[11];
+} THPHuffmanTab;
+typedef struct _THPComponent {
+    u8 quantizationTableSelector;
+    u8 DCTableSelector;
+    u8 ACTableSelector;
+    THPCoeff predDC;
+} THPComponent;
+typedef struct _THPFileInfo {
+    THPQuantTab quantTabs[3];
+    THPHuffmanTab huffmanTabs[4];
+    THPComponent components[3];
+    u16 xPixelSize;
+    u16 yPixelSize;
+    u16 MCUsPerRow;
+    u16 decompressedY;
+    u8 *file;
+    u32 currByte;
+    u32 cnt;
+    u8 validHuffmanTabs;
+    u8 RST;
+    u16 nMCU;
+    u16 currMCU;
+    u8 *dLC[3];
+} THPFileInfo;
+extern THPFileInfo *lbl_80368950;
+s32 fn_8023C7F4(void) {
+    u8 i, utmp8;
+    lbl_80368950->file += 2;
+    utmp8 = (*(lbl_80368950->file)++);
+    if (utmp8 != 8) {
+        return 10;
     }
-    if (i == 0)
-    {
-      goto success;
+    lbl_80368950->yPixelSize = (u16)((lbl_80368950->file)[0] << 8 | (lbl_80368950->file)[1]);
+    lbl_80368950->file += 2;
+    lbl_80368950->xPixelSize = (u16)((lbl_80368950->file)[0] << 8 | (lbl_80368950->file)[1]);
+    lbl_80368950->file += 2;
+    utmp8 = (*(lbl_80368950->file)++);
+    if (utmp8 != 3) {
+        return 12;
     }
-    if (value == 0x11)
-    {
-      goto success;
+    for (i = 0; i < 3; i++) {
+        utmp8 = (*(lbl_80368950->file)++);
+        utmp8 = (*(lbl_80368950->file)++);
+        if ((i == 0 && utmp8 != 0x22) || (i > 0 && utmp8 != 0x11)) {
+            return 19;
+        }
+        lbl_80368950->components[i].quantizationTableSelector = (*(lbl_80368950->file)++);
     }
-    fail:
-    return 0x13;
-
-    success:
-    lbl_80368950[off + 0x680] = *((*new_var)++);
-
-  }
-
-  return 0;
+    return 0;
 }

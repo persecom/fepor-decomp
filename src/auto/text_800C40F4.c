@@ -2443,17 +2443,17 @@ void Xml_GetChildValue(void *arg0, void *arg1)
 #pragma optimization_level 4
 #pragma opt_propagation off
 #pragma opt_reorder off
-void Xml_GetNamedValue(void *arg0, void *arg1, String *arg2) {
+static inline void Xml_GetNamedValueImpl(void *arg0, void *arg1, String *arg2, s32 zero) {
     u32 strlen(const char *);
     s32 String_Compare(String *, u32, u32, char *, u32);
 
     typedef struct { u32 a,b,c,d,e,f,g,h; } Block;
-    u8 *out;
-    u8 *xml;
-    s32 index;
-    u8 *list;
-    u8 *entry;
     s32 offset;
+    u8 *entry;
+    u8 *list;
+    u8 *out;
+    s32 index;
+    u8 *xml;
     Block fallback;
 
     out = (u8 *)arg0;
@@ -2461,8 +2461,8 @@ void Xml_GetNamedValue(void *arg0, void *arg1, String *arg2) {
     list = *(u8 **)(xml + 0x1C);
 
     if (list != NULL) {
-        index = 0;
-        offset = index;
+        index = zero;
+        offset = zero;
 
         while (index < *(s32 *)list) {
             if (list != NULL && index < *(s32 *)list) {
@@ -2494,6 +2494,10 @@ void Xml_GetNamedValue(void *arg0, void *arg1, String *arg2) {
     fallback.c = 0;
     fallback.d = 0;
     *(Block *)out = fallback;
+}
+
+void Xml_GetNamedValue(void *arg0, void *arg1, String *arg2) {
+    Xml_GetNamedValueImpl(arg0, arg1, arg2, 0);
 }
 #pragma pop
 s32 Xml_AdvanceChild(void *arg0) {
